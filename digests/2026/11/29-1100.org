@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-11-29 11:00 UTC
+#+DATE: 2026-11-29T11:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+FP64 rebuilt from AI math units, PocketBase explains its GitHub exit, a cheap synth gets 277 firmwares, posits get re-litigated, and rustc's new trait solver gets fast
+
+* Highlights
+- FP64 from INT8/FP8/FP4: up to 83x over native FP64 on B300
+- PocketBase revisit: the reasons are LLM spam, weak moderation and slow CVEs
+- M-Vave FM-1: reverse engineered, then opened up by its maker
+- Posits (2017): more digits per bit, disputed hardware savings
+- Rustc next trait solver: 200B to 7B cycles on wg-grammar
+
+* Stories
+
+** FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have :hpc:gpu:nvidia:numerics:research:
+:PROPERTIES:
+:ID:       50685643
+:URL:      https://arxiv.org/abs/2609.37693
+:HN_URL:   https://news.ycombinator.com/item?id=50685643
+:POINTS:   82
+:COMMENTS: 25
+:BY:       peter_d_sherman
+:END:
+
+*** TLDR
+Pratyai Mazumder, Alexandru Calotoiu and Torsten Hoefler look at Ozaki scheme II, which computes an FP64 matrix product from INT8 matrix products of residues modulo pairwise coprime numbers, together with its later FP8 and FP4 variants. They treat these as one family and turn the choice of scheme into a combinatorial search that minimizes the number of low-precision GEMMs for a given format, accumulator and inner dimension. They also prove lower bounds on that count. Results: the first FP6 schemes, an FP8 scheme that needs fewer GEMMs than any earlier one, and an FP4 scheme that the bounds show is optimal for moduli in a stated range. On three Blackwell GPUs the INT8, FP8 and FP4 schemes run faster than the same GPU's native FP64, up to 83x on B300. This is a 12-page preliminary version, and the proofs and further measurements are promised for later.
+
+*** Take
+B300 cut native FP64 throughput to make room for low-precision units, and this paper gets FP64 back in software from the units AI buyers paid for. The 83x is measured against B300's own weak FP64, so the result is that B300 becomes usable for double-precision science again, not that FP64 got 83x faster in general. saagarjha's objection holds: GEMM count is a stand-in for runtime, and the extended version's timings will show whether the fewest-GEMM scheme is also the fastest one.
+
+*** Comments
+
+**** moab
+:PROPERTIES:
+:COMMENT_ID: 50685866
+:END:
+Is this paper supposed to be read by humans or agents? The results do look super impressive though. Can anyone more in the know explain why one wants fp64 matmuls in practice?
+
+**** hodgehog11
+:PROPERTIES:
+:COMMENT_ID: 50685951
+:END:
+There are heaps of applications in scientific computing where you really need fp64 matmuls. The biggest issue comes with ill-conditioned matrices, where a low-precision matmul can cause catastrophic cancellation.
+
+**** saagarjha
+:PROPERTIES:
+:COMMENT_ID: 50686526
+:END:
+It seems like they're trying to optimize for fewest GEMMs instead of normalizing for the ones that run the fastest at the precision they need? I don't really understand why you would care about having fewer GEMMs.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+FP64 是你想要的，INT8 是你需要的，FP4/6/8 是你拥有的
+***** TLDR
+Pratyai Mazumder、Alexandru Calotoiu 和 Torsten Hoefler 研究了 Ozaki 方案 II：它把矩阵按两两互素的模数取余，用 INT8 矩阵乘法拼出 FP64 矩阵乘积；之后又出现了 FP8 和 FP4 变体。作者把这些方案视为一个家族，把方案选择变成一个组合搜索问题，在给定格式、累加器和内维度下最小化低精度 GEMM 的次数，并证明了次数下界。结果：首批 FP6 方案；一个比以往任何方案都需要更少 GEMM 的 FP8 方案；以及一个经下界证明在给定模数范围内最优的 FP4 方案。在三款 Blackwell GPU 上，INT8、FP8 和 FP4 方案都比同一 GPU 的原生 FP64 更快，在 B300 上最高快 83 倍。这是 12 页的初步版本，证明和更多测量结果将在之后发布。
+***** Take
+B300 大幅削减了原生 FP64 吞吐，把面积让给低精度单元；这篇论文用 AI 买家花钱买的那些单元，在软件里把 FP64 找了回来。83 倍是相对 B300 自己很弱的 FP64 测出来的，所以结论是 B300 重新能做双精度科学计算，而不是 FP64 普遍快了 83 倍。saagarjha 的质疑成立：GEMM 次数只是运行时间的替代指标，扩展版的计时数据才能说明 GEMM 最少的方案是否也是最快的。
+***** Comments
+- 这篇论文是写给人看还是写给智能体看的？不过结果看起来确实很惊艳。有懂行的人能解释一下实际中为什么需要 fp64 矩阵乘法吗？
+- 科学计算里有大量应用确实需要 fp64 矩阵乘法。最大的问题出在病态矩阵上，低精度矩阵乘法可能导致灾难性抵消。
+- 看起来他们是在优化 GEMM 次数最少，而不是按所需精度下哪些 GEMM 跑得最快来归一化？我不太明白为什么要在意 GEMM 次数少。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+FP64こそ望むもの、INT8こそ必要なもの、FP4/6/8こそ手元にあるもの
+***** TLDR
+Pratyai Mazumder、Alexandru Calotoiu、Torsten Hoeflerは、互いに素な法による剰余を使ってINT8行列積からFP64行列積を組み立てるOzakiスキームIIと、その後のFP8・FP4版を扱う。著者らはこれらを一つのファミリーとみなし、スキームの選択を、与えられた形式・アキュムレータ・内側次元のもとで低精度GEMMの回数を最小化する組合せ探索問題として定式化し、回数の下界も証明した。成果は、初のFP6スキーム、従来のどのFP8スキームよりもGEMMが少ないFP8スキーム、そして下界により指定範囲の法で最適と示されたFP4スキーム。3種類のBlackwell GPUで、INT8・FP8・FP4スキームはいずれも同じGPUのネイティブFP64より速く、B300では最大83倍。これは12ページの暫定版で、証明と追加の測定は後日公開予定。
+***** Take
+B300は低精度ユニットに面積を割くためにネイティブFP64の性能を大きく削った。この論文は、AI向けの購入者が代金を払ったそのユニットを使い、ソフトウェアでFP64を取り戻す。83倍はB300自身の弱いFP64との比較なので、FP64が一般に83倍速くなったのではなく、B300が倍精度の科学計算に再び使えるようになったというのが結論だ。saagarjhaの指摘は正しい。GEMM回数は実行時間の代用指標にすぎず、GEMMが最少のスキームが最速でもあるかは拡張版の計測で分かる。
+***** Comments
+- この論文は人間向けなのか、エージェント向けなのか？でも結果は本当にすごそうだ。実際にfp64の行列積が必要になる理由を、詳しい人が説明してくれないか？
+- 科学計算にはfp64の行列積が本当に必要な用途が山ほどある。最大の問題は悪条件の行列で、低精度の行列積だと桁落ちが壊滅的に起こりうる。
+- 必要な精度で最も速く動くGEMMで正規化するのではなく、GEMMの回数を最小化しようとしているように見える。なぜGEMMが少ないことを気にするのかよく分からない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+FP64는 원하는 것, INT8은 필요한 것, FP4/6/8은 가진 것
+***** TLDR
+Pratyai Mazumder, Alexandru Calotoiu, Torsten Hoefler는 서로소인 모듈러에 대한 나머지를 이용해 INT8 행렬곱으로 FP64 행렬곱을 만들어내는 Ozaki 스킴 II와 이후 나온 FP8·FP4 변형을 다룬다. 저자들은 이를 하나의 계열로 보고, 주어진 형식·누산기·내부 차원에서 저정밀 GEMM 횟수를 최소화하는 조합 탐색 문제로 스킴 선택을 정식화했으며 횟수의 하한도 증명했다. 결과는 최초의 FP6 스킴, 기존 어떤 FP8 스킴보다 GEMM이 적은 FP8 스킴, 그리고 하한에 의해 지정된 모듈러 범위에서 최적임이 보인 FP4 스킴이다. Blackwell GPU 세 종에서 INT8, FP8, FP4 스킴 모두 같은 GPU의 네이티브 FP64보다 빨랐고, B300에서는 최대 83배였다. 12쪽짜리 예비 버전이며 증명과 추가 측정은 이후 공개 예정이다.
+***** Take
+B300은 저정밀 유닛에 면적을 주려고 네이티브 FP64 성능을 크게 줄였고, 이 논문은 AI 구매자가 돈을 낸 바로 그 유닛으로 소프트웨어에서 FP64를 되찾는다. 83배는 B300 자체의 약한 FP64와 비교한 수치이므로, FP64가 일반적으로 83배 빨라졌다는 뜻이 아니라 B300을 다시 배정밀도 과학 계산에 쓸 수 있게 됐다는 뜻이다. saagarjha의 지적은 타당하다. GEMM 횟수는 실행 시간의 대리 지표일 뿐이고, GEMM이 가장 적은 스킴이 가장 빠른지는 확장판의 측정이 보여줄 것이다.
+***** Comments
+- 이 논문은 사람이 읽으라고 쓴 건가, 에이전트가 읽으라고 쓴 건가? 그래도 결과는 정말 인상적이다. 실제로 fp64 행렬곱이 왜 필요한지 잘 아는 분이 설명해 줄 수 있나?
+- 과학 계산에는 fp64 행렬곱이 정말 필요한 응용이 넘쳐난다. 가장 큰 문제는 조건수가 나쁜 행렬인데, 저정밀 행렬곱은 치명적인 자릿수 상실을 일으킬 수 있다.
+- 필요한 정밀도에서 가장 빨리 도는 GEMM 기준으로 정규화하지 않고 GEMM 횟수를 최소화하려는 것 같다. GEMM이 적은 게 왜 중요한지 잘 모르겠다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+FP64 es todo lo que quieres, INT8 es todo lo que necesitas, FP4/6/8 es todo lo que tienes
+***** TLDR
+Pratyai Mazumder, Alexandru Calotoiu y Torsten Hoefler estudian el esquema Ozaki II, que calcula un producto de matrices en FP64 a partir de productos INT8 de residuos módulo números coprimos dos a dos, junto con sus variantes posteriores en FP8 y FP4. Tratan todos como una sola familia y convierten la elección del esquema en una búsqueda combinatoria que minimiza el número de GEMM de baja precisión para un formato, acumulador y dimensión interna dados. También demuestran cotas inferiores para ese número. Resultados: los primeros esquemas FP6, un esquema FP8 que necesita menos GEMM que cualquier anterior y un esquema FP4 que las cotas muestran óptimo para módulos en un rango dado. En tres GPU Blackwell, los esquemas INT8, FP8 y FP4 son más rápidos que el FP64 nativo de la misma GPU, hasta 83 veces en B300. Es una versión preliminar de 12 páginas; las demostraciones y más mediciones llegarán después.
+***** Take
+La B300 recortó el rendimiento FP64 nativo para hacer sitio a unidades de baja precisión, y este artículo recupera el FP64 por software usando las unidades que pagaron los compradores de IA. El 83x se mide frente al débil FP64 de la propia B300, así que el resultado es que la B300 vuelve a servir para ciencia en doble precisión, no que el FP64 sea 83 veces más rápido en general. La objeción de saagarjha se sostiene: el número de GEMM es un sustituto del tiempo de ejecución, y los tiempos de la versión extendida dirán si el esquema con menos GEMM es también el más rápido.
+***** Comments
+- ¿Este artículo está pensado para que lo lean humanos o agentes? Aun así, los resultados parecen muy impresionantes. ¿Alguien que sepa más puede explicar por qué se necesitan multiplicaciones de matrices en fp64 en la práctica?
+- Hay montones de aplicaciones de computación científica donde de verdad necesitas multiplicaciones de matrices en fp64. El mayor problema son las matrices mal condicionadas, donde una multiplicación de baja precisión puede provocar una cancelación catastrófica.
+- Parece que optimizan para el menor número de GEMM en lugar de normalizar por las que corren más rápido con la precisión que necesitan. No entiendo bien por qué importaría tener menos GEMM.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+FP64 ist alles, was man will, INT8 alles, was man braucht, FP4/6/8 alles, was man hat
+***** TLDR
+Pratyai Mazumder, Alexandru Calotoiu und Torsten Hoefler untersuchen das Ozaki-Schema II, das ein FP64-Matrixprodukt aus INT8-Matrixprodukten von Resten modulo paarweise teilerfremder Zahlen berechnet, sowie die späteren FP8- und FP4-Varianten. Sie behandeln alle als eine Familie und machen die Wahl des Schemas zu einer kombinatorischen Suche, die die Zahl der GEMMs niedriger Präzision für ein gegebenes Format, einen Akkumulator und eine innere Dimension minimiert. Außerdem beweisen sie untere Schranken für diese Zahl. Ergebnisse: die ersten FP6-Schemata, ein FP8-Schema mit weniger GEMMs als jedes frühere und ein FP4-Schema, das laut den Schranken für Moduln in einem angegebenen Bereich optimal ist. Auf drei Blackwell-GPUs sind die INT8-, FP8- und FP4-Schemata schneller als das native FP64 derselben GPU, auf der B300 bis zu 83-mal. Es ist eine vorläufige Fassung mit 12 Seiten; Beweise und weitere Messungen sollen folgen.
+***** Take
+Die B300 hat die native FP64-Leistung gekürzt, um Platz für Einheiten niedriger Präzision zu schaffen, und dieses Paper holt FP64 in Software aus genau den Einheiten zurück, für die KI-Käufer bezahlt haben. Die 83x sind gegen das schwache FP64 der B300 selbst gemessen. Das Ergebnis ist also, dass die B300 wieder für wissenschaftliches Rechnen in doppelter Präzision taugt, nicht dass FP64 allgemein 83-mal schneller wurde. saagarjhas Einwand trifft zu: Die GEMM-Zahl ist nur ein Ersatz für die Laufzeit, und erst die Messungen der erweiterten Fassung zeigen, ob das Schema mit den wenigsten GEMMs auch das schnellste ist.
+***** Comments
+- Ist dieses Paper für Menschen oder für Agenten geschrieben? Die Ergebnisse sehen trotzdem sehr beeindruckend aus. Kann jemand, der sich auskennt, erklären, wozu man in der Praxis fp64-Matrixmultiplikationen braucht?
+- Im wissenschaftlichen Rechnen gibt es haufenweise Anwendungen, die wirklich fp64-Matrixmultiplikationen brauchen. Das größte Problem sind schlecht konditionierte Matrizen, bei denen eine Multiplikation mit niedriger Präzision zu katastrophaler Auslöschung führen kann.
+- Es sieht so aus, als optimierten sie auf möglichst wenige GEMMs, statt danach zu normieren, welche bei der benötigten Präzision am schnellsten laufen. Ich verstehe nicht ganz, warum weniger GEMMs wichtig sein sollten.
+** PocketBase has moved off GitHub :opensource:github:security:self-hosting:revisit:
+:PROPERTIES:
+:ID:       50682659
+:URL:      https://github.com/pocketbase/pocketbase/issues/7872
+:HN_URL:   https://news.ycombinator.com/item?id=50682659
+:POINTS:   335
+:COMMENTS: 144
+:BY:       p2detar
+:END:
+
+*** TLDR
+［REVISIT: covered at 01:00 UTC with 53 comments, now 144］ The pinned issue still gives no reason for the move, but commenters found one in an earlier PocketBase discussion (#7841), where maintainer Gani Georgiev lists his complaints about GitHub: constant LLM-generated spam, moderation he says GitHub either can't or won't do (he has reported 50+ spam accounts, many still active), vanity metrics like stars and forks, and GitHub's handling of CVEs as the numbering authority, with one PocketBase advisory still lacking a published CVE after almost two months. On the new forge, BugStage, security reports go through private discussions and new CVEs will come from a different CNA. A policy line quoted in the thread says LLM-written security reports submitted "as part of some performative exercise" will not be reviewed, whatever their validity. There is still no GitHub mirror.
+
+*** Take
+The 01:00 thread was about where the code went. This one is about why, and the answer is moderation workload and slow CVE handling, not a stance against Microsoft. The fight is over ignoring LLM-written security reports "no matter of their validity", and the policy holds up: one maintainer cannot triage every generated report to find the occasional real bug, and anyone who finds a real one with an LLM can still write it up themselves. The cost falls on downstream users who relied on GitHub release notifications. One commenter only learned of the move because their RSS feed had stopped updating.
+
+*** Comments
+
+**** st3fan
+:PROPERTIES:
+:COMMENT_ID: 50683300
+:END:
+"No matter of their validity". Well, nice knowing you PocketBase, but sticking your head in the sand is not really a great way to assure me that you take security of this project seriously.
+
+**** themk
+:PROPERTIES:
+:COMMENT_ID: 50683475
+:END:
+You can still find issues with an LLM, just write it up yourself. The vast majority of drive-by LLM security reports are total garbage. Sounds like they are making it so that genuine reports can rise above the noise.
+
+**** macki0
+:PROPERTIES:
+:COMMENT_ID: 50684308
+:END:
+On GitHub, a maintainer can just archive the repo and walk away. With a self-hosted forge, keeping the code online isn't free, so the easiest option becomes turning the instance off and then the code is lost.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+PocketBase 已迁离 GitHub
+***** TLDR
+［重访：01:00 UTC 报道时有 53 条评论，现在 144 条］ 置顶的 issue 仍然没有说明迁移原因，但评论者在 PocketBase 更早的讨论（#7841）中找到了答案。维护者 Gani Georgiev 列出了对 GitHub 的不满：源源不断的 LLM 生成垃圾内容；他认为 GitHub 要么做不到、要么不愿意做的审核（他举报了 50 多个垃圾账号，很多仍然活跃）；star 和 fork 这类虚荣指标；以及 GitHub 作为 CVE 编号机构的处理方式，PocketBase 有一个安全公告近两个月仍没有发布 CVE。在新的代码托管平台 BugStage 上，安全报告通过私密讨论提交，新的 CVE 将由另一个 CNA 发放。讨论中引用的一条政策称，“作为某种表演性行为”提交、由 LLM 撰写的安全报告将不予审阅，无论是否有效。仍然没有 GitHub 镜像。
+***** Take
+01:00 那一轮讨论的是代码搬到了哪里，这一轮讨论的是为什么。答案是审核负担和缓慢的 CVE 处理，而不是反对微软的立场。争议集中在“无论是否有效”都不审阅 LLM 撰写的安全报告，而这条政策站得住：一个维护者不可能逐条筛查生成的报告去找偶尔出现的真漏洞，而用 LLM 找到真漏洞的人仍然可以自己写报告。代价落在依赖 GitHub 发布通知的下游用户身上。有位评论者是因为 RSS 订阅不再更新才知道这次迁移的。
+***** Comments
+- “无论是否有效”。好吧，PocketBase，再见了。把头埋进沙子里，可不是让我相信你们认真对待这个项目安全的好办法。
+- 你仍然可以用 LLM 找问题，自己写报告就行。绝大多数顺手提交的 LLM 安全报告完全是垃圾。听起来他们是想让真正的报告能从噪音中浮现出来。
+- 在 GitHub 上，维护者可以直接归档仓库然后走人。自托管平台要让代码保持在线并不免费，所以最省事的做法就是关掉实例，然后代码就没了。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+PocketBaseがGitHubから移転
+***** TLDR
+［再訪：01:00 UTCの掲載時は53コメント、現在144］ 固定されたissueには今も移転の理由が書かれていないが、コメント欄が以前のPocketBaseのディスカッション（#7841）で理由を見つけた。メンテナーのGani GeorgievはGitHubへの不満を挙げている。絶え間ないLLM生成のスパム、GitHubができないか、やる気がないと彼が言うモデレーション（50件以上のスパムアカウントを報告したが多くはまだ活動中）、スターやフォークといった見栄の指標、そして採番機関としてのGitHubのCVE対応で、PocketBaseのあるアドバイザリは約2か月たってもCVEが公開されていない。新しいフォージBugStageでは、セキュリティ報告は非公開のディスカッションで受け付け、新しいCVEは別のCNAから発行される。スレッドで引用された方針によると、「何らかのパフォーマンスの一環として」提出されたLLM作成のセキュリティ報告は、妥当性にかかわらずレビューされない。GitHubミラーは今もない。
+***** Take
+01:00のスレッドはコードがどこへ行ったかの話だった。今回はなぜかの話で、答えはモデレーションの負担と遅いCVE対応であって、Microsoftへの反発ではない。争点は、LLMが書いたセキュリティ報告を「妥当性にかかわらず」読まないという方針だが、これは筋が通っている。一人のメンテナーが生成された報告をすべて精査してまれな本物のバグを探すことはできないし、LLMで本物を見つけた人は自分で報告を書けばいい。コストを負うのは、GitHubのリリース通知に頼っていた下流ユーザーだ。あるコメント者は、RSSフィードの更新が止まったことで初めて移転に気づいたという。
+***** Comments
+- 「妥当性にかかわらず」。さようならPocketBase。砂に頭を突っ込むのは、このプロジェクトのセキュリティを真剣に考えていると私に納得させる良い方法ではない。
+- LLMで問題を見つけるのは構わない、報告は自分で書けばいい。通りすがりのLLMセキュリティ報告の大半は完全なゴミだ。本物の報告がノイズに埋もれないようにしているように聞こえる。
+- GitHubならメンテナーはリポジトリをアーカイブして去るだけでいい。セルフホストのフォージだとコードを公開し続けるのはタダではないので、一番楽な選択肢はインスタンスを止めることになり、コードは失われる。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+PocketBase가 GitHub를 떠났다
+***** TLDR
+［재방문: 01:00 UTC 게재 당시 댓글 53개, 현재 144개］ 고정된 이슈에는 여전히 이전 이유가 없지만, 댓글 작성자들이 PocketBase의 이전 토론(#7841)에서 이유를 찾았다. 메인테이너 Gani Georgiev는 GitHub에 대한 불만을 나열한다. 끊임없는 LLM 생성 스팸, GitHub가 못 하거나 안 한다고 그가 말하는 모더레이션(스팸 계정 50개 이상을 신고했지만 상당수가 여전히 활동 중), 스타와 포크 같은 허영 지표, 그리고 번호 부여 기관으로서 GitHub의 CVE 처리로, PocketBase의 한 보안 권고는 거의 두 달째 CVE가 공개되지 않았다. 새 포지 BugStage에서는 보안 신고를 비공개 토론으로 받고, 새 CVE는 다른 CNA가 발급한다. 스레드에 인용된 정책 문구에 따르면 "일종의 보여주기식 행위로" 제출된 LLM 작성 보안 보고서는 유효성과 관계없이 검토하지 않는다. GitHub 미러는 여전히 없다.
+***** Take
+01:00 스레드는 코드가 어디로 갔는지에 관한 것이었고, 이번 스레드는 왜 갔는지에 관한 것이다. 답은 모더레이션 부담과 느린 CVE 처리이지, 반마이크로소프트 입장이 아니다. 논쟁은 LLM이 쓴 보안 보고서를 "유효성과 관계없이" 무시하는 정책에 쏠렸는데, 이 정책은 타당하다. 메인테이너 한 명이 생성된 보고서를 전부 검토해 가끔 있는 진짜 버그를 찾을 수는 없고, LLM으로 진짜 버그를 찾은 사람은 직접 보고서를 쓰면 된다. 비용은 GitHub 릴리스 알림에 의존하던 다운스트림 사용자가 진다. 한 댓글 작성자는 RSS 피드 업데이트가 멈춘 뒤에야 이전 사실을 알았다.
+***** Comments
+- "유효성과 관계없이". 잘 가라 PocketBase. 모래에 머리를 처박는 건 이 프로젝트의 보안을 진지하게 여긴다고 나를 안심시키는 좋은 방법이 아니다.
+- LLM으로 문제를 찾아도 된다, 보고서만 직접 쓰면 된다. 지나가다 던지는 LLM 보안 보고서의 대다수는 완전한 쓰레기다. 진짜 보고서가 소음 속에서 드러나게 하려는 것으로 들린다.
+- GitHub에서는 메인테이너가 저장소를 아카이브하고 떠나면 그만이다. 자체 호스팅 포지는 코드를 온라인에 유지하는 데 돈이 들기 때문에 가장 쉬운 선택은 인스턴스를 끄는 것이고, 그러면 코드는 사라진다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+PocketBase ha dejado GitHub
+***** TLDR
+［REVISITA: cubierta a las 01:00 UTC con 53 comentarios, ahora 144］ El issue fijado sigue sin dar el motivo, pero los comentaristas lo encontraron en una discusión anterior de PocketBase (#7841), donde el mantenedor Gani Georgiev enumera sus quejas sobre GitHub: spam constante generado por LLM, una moderación que según él GitHub no puede o no quiere hacer (ha denunciado más de 50 cuentas de spam y muchas siguen activas), métricas de vanidad como estrellas y forks, y la gestión de CVE de GitHub como autoridad de numeración, con un aviso de PocketBase que lleva casi dos meses sin CVE publicado. En la nueva forja, BugStage, los informes de seguridad pasan por discusiones privadas y los nuevos CVE vendrán de otra CNA. Una línea de la política citada en el hilo dice que los informes de seguridad escritos por LLM y enviados "como parte de algún ejercicio performativo" no se revisarán, sean válidos o no. Sigue sin haber espejo en GitHub.
+***** Take
+El hilo de las 01:00 trataba de adónde se fue el código; este trata del porqué, y la respuesta es la carga de moderación y la lentitud con los CVE, no una postura contra Microsoft. La pelea está en ignorar informes de seguridad escritos por LLM "sean válidos o no", y la política se sostiene: un solo mantenedor no puede revisar cada informe generado para encontrar el fallo real ocasional, y quien encuentre uno real con un LLM puede redactarlo él mismo. El coste recae en los usuarios que dependían de las notificaciones de versiones de GitHub. Un comentarista se enteró del traslado solo porque su feed RSS había dejado de actualizarse.
+***** Comments
+- "Sean válidos o no". Pues encantado de conocerte, PocketBase, pero meter la cabeza en la arena no es una gran forma de convencerme de que te tomas en serio la seguridad del proyecto.
+- Puedes seguir encontrando fallos con un LLM, solo redacta tú el informe. La gran mayoría de los informes de seguridad de LLM enviados al paso son basura total. Parece que quieren que los informes genuinos destaquen sobre el ruido.
+- En GitHub, un mantenedor puede archivar el repositorio y marcharse. Con una forja propia, mantener el código en línea no es gratis, así que lo más fácil es apagar la instancia, y entonces el código se pierde.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+PocketBase hat GitHub verlassen
+***** TLDR
+［REVISIT: um 01:00 UTC mit 53 Kommentaren behandelt, jetzt 144］ Das angepinnte Issue nennt weiterhin keinen Grund, aber Kommentatoren fanden ihn in einer früheren PocketBase-Diskussion (#7841). Dort zählt Maintainer Gani Georgiev seine Beschwerden über GitHub auf: ständiger LLM-generierter Spam, Moderation, die GitHub laut ihm nicht leisten kann oder will (er hat über 50 Spam-Konten gemeldet, viele sind noch aktiv), Eitelkeitsmetriken wie Sterne und Forks und GitHubs Umgang mit CVEs als Vergabestelle, wobei ein PocketBase-Advisory seit fast zwei Monaten keine veröffentlichte CVE hat. Auf der neuen Forge BugStage laufen Sicherheitsmeldungen über private Diskussionen, und neue CVEs kommen von einer anderen CNA. Eine im Thread zitierte Richtlinie besagt, dass von LLMs geschriebene Sicherheitsberichte, die "als Teil einer performativen Übung" eingereicht werden, unabhängig von ihrer Gültigkeit nicht geprüft werden. Einen GitHub-Spiegel gibt es weiterhin nicht.
+***** Take
+Im Thread um 01:00 ging es darum, wohin der Code gezogen ist. Hier geht es um das Warum, und die Antwort ist Moderationsaufwand und langsame CVE-Bearbeitung, keine Haltung gegen Microsoft. Gestritten wird über das Ignorieren LLM-geschriebener Sicherheitsberichte "unabhängig von ihrer Gültigkeit", und die Regel ist vertretbar: Ein einzelner Maintainer kann nicht jeden generierten Bericht sichten, um den gelegentlichen echten Fehler zu finden, und wer mit einem LLM einen echten findet, kann ihn selbst aufschreiben. Die Kosten tragen nachgelagerte Nutzer, die sich auf GitHubs Release-Benachrichtigungen verlassen haben. Ein Kommentator erfuhr vom Umzug erst, weil sein RSS-Feed nicht mehr aktualisiert wurde.
+***** Comments
+- "Unabhängig von ihrer Gültigkeit". Schön, dich gekannt zu haben, PocketBase, aber den Kopf in den Sand zu stecken ist kein guter Weg, mich zu überzeugen, dass ihr die Sicherheit des Projekts ernst nehmt.
+- Man kann weiterhin mit einem LLM Fehler finden, man muss den Bericht nur selbst schreiben. Die große Mehrheit der beiläufig eingereichten LLM-Sicherheitsberichte ist kompletter Müll. Klingt so, als sorgten sie dafür, dass echte Berichte aus dem Rauschen herausragen.
+- Auf GitHub kann ein Maintainer das Repo einfach archivieren und gehen. Bei einer selbst gehosteten Forge kostet es Geld, den Code online zu halten, also ist die einfachste Option, die Instanz abzuschalten, und dann ist der Code weg.
+** The M-Vave FM-1 FM Synthesizer and the Success of Open Source :synthesizers:hardware:opensource:firmware:ai:
+:PROPERTIES:
+:ID:       50629853
+:URL:      https://www.hashbangcode.com/article/m-vave-fm-1-fm-synthesizer-and-success-open-source
+:HN_URL:   https://news.ycombinator.com/item?id=50629853
+:POINTS:   54
+:COMMENTS: 30
+:BY:       speckx
+:END:
+
+*** TLDR
+The FM-1 is a pocket synth from M-Vave, sold for about £50-60 on eBay and AliExpress, with 27 silicone keys, 8 knobs, a small colour screen, a 12-hour battery, a speaker, and USB, Bluetooth and 3.5mm MIDI. It is built to imitate the Yamaha DX7. It launched in mid-June 2026. Users tore it down, reverse engineered the browser-based firmware installer, and released open source firmware, starting with Felucca, which builds custom firmware in the browser and includes an emulator. The author's pick is SLOOP, which turns the device into a four-track groovebox with 153 sounds and 37 drum kits. M-Vave responded by publishing developer tools and documentation. A Firmware Hub now lists 277 firmwares, about 100 of them added in a few weeks, including ambient and drone synths, a drum-loop tool and Doom. The author warns that many AI-generated firmwares are low quality or copies, and some hardcode model codes that can break the device if flashed onto the wrong variant.
+
+*** Take
+rwmj, who owns one, calls the stock firmware "absolutely terrible", and it did not matter, because the hardware was cheap and the installer could be reverse engineered. M-Vave's best decision was publishing tools instead of locking the bootloader, and hsitz notes that Behringer and Akai then announced open-firmware hardware of their own. The new problem is curation. When anyone can produce a firmware with a coding agent, a list of 277 is only useful if you can tell which ones were tested on your exact model.
+
+*** Comments
+
+**** hsitz
+:PROPERTIES:
+:COMMENT_ID: 50686542
+:END:
+The firmware was not originally open sourced. It was reverse engineered by users, who published their version as open source. Then MVave responded by open sourcing their own original version. And then Behringer and Akai quickly announced they would be releasing hardware with open source firmware.
+
+**** dist-epoch
+:PROPERTIES:
+:COMMENT_ID: 50686308
+:END:
+HN keeps saying coding agents kill creativity and turn everybody into a consumer dependent on the big labs. HN never says the coding agents are creating thriving communities of hackers customizing their synths.
+
+**** magistr4te
+:PROPERTIES:
+:COMMENT_ID: 50686380
+:END:
+I had that initial impression too, but it's still just consumerism under a thin veil of creativity. Few people are actually being creative here. Doing something with an instrument doesn't automatically make it creative.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+M-Vave FM-1 FM 合成器与开源的成功
+***** TLDR
+FM-1 是 M-Vave 推出的口袋合成器，在 eBay 和速卖通上售价约 50 到 60 英镑，有 27 个硅胶琴键、8 个旋钮、一块小彩屏、可用 12 小时的电池、扬声器，以及 USB、蓝牙和 3.5mm MIDI 接口，设计目标是模仿 Yamaha DX7。它于 2026 年 6 月中旬发布。用户拆机、逆向了基于浏览器的固件安装器，并发布了开源固件，第一个是 Felucca，可在浏览器里生成自定义固件，还带模拟器。作者最推荐 SLOOP，它把设备变成带 153 种音色和 37 套鼓组的四轨 groovebox。M-Vave 随后发布了开发工具和文档。一个固件中心现在列出了 277 个固件，其中约 100 个是最近几周新增的，包括氛围和 drone 合成器、鼓循环工具和 Doom。作者提醒，许多 AI 生成的固件质量低或是抄袭，有些硬编码了型号代码，刷到错误版本上可能弄坏设备。
+***** Take
+拥有这台设备的 rwmj 说原厂固件“糟糕透顶”，但这无关紧要，因为硬件便宜、安装器也能被逆向。M-Vave 最好的决定是发布工具而不是锁住 bootloader；hsitz 指出，随后 Behringer 和 Akai 也宣布了自己的开放固件硬件。新的问题是筛选。当任何人都能用编程智能体做出固件时，277 个固件的列表只有在你能分辨哪些在你的具体型号上测试过时才有用。
+***** Comments
+- 固件最初并没有开源。是用户逆向出来，再把自己的版本以开源形式发布。随后 MVave 回应，开源了自己的原版固件。接着 Behringer 和 Akai 很快宣布会推出带开源固件的硬件。
+- HN 总说编程智能体扼杀创造力，把每个人都变成依赖大实验室的消费者。HN 从来不说编程智能体正在催生一个个热闹的黑客社区，大家在定制自己的合成器。
+- 我一开始也有这种印象，但这仍然只是披着一层薄薄创造力外衣的消费主义。这里真正有创造力的人很少。拿乐器做点什么并不自动等于有创造力。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+M-Vave FM-1 FMシンセサイザーとオープンソースの成功
+***** TLDR
+FM-1はM-Vaveのポケットシンセで、eBayやAliExpressで約50〜60ポンドで売られている。シリコン製の鍵盤27個、ノブ8個、小さなカラー画面、12時間持つバッテリー、スピーカー、USB・Bluetooth・3.5mmのMIDIを備え、Yamaha DX7の再現を狙った製品だ。発売は2026年6月中旬。ユーザーが分解し、ブラウザベースのファームウェアインストーラーを解析して、オープンソースのファームウェアを公開した。最初はFeluccaで、ブラウザでカスタムファームウェアを生成でき、エミュレーターも付く。著者の一押しはSLOOPで、153音色と37のドラムキットを持つ4トラックのグルーブボックスに変える。M-Vaveはこれに応えて開発ツールとドキュメントを公開した。Firmware Hubには現在277のファームウェアが載っており、そのうち約100はここ数週間で追加された。アンビエントやドローン用シンセ、ドラムループツール、Doomもある。著者は、AI生成のファームウェアには低品質やコピーが多く、モデルコードをハードコードしていて別の型番に書き込むと本体を壊すものもあると警告している。
+***** Take
+実機を持つrwmjは純正ファームウェアを「まったくひどい」と言うが、それは問題にならなかった。ハードが安く、インストーラーも解析できたからだ。M-Vaveの最良の判断はブートローダーを封じずにツールを公開したことで、hsitzによればその後BehringerとAkaiも独自のオープンファームウェア機を発表した。新しい課題は選別だ。誰でもコーディングエージェントでファームウェアを作れるなら、277個のリストは自分の型番で検証済みのものを見分けられて初めて役に立つ。
+***** Comments
+- ファームウェアは最初からオープンソースだったわけではない。ユーザーが解析し、自分たちの版をオープンソースで公開した。するとMVaveが自社のオリジナル版をオープンソース化して応じた。その後BehringerとAkaiもすぐに、オープンソースのファームウェアを載せたハードを出すと発表した。
+- HNはいつも、コーディングエージェントは創造性を殺し、誰もを大手ラボに依存する消費者に変えると言う。コーディングエージェントがシンセを改造するハッカーの活気あるコミュニティを生んでいるとは決して言わない。
+- 最初は私もそう思ったが、これは結局、薄い創造性のベールをかぶった消費主義にすぎない。本当に創造的なことをしている人は少ない。楽器で何かをすることが自動的に創造的になるわけではない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+M-Vave FM-1 FM 신시사이저와 오픈소스의 성공
+***** TLDR
+FM-1은 M-Vave의 포켓 신시사이저로 eBay와 AliExpress에서 약 50~60파운드에 팔린다. 실리콘 건반 27개, 노브 8개, 작은 컬러 화면, 12시간 배터리, 스피커, USB·블루투스·3.5mm MIDI를 갖췄고 Yamaha DX7을 흉내 내도록 만들어졌다. 2026년 6월 중순 출시됐다. 사용자들이 기기를 분해하고 브라우저 기반 펌웨어 설치기를 리버스 엔지니어링해 오픈소스 펌웨어를 공개했는데, 첫 번째는 브라우저에서 커스텀 펌웨어를 만들고 에뮬레이터도 제공하는 Felucca였다. 저자가 꼽는 것은 SLOOP으로, 기기를 153개 음색과 37개 드럼 킷을 갖춘 4트랙 그루브박스로 바꾼다. M-Vave는 개발 도구와 문서를 공개해 대응했다. 한 Firmware Hub에는 현재 277개 펌웨어가 올라 있고 그중 약 100개는 몇 주 사이에 추가됐으며, 앰비언트·드론 신스, 드럼 루프 도구, Doom도 있다. 저자는 AI로 만든 펌웨어 상당수가 품질이 낮거나 복제품이고, 일부는 모델 코드를 하드코딩해 다른 모델에 올리면 기기를 망가뜨릴 수 있다고 경고한다.
+***** Take
+기기를 가진 rwmj는 기본 펌웨어가 "정말 끔찍하다"고 하지만 상관없었다. 하드웨어가 싸고 설치기를 리버스 엔지니어링할 수 있었기 때문이다. M-Vave의 최선의 결정은 부트로더를 잠그지 않고 도구를 공개한 것이고, hsitz에 따르면 이후 Behringer와 Akai도 자체 오픈 펌웨어 하드웨어를 발표했다. 새 문제는 선별이다. 누구나 코딩 에이전트로 펌웨어를 만들 수 있다면, 277개 목록은 내 모델에서 테스트된 것을 가려낼 수 있을 때만 쓸모가 있다.
+***** Comments
+- 펌웨어는 원래 오픈소스가 아니었다. 사용자들이 리버스 엔지니어링해서 자기 버전을 오픈소스로 공개했다. 그러자 MVave가 자체 원본 버전을 오픈소스로 풀며 대응했다. 이어서 Behringer와 Akai가 오픈소스 펌웨어를 탑재한 하드웨어를 내겠다고 곧바로 발표했다.
+- HN은 코딩 에이전트가 창의성을 죽이고 모두를 대형 연구소에 의존하는 소비자로 만든다고 늘 말한다. 코딩 에이전트가 신시사이저를 개조하는 해커들의 활발한 커뮤니티를 만들고 있다는 말은 결코 하지 않는다.
+- 나도 처음엔 그렇게 생각했지만, 이건 여전히 얇은 창의성의 베일을 쓴 소비주의일 뿐이다. 여기서 실제로 창의적인 사람은 드물다. 악기로 뭔가를 한다고 자동으로 창의적인 것은 아니다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+El sintetizador FM M-Vave FM-1 y el éxito del código abierto
+***** TLDR
+El FM-1 es un sintetizador de bolsillo de M-Vave que se vende por unas 50-60 libras en eBay y AliExpress, con 27 teclas de silicona, 8 potenciómetros, una pequeña pantalla en color, batería de 12 horas, altavoz y MIDI por USB, Bluetooth y 3,5 mm. Está diseñado para imitar al Yamaha DX7. Salió a mediados de junio de 2026. Los usuarios lo desmontaron, hicieron ingeniería inversa del instalador de firmware basado en navegador y publicaron firmware de código abierto, empezando por Felucca, que genera firmware personalizado en el navegador e incluye un emulador. El favorito del autor es SLOOP, que convierte el aparato en una groovebox de cuatro pistas con 153 sonidos y 37 kits de batería. M-Vave respondió publicando herramientas y documentación para desarrolladores. Un Firmware Hub lista ya 277 firmwares, unos 100 añadidos en pocas semanas, entre ellos sintes ambientales y de drones, una herramienta de bucles de batería y Doom. El autor advierte que muchos firmwares generados con IA son de baja calidad o copias, y algunos fijan en el código identificadores de modelo que pueden estropear el aparato si se instalan en la variante equivocada.
+***** Take
+rwmj, que tiene uno, dice que el firmware de fábrica es "absolutamente terrible", y dio igual, porque el hardware era barato y el instalador se podía analizar. La mejor decisión de M-Vave fue publicar herramientas en lugar de bloquear el bootloader, y hsitz señala que después Behringer y Akai anunciaron hardware propio con firmware abierto. El nuevo problema es la selección. Cuando cualquiera puede producir un firmware con un agente de programación, una lista de 277 solo sirve si puedes saber cuáles se probaron en tu modelo exacto.
+***** Comments
+- El firmware no era de código abierto al principio. Los usuarios le hicieron ingeniería inversa y publicaron su versión como código abierto. Entonces MVave respondió liberando su versión original. Y luego Behringer y Akai anunciaron rápidamente que sacarían hardware con firmware abierto.
+- HN repite que los agentes de programación matan la creatividad y convierten a todos en consumidores dependientes de los grandes laboratorios. HN nunca dice que los agentes están creando comunidades prósperas de hackers que personalizan sus sintes.
+- Yo también tuve esa impresión al principio, pero sigue siendo consumismo bajo un fino velo de creatividad. Pocos están siendo realmente creativos aquí. Hacer algo con un instrumento no lo convierte automáticamente en creativo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Der FM-Synthesizer M-Vave FM-1 und der Erfolg von Open Source
+***** TLDR
+Der FM-1 ist ein Taschen-Synthesizer von M-Vave, der für etwa 50-60 Pfund über eBay und AliExpress verkauft wird, mit 27 Silikontasten, 8 Drehreglern, einem kleinen Farbdisplay, einem Akku für 12 Stunden, Lautsprecher sowie MIDI über USB, Bluetooth und 3,5 mm. Er soll den Yamaha DX7 nachahmen. Erschienen ist er Mitte Juni 2026. Nutzer zerlegten ihn, analysierten den browserbasierten Firmware-Installer und veröffentlichten Open-Source-Firmware, zuerst Felucca, das eigene Firmware im Browser baut und einen Emulator enthält. Der Favorit des Autors ist SLOOP, das das Gerät zu einer Vierspur-Groovebox mit 153 Klängen und 37 Drumkits macht. M-Vave reagierte mit Entwicklerwerkzeugen und Dokumentation. Ein Firmware Hub listet inzwischen 277 Firmwares, rund 100 davon in wenigen Wochen hinzugekommen, darunter Ambient- und Drone-Synths, ein Drumloop-Werkzeug und Doom. Der Autor warnt, dass viele KI-generierte Firmwares minderwertig oder Kopien sind und manche Modellcodes fest einprogrammieren, die das Gerät auf der falschen Variante beschädigen können.
+***** Take
+rwmj, der einen besitzt, nennt die Werksfirmware "absolut furchtbar", und das spielte keine Rolle, weil die Hardware billig war und sich der Installer analysieren ließ. M-Vaves beste Entscheidung war, Werkzeuge zu veröffentlichen, statt den Bootloader zu sperren, und laut hsitz kündigten Behringer und Akai danach eigene Hardware mit offener Firmware an. Das neue Problem ist die Auswahl. Wenn jeder mit einem Coding-Agenten eine Firmware bauen kann, nützt eine Liste mit 277 Einträgen nur, wenn man erkennt, welche auf dem eigenen Modell getestet wurden.
+***** Comments
+- Die Firmware war ursprünglich nicht Open Source. Nutzer haben sie per Reverse Engineering nachgebaut und ihre Version als Open Source veröffentlicht. Dann reagierte MVave und gab die eigene Originalversion frei. Und danach kündigten Behringer und Akai schnell an, Hardware mit Open-Source-Firmware herauszubringen.
+- HN sagt ständig, Coding-Agenten töten die Kreativität und machen alle zu Konsumenten, die von den großen Labs abhängen. HN sagt nie, dass Coding-Agenten lebendige Hacker-Communities schaffen, die ihre Synths anpassen.
+- Diesen ersten Eindruck hatte ich auch, aber es ist trotzdem nur Konsum unter einem dünnen Schleier von Kreativität. Wenige sind hier wirklich kreativ. Etwas mit einem Instrument zu machen, ist nicht automatisch kreativ.
+** Beating Floating Point at Its Own Game: Posit Arithmetic ［pdf］ :numerics:floating-point:hardware:research:
+:PROPERTIES:
+:ID:       50685334
+:URL:      http://www.johngustafson.net/pdfs/BeatingFloatingPoint.pdf
+:HN_URL:   https://news.ycombinator.com/item?id=50685334
+:POINTS:   57
+:COMMENTS: 20
+:BY:       xenophonf
+:END:
+
+*** TLDR
+John Gustafson and Isaac Yonemoto's 2017 paper proposes posits as a drop-in replacement for IEEE 754 floats. A posit has a sign bit, a variable-length "regime" run of identical bits, an exponent field and a fraction, so precision is highest near 1 and tapers toward very large and very small values. There are no NaN bit patterns, no negative zero, no subnormals, and no overflow to infinity or underflow to zero; invalid operations raise an interrupt. Ordering works like signed integer comparison. The paper says 32-bit posits can sometimes replace 64-bit floats, gives a 32-bit posit about 144 decades of range against 83 for a 32-bit float, and shows test cases (Goldberg's thin triangle, the quadratic formula, a 100x100 LINPACK solve using an exact fused residual) where posits get more correct digits. Its claims of smaller, lower-power hardware are projections, not measurements.
+
+*** Take
+The argument has not changed in nine years: posits win on correct digits per bit, and IEEE 754 wins on the decades of silicon, compilers and numerical analysis built around it. The paper's weakest claim is cheaper hardware, and that is where the thread pushes back, with augment_me citing implementations where the variable-length decode and the large exact accumulator take about 30% of the unit's area. Posits have a better chance in ML, where 8-bit formats are already custom per chip, than as a general replacement for double.
+
+*** Comments
+
+**** augment_me
+:PROPERTIES:
+:COMMENT_ID: 50685541
+:END:
+The paper's central hw claim that a posit unit requires less circuitry than an IEEE 754 FPU was empirically refuted by ASIC and FPGA implementations. The leading 0 + dynamic length and the 512-bit accumulators for quires take up about 30% of the total unit area.
+
+**** cycomanic
+:PROPERTIES:
+:COMMENT_ID: 50685865
+:END:
+I think you're overstating the results of both papers. The second paper shows that implementation is significantly more difficult in reality, but it doesn't refute that hw implementations could potentially be less complex.
+
+**** LoganDark
+:PROPERTIES:
+:COMMENT_ID: 50685527
+:END:
+They lose precision far more rapidly at larger values, they lack NaN and Infinity entirely, and saturation can silently create enormously incorrect results.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+在浮点数擅长的领域击败它：Posit 算术 ［pdf］
+***** TLDR
+John Gustafson 和 Isaac Yonemoto 2017 年的论文提出用 posit 直接替代 IEEE 754 浮点数。posit 由符号位、一段长度可变、由相同比特组成的“regime”、指数域和尾数组成，因此在 1 附近精度最高，向极大和极小值逐渐降低。没有 NaN 比特模式、没有负零、没有次正规数，也不会上溢到无穷或下溢到零；非法运算触发中断。大小比较与有符号整数比较相同。论文称 32 位 posit 有时可以替代 64 位浮点数；32 位 posit 的动态范围约 144 个数量级，而 32 位浮点数约 83 个；并给出若干测试（Goldberg 细三角形、二次方程求根公式、用精确融合残差求解 100x100 LINPACK），posit 在这些例子中得到更多正确位数。关于硬件更小、更省电的说法是推测，不是实测。
+***** Take
+九年过去，争论没有变：posit 在每比特正确位数上占优，IEEE 754 则胜在几十年积累的芯片、编译器和数值分析。论文最弱的论点是硬件更便宜，评论区也正是在这里反驳，augment_me 引用的实现显示，可变长度解码和大型精确累加器占了运算单元约 30% 的面积。比起通用地替代 double，posit 在机器学习里机会更大，因为那里的 8 位格式本来就是各家芯片自定的。
+***** Comments
+- 论文关于硬件的核心论点，即 posit 单元比 IEEE 754 FPU 需要更少电路，已被 ASIC 和 FPGA 实现从实证上推翻。前导 0 加动态长度，以及 quire 所需的 512 位累加器，占了整个单元面积的约 30%。
+- 我觉得你夸大了两篇论文的结果。第二篇论文表明现实中的实现要困难得多，但并没有推翻硬件实现有可能更简单这一说法。
+- 它们在较大数值处精度下降得快得多，完全没有 NaN 和无穷，而且饱和可能悄无声息地产生错得离谱的结果。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+浮動小数点数をその土俵で打ち負かす：Posit演算 ［pdf］
+***** TLDR
+John GustafsonとIsaac Yonemotoの2017年の論文は、IEEE 754浮動小数点数の置き換えとしてpositを提案する。positは符号ビット、同じビットが続く可変長の「レジーム」、指数フィールド、仮数からなり、精度は1付近で最も高く、非常に大きい値と小さい値に向かって下がっていく。NaNのビットパターン、負のゼロ、非正規化数はなく、無限大へのオーバーフローやゼロへのアンダーフローもない。不正な演算は割り込みを起こす。大小比較は符号付き整数の比較と同じ。論文は、32ビットpositが64ビット浮動小数点数を置き換えられる場合があるとし、32ビットpositのダイナミックレンジを約144桁（32ビット浮動小数点数は約83桁）とし、Goldbergの細い三角形、二次方程式の解の公式、厳密な融合残差を使った100x100のLINPACKなどでpositの方が正しい桁が多くなる例を示す。ハードウェアが小さく省電力になるという主張は見積もりで、実測ではない。
+***** Take
+9年たっても議論は変わらない。ビットあたりの正しい桁数ではpositが勝ち、IEEE 754は何十年分のシリコン、コンパイラ、数値解析の蓄積で勝つ。論文で最も弱いのはハードウェアが安くなるという主張で、スレッドもそこを突いている。augment_meが挙げる実装では、可変長のデコードと大きな厳密アキュムレータがユニット面積の約30%を占める。doubleの一般的な代替よりも、8ビット形式がすでにチップごとに独自である機械学習の方がpositにはチャンスがある。
+***** Comments
+- positユニットはIEEE 754のFPUより回路が少なくて済むという論文の中心的なハードウェアの主張は、ASICとFPGAの実装で実証的に否定された。先頭の0と可変長、そしてquire用の512ビットアキュムレータがユニット全体の面積の約30%を占める。
+- 両方の論文の結果を誇張していると思う。2本目の論文は、実際の実装がずっと難しいことを示しているが、ハードウェア実装がより単純になりうるという主張を否定してはいない。
+- 大きな値では精度の落ち方がずっと速く、NaNも無限大もまったくなく、飽和によって知らないうちにとんでもなく間違った結果が出ることがある。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+부동소수점을 그 자신의 게임에서 이기기: Posit 산술 ［pdf］
+***** TLDR
+John Gustafson과 Isaac Yonemoto의 2017년 논문은 IEEE 754 부동소수점을 그대로 대체할 형식으로 posit을 제안한다. posit은 부호 비트, 같은 비트가 이어지는 가변 길이 "레짐", 지수 필드, 가수로 이뤄져 있어 1 근처에서 정밀도가 가장 높고 아주 크거나 작은 값으로 갈수록 낮아진다. NaN 비트 패턴, 음의 0, 비정규수가 없고, 무한대로의 오버플로나 0으로의 언더플로도 없으며, 잘못된 연산은 인터럽트를 발생시킨다. 크기 비교는 부호 있는 정수 비교와 같다. 논문은 32비트 posit이 때로 64비트 부동소수점을 대체할 수 있다고 하고, 32비트 posit의 범위를 약 144자릿수(32비트 부동소수점은 약 83)로 제시하며, Goldberg의 가는 삼각형, 근의 공식, 정확한 융합 잔차를 쓴 100x100 LINPACK 풀이 등에서 posit이 더 많은 정확한 자릿수를 얻는 예를 보인다. 하드웨어가 더 작고 전력을 덜 쓴다는 주장은 추정이지 측정이 아니다.
+***** Take
+9년이 지나도 논쟁은 그대로다. 비트당 정확한 자릿수에서는 posit이 이기고, IEEE 754는 수십 년간 쌓인 실리콘, 컴파일러, 수치해석으로 이긴다. 논문에서 가장 약한 주장은 하드웨어가 더 싸다는 것이고, 스레드도 바로 거기를 반박한다. augment_me가 인용한 구현에서는 가변 길이 디코딩과 큰 정확 누산기가 연산 유닛 면적의 약 30%를 차지한다. double의 범용 대체보다는, 8비트 형식이 이미 칩마다 제각각인 머신러닝에서 posit의 기회가 더 크다.
+***** Comments
+- posit 유닛이 IEEE 754 FPU보다 회로가 적게 든다는 논문의 핵심 하드웨어 주장은 ASIC과 FPGA 구현으로 실증적으로 반박됐다. 선행 0과 가변 길이, 그리고 quire용 512비트 누산기가 전체 유닛 면적의 약 30%를 차지한다.
+- 두 논문의 결과를 과장하는 것 같다. 두 번째 논문은 실제 구현이 훨씬 어렵다는 걸 보여주지만, 하드웨어 구현이 더 단순할 수도 있다는 주장을 반박하지는 않는다.
+- 큰 값에서 정밀도가 훨씬 빠르게 떨어지고, NaN과 무한대가 전혀 없으며, 포화 때문에 조용히 엄청나게 틀린 결과가 나올 수 있다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Ganarle al punto flotante en su propio terreno: aritmética posit ［pdf］
+***** TLDR
+El artículo de 2017 de John Gustafson e Isaac Yonemoto propone los posits como sustituto directo de los flotantes IEEE 754. Un posit tiene un bit de signo, un "régimen" de longitud variable formado por bits iguales, un campo de exponente y una fracción, así que la precisión es máxima cerca de 1 y disminuye hacia valores muy grandes y muy pequeños. No hay patrones NaN, ni cero negativo, ni subnormales, ni desbordamiento a infinito o subdesbordamiento a cero; las operaciones inválidas lanzan una interrupción. El orden funciona como una comparación de enteros con signo. El artículo dice que los posits de 32 bits a veces pueden sustituir a flotantes de 64 bits, da a un posit de 32 bits unas 144 décadas de rango frente a 83 de un flotante de 32 bits y muestra casos (el triángulo fino de Goldberg, la fórmula cuadrática, un LINPACK de 100x100 con residuo fusionado exacto) donde los posits obtienen más dígitos correctos. Sus afirmaciones de hardware más pequeño y de menor consumo son proyecciones, no mediciones.
+***** Take
+El debate no ha cambiado en nueve años: los posits ganan en dígitos correctos por bit e IEEE 754 gana por las décadas de silicio, compiladores y análisis numérico construidos a su alrededor. La afirmación más débil del artículo es el hardware más barato, y ahí es donde el hilo contraataca: augment_me cita implementaciones en las que la decodificación de longitud variable y el gran acumulador exacto ocupan cerca del 30% del área de la unidad. Los posits tienen más opciones en ML, donde los formatos de 8 bits ya son propios de cada chip, que como sustituto general del double.
+***** Comments
+- La afirmación central de hardware del artículo, que una unidad posit necesita menos circuitería que una FPU IEEE 754, fue refutada empíricamente por implementaciones en ASIC y FPGA. El cero inicial más la longitud dinámica y los acumuladores de 512 bits para los quires ocupan cerca del 30% del área total de la unidad.
+- Creo que exageras los resultados de ambos artículos. El segundo muestra que la implementación es bastante más difícil en la práctica, pero no refuta que las implementaciones en hardware podrían ser menos complejas.
+- Pierden precisión mucho más rápido en valores grandes, carecen por completo de NaN e infinito, y la saturación puede producir en silencio resultados enormemente incorrectos.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Gleitkomma mit den eigenen Waffen schlagen: Posit-Arithmetik ［pdf］
+***** TLDR
+Das Paper von John Gustafson und Isaac Yonemoto aus dem Jahr 2017 schlägt Posits als direkten Ersatz für IEEE-754-Gleitkommazahlen vor. Ein Posit besteht aus einem Vorzeichenbit, einem "Regime" variabler Länge aus gleichen Bits, einem Exponentenfeld und einem Bruchteil, sodass die Genauigkeit nahe 1 am höchsten ist und zu sehr großen und sehr kleinen Werten hin abnimmt. Es gibt keine NaN-Bitmuster, keine negative Null, keine subnormalen Zahlen und keinen Überlauf nach Unendlich oder Unterlauf auf Null; ungültige Operationen lösen einen Interrupt aus. Die Ordnung funktioniert wie ein Vergleich vorzeichenbehafteter Ganzzahlen. Das Paper sagt, 32-Bit-Posits könnten manchmal 64-Bit-Floats ersetzen, gibt einem 32-Bit-Posit etwa 144 Dekaden Wertebereich gegenüber 83 bei einem 32-Bit-Float und zeigt Testfälle (Goldbergs dünnes Dreieck, die Lösungsformel für quadratische Gleichungen, eine 100x100-LINPACK-Lösung mit exaktem fusioniertem Residuum), in denen Posits mehr korrekte Stellen liefern. Die Aussagen zu kleinerer, sparsamerer Hardware sind Hochrechnungen, keine Messungen.
+***** Take
+Die Debatte hat sich in neun Jahren nicht verändert: Posits gewinnen bei korrekten Stellen pro Bit, IEEE 754 gewinnt durch Jahrzehnte an Silizium, Compilern und numerischer Analyse, die darauf aufbauen. Die schwächste Behauptung des Papers ist billigere Hardware, und genau dort widerspricht der Thread: augment_me verweist auf Implementierungen, in denen die Dekodierung variabler Länge und der große exakte Akkumulator etwa 30% der Fläche der Einheit belegen. Posits haben im ML-Bereich, wo 8-Bit-Formate ohnehin je Chip eigene sind, bessere Chancen als als allgemeiner Ersatz für double.
+***** Comments
+- Die zentrale Hardware-Behauptung des Papers, eine Posit-Einheit brauche weniger Schaltungen als eine IEEE-754-FPU, wurde durch ASIC- und FPGA-Implementierungen empirisch widerlegt. Die führende 0 plus dynamische Länge und die 512-Bit-Akkumulatoren für Quires belegen etwa 30% der Gesamtfläche der Einheit.
+- Ich glaube, du übertreibst die Ergebnisse beider Paper. Das zweite zeigt, dass die Implementierung in der Praxis deutlich schwieriger ist, widerlegt aber nicht, dass Hardware-Implementierungen potenziell weniger komplex sein könnten.
+- Bei größeren Werten verlieren sie viel schneller an Genauigkeit, sie haben überhaupt kein NaN und kein Unendlich, und Sättigung kann stillschweigend enorm falsche Ergebnisse erzeugen.
+** Optimizing Rustc's next trait solver :rust:compilers:performance:type-systems:
+:PROPERTIES:
+:ID:       50641990
+:URL:      https://donsz.nl/blog/optimizing-rustcs-next-trait-solver
+:HN_URL:   https://news.ycombinator.com/item?id=50641990
+:POINTS:   136
+:COMMENTS: 11
+:BY:       g0xA52A2A
+:END:
+
+*** TLDR
+A contributor who worked on performance describes getting rustc's next trait solver fast enough to ship. The next solver is a rewrite of the part of the compiler that checks whether types satisfy trait bounds, meant to remove soundness bugs in the old one, and the post says it lands in Rust 1.102.0. Speed was the main blocker. The solver is queried constantly (about 800,000 "is this type Sized" questions while compiling the standard library), and because it reasons about lifetimes, rollbacks became quadratic and made the unic-ucd crate about 200x slower to compile. The fixes: cache results keyed on the parameter environment plus a canonicalized question, drop where-bounds that don't affect the answer from the key, answer trivial questions like i32: Sized without touching the cache, skip rollbacks when no lifetime variable changed, and track opaque types outside the cache key. wg-grammar went from about 200 billion CPU cycles to about 7 billion, and its compile time from 28 to 14 seconds after the opaque-type change. lcnr leads the stabilization work.
+
+*** Take
+Most users will notice nothing when 1.102.0 ships, and that is the goal: a soundness rewrite only gets merged if it is not slower than what it replaces, and a 200x regression on one crate would have blocked it. The techniques are ordinary memoization and pruning. The hard part was measuring which queries were worth caching and which were cheaper to answer directly. Two readers also spotted that a code snippet in the caching section claims to swap variables and doesn't.
+
+*** Comments
+
+**** AlotOfReading
+:PROPERTIES:
+:COMMENT_ID: 50685496
+:END:
+It's interesting how much of the next gen compiler improves borrow heavily from logic programming. I don't know of any other compilers that have made the connection to logic programming as explicit as rustc.
+
+**** tkz1312
+:PROPERTIES:
+:COMMENT_ID: 50685698
+:END:
+Any compiler that has a typeclass system basically does the same, since there is quite a deep connection between the two. Any theorem prover will have an even deeper connection to logic, and we've been building those since the 70s.
+
+**** eosis
+:PROPERTIES:
+:COMMENT_ID: 50686069
+:END:
+Awesome work, seems an odyssey. I think there is a little error in the code snippets near the caching section start, where it claims variables are swapped but they are not?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+优化 rustc 的下一代 trait 求解器
+***** TLDR
+一位负责性能的贡献者讲述了如何让 rustc 的下一代 trait 求解器快到可以发布。新求解器重写了编译器中检查类型是否满足 trait 约束的部分，目的是消除旧求解器的健全性漏洞，文章称它将在 Rust 1.102.0 中落地。速度曾是主要障碍。求解器被频繁查询（编译标准库时约有 80 万次“这个类型是否 Sized”的问题），而且因为它要推理生命周期，回滚变成了平方复杂度，使 unic-ucd crate 的编译慢了约 200 倍。修复方法：以参数环境加规范化后的问题作为缓存键；从键中去掉不影响结果的 where 约束；像 i32: Sized 这样的简单问题直接回答，不查缓存；没有生命周期变量变化时跳过回滚；把 opaque 类型放到缓存键之外单独跟踪。wg-grammar 从约 2000 亿个 CPU 周期降到约 70 亿，opaque 类型改动后编译时间从 28 秒降到 14 秒。lcnr 主导稳定化工作。
+***** Take
+1.102.0 发布时大多数用户什么都不会察觉，这正是目标：健全性重写只有在不比旧实现慢的情况下才会被合并，某个 crate 慢 200 倍就足以挡住它。用到的技术是普通的记忆化和剪枝，难点在于测量哪些查询值得缓存、哪些直接回答更便宜。还有两位读者发现，缓存一节里有段代码声称交换了变量，实际上没有。
+***** Comments
+- 有意思的是，下一代编译器的很多改进都大量借鉴了逻辑编程。我不知道还有哪个编译器像 rustc 这样把与逻辑编程的联系做得这么明确。
+- 任何有类型类系统的编译器基本都在做同样的事，因为两者之间有相当深的联系。任何定理证明器和逻辑的联系还要更深，而我们从 70 年代就在造这些东西了。
+- 很棒的工作，像是一场长途跋涉。我觉得缓存一节开头附近的代码片段有个小错误，它说变量交换了，但其实没有？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+rustcの次世代トレイトソルバーの最適化
+***** TLDR
+性能を担当したコントリビューターが、rustcの次世代トレイトソルバーを出荷できる速さにした経緯を書いている。次世代ソルバーは、型がトレイト境界を満たすかを検査するコンパイラの部分の書き直しで、旧ソルバーの健全性バグをなくすのが目的。記事によればRust 1.102.0で入る。最大の障害は速度だった。ソルバーは絶えず問い合わせられ（標準ライブラリのコンパイルで「この型はSizedか」という質問が約80万回）、ライフタイムについて推論するためロールバックが二乗の計算量になり、unic-ucdクレートのコンパイルが約200倍遅くなった。対策は、パラメータ環境と正規化した質問をキーに結果をキャッシュする、結果に影響しないwhere境界をキーから外す、i32: Sizedのような自明な質問はキャッシュを使わず直接答える、ライフタイム変数が変わっていなければロールバックを省く、opaque型をキャッシュキーの外で別に追跡する、というもの。wg-grammarは約2000億CPUサイクルから約70億に減り、opaque型の変更後はコンパイル時間が28秒から14秒になった。安定化はlcnrが主導している。
+***** Take
+1.102.0が出てもほとんどのユーザーは何も気づかないだろうし、それが狙いだ。健全性のための書き直しは旧実装より遅くない場合にしかマージされず、あるクレートで200倍遅くなれば止められていた。使われた手法はごく普通のメモ化と枝刈りで、難しかったのはどの問い合わせをキャッシュする価値があり、どれは直接答えた方が安いかを測ることだった。キャッシュの節のコード例が変数を入れ替えると言いながら入れ替えていないことにも、読者2人が気づいている。
+***** Comments
+- 次世代コンパイラの改善の多くが論理プログラミングから大きく借りているのは興味深い。rustcほど論理プログラミングとのつながりを明示しているコンパイラは他に知らない。
+- 型クラスの仕組みを持つコンパイラは基本的にどれも同じことをしている。両者には深いつながりがあるからだ。定理証明器なら論理とのつながりはさらに深いし、そういうものは70年代から作られている。
+- 素晴らしい仕事で、長い旅だったようだ。キャッシュの節の冒頭付近のコード例に小さな誤りがあると思う。変数を入れ替えたと書いてあるのに入れ替わっていないのでは？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+rustc의 차세대 트레이트 솔버 최적화
+***** TLDR
+성능을 맡았던 기여자가 rustc의 차세대 트레이트 솔버를 출시할 수 있을 만큼 빠르게 만든 과정을 설명한다. 차세대 솔버는 타입이 트레이트 바운드를 만족하는지 검사하는 컴파일러 부분을 다시 쓴 것으로, 기존 솔버의 건전성 버그를 없애는 것이 목적이며 글에 따르면 Rust 1.102.0에 들어간다. 가장 큰 걸림돌은 속도였다. 솔버는 끊임없이 질의되고(표준 라이브러리 컴파일 중 "이 타입은 Sized인가" 질문이 약 80만 번), 라이프타임을 추론하기 때문에 롤백이 제곱 복잡도가 되어 unic-ucd 크레이트의 컴파일이 약 200배 느려졌다. 해결책은 파라미터 환경과 정규화된 질문을 키로 결과를 캐시하기, 결과에 영향 없는 where 바운드를 키에서 빼기, i32: Sized 같은 사소한 질문은 캐시 없이 바로 답하기, 라이프타임 변수가 바뀌지 않았으면 롤백 생략하기, opaque 타입을 캐시 키 밖에서 따로 추적하기다. wg-grammar는 약 2000억 CPU 사이클에서 약 70억으로 줄었고, opaque 타입 변경 후 컴파일 시간은 28초에서 14초가 됐다. 안정화는 lcnr이 이끌고 있다.
+***** Take
+1.102.0이 나와도 대부분의 사용자는 아무것도 느끼지 못할 텐데, 그게 목표다. 건전성 재작성은 기존보다 느리지 않을 때만 병합되고, 한 크레이트에서 200배 느려지면 막혔을 것이다. 기법은 평범한 메모이제이션과 가지치기다. 어려운 부분은 어떤 질의를 캐시할 가치가 있고 어떤 것은 바로 답하는 게 더 싼지를 측정하는 일이었다. 캐시 절의 코드 예제가 변수를 바꾼다고 해놓고 바꾸지 않는다는 점도 독자 두 명이 짚었다.
+***** Comments
+- 차세대 컴파일러의 개선 상당수가 논리 프로그래밍에서 많이 빌려온다는 점이 흥미롭다. rustc만큼 논리 프로그래밍과의 연결을 명시적으로 드러낸 컴파일러는 모르겠다.
+- 타입 클래스 시스템이 있는 컴파일러라면 기본적으로 같은 일을 한다. 둘 사이에 꽤 깊은 연결이 있기 때문이다. 정리 증명기는 논리와 더 깊이 연결되어 있고, 우리는 70년대부터 그런 걸 만들어 왔다.
+- 멋진 작업이고 긴 여정이었던 것 같다. 캐시 절 시작 부분의 코드 예제에 작은 오류가 있는 것 같은데, 변수를 바꿨다고 하지만 실제로는 안 바뀌지 않나?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Optimizando el próximo resolvedor de traits de rustc
+***** TLDR
+Un colaborador que trabajó en rendimiento cuenta cómo se logró que el próximo resolvedor de traits de rustc fuera lo bastante rápido para publicarse. El nuevo resolvedor reescribe la parte del compilador que comprueba si los tipos cumplen las restricciones de traits, para eliminar fallos de solidez del antiguo, y según el artículo llega en Rust 1.102.0. La velocidad era el principal obstáculo. El resolvedor recibe consultas sin parar (unas 800.000 preguntas de "¿este tipo es Sized?" al compilar la biblioteca estándar) y, como razona sobre lifetimes, los retrocesos se volvieron cuadráticos e hicieron que el crate unic-ucd compilara unas 200 veces más lento. Las soluciones: cachear resultados con una clave formada por el entorno de parámetros y la pregunta canonicalizada, quitar de la clave las restricciones where que no afectan al resultado, responder preguntas triviales como i32: Sized sin tocar la caché, omitir retrocesos cuando no cambió ninguna variable de lifetime y seguir los tipos opacos fuera de la clave. wg-grammar pasó de unos 200.000 millones de ciclos de CPU a unos 7.000 millones, y su compilación de 28 a 14 segundos tras el cambio de tipos opacos. lcnr dirige la estabilización.
+***** Take
+La mayoría de usuarios no notará nada cuando salga 1.102.0, y ese es el objetivo: una reescritura por solidez solo se fusiona si no es más lenta que lo que sustituye, y una regresión de 200x en un crate la habría bloqueado. Las técnicas son memoización y poda corrientes. Lo difícil fue medir qué consultas merecía la pena cachear y cuáles salía más barato responder directamente. Dos lectores también vieron que un fragmento de código de la sección de caché dice intercambiar variables y no lo hace.
+***** Comments
+- Es interesante cuánto toman las mejoras del compilador de nueva generación de la programación lógica. No conozco otros compiladores que hayan hecho la conexión con la programación lógica tan explícita como rustc.
+- Cualquier compilador con un sistema de typeclasses hace básicamente lo mismo, porque hay una conexión bastante profunda entre ambos. Cualquier demostrador de teoremas tiene una conexión aún más profunda con la lógica, y los construimos desde los años 70.
+- Un trabajo estupendo, parece toda una odisea. Creo que hay un pequeño error en los fragmentos de código cerca del inicio de la sección de caché: dice que las variables se intercambian pero no es así.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Optimierung des nächsten Trait-Solvers von rustc
+***** TLDR
+Ein Mitwirkender, der an der Performance gearbeitet hat, beschreibt, wie der nächste Trait-Solver von rustc schnell genug zum Ausliefern wurde. Der neue Solver ist eine Neufassung des Compilerteils, der prüft, ob Typen Trait-Schranken erfüllen, und soll Soundness-Fehler des alten beseitigen. Laut Beitrag kommt er mit Rust 1.102.0. Hauptblocker war die Geschwindigkeit. Der Solver wird ständig abgefragt (etwa 800.000 Fragen der Art "ist dieser Typ Sized" beim Kompilieren der Standardbibliothek), und weil er über Lifetimes schließt, wurden Rollbacks quadratisch und machten das Crate unic-ucd etwa 200-mal langsamer. Die Abhilfen: Ergebnisse mit einem Schlüssel aus Parameterumgebung und kanonisierter Frage cachen, where-Schranken ohne Einfluss auf das Ergebnis aus dem Schlüssel entfernen, triviale Fragen wie i32: Sized ohne Cache beantworten, Rollbacks überspringen, wenn sich keine Lifetime-Variable geändert hat, und opake Typen außerhalb des Schlüssels verfolgen. wg-grammar sank von etwa 200 Milliarden auf etwa 7 Milliarden CPU-Zyklen, die Kompilierzeit nach der Änderung bei opaken Typen von 28 auf 14 Sekunden. lcnr leitet die Stabilisierung.
+***** Take
+Die meisten Nutzer werden beim Erscheinen von 1.102.0 nichts merken, und genau das ist das Ziel: Eine Neufassung für Soundness wird nur gemergt, wenn sie nicht langsamer ist als ihr Vorgänger, und eine 200-fache Verlangsamung bei einem Crate hätte sie blockiert. Die Techniken sind gewöhnliche Memoisierung und Pruning. Schwierig war zu messen, welche Abfragen sich zu cachen lohnten und welche direkt billiger zu beantworten waren. Zwei Leser bemerkten außerdem, dass ein Codebeispiel im Cache-Abschnitt behauptet, Variablen zu vertauschen, es aber nicht tut.
+***** Comments
+- Interessant, wie viel die Verbesserungen des Compilers der nächsten Generation von der Logikprogrammierung übernehmen. Ich kenne keine anderen Compiler, die die Verbindung zur Logikprogrammierung so explizit machen wie rustc.
+- Jeder Compiler mit einem Typklassen-System macht im Grunde dasselbe, weil es eine ziemlich tiefe Verbindung zwischen beidem gibt. Jeder Theorembeweiser ist noch enger mit Logik verbunden, und die bauen wir seit den 70ern.
+- Großartige Arbeit, scheint eine Odyssee gewesen zu sein. Ich glaube, in den Codebeispielen am Anfang des Cache-Abschnitts ist ein kleiner Fehler: Es heißt, die Variablen würden vertauscht, aber sie werden es nicht?
