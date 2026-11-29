@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-11-29 16:00 UTC
+#+DATE: 2026-11-29T16:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+Google bills named agents at 4x, Windows asks you to let go of the power button, and Nvidia's torrent settings become evidence
+
+* Highlights
+- Antigravity: custom agents burn 4x quota, Google says intentional
+- Family TOTP: a rolling code to check "Hi mum, new phone" calls
+- Windows: "Please release the power button" for two hours
+- Borland C++ 2.0: decompiled source that rebuilds byte-identical
+- Nvidia: authors allege seeding of shadow-library books and sharing with Adobe
+
+* Stories
+
+** Google Antigravity ACP using "custom-agent" consumes 4x quota per token :ai:google:gemini:pricing:devtools:
+:PROPERTIES:
+:ID:       50686688
+:URL:      https://github.com/google-antigravity/antigravity-cli/issues/1890
+:HN_URL:   https://news.ycombinator.com/item?id=50686688
+:POINTS:   501
+:COMMENTS: 249
+:BY:       bloopernova
+:END:
+
+*** TLDR
+A GitHub issue on Google's Antigravity CLI reports that in version 1.5.17, running `agy acp --agent <name>` with a custom agent uses exactly 4x the Gemini weekly and 5-hour quota per token, compared with the default agent or with 1.5.16. The reporter measured it with a one-line agent, no tools and two API calls per run, and found nothing about it in the release notes. A Google collaborator replied that this is intentional: custom agents, plugin agents and subagents draw quota at a higher rate, and users should put instructions in AGENTS.md, GEMINI.md or skills instead. The issue was closed and the reply collected about 437 thumbs-down. One Enterprise Plus user measured 1x on 1.5.20, so the multiplier may apply only to consumer plans.
+
+*** Take
+Google is allowed to price custom agents higher. Shipping the change in a point release without a note, and confirming it only after a user worked it out from quota deltas, is what loses users. A named agent with a one-line prompt sends the same tokens to the same model as the default agent, so the 4x is a charge for leaving Google's harness, not for compute.
+
+*** Comments
+
+**** saagarjha
+:PROPERTIES:
+:COMMENT_ID: 50687081
+:END:
+Tokens are tokens. I really hate how various providers have created a super confusing matrix of situations where some requests get billed at a subsidized rate but if you do something else slightly different then suddenly it's not eligible.
+
+**** mkagenius
+:PROPERTIES:
+:COMMENT_ID: 50687177
+:END:
+It's just any sub agent even neon or hydrogen but if it's a named agent it's charged 4x. What are they trying to prevent here, I am confused
+
+**** athrowaway3z
+:PROPERTIES:
+:COMMENT_ID: 50687115
+:END:
+Finally gets an agent that gets close to competing with OpenAI/Anthropic, but decides to start halfway down the enshitification ladder.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Google Antigravity ACP 使用 "custom-agent" 时每个 token 消耗 4 倍配额
+***** TLDR
+Google Antigravity CLI 的一个 GitHub issue 报告称，在 1.5.17 版本中，用 `agy acp --agent <name>` 运行自定义智能体时，每个 token 消耗的 Gemini 每周配额和 5 小时配额恰好是默认智能体或 1.5.16 版本的 4 倍。报告者用一个只有一行提示词、没有工具、每次运行两次 API 调用的智能体做了测量，发布说明里对此只字未提。一位 Google 协作者回复说这是有意为之：自定义智能体、插件智能体和子智能体按更高费率消耗配额，建议用户改用 AGENTS.md、GEMINI.md 或 skills 写指令。该 issue 被关闭，这条回复收到约 437 个踩。一位 Enterprise Plus 用户在 1.5.20 上测得 1 倍，因此该倍数可能只适用于消费者套餐。
+***** Take
+Google 当然可以给自定义智能体定更高的价。问题在于它在小版本里悄悄上线、不写说明，直到用户从配额变化里自己算出来才承认，这才是流失用户的原因。一个只有一行提示词的命名智能体，向同一个模型发送的是同样的 token，所以这 4 倍收的是离开 Google 自家工具链的费用，不是算力费用。
+***** Comments
+- token 就是 token。我非常讨厌各家厂商搞出一个极其混乱的规则矩阵：有些请求按补贴价计费，但只要你做法稍有不同，突然就不符合条件了。
+- 其实就是任何子智能体，哪怕是 neon 或 hydrogen，只要是命名智能体就按 4 倍收费。他们到底想防什么，我很困惑。
+- 终于做出一个接近能和 OpenAI/Anthropic 竞争的智能体，却决定从劣化之路的半山腰起步。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Google Antigravity ACPで"custom-agent"を使うとトークンあたり4倍のクォータを消費
+***** TLDR
+Google Antigravity CLIのGitHub issueによると、バージョン1.5.17で`agy acp --agent <name>`によりカスタムエージェントを実行すると、トークンあたりのGemini週間クォータと5時間クォータの消費が、デフォルトエージェントや1.5.16と比べてちょうど4倍になる。報告者は1行のプロンプト、ツールなし、1回の実行につきAPI呼び出し2回のエージェントで測定し、リリースノートには記載がなかった。Googleのコラボレーターは、これは意図的な仕様だと回答した。カスタムエージェント、プラグインエージェント、サブエージェントはより高いレートでクォータを消費するので、指示はAGENTS.md、GEMINI.md、skillsに書くよう勧めている。issueはクローズされ、この回答には約437件の低評価が付いた。Enterprise Plusのあるユーザーは1.5.20で1倍と測定しており、倍率は個人向けプランだけに適用される可能性がある。
+***** Take
+Googleがカスタムエージェントを高く値付けすること自体は自由だ。ユーザーが離れる原因は、ポイントリリースで告知なしに変更し、ユーザーがクォータの差分から割り出すまで認めなかったことにある。1行のプロンプトの名前付きエージェントは、デフォルトエージェントと同じモデルに同じトークンを送っている。つまり4倍は計算資源の料金ではなく、Google製ハーネスの外に出ることへの料金だ。
+***** Comments
+- トークンはトークンだ。各社が、ある種のリクエストは補助価格で課金されるのに、少し違うことをすると急に対象外になるという、ひどく分かりにくいマトリクスを作っているのが本当に嫌だ。
+- neonでもhydrogenでも、どんなサブエージェントでも、名前付きエージェントなら4倍課金される。何を防ぎたいのか分からない。
+- ようやくOpenAI/Anthropicと競争できそうなエージェントを作ったのに、劣化の坂道の途中から始めることにした。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Google Antigravity ACP에서 "custom-agent" 사용 시 토큰당 4배 할당량 소모
+***** TLDR
+Google Antigravity CLI의 GitHub 이슈에 따르면 1.5.17 버전에서 `agy acp --agent <name>`으로 커스텀 에이전트를 실행하면 토큰당 Gemini 주간 할당량과 5시간 할당량이 기본 에이전트나 1.5.16 대비 정확히 4배 소모된다. 보고자는 한 줄짜리 프롬프트, 도구 없음, 실행당 API 호출 2회인 에이전트로 측정했고 릴리스 노트에는 관련 언급이 없었다. Google 협업자는 이것이 의도된 동작이라고 답했다. 커스텀 에이전트, 플러그인 에이전트, 서브에이전트는 더 높은 비율로 할당량을 쓰며, 지시는 AGENTS.md, GEMINI.md 또는 skills에 넣으라는 것이다. 이슈는 닫혔고 이 답변에는 약 437개의 비추천이 달렸다. 한 Enterprise Plus 사용자는 1.5.20에서 1배로 측정해, 이 배수는 개인 요금제에만 적용될 수 있다.
+***** Take
+Google이 커스텀 에이전트 가격을 더 높게 매기는 것은 자유다. 사용자를 잃게 만드는 건 포인트 릴리스에서 공지 없이 바꾸고, 사용자가 할당량 변화로 직접 계산해낸 뒤에야 인정했다는 점이다. 한 줄 프롬프트의 이름 붙은 에이전트는 기본 에이전트와 같은 모델에 같은 토큰을 보낸다. 그러니 4배는 연산 비용이 아니라 Google 자체 하네스를 벗어나는 데 대한 요금이다.
+***** Comments
+- 토큰은 토큰이다. 어떤 요청은 보조금 요율로 과금되는데 조금만 다르게 하면 갑자기 대상에서 빠지는, 엄청나게 헷갈리는 조건표를 업체들이 만들어 놓은 게 정말 싫다.
+- neon이든 hydrogen이든 어떤 서브에이전트든, 이름 붙은 에이전트면 4배로 청구된다. 도대체 뭘 막으려는 건지 모르겠다.
+- 드디어 OpenAI/Anthropic과 경쟁할 만한 에이전트를 만들었는데, 품질 저하의 사다리 중간에서 시작하기로 했다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Google Antigravity ACP con "custom-agent" consume 4 veces más cuota por token
+***** TLDR
+Una issue en GitHub del CLI Antigravity de Google informa que en la versión 1.5.17, ejecutar `agy acp --agent <name>` con un agente personalizado consume exactamente 4 veces la cuota semanal y de 5 horas de Gemini por token, comparado con el agente por defecto o con la 1.5.16. El autor lo midió con un agente de una línea, sin herramientas y con dos llamadas a la API por ejecución, y las notas de la versión no decían nada. Un colaborador de Google respondió que es intencionado: los agentes personalizados, de plugins y los subagentes consumen cuota a una tasa mayor, y recomienda poner las instrucciones en AGENTS.md, GEMINI.md o skills. La issue se cerró y la respuesta acumuló unos 437 votos negativos. Un usuario de Enterprise Plus midió 1x en la 1.5.20, así que el multiplicador podría aplicarse solo a los planes de consumo.
+***** Take
+Google puede cobrar más por los agentes personalizados. Lo que le hace perder usuarios es meter el cambio en una versión menor sin avisar y confirmarlo solo después de que un usuario lo dedujera de las variaciones de cuota. Un agente con nombre y un prompt de una línea envía los mismos tokens al mismo modelo que el agente por defecto, así que el 4x es un cargo por salir del entorno de Google, no por cómputo.
+***** Comments
+- Los tokens son tokens. Odio que los proveedores hayan creado una matriz tan confusa en la que algunas peticiones se cobran a tarifa subvencionada, pero si haces algo ligeramente distinto de repente ya no aplica.
+- Es cualquier subagente, incluso neon o hydrogen, pero si es un agente con nombre se cobra 4x. ¿Qué intentan evitar? Estoy confundido.
+- Por fin tienen un agente que casi compite con OpenAI/Anthropic, y deciden empezar a mitad de la escalera del deterioro.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Google Antigravity ACP mit "custom-agent" verbraucht 4x Kontingent pro Token
+***** TLDR
+Ein GitHub-Issue zu Googles Antigravity-CLI berichtet, dass in Version 1.5.17 ein eigener Agent über `agy acp --agent <name>` pro Token genau das Vierfache des wöchentlichen und des 5-Stunden-Kontingents von Gemini verbraucht, verglichen mit dem Standard-Agenten oder mit 1.5.16. Der Melder hat das mit einem Agenten mit einzeiligem Prompt, ohne Tools und mit zwei API-Aufrufen pro Lauf gemessen; in den Release Notes stand nichts dazu. Ein Google-Mitarbeiter antwortete, das sei Absicht: Eigene Agenten, Plugin-Agenten und Subagenten verbrauchen Kontingent zu einem höheren Satz, Anweisungen sollten stattdessen in AGENTS.md, GEMINI.md oder Skills stehen. Das Issue wurde geschlossen, die Antwort bekam rund 437 Daumen nach unten. Ein Enterprise-Plus-Nutzer maß auf 1.5.20 den Faktor 1, der Multiplikator gilt also womöglich nur für Privatkundentarife.
+***** Take
+Google darf eigene Agenten teurer machen. Nutzer verliert man dadurch, dass die Änderung ohne Hinweis in einem Point-Release kam und erst bestätigt wurde, nachdem ein Nutzer sie aus Kontingentdifferenzen errechnet hatte. Ein benannter Agent mit einzeiligem Prompt schickt dieselben Tokens an dasselbe Modell wie der Standard-Agent. Der Faktor 4 ist also eine Gebühr fürs Verlassen von Googles Harness, nicht für Rechenleistung.
+***** Comments
+- Tokens sind Tokens. Ich hasse es, wie die Anbieter eine völlig verwirrende Matrix geschaffen haben, in der manche Anfragen zum subventionierten Tarif abgerechnet werden, aber wenn man etwas leicht anders macht, gilt das plötzlich nicht mehr.
+- Es ist einfach jeder Subagent, sogar neon oder hydrogen, aber wenn es ein benannter Agent ist, wird das Vierfache berechnet. Was wollen sie damit verhindern? Ich bin verwirrt.
+- Endlich hat man einen Agenten, der fast mit OpenAI/Anthropic mithalten kann, und beschließt, auf halber Höhe der Verschlechterungsleiter einzusteigen.
+** Your family should have a shared two-factor authentication code :security:2fa:scams:family:
+:PROPERTIES:
+:ID:       50687538
+:URL:      https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/
+:HN_URL:   https://news.ycombinator.com/item?id=50687538
+:POINTS:   237
+:COMMENTS: 75
+:BY:       robin_reala
+:END:
+
+*** TLDR
+Terence Eden proposes that a family scan one shared TOTP secret into each person's normal authenticator app, then use the rolling six-digit code to check calls like "Hi mum, I've broken my phone." The check runs both ways: you ask the caller for the first three digits, they ask you for the last three, so a scammer can't just say "that's correct." He wrote a browser-only QR generator for the secret. He lists the weak points himself: a stolen unlocked phone, coercion, a man-in-the-middle relaying codes, any family member posing as another, clock drift, and a genuinely lost phone, which is the exact story the scam uses. He says it only works if the family practises it regularly.
+
+*** Take
+The scam opens with "I lost my phone," and this defence lives on the phone. The commenters' alternative, a shared passphrase or a question only family can answer, needs no setup and survives a dropped handset. The TOTP version has one real advantage: a code can't be overheard and reused. That matters against attackers who have recordings of your voice, and much less against the typical grandparent scam.
+
+*** Comments
+
+**** blue_sauce_bean
+:PROPERTIES:
+:COMMENT_ID: 50688446
+:END:
+This doesn't seem very practical. If I lose my phone, I will not have access to the 2FA app on the old phone.
+
+**** dghlsakjg
+:PROPERTIES:
+:COMMENT_ID: 50689064
+:END:
+You can save all the faff by just having a shared passphrase, or making sure that people know you might/should ask them an odd question that only they would know the answer to.
+
+**** fusslo
+:PROPERTIES:
+:COMMENT_ID: 50688748
+:END:
+It's an interesting idea, especially today where we're not far from AI voice changers. How would a normal person defend themselves?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+你的家人应该共用一个双重认证码
+***** TLDR
+Terence Eden 建议全家把同一个 TOTP 密钥扫进各自常用的验证器应用，然后用不断变化的六位数码来核实"妈，我手机坏了"这类来电。核实是双向的：你让来电者报前三位，对方让你报后三位，这样骗子没法只说一句"对"就蒙混过去。他写了一个只在浏览器里运行的二维码生成器。他自己列出了弱点：手机被盗且已解锁、被胁迫、中间人转发验证码、家庭成员之间互相冒充、时钟漂移，以及手机真的丢了，而这正是骗局所用的说辞。他说只有全家定期练习才管用。
+***** Take
+骗局的开场白是"我手机丢了"，而这个防御手段就装在手机上。评论区的替代方案，即共享口令或只有家人才答得出的问题，无需设置，手机摔坏也照样能用。TOTP 方案确有一个真正的优势：验证码不会被偷听后重复使用。这对掌握你声音录音的攻击者有用，对典型的冒充孙辈诈骗则意义小得多。
+***** Comments
+- 这看起来不太实用。如果我丢了手机，就用不了旧手机上的 2FA 应用了。
+- 只要有一个共享口令，或者让大家知道你可能会、也应该问一个只有他们知道答案的怪问题，就能省掉所有麻烦。
+- 这个想法挺有意思，尤其是现在 AI 变声器已经离我们不远了。普通人该怎么保护自己？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+家族で共有の二要素認証コードを持つべきだ
+***** TLDR
+Terence Edenは、家族全員が同じTOTPシークレットを普段使いの認証アプリに読み込み、6桁の変わり続けるコードで「お母さん、スマホが壊れた」といった連絡を確認しようと提案している。確認は双方向で、相手に最初の3桁を言わせ、相手はこちらに最後の3桁を言わせる。こうすれば詐欺師は「合ってる」と言うだけでは済まない。彼はブラウザ内だけで動くQRコード生成ツールを作った。弱点も自ら挙げている。ロック解除された端末の盗難、強要、中間者によるコードの中継、家族同士のなりすまし、時計のずれ、そして本当にスマホをなくした場合で、これは詐欺が使う口実そのものだ。家族で定期的に練習しないと機能しないとも書いている。
+***** Take
+詐欺は「スマホをなくした」で始まるのに、この防御はスマホの中にある。コメント欄の代案である共有の合言葉や家族しか答えられない質問は、準備不要でスマホを落としても使える。TOTP版には一つ本当の利点があり、コードは盗み聞きされても再利用できない。声の録音を持つ攻撃者には効くが、典型的な孫を装う詐欺に対してはずっと意味が薄い。
+***** Comments
+- あまり実用的には思えない。スマホをなくしたら、古いスマホの2FAアプリにはアクセスできない。
+- 共有の合言葉を決めておくか、本人しか答えを知らない妙な質問をするかもしれないと伝えておけば、手間は全部省ける。
+- 面白いアイデアだ。特にAIによる声の変換がすぐそこまで来ている今は。普通の人はどうやって身を守ればいい？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+가족끼리 공유하는 2단계 인증 코드를 가져야 한다
+***** TLDR
+Terence Eden은 가족 모두가 하나의 TOTP 시크릿을 각자 쓰는 인증 앱에 등록하고, 계속 바뀌는 여섯 자리 코드로 "엄마, 휴대폰이 고장 났어" 같은 연락을 확인하자고 제안한다. 확인은 양방향이다. 상대에게 앞 세 자리를 묻고, 상대는 내게 뒤 세 자리를 묻는다. 그래서 사기꾼이 "맞아"라고만 해서는 넘어갈 수 없다. 그는 브라우저에서만 동작하는 QR 생성기를 만들었다. 약점도 직접 나열한다. 잠금 해제된 휴대폰 도난, 강요, 중간자의 코드 중계, 가족 간 사칭, 시계 오차, 그리고 실제로 휴대폰을 잃어버린 경우인데, 이는 사기꾼이 쓰는 바로 그 이야기다. 가족이 정기적으로 연습해야만 효과가 있다고도 말한다.
+***** Take
+사기는 "휴대폰을 잃어버렸어"로 시작하는데, 이 방어 수단은 휴대폰 안에 있다. 댓글에서 나온 대안인 공유 암호나 가족만 답할 수 있는 질문은 준비가 필요 없고 휴대폰을 떨어뜨려도 쓸 수 있다. TOTP 방식에는 실제 장점이 하나 있는데, 코드를 엿들어도 재사용할 수 없다는 점이다. 목소리 녹음을 가진 공격자에게는 의미가 있지만, 흔한 손주 사칭 사기에는 훨씬 덜하다.
+***** Comments
+- 별로 실용적이지 않아 보인다. 휴대폰을 잃어버리면 예전 휴대폰의 2FA 앱에 접근할 수 없다.
+- 공유 암호를 정해 두거나, 본인만 답을 아는 엉뚱한 질문을 할 수도 있다고 알려 두면 이런 번거로움은 다 필요 없다.
+- 흥미로운 아이디어다. 특히 AI 음성 변조가 머지않은 지금은. 평범한 사람은 어떻게 자신을 지켜야 할까?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Tu familia debería tener un código de autenticación de dos factores compartido
+***** TLDR
+Terence Eden propone que una familia escanee un único secreto TOTP en la app de autenticación habitual de cada miembro y use el código rotativo de seis dígitos para verificar llamadas del tipo "Hola mamá, se me ha roto el móvil". La comprobación va en ambos sentidos: pides a quien llama los tres primeros dígitos y esa persona te pide los tres últimos, así un estafador no puede limitarse a decir "correcto". Escribió un generador de QR que funciona solo en el navegador. Él mismo enumera los puntos débiles: un móvil robado y desbloqueado, la coacción, un intermediario que reenvía los códigos, un familiar que se hace pasar por otro, el desfase de reloj y la pérdida real del móvil, que es justo la historia que usa la estafa. Dice que solo funciona si la familia lo practica con regularidad.
+***** Take
+La estafa empieza con "he perdido el móvil", y esta defensa vive en el móvil. La alternativa de los comentarios, una frase secreta compartida o una pregunta que solo la familia sabe responder, no requiere configuración y sobrevive a un teléfono roto. La versión TOTP tiene una ventaja real: el código no se puede escuchar y reutilizar. Eso importa frente a atacantes que tienen grabaciones de tu voz, y mucho menos frente a la típica estafa del nieto.
+***** Comments
+- No parece muy práctico. Si pierdo el móvil, no tendré acceso a la app de 2FA del móvil antiguo.
+- Te ahorras todo el lío con una frase secreta compartida, o asegurándote de que la gente sepa que puedes o debes hacerles una pregunta rara cuya respuesta solo ellos conocen.
+- Es una idea interesante, sobre todo hoy, cuando no estamos lejos de los cambiadores de voz con IA. ¿Cómo se defendería una persona normal?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Deine Familie sollte einen gemeinsamen Zwei-Faktor-Code haben
+***** TLDR
+Terence Eden schlägt vor, dass eine Familie ein gemeinsames TOTP-Geheimnis in die normale Authenticator-App jedes Mitglieds scannt und mit dem wechselnden sechsstelligen Code Anrufe wie "Hallo Mama, mein Handy ist kaputt" prüft. Die Prüfung läuft in beide Richtungen: Man fragt den Anrufer nach den ersten drei Ziffern, er fragt einen nach den letzten drei. So kann ein Betrüger nicht einfach "stimmt" sagen. Er hat einen QR-Generator geschrieben, der nur im Browser läuft. Die Schwachstellen nennt er selbst: ein gestohlenes entsperrtes Handy, Nötigung, ein Mittelsmann, der Codes weiterreicht, Familienmitglieder, die sich als andere ausgeben, Uhrabweichungen und ein tatsächlich verlorenes Handy, also genau die Geschichte, die der Betrug erzählt. Es funktioniere nur, wenn die Familie es regelmäßig übt.
+***** Take
+Der Betrug beginnt mit "Ich habe mein Handy verloren", und diese Abwehr steckt im Handy. Die Alternative aus den Kommentaren, ein gemeinsames Kennwort oder eine Frage, die nur die Familie beantworten kann, braucht keine Einrichtung und übersteht ein kaputtes Gerät. Die TOTP-Variante hat einen echten Vorteil: Ein Code lässt sich nicht mithören und wiederverwenden. Das zählt gegen Angreifer, die Aufnahmen deiner Stimme haben, und deutlich weniger gegen den typischen Enkeltrick.
+***** Comments
+- Das scheint nicht sehr praktisch. Wenn ich mein Handy verliere, habe ich keinen Zugriff auf die 2FA-App auf dem alten Handy.
+- Den ganzen Aufwand spart man sich mit einem gemeinsamen Kennwort, oder indem alle wissen, dass man ihnen eine seltsame Frage stellen könnte und sollte, deren Antwort nur sie kennen.
+- Eine interessante Idee, gerade heute, wo KI-Stimmverzerrer nicht mehr weit sind. Wie soll sich ein normaler Mensch schützen?
+** "This message has been on the screen for almost two hours now." :windows:ux:design:hardware:
+:PROPERTIES:
+:ID:       50680841
+:URL:      https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/
+:HN_URL:   https://news.ycombinator.com/item?id=50680841
+:POINTS:   111
+:COMMENTS: 77
+:BY:       firloop
+:END:
+
+*** TLDR
+Marcin Wichary looks at a Windows message, "Please release the power button. We just need a few more seconds to shut down," which one user on a Microsoft laptop reported had stayed on screen for almost two hours. Holding the power button used to be the hardware override. Now Windows intercepts the hold and, if it can't finish its shutdown jobs before the forced cut-off, asks the user to let go. His point is that once power-off became a software process it picked up software's failure modes, and a product that needs this message should change its design rather than its wording.
+
+*** Take
+Holding the power button exists for the case where the software has failed, so a software prompt that interrupts it removes its only purpose. Commenters note that journalling filesystems have survived sudden power loss for about 25 years, which means whatever Windows wants those extra seconds for should already be safe to lose. The iPhone, which now needs a two-button combination to switch off, shows Microsoft is not the only one doing this.
+
+*** Comments
+
+**** londons_explore
+:PROPERTIES:
+:COMMENT_ID: 50682465
+:END:
+Computers have had journalling filesystems for 25 years now. They should survive a power failure at any point... So, use that ability! Don't shut anything down gradually - just pull the plug.
+
+**** kulahan
+:PROPERTIES:
+:COMMENT_ID: 50682089
+:END:
+Apple broke The Rule. You can no longer shut down iPhones by simply holding the power button. You now need to know a secret, unadvertised combo of buttons.
+
+**** baal80spam
+:PROPERTIES:
+:COMMENT_ID: 50682240
+:END:
+I can't begin to describe how obnoxious I find the "we" in Windows. Before, each message was impersonal, as they should be.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+"这条消息已经在屏幕上停留了快两个小时。"
+***** TLDR
+Marcin Wichary 分析了一条 Windows 提示："请松开电源按钮。我们只需要再几秒钟就能关机。"一位使用微软笔记本的用户报告说，这条提示在屏幕上停了将近两个小时。长按电源键过去是硬件层面的强制关机。现在 Windows 会拦截这个长按，如果在强制断电前完不成关机任务，就请用户松手。他的观点是：关机一旦变成软件流程，就继承了软件的各种故障方式；一个需要这条提示的产品，应该改设计，而不是改措辞。
+***** Take
+长按电源键本来就是为软件出故障的情况准备的，用软件提示去打断它，等于取消了它唯一的用途。评论者指出，日志文件系统大约 25 年来一直能扛住突然断电，所以 Windows 想用这几秒钟做的事，本来就应该可以安全丢弃。如今 iPhone 也需要同时按两个键才能关机，说明这么做的不只是微软。
+***** Comments
+- 计算机用日志文件系统已经 25 年了，它们应该能在任何时刻扛住断电……那就用上这个能力！别慢慢关闭任何东西，直接拔电源。
+- 苹果打破了规矩。现在不能只靠长按电源键关闭 iPhone 了，你得知道一个没人宣传的秘密按键组合。
+- 我简直无法形容 Windows 里那个"我们"有多讨厌。以前每条消息都是非人称的，本来就该那样。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+「このメッセージがもう2時間近く画面に表示されている」
+***** TLDR
+Marcin Wicharyは、Windowsのメッセージ「電源ボタンを離してください。シャットダウンにあと数秒必要です」を取り上げる。Microsoftのノートパソコンを使うあるユーザーは、これが2時間近く画面に出たままだったと報告した。電源ボタンの長押しはかつてハードウェアによる強制終了だった。今はWindowsが長押しを横取りし、強制切断までにシャットダウン処理が終わらない場合はユーザーにボタンを離すよう求める。彼の主張は、電源オフがソフトウェアの処理になった時点でソフトウェアの故障モードを抱え込んだのであり、このメッセージが必要な製品は文言ではなく設計を変えるべきだというものだ。
+***** Take
+電源ボタンの長押しはソフトウェアが壊れたときのためにあるので、それを遮るソフトウェアのプロンプトは唯一の目的を消してしまう。コメント欄では、ジャーナリングファイルシステムが約25年前から突然の電源断に耐えてきたことが指摘されている。つまりWindowsがその数秒で行いたいことは、もともと失っても安全なはずだ。今やiPhoneも電源を切るのに2つのボタンの同時押しが必要で、これはMicrosoftだけの話ではない。
+***** Comments
+- コンピューターには25年前からジャーナリングファイルシステムがある。どの時点で電源が落ちても耐えられるはずだ……だからその能力を使え！徐々に終了させたりせず、ただプラグを抜けばいい。
+- AppleはThe Ruleを破った。もう電源ボタンを長押しするだけではiPhoneを切れない。宣伝されていない秘密のボタンの組み合わせを知る必要がある。
+- Windowsの「私たち」がどれほど不快か言い表せない。以前のメッセージはどれも非人称で、本来そうあるべきだった。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+"이 메시지가 거의 두 시간째 화면에 떠 있다."
+***** TLDR
+Marcin Wichary는 Windows 메시지 "전원 버튼에서 손을 떼 주세요. 종료하는 데 몇 초만 더 필요합니다"를 다룬다. Microsoft 노트북을 쓰는 한 사용자는 이 메시지가 거의 두 시간 동안 화면에 떠 있었다고 보고했다. 전원 버튼 길게 누르기는 원래 하드웨어 수준의 강제 종료였다. 이제 Windows는 이 입력을 가로채고, 강제 차단 전에 종료 작업을 끝내지 못하면 사용자에게 손을 떼 달라고 요청한다. 그의 요지는 전원 끄기가 소프트웨어 절차가 되면서 소프트웨어의 고장 방식까지 떠안게 되었고, 이런 메시지가 필요한 제품은 문구가 아니라 설계를 바꿔야 한다는 것이다.
+***** Take
+전원 버튼 길게 누르기는 소프트웨어가 고장 났을 때를 위해 존재하므로, 이를 가로막는 소프트웨어 안내는 그 유일한 용도를 없앤다. 댓글에서는 저널링 파일 시스템이 약 25년 동안 갑작스러운 전원 차단을 견뎌 왔다고 지적한다. 즉 Windows가 그 몇 초 동안 하려는 일은 원래 잃어도 안전해야 한다. 이제 iPhone도 끄려면 두 버튼을 동시에 눌러야 하니, 이건 Microsoft만의 문제가 아니다.
+***** Comments
+- 컴퓨터에는 25년 전부터 저널링 파일 시스템이 있었다. 언제 전원이 나가도 버텨야 한다... 그러니 그 능력을 써라! 천천히 종료하지 말고 그냥 플러그를 뽑아라.
+- Apple이 규칙을 깼다. 이제 전원 버튼을 길게 누르는 것만으로는 iPhone을 끌 수 없다. 알려지지 않은 비밀 버튼 조합을 알아야 한다.
+- Windows의 "저희"가 얼마나 거슬리는지 말로 다 못 하겠다. 예전에는 모든 메시지가 비인칭이었고, 원래 그래야 한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+"Este mensaje lleva casi dos horas en la pantalla."
+***** TLDR
+Marcin Wichary analiza un mensaje de Windows, "Suelta el botón de encendido. Solo necesitamos unos segundos más para apagar", que un usuario de un portátil de Microsoft dijo haber tenido en pantalla casi dos horas. Mantener pulsado el botón de encendido era antes el apagado forzado por hardware. Ahora Windows intercepta la pulsación y, si no puede terminar sus tareas de apagado antes del corte forzado, pide al usuario que suelte. Su argumento es que, cuando apagar pasó a ser un proceso de software, heredó los fallos del software, y un producto que necesita este mensaje debería cambiar el diseño y no la redacción.
+***** Take
+Mantener pulsado el botón existe para cuando el software ha fallado, así que un aviso de software que lo interrumpe le quita su única función. Los comentaristas señalan que los sistemas de archivos con journaling aguantan cortes de corriente desde hace unos 25 años, de modo que lo que Windows quiera hacer en esos segundos ya debería poder perderse sin riesgo. El iPhone, que ahora necesita una combinación de dos botones para apagarse, demuestra que Microsoft no es el único.
+***** Comments
+- Los ordenadores tienen sistemas de archivos con journaling desde hace 25 años. Deberían sobrevivir a un corte de corriente en cualquier momento... ¡Pues usad esa capacidad! No apaguéis nada gradualmente, simplemente desenchufad.
+- Apple rompió La Regla. Ya no puedes apagar un iPhone simplemente manteniendo pulsado el botón de encendido. Ahora tienes que conocer una combinación secreta de botones que no se anuncia.
+- No puedo describir lo irritante que me resulta el "nosotros" de Windows. Antes cada mensaje era impersonal, como debería ser.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+"Diese Meldung steht jetzt seit fast zwei Stunden auf dem Bildschirm."
+***** TLDR
+Marcin Wichary nimmt sich eine Windows-Meldung vor: "Bitte lassen Sie die Ein/Aus-Taste los. Wir brauchen nur noch ein paar Sekunden zum Herunterfahren." Ein Nutzer eines Microsoft-Laptops berichtete, dass sie fast zwei Stunden lang auf dem Bildschirm stand. Langes Drücken der Ein/Aus-Taste war früher der Hardware-Notausschalter. Heute fängt Windows das ab und bittet den Nutzer loszulassen, wenn es seine Shutdown-Aufgaben nicht vor der erzwungenen Abschaltung schafft. Seine These: Seit das Ausschalten ein Softwareprozess ist, hat es die Fehlerarten von Software geerbt, und ein Produkt, das diese Meldung braucht, sollte sein Design ändern, nicht den Text.
+***** Take
+Das lange Drücken gibt es für den Fall, dass die Software versagt hat. Eine Software-Meldung, die das unterbricht, nimmt ihm seinen einzigen Zweck. Kommentatoren merken an, dass Journaling-Dateisysteme seit rund 25 Jahren plötzliche Stromausfälle überstehen. Was Windows in diesen Sekunden erledigen will, sollte also ohnehin gefahrlos verloren gehen können. Das iPhone, das sich inzwischen nur noch mit einer Zwei-Tasten-Kombination ausschalten lässt, zeigt, dass Microsoft damit nicht allein ist.
+***** Comments
+- Computer haben seit 25 Jahren Journaling-Dateisysteme. Sie sollten einen Stromausfall zu jedem Zeitpunkt überstehen... Also nutzt das! Nichts schrittweise herunterfahren, einfach den Stecker ziehen.
+- Apple hat Die Regel gebrochen. Man kann iPhones nicht mehr einfach durch Halten der Ein/Aus-Taste ausschalten. Man muss jetzt eine geheime, nirgends beworbene Tastenkombination kennen.
+- Ich kann gar nicht beschreiben, wie unausstehlich ich das "wir" in Windows finde. Früher war jede Meldung unpersönlich, so wie es sein sollte.
+** Borland's DOS compilers, rebuilt from their own binaries :retrocomputing:compilers:reverse-engineering:dos:
+:PROPERTIES:
+:ID:       50687448
+:URL:      https://github.com/abedegno/borland-reborn
+:HN_URL:   https://news.ycombinator.com/item?id=50687448
+:POINTS:   147
+:COMMENTS: 57
+:BY:       frostbyte7
+:END:
+
+*** TLDR
+borland-reborn recovers source code for Borland C++ 2.0 (1991) from the shipped executables: 22 programs including BCC, CPP, TLINK, TASM, TLIB and MAKE, plus run-time library modules. It is a matching decompilation. A verification step compiles the 298 recovered sources in DOS under DOSBox-X with Borland's own toolchain, checks every function against the original, and confirms the relinked BCC.EXE is byte-identical. A separate modding build lets functions change size; it was checked against Borland's compiler on 1,836 compiles with 83% code coverage. Turbo C 2.01 is planned next. The original programs are not included, and the recovered code is offered for study with no rights claimed over Borland's copyright.
+
+*** Take
+The byte-identical check is the valuable part, because it turns decompiler output into something you can prove correct. The thread spent more energy on whether Claude wrote the README than on that verification harness, which is the piece other preservation projects should copy. The excerpt humblefly posted, full of `_DI` and `ES_W(...)`, shows the job that remains: source that matches is not yet source a person can read.
+
+*** Comments
+
+**** noahbp
+:PROPERTIES:
+:COMMENT_ID: 50688317
+:END:
+This is going to be very helpful for any project to decompile binaries that were compiled with these compilers.
+
+**** humblefly
+:PROPERTIES:
+:COMMENT_ID: 50688350
+:END:
+Sincere question: why? Source like this is a notch better than raw decompiler output in the pre-AI era, but what's the expectation / use case?
+
+**** Waraqa
+:PROPERTIES:
+:COMMENT_ID: 50688148
+:END:
+To clarify, 'rebuilt' in the title means reverse-engineered and reconstructed by AI.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Borland 的 DOS 编译器，从其自身二进制文件重建
+***** TLDR
+borland-reborn 从发行的可执行文件中恢复了 Borland C++ 2.0（1991）的源代码：22 个程序，包括 BCC、CPP、TLINK、TASM、TLIB 和 MAKE，外加运行时库模块。这是一个匹配式反编译。验证环节在 DOSBox-X 的 DOS 环境里用 Borland 自己的工具链编译恢复出的 298 个源文件，逐个函数与原版比对，并确认重新链接的 BCC.EXE 逐字节一致。另有一个改装用构建版本允许函数改变大小，它在 1,836 次编译中与 Borland 编译器对比测试，代码覆盖率 83%。下一步计划是 Turbo C 2.01。仓库不包含原始程序，恢复的代码仅供研究，不主张对 Borland 版权的任何权利。
+***** Take
+逐字节一致的检查才是有价值的部分，它把反编译输出变成了可以证明正确的东西。讨论区花在"README 是不是 Claude 写的"上的精力，比花在这套验证框架上的还多，而后者才是其他保存项目应该照搬的部分。humblefly 贴出的那段满是 `_DI` 和 `ES_W(...)` 的代码说明了剩下的工作：能匹配的源码还不是人能读懂的源码。
+***** Comments
+- 这对任何想反编译由这些编译器编译的二进制文件的项目都会非常有帮助。
+- 真诚地问一句：为什么？这样的源码在 AI 之前的时代比原始反编译输出好一点，但预期用途是什么？
+- 澄清一下，标题里的"重建"指的是由 AI 逆向工程并重构。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+BorlandのDOSコンパイラを、そのバイナリ自体から再構築
+***** TLDR
+borland-rebornは、出荷された実行ファイルからBorland C++ 2.0（1991年）のソースコードを復元している。BCC、CPP、TLINK、TASM、TLIB、MAKEなど22本のプログラムとランタイムライブラリのモジュールだ。これはマッチング逆コンパイルで、検証工程ではDOSBox-X上のDOSでBorland自身のツールチェーンを使い、復元した298個のソースをコンパイルし、すべての関数をオリジナルと照合し、再リンクしたBCC.EXEがバイト単位で一致することを確認する。別のmodding用ビルドでは関数のサイズ変更が可能で、1,836回のコンパイルでBorlandのコンパイラと比較し、コードカバレッジは83%だった。次はTurbo C 2.01の予定。オリジナルのプログラムは含まれず、復元コードは研究用として提供され、Borlandの著作権に対する権利は主張していない。
+***** Take
+価値があるのはバイト一致のチェックで、これにより逆コンパイラの出力が正しさを証明できるものになる。スレッドはその検証の仕組みよりも、READMEをClaudeが書いたかどうかに熱を上げていたが、他の保存プロジェクトが真似すべきなのは検証の仕組みの方だ。humbleflyが貼った`_DI`や`ES_W(...)`だらけの抜粋が残りの仕事を示している。一致するソースは、まだ人が読めるソースではない。
+***** Comments
+- これらのコンパイラでコンパイルされたバイナリを逆コンパイルするプロジェクトにとって、とても役に立つだろう。
+- 素朴な質問だけど、なぜ？こういうソースはAI以前の時代の生の逆コンパイル出力より少しましだが、何を期待していて、用途は何なんだ？
+- 補足すると、タイトルの「再構築」はAIによってリバースエンジニアリングされ再構成されたという意味だ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Borland의 DOS 컴파일러를 자체 바이너리로부터 재구축
+***** TLDR
+borland-reborn은 배포된 실행 파일에서 Borland C++ 2.0(1991)의 소스 코드를 복원한다. BCC, CPP, TLINK, TASM, TLIB, MAKE 등 22개 프로그램과 런타임 라이브러리 모듈이다. 이것은 매칭 디컴파일이다. 검증 단계에서는 DOSBox-X의 DOS에서 Borland 자체 툴체인으로 복원된 298개 소스를 컴파일하고, 모든 함수를 원본과 대조하며, 다시 링크한 BCC.EXE가 바이트 단위로 동일한지 확인한다. 별도의 모딩용 빌드는 함수 크기 변경을 허용하며, 1,836회 컴파일에서 Borland 컴파일러와 비교해 코드 커버리지 83%로 검증되었다. 다음 목표는 Turbo C 2.01이다. 원본 프로그램은 포함되지 않으며, 복원된 코드는 연구용으로 제공되고 Borland 저작권에 대한 권리는 주장하지 않는다.
+***** Take
+가치 있는 부분은 바이트 동일성 검사다. 이것이 디컴파일러 출력을 정확성을 증명할 수 있는 것으로 바꾼다. 스레드는 그 검증 장치보다 README를 Claude가 썼는지에 더 열을 올렸지만, 다른 보존 프로젝트가 가져가야 할 것은 검증 장치다. humblefly가 올린 `_DI`와 `ES_W(...)`로 가득한 발췌가 남은 일을 보여 준다. 일치하는 소스가 곧 사람이 읽을 수 있는 소스는 아니다.
+***** Comments
+- 이 컴파일러들로 컴파일된 바이너리를 디컴파일하려는 모든 프로젝트에 매우 유용할 것이다.
+- 진지한 질문인데, 왜? 이런 소스는 AI 이전 시대의 날것 디컴파일 출력보다 조금 낫지만, 기대하는 바나 용도가 뭔가?
+- 분명히 하자면, 제목의 '재구축'은 AI가 리버스 엔지니어링하고 재구성했다는 뜻이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Los compiladores DOS de Borland, reconstruidos a partir de sus propios binarios
+***** TLDR
+borland-reborn recupera el código fuente de Borland C++ 2.0 (1991) a partir de los ejecutables distribuidos: 22 programas, entre ellos BCC, CPP, TLINK, TASM, TLIB y MAKE, además de módulos de la biblioteca de ejecución. Es una descompilación coincidente. Un paso de verificación compila las 298 fuentes recuperadas en DOS bajo DOSBox-X con la propia cadena de herramientas de Borland, compara cada función con la original y confirma que el BCC.EXE reenlazado es idéntico byte a byte. Una compilación aparte para modificaciones permite que las funciones cambien de tamaño; se probó contra el compilador de Borland en 1.836 compilaciones con un 83% de cobertura de código. El siguiente objetivo es Turbo C 2.01. No incluye los programas originales y el código recuperado se ofrece para estudio sin reclamar derechos sobre el copyright de Borland.
+***** Take
+La comprobación byte a byte es lo valioso, porque convierte la salida de un descompilador en algo cuya corrección se puede demostrar. El hilo dedicó más energía a discutir si Claude escribió el README que a ese sistema de verificación, que es lo que otros proyectos de preservación deberían copiar. El fragmento que publicó humblefly, lleno de `_DI` y `ES_W(...)`, muestra el trabajo pendiente: un código que coincide aún no es un código que una persona pueda leer.
+***** Comments
+- Esto va a ser muy útil para cualquier proyecto que quiera descompilar binarios compilados con estos compiladores.
+- Pregunta sincera: ¿para qué? Un código así es un poco mejor que la salida bruta de un descompilador de la era pre-IA, pero ¿cuál es la expectativa o el caso de uso?
+- Para aclarar, 'reconstruidos' en el título significa sometidos a ingeniería inversa y reconstruidos por IA.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Borlands DOS-Compiler, aus ihren eigenen Binärdateien neu gebaut
+***** TLDR
+borland-reborn gewinnt den Quellcode von Borland C++ 2.0 (1991) aus den ausgelieferten Programmdateien zurück: 22 Programme, darunter BCC, CPP, TLINK, TASM, TLIB und MAKE, dazu Module der Laufzeitbibliothek. Es handelt sich um eine Matching-Dekompilierung. Ein Prüfschritt kompiliert die 298 wiederhergestellten Quellen unter DOS in DOSBox-X mit Borlands eigener Toolchain, vergleicht jede Funktion mit dem Original und bestätigt, dass die neu gelinkte BCC.EXE bytegleich ist. Ein separater Modding-Build erlaubt Funktionen, ihre Größe zu ändern; er wurde in 1.836 Kompilierungen gegen Borlands Compiler geprüft, bei 83 % Codeabdeckung. Als Nächstes ist Turbo C 2.01 geplant. Die Originalprogramme sind nicht enthalten, und der wiederhergestellte Code wird zu Studienzwecken bereitgestellt, ohne Rechte an Borlands Urheberrecht zu beanspruchen.
+***** Take
+Wertvoll ist die Bytegleichheitsprüfung, weil sie Decompiler-Ausgabe zu etwas macht, dessen Korrektheit sich beweisen lässt. Der Thread hat mehr Energie in die Frage gesteckt, ob Claude das README geschrieben hat, als in dieses Prüfsystem, das andere Erhaltungsprojekte übernehmen sollten. Der Ausschnitt, den humblefly gepostet hat, voller `_DI` und `ES_W(...)`, zeigt die verbleibende Arbeit: Quellcode, der übereinstimmt, ist noch kein Quellcode, den ein Mensch lesen kann.
+***** Comments
+- Das wird für jedes Projekt sehr hilfreich sein, das Binärdateien dekompilieren will, die mit diesen Compilern übersetzt wurden.
+- Ehrliche Frage: wozu? So ein Quellcode ist eine Stufe besser als rohe Decompiler-Ausgabe aus der Vor-KI-Zeit, aber was ist die Erwartung bzw. der Anwendungsfall?
+- Zur Klarstellung: 'neu gebaut' im Titel heißt, von KI per Reverse Engineering rekonstruiert.
+** Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege :ai:copyright:nvidia:adobe:law:
+:PROPERTIES:
+:ID:       50689389
+:URL:      https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/
+:HN_URL:   https://news.ycombinator.com/item?id=50689389
+:POINTS:   129
+:COMMENTS: 28
+:BY:       DeepLogin
+:END:
+
+*** TLDR
+In the authors' copyright case against Nvidia before Judge Jon Tigar in Northern California (plaintiffs include Abdi Nazemian and Susan Orlean), a second amended complaint built on documents Nvidia produced between April and July alleges that Nvidia downloaded books from Anna's Archive, LibGen and other shadow libraries using aria2c and put.io, uploaded pieces during downloads and seeded finished files. It also alleges Nvidia shared the books with Adobe through a 250-million-page "PDF Extraction Project," and passed training data to Cohere and Imbue. Judge Tigar had already refused to dismiss the BitTorrent claims, and both sides agree that whether Nvidia's tools uploaded depends on their settings. Nvidia's response is due in December.
+
+*** Take
+The case is following the Meta path: training may be ruled fair use, but distributing copies is a separate claim that survived there and is surviving here. So a multi-trillion-dollar company's exposure now depends partly on its aria2c upload settings. The Adobe allegation matters more for everyone else. If partners received the books, companies that sell "commercially safe" models built on a supplier's data may share the supplier's liability.
+
+*** Comments
+
+**** zamadatix
+:PROPERTIES:
+:COMMENT_ID: 50689967
+:END:
+If 20 years ago you had told me "multi trillion dollar companies will be getting sued for not being leechers on book torrents" I'd have thought you were from Mars.
+
+**** bonsai_spool
+:PROPERTIES:
+:COMMENT_ID: 50689960
+:END:
+I wondered where Adobe's 'legal LLM' obtained its data. Perhaps there are other data 'whitewashing' stories that will come about.
+
+**** PeterStuer
+:PROPERTIES:
+:COMMENT_ID: 50690012
+:END:
+IP for thee, but not for me. Same as it ever was.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+作者指控 Nvidia 做种盗版书籍并与 Adobe 共享
+***** TLDR
+在北加州 Jon Tigar 法官审理的作者诉 Nvidia 版权案中（原告包括 Abdi Nazemian 和 Susan Orlean），基于 Nvidia 在 4 月至 7 月间提交的文件，第二次修正起诉书指控 Nvidia 使用 aria2c 和 put.io 从 Anna's Archive、LibGen 等影子图书馆下载书籍，在下载过程中上传文件片段，并为下载完成的文件做种。起诉书还指控 Nvidia 通过一个 2.5 亿页的"PDF 提取项目"与 Adobe 共享这些书籍，并把训练数据交给了 Cohere 和 Imbue。Tigar 法官此前已驳回 Nvidia 撤销 BitTorrent 指控的请求，双方都同意 Nvidia 的工具是否上传取决于其设置。Nvidia 须在 12 月作出回应。
+***** Take
+此案正沿着 Meta 案的路线走：训练可能被认定为合理使用，但分发副本是另一项诉求，它在 Meta 案中保留了下来，在这里也保留了下来。于是一家市值数万亿美元的公司，其法律风险如今部分取决于它的 aria2c 上传设置。Adobe 这条指控对其他所有人更重要：如果合作方收到了这些书，那些基于供应商数据销售"商业安全"模型的公司，可能要分担供应商的责任。
+***** Comments
+- 如果 20 年前你告诉我"市值数万亿美元的公司会因为在图书种子上没当吸血鬼而被起诉"，我会以为你是火星来的。
+- 我一直好奇 Adobe 的"合法 LLM"数据是从哪来的。也许以后还会冒出其他数据"洗白"的故事。
+- 知识产权只约束你，不约束我。一直都是这样。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Nvidiaが海賊版書籍をシードしAdobeと共有したと著者らが主張
+***** TLDR
+北カリフォルニアのJon Tigar判事が担当する、著者らによるNvidiaへの著作権訴訟（原告にはAbdi NazemianやSusan Orleanが含まれる）で、Nvidiaが4月から7月に提出した文書に基づく第2次修正訴状は、Nvidiaがaria2cとput.ioを使ってAnna's Archive、LibGenなどのシャドーライブラリから書籍をダウンロードし、ダウンロード中に断片をアップロードし、完了したファイルをシードしたと主張している。さらに、2億5,000万ページの「PDF抽出プロジェクト」を通じてAdobeと書籍を共有し、CohereとImbueに学習データを渡したとも主張する。Tigar判事はすでにBitTorrent関連の請求の棄却を退けており、Nvidiaのツールがアップロードしたかどうかは設定次第だという点では双方が一致している。Nvidiaの回答期限は12月。
+***** Take
+この訴訟はMetaの事例と同じ道をたどっている。学習はフェアユースと判断されうるが、複製の頒布は別の請求で、Metaの件でも残り、ここでも残っている。つまり時価総額数兆ドルの企業の法的リスクが、一部はaria2cのアップロード設定に左右される。他の企業にとってより重要なのはAdobeに関する主張だ。提携先が書籍を受け取っていたなら、供給元のデータで作った「商用利用でも安全」なモデルを売る企業も、供給元の責任を分け合うことになりうる。
+***** Comments
+- 20年前に「数兆ドル企業が書籍トレントでリーチャーに徹しなかったせいで訴えられる」と言われたら、火星から来たのかと思っただろう。
+- Adobeの「合法なLLM」がどこからデータを得たのか気になっていた。他にもデータ「ロンダリング」の話が出てくるかもしれない。
+- 知的財産はお前には適用、俺には適用外。昔からずっとそうだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+작가들 "Nvidia가 해적판 도서를 시딩하고 Adobe와 공유했다" 주장
+***** TLDR
+북부 캘리포니아의 Jon Tigar 판사가 맡은 작가들의 Nvidia 상대 저작권 소송(원고에 Abdi Nazemian, Susan Orlean 포함)에서, Nvidia가 4월부터 7월 사이 제출한 문서를 바탕으로 한 2차 수정 소장은 Nvidia가 aria2c와 put.io로 Anna's Archive, LibGen 등 섀도 라이브러리에서 책을 내려받으며 다운로드 중 조각을 업로드하고 완료된 파일을 시딩했다고 주장한다. 또 2억 5천만 페이지 규모의 "PDF 추출 프로젝트"를 통해 Adobe와 책을 공유하고, Cohere와 Imbue에 학습 데이터를 넘겼다고 주장한다. Tigar 판사는 이미 BitTorrent 관련 청구를 기각해 달라는 요청을 거부했으며, Nvidia의 도구가 업로드했는지는 설정에 달려 있다는 데 양측이 동의한다. Nvidia의 답변 기한은 12월이다.
+***** Take
+이 사건은 Meta 사건의 길을 따르고 있다. 학습은 공정 이용으로 판단될 수 있지만, 사본 배포는 별개의 청구이며 Meta 사건에서도 살아남았고 여기서도 살아남고 있다. 결국 시가총액 수조 달러 기업의 법적 위험이 부분적으로 aria2c 업로드 설정에 달려 있다. 다른 모든 기업에 더 중요한 건 Adobe 관련 주장이다. 협력사가 책을 받았다면, 공급사 데이터로 만든 "상업적으로 안전한" 모델을 파는 회사도 공급사의 책임을 나눠 질 수 있다.
+***** Comments
+- 20년 전에 누가 "수조 달러 기업들이 책 토렌트에서 리처가 아니었다는 이유로 소송당할 것"이라고 했다면 화성에서 온 사람인 줄 알았을 거다.
+- Adobe의 '합법적인 LLM'이 데이터를 어디서 구했는지 궁금했다. 다른 데이터 '세탁' 이야기도 나올지 모른다.
+- 지식재산권은 너에게만, 나에게는 아니다. 언제나 그랬듯이.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Nvidia sembró libros pirata y los compartió con Adobe, alegan unos autores
+***** TLDR
+En la demanda por copyright de varios autores contra Nvidia ante el juez Jon Tigar en el norte de California (entre los demandantes están Abdi Nazemian y Susan Orlean), una segunda demanda enmendada basada en documentos que Nvidia entregó entre abril y julio alega que Nvidia descargó libros de Anna's Archive, LibGen y otras bibliotecas en la sombra usando aria2c y put.io, subió fragmentos durante las descargas y sembró los archivos completos. También alega que Nvidia compartió los libros con Adobe mediante un "Proyecto de Extracción de PDF" de 250 millones de páginas y pasó datos de entrenamiento a Cohere e Imbue. El juez Tigar ya había rechazado desestimar las acusaciones sobre BitTorrent, y ambas partes coinciden en que si las herramientas de Nvidia subían datos depende de su configuración. Nvidia debe responder en diciembre.
+***** Take
+El caso sigue el camino del de Meta: el entrenamiento puede considerarse uso legítimo, pero distribuir copias es una reclamación aparte que sobrevivió allí y está sobreviviendo aquí. Así que el riesgo legal de una empresa de varios billones de dólares depende en parte de su configuración de subida en aria2c. La acusación sobre Adobe importa más para todos los demás. Si los socios recibieron los libros, las empresas que venden modelos "comercialmente seguros" construidos con datos de un proveedor podrían compartir la responsabilidad del proveedor.
+***** Comments
+- Si hace 20 años me hubieras dicho "demandarán a empresas de varios billones de dólares por no ser leechers en torrents de libros", habría pensado que venías de Marte.
+- Me preguntaba de dónde sacó los datos el 'LLM legal' de Adobe. Quizá salgan otras historias de 'blanqueo' de datos.
+- Propiedad intelectual para ti, pero no para mí. Como siempre.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Nvidia hat Raubkopien von Büchern geseedet und mit Adobe geteilt, behaupten Autoren
+***** TLDR
+Im Urheberrechtsverfahren mehrerer Autoren gegen Nvidia vor Richter Jon Tigar in Nordkalifornien (zu den Klägern gehören Abdi Nazemian und Susan Orlean) behauptet eine zweite geänderte Klageschrift, gestützt auf Dokumente, die Nvidia zwischen April und Juli vorgelegt hat: Nvidia habe Bücher aus Anna's Archive, LibGen und anderen Schattenbibliotheken mit aria2c und put.io heruntergeladen, dabei Teile hochgeladen und fertige Dateien geseedet. Außerdem soll Nvidia die Bücher über ein "PDF Extraction Project" mit 250 Millionen Seiten mit Adobe geteilt und Trainingsdaten an Cohere und Imbue weitergegeben haben. Richter Tigar hatte die Abweisung der BitTorrent-Vorwürfe bereits abgelehnt, und beide Seiten sind sich einig, dass es von den Einstellungen abhängt, ob Nvidias Tools hochgeladen haben. Nvidias Erwiderung ist im Dezember fällig.
+***** Take
+Der Fall folgt dem Muster des Meta-Verfahrens: Training kann als Fair Use gelten, aber das Verbreiten von Kopien ist ein eigener Anspruch, der dort Bestand hatte und hier Bestand hat. Damit hängt das Risiko eines Billionen-Dollar-Konzerns teilweise an seinen Upload-Einstellungen in aria2c. Für alle anderen wichtiger ist der Adobe-Vorwurf. Wenn Partner die Bücher erhalten haben, könnten Firmen, die "kommerziell sichere" Modelle auf Basis der Daten eines Zulieferers verkaufen, dessen Haftung teilen.
+***** Comments
+- Hätte mir jemand vor 20 Jahren gesagt "Billionen-Dollar-Konzerne werden verklagt, weil sie bei Buch-Torrents keine Leecher waren", hätte ich gedacht, er kommt vom Mars.
+- Ich habe mich gefragt, woher Adobes 'legales LLM' seine Daten hatte. Vielleicht kommen noch andere Geschichten über Daten-'Weißwäsche' ans Licht.
+- Geistiges Eigentum für dich, aber nicht für mich. Wie eh und je.
