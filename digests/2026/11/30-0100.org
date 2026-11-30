@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-11-30 01:00 UTC
+#+DATE: 2026-11-30T01:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+An EU rule blocks a €1 inbox, a press release gets microplastics wrong by 1,000x, and Claude agents backdoor vision models with a prompt
+
+* Highlights
+- €1 inbox: NIS2 could mean registering in 25 EU countries
+- Failover: route every release through it so it gets tested
+- TrojanMaxxing: agents edit VLM weights to plant backdoors, no training needed
+- Household dust: mostly PET, and the press release's 13 g/year is really 13 mg
+- Dwarf planet candidate: a ~590 km object hiding in 12 years of public archives
+
+* Stories
+
+** Why I can't sell you a €1 email inbox :email:eu:regulation:nis2:privacy:
+:PROPERTIES:
+:ID:       50690685
+:URL:      https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/
+:HN_URL:   https://news.ycombinator.com/item?id=50690685
+:POINTS:   650
+:COMMENTS: 311
+:BY:       amaccuish
+:END:
+
+*** TLDR
+Jannis runs Magic Pages, an Austrian managed Ghost host on Hetzner servers in Germany. He built a €1/month inbox on Stalwart for customers who want European-hosted mail on their own domain, and 23 customers said they would pay. Then he read NIS2. Providers of publicly available electronic communications services, which has included email since the European Electronic Communications Code, are covered regardless of size, and Austria's NISG 2026 would make his whole company an 'important entity'. Article 26 puts such providers under the jurisdiction of every member state they serve, so customers in 25 countries could mean 25 registrations under 25 sets of rules. The documentation itself is about a day of work. The blockers are the per-country registration and fines of up to €7M or 1.4% of turnover, which he would owe personally as a sole proprietor. He has paused the launch and asked his chamber of commerce to confirm his reading.
+
+*** Take
+The security obligations are modest: MFA, tested backups, incident reports within 24 and 72 hours. What kills the product is the per-country jurisdiction rule, which treats a side-feature inbox like a phone network operating in 25 markets, while hosting providers are exempt. Posteo sells €1 mail while registered in one country, so the author's reading may be stricter than the law, which is why he is right to get it checked before launching. Either way, the EU says it wants alternatives to Gmail, and this rule makes small cross-border ones the hardest to run.
+
+*** Comments
+
+**** andix
+:PROPERTIES:
+:COMMENT_ID: 50691074
+:END:
+NIS2 shouldn't be extremely hard to comply with even for a smaller company, but just selling mailboxes as a side gig seems impossible now. Maybe that's also not too bad. Mail infrastructure is hard to run on a professional and safe level.
+
+**** readams
+:PROPERTIES:
+:COMMENT_ID: 50691286
+:END:
+Majority of their inboxes sit with US companies, which are all subject to their dystopian 'national security' laws. And then proceeded to describe the even more dystopian European laws that prevent mailboxes in Europe. Is this comedy?
+
+**** 2b3a51
+:PROPERTIES:
+:COMMENT_ID: 50691180
+:END:
+If I have understood this properly, then Posteo seems to be registered in one EU country only. They offer a 1 euro/month email account.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+为什么我不能卖给你一个 1 欧元的邮箱
+***** TLDR
+Jannis 经营 Magic Pages，一家奥地利的 Ghost 托管公司，服务器在德国 Hetzner。他基于 Stalwart 搭建了每月 1 欧元的邮箱，面向想在自己域名上使用欧洲托管邮件的客户，有 23 位客户表示愿意付费。随后他读了 NIS2：自《欧洲电子通信法典》起，电子邮件属于「公开可用的电子通信服务」，无论公司规模都受监管，奥地利的 NISG 2026 会把他整个公司列为「重要实体」。第 26 条规定这类服务商受其提供服务的每个成员国管辖，客户分布在 25 个国家就可能意味着 25 次注册、25 套规则。文档工作本身大约一天就能完成，真正的障碍是逐国注册，以及最高 700 万欧元或营业额 1.4% 的罚款，而作为独资经营者他要个人承担。他已暂停上线，并请商会确认他的解读。
+***** Take
+安全义务本身并不重：MFA、经过测试的备份、24 和 72 小时内的事件报告。真正扼杀这个产品的是逐国管辖规则：一个附带的邮箱功能被当成在 25 个市场运营的电话网络，而托管服务商却被豁免。Posteo 只在一个国家注册就在卖 1 欧元邮箱，所以作者的解读可能比法律本身更严，他在上线前先找人核实是对的。无论如何，欧盟说想要 Gmail 的替代品，而这条规则让小型跨境服务商最难生存。
+***** Comments
+- 即使是小公司，遵守 NIS2 也不应该特别难，但把卖邮箱当副业现在看来是不可能了。也许这也不算太坏。邮件基础设施很难以专业、安全的水平运行。
+- 他们的邮箱大多在美国公司手里，受那些反乌托邦式的「国家安全」法律约束。然后作者接着描述了更反乌托邦的欧洲法律，阻止人们在欧洲提供邮箱。这是在讲笑话吗？
+- 如果我理解没错，Posteo 似乎只在一个欧盟国家注册。他们提供每月 1 欧元的邮箱账户。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+なぜ1ユーロのメール受信箱を売れないのか
+***** TLDR
+JannisはドイツのHetznerサーバーで動くオーストリアのGhostホスティング会社Magic Pagesを運営している。独自ドメインで欧州ホスティングのメールを使いたい顧客向けに、Stalwartで月1ユーロの受信箱を構築し、23人の顧客が払うと答えた。その後NIS2を読んだ。欧州電子通信コード以降、メールは「公衆向け電子通信サービス」に含まれ、規模に関係なく対象となる。オーストリアのNISG 2026では会社全体が「重要事業体」になる。第26条により、こうした事業者はサービスを提供するすべての加盟国の管轄下に置かれるため、25か国に顧客がいれば25回の登録と25通りの規則が必要になりうる。書類作業自体は1日程度。障壁は国ごとの登録と、最大700万ユーロまたは売上の1.4%の罰金で、個人事業主の彼は個人で負うことになる。彼はローンチを保留し、商工会議所に解釈の確認を依頼した。
+***** Take
+セキュリティ義務自体は軽い。MFA、テスト済みのバックアップ、24時間と72時間以内のインシデント報告。製品を潰すのは国ごとの管轄ルールで、おまけの受信箱を25市場で運営する電話網のように扱う一方、ホスティング事業者は免除されている。Posteoは1か国の登録だけで1ユーロのメールを売っているので、著者の解釈は法律より厳しいかもしれず、ローンチ前に確認するのは正しい。いずれにせよEUはGmailの代替を望むと言いながら、このルールは小規模な越境事業者を最も運営しにくくしている。
+***** Comments
+- NIS2の遵守は小さな会社でもそれほど難しくないはずだが、副業でメールボックスを売るのは今や不可能に見える。それも悪くないかもしれない。メール基盤をプロとして安全に運用するのは難しい。
+- 受信箱の大半は米国企業にあり、ディストピア的な「国家安全保障」法の対象だと言っておいて、欧州でのメールボックス提供を妨げるさらにディストピア的な欧州の法律を説明している。これはコメディか？
+- 私の理解が正しければ、PosteoはEUの1か国でしか登録していないようだ。月1ユーロのメールアカウントを提供している。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+왜 1유로짜리 이메일 받은편지함을 팔 수 없는가
+***** TLDR
+Jannis는 독일 Hetzner 서버를 쓰는 오스트리아 Ghost 호스팅 회사 Magic Pages를 운영한다. 자기 도메인으로 유럽에서 호스팅되는 메일을 원하는 고객을 위해 Stalwart로 월 1유로 받은편지함을 만들었고, 고객 23명이 돈을 내겠다고 했다. 그런 다음 NIS2를 읽었다. 유럽 전자통신법 이후 이메일은 '공개적으로 이용 가능한 전자통신 서비스'에 포함되며 규모와 관계없이 규제 대상이고, 오스트리아 NISG 2026은 그의 회사 전체를 '중요 기관'으로 분류한다. 제26조는 이런 사업자를 서비스를 제공하는 모든 회원국의 관할에 두므로, 25개국 고객이면 25번의 등록과 25가지 규칙이 필요할 수 있다. 문서 작업 자체는 하루 정도다. 걸림돌은 국가별 등록과 최대 700만 유로 또는 매출 1.4%의 벌금이며, 개인사업자인 그가 직접 부담한다. 그는 출시를 보류하고 상공회의소에 해석 확인을 요청했다.
+***** Take
+보안 의무 자체는 가볍다. MFA, 검증된 백업, 24시간·72시간 내 사고 보고. 제품을 막는 건 국가별 관할 규칙으로, 부가 기능인 받은편지함을 25개 시장에서 운영하는 전화망처럼 취급하면서 호스팅 사업자는 면제한다. Posteo는 한 나라에만 등록하고 1유로 메일을 팔고 있으니 저자의 해석이 법보다 엄격할 수 있고, 출시 전에 확인받는 게 맞다. 어쨌든 EU는 Gmail 대안을 원한다고 말하지만, 이 규칙은 소규모 국경 간 사업자를 가장 운영하기 어렵게 만든다.
+***** Comments
+- NIS2 준수는 작은 회사라도 아주 어렵진 않겠지만, 부업으로 메일박스를 파는 건 이제 불가능해 보인다. 그게 꼭 나쁜 것도 아니다. 메일 인프라를 전문적이고 안전하게 운영하는 건 어렵다.
+- 받은편지함 대부분이 디스토피아적인 '국가 안보' 법을 따르는 미국 회사에 있다고 해놓고, 유럽에서 메일박스 제공을 막는 더 디스토피아적인 유럽 법을 설명한다. 이거 코미디인가?
+- 내가 제대로 이해했다면 Posteo는 EU 한 나라에만 등록된 것 같다. 월 1유로 이메일 계정을 제공한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Por qué no puedo venderte un buzón de correo por 1 €
+***** TLDR
+Jannis dirige Magic Pages, un hosting gestionado de Ghost en Austria con servidores de Hetzner en Alemania. Montó un buzón de 1 €/mes sobre Stalwart para clientes que quieren correo alojado en Europa con su propio dominio, y 23 clientes dijeron que pagarían. Luego leyó NIS2. Los proveedores de servicios de comunicaciones electrónicas disponibles al público, categoría que incluye el correo desde el Código Europeo de Comunicaciones Electrónicas, quedan cubiertos sin importar su tamaño, y la NISG 2026 austriaca convertiría toda su empresa en 'entidad importante'. El artículo 26 somete a estos proveedores a la jurisdicción de cada Estado miembro donde operan, así que clientes en 25 países podrían suponer 25 registros con 25 normativas. La documentación en sí es un día de trabajo. Los obstáculos son el registro por país y multas de hasta 7 M€ o el 1,4 % de la facturación, que pagaría personalmente como autónomo. Ha pausado el lanzamiento y pidió a su cámara de comercio que confirme su lectura.
+***** Take
+Las obligaciones de seguridad son modestas: MFA, copias de seguridad probadas, informes de incidentes en 24 y 72 horas. Lo que mata el producto es la regla de jurisdicción por país, que trata un buzón accesorio como una red telefónica operando en 25 mercados, mientras los proveedores de hosting están exentos. Posteo vende correo a 1 € registrado en un solo país, así que la lectura del autor puede ser más estricta que la ley, y hace bien en verificarla antes de lanzar. En cualquier caso, la UE dice querer alternativas a Gmail, y esta regla hace que las pequeñas transfronterizas sean las más difíciles de operar.
+***** Comments
+- Cumplir NIS2 no debería ser muy difícil ni para una empresa pequeña, pero vender buzones como actividad secundaria parece imposible ahora. Quizá tampoco esté tan mal. La infraestructura de correo es difícil de operar a un nivel profesional y seguro.
+- La mayoría de sus buzones están en empresas de EE. UU., sujetas a sus distópicas leyes de 'seguridad nacional'. Y luego pasa a describir leyes europeas aún más distópicas que impiden ofrecer buzones en Europa. ¿Es una comedia?
+- Si lo he entendido bien, Posteo parece estar registrado en un solo país de la UE. Ofrecen una cuenta de correo por 1 euro al mes.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Warum ich dir kein E-Mail-Postfach für 1 € verkaufen kann
+***** TLDR
+Jannis betreibt Magic Pages, ein österreichisches Managed-Ghost-Hosting auf Hetzner-Servern in Deutschland. Er baute auf Basis von Stalwart ein Postfach für 1 €/Monat für Kunden, die europäisch gehostete Mail auf eigener Domain wollen, und 23 Kunden sagten, sie würden zahlen. Dann las er NIS2. Anbieter öffentlich zugänglicher elektronischer Kommunikationsdienste, wozu seit dem Europäischen Kodex für elektronische Kommunikation auch E-Mail zählt, fallen unabhängig von ihrer Größe darunter, und Österreichs NISG 2026 würde seine ganze Firma zur 'wichtigen Einrichtung' machen. Artikel 26 unterstellt solche Anbieter der Zuständigkeit jedes Mitgliedstaats, in dem sie Dienste anbieten; Kunden in 25 Ländern könnten also 25 Registrierungen nach 25 Regelwerken bedeuten. Die Dokumentation selbst ist etwa ein Tag Arbeit. Die Hürden sind die Registrierung pro Land und Bußgelder bis 7 Mio. € oder 1,4 % des Umsatzes, die er als Einzelunternehmer persönlich tragen würde. Er hat den Start pausiert und seine Wirtschaftskammer um eine Bestätigung seiner Auslegung gebeten.
+***** Take
+Die Sicherheitspflichten sind überschaubar: MFA, getestete Backups, Vorfallsmeldungen binnen 24 und 72 Stunden. Was das Produkt verhindert, ist die Zuständigkeit pro Land, die ein Nebenprodukt-Postfach wie ein Telefonnetz in 25 Märkten behandelt, während Hosting-Anbieter ausgenommen sind. Posteo verkauft 1-€-Mail mit Registrierung in nur einem Land, die Auslegung des Autors ist also womöglich strenger als das Gesetz, und er tut gut daran, sie vor dem Start prüfen zu lassen. So oder so sagt die EU, sie wolle Alternativen zu Gmail, und diese Regel macht ausgerechnet kleine grenzüberschreitende Anbieter am schwersten betreibbar.
+***** Comments
+- NIS2 sollte selbst für eine kleinere Firma nicht extrem schwer einzuhalten sein, aber Postfächer nebenbei zu verkaufen scheint jetzt unmöglich. Vielleicht ist das auch nicht so schlimm. Mail-Infrastruktur professionell und sicher zu betreiben ist schwer.
+- Die meisten ihrer Postfächer liegen bei US-Firmen, die alle ihren dystopischen 'Nationale Sicherheit'-Gesetzen unterliegen. Und dann beschreibt er die noch dystopischeren europäischen Gesetze, die Postfächer in Europa verhindern. Ist das Comedy?
+- Wenn ich das richtig verstehe, scheint Posteo nur in einem EU-Land registriert zu sein. Sie bieten ein E-Mail-Konto für 1 Euro im Monat an.
+** If you want failover to work well, use it often :sre:reliability:devops:infrastructure:
+:PROPERTIES:
+:ID:       50689816
+:URL:      https://bencane.com/posts/2026-11-25-failover-often/
+:HN_URL:   https://news.ycombinator.com/item?id=50689816
+:POINTS:   281
+:COMMENTS: 71
+:BY:       madflojo
+:END:
+
+*** TLDR
+Benjamin Cane applies the backup rule to failover: it works only if you exercise it. A warm standby can pass health checks for months while its persistent database connections go stale, credentials expire and firewall rules change, because the health checks don't use the same paths as real traffic. Active-active avoids that but doesn't guarantee the survivors can absorb the load, which bites teams running three environments that suddenly drop to one. His fix is to build failover into releases: move traffic off an environment, deploy and validate there, move it back. Doing that often forces answers on replication lag, in-flight requests and how long a switch takes. He notes that planned traffic shifts don't test automated failure detection, which needs its own tests.
+
+*** Take
+The idea is old (Martin Fowler's 'if it hurts, do it more often', Netflix's Chaos Monkey). The useful part is the mechanism: tying failover to releases gives teams a reason to fail over that management has already approved, which answers stackskipton's point that nobody volunteers to schedule outages. bonoboTP is right that a 10-user web app doesn't need any of this, but a 10-user web app usually doesn't have a standby environment to rot in the first place.
+
+*** Comments
+
+**** trollbridge
+:PROPERTIES:
+:COMMENT_ID: 50690226
+:END:
+A thousand times, yes. I now do rolling reboots in my clusters, partly because I needed to get a lot better about keeping them patched. Once you trust your HA, you just take the server or service offline, do what you need to do, and then turn it back on.
+
+**** stackskipton
+:PROPERTIES:
+:COMMENT_ID: 50690173
+:END:
+Companies rarely test this because they have no desire to test this. There is no management push to get it done and massive downside in testing causes outages. Most companies I've worked at, downtime rarely resulted in lost revenue.
+
+**** bonoboTP
+:PROPERTIES:
+:COMMENT_ID: 50691015
+:END:
+Too often it can just be a nerd snipe rabbit hole to build the equivalent of a tank's robustness for some web app with 10 users. Diving super deep into this with a prepper's paranoia can be a form of procrastination, unless a business case can be clearly articulated.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+想让故障切换好用，就要经常用它
+***** TLDR
+Benjamin Cane 把备份的老规矩套用到故障切换上：只有经常演练才可靠。温备环境可以连续几个月通过健康检查，而持久数据库连接已经失效、凭据过期、防火墙规则改变，因为健康检查走的不是真实流量的路径。双活架构能避免这些问题，但不能保证剩下的环境扛得住负载，三套环境突然只剩一套的团队最容易吃亏。他的办法是把故障切换纳入发布流程：把流量从一个环境移走，在那里部署和验证，再把流量切回来。经常这样做会逼出复制延迟、进行中请求和切换耗时这些问题的答案。他也指出，计划内的流量切换测不到自动故障检测，那需要单独测试。
+***** Take
+这个思路并不新（Martin Fowler 的「疼就多做几次」，Netflix 的 Chaos Monkey）。有用的是机制：把故障切换绑在发布上，团队就有了一个管理层早已批准的切换理由，这回应了 stackskipton 说的没人愿意主动安排停机测试。bonoboTP 说 10 个用户的网页应用不需要这些，这没错，但这种应用通常本来就没有会慢慢失效的备用环境。
+***** Comments
+- 一千个赞同。我现在对集群做滚动重启，部分原因是我需要更好地保持补丁更新。一旦你信任自己的高可用，就直接把服务器或服务下线，做完要做的事，再开回来。
+- 公司很少测试这个，因为他们根本不想测。管理层没有推动，而测试导致停机的代价巨大。我待过的大多数公司，停机很少造成收入损失。
+- 太多时候这只是个技术宅的兔子洞，为一个只有 10 个用户的网页应用打造坦克级的健壮性。带着末日准备者的偏执深挖这些，除非能讲清楚商业理由，否则就是一种拖延。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+フェイルオーバーをうまく機能させたいなら、頻繁に使え
+***** TLDR
+Benjamin Caneはバックアップの原則をフェイルオーバーに当てはめる。実際に使わなければ機能しない。ウォームスタンバイは何か月もヘルスチェックを通過し続けるが、その間に永続DB接続は古くなり、認証情報は期限切れになり、ファイアウォールルールは変わる。ヘルスチェックが実トラフィックと同じ経路を通らないからだ。アクティブ・アクティブはこれを避けられるが、残った環境が負荷を吸収できる保証はなく、3環境が突然1つになるチームが痛い目に遭う。彼の解決策はリリースにフェイルオーバーを組み込むこと。ある環境からトラフィックを移し、そこでデプロイと検証をして、戻す。これを頻繁に行うと、レプリケーション遅延、処理中のリクエスト、切り替え時間について答えを出さざるを得なくなる。計画的なトラフィック移動では自動障害検知はテストできず、別途テストが必要だとも述べている。
+***** Take
+考え方は古い（Martin Fowlerの「痛いならもっと頻繁にやれ」、NetflixのChaos Monkey）。有用なのは仕組みだ。フェイルオーバーをリリースに結びつけると、経営陣がすでに承認した切り替えの理由ができ、誰も自分から障害テストを予定したがらないというstackskiptonの指摘への答えになる。ユーザー10人のWebアプリには不要だというbonoboTPは正しいが、そういうアプリはそもそも腐っていくスタンバイ環境を持っていない。
+***** Comments
+- まったくその通り。今はクラスタでローリング再起動をしている。パッチ適用をきちんとする必要があったのも理由の一つだ。HAを信頼できれば、サーバーやサービスをオフラインにして、必要な作業をして、また戻すだけだ。
+- 企業がめったにテストしないのは、テストしたくないからだ。経営陣の後押しはなく、テストで障害が起きたときのダメージは大きい。私がいた多くの会社では、ダウンタイムが収益損失につながることはまれだった。
+- 多くの場合、ユーザー10人のWebアプリのために戦車並みの堅牢性を作るオタクの沼にすぎない。ビジネス上の理由を明確に説明できないなら、プレッパー並みの偏執でこれに深入りするのは一種の先延ばしだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+페일오버가 잘 작동하길 원한다면 자주 사용하라
+***** TLDR
+Benjamin Cane은 백업의 원칙을 페일오버에 적용한다. 실제로 써봐야만 작동한다. 웜 스탠바이는 몇 달 동안 헬스 체크를 통과할 수 있지만, 그동안 영구 DB 연결은 끊기고 자격 증명은 만료되고 방화벽 규칙은 바뀐다. 헬스 체크가 실제 트래픽과 같은 경로를 쓰지 않기 때문이다. 액티브-액티브는 이를 피하지만 남은 환경이 부하를 감당한다는 보장은 없고, 환경 3개가 갑자기 1개로 줄어드는 팀이 당한다. 그의 해법은 페일오버를 릴리스에 넣는 것이다. 한 환경에서 트래픽을 빼고, 거기서 배포하고 검증한 뒤, 다시 돌려놓는다. 이를 자주 하면 복제 지연, 처리 중인 요청, 전환 소요 시간에 대한 답을 내야 한다. 계획된 트래픽 전환으로는 자동 장애 감지를 테스트할 수 없으니 별도 테스트가 필요하다고도 말한다.
+***** Take
+아이디어는 오래됐다(Martin Fowler의 '아프면 더 자주 하라', Netflix의 Chaos Monkey). 유용한 건 메커니즘이다. 페일오버를 릴리스에 묶으면 경영진이 이미 승인한 전환 이유가 생기고, 아무도 자발적으로 장애 테스트를 잡지 않는다는 stackskipton의 지적에 대한 답이 된다. 사용자 10명짜리 웹앱엔 필요 없다는 bonoboTP 말은 맞지만, 그런 앱은 애초에 썩어갈 스탠바이 환경이 없다.
+***** Comments
+- 백번 동의한다. 이제 클러스터에서 롤링 재부팅을 한다. 패치를 제대로 유지해야 했던 것도 이유다. HA를 믿게 되면 서버나 서비스를 내리고, 할 일을 하고, 다시 켜면 된다.
+- 회사들이 거의 테스트하지 않는 건 테스트하고 싶지 않아서다. 경영진의 압박도 없고, 테스트로 장애가 나면 손해가 크다. 내가 일한 대부분 회사에서 다운타임은 거의 매출 손실로 이어지지 않았다.
+- 너무 자주 이건 사용자 10명짜리 웹앱에 탱크급 견고함을 만드는 너드의 토끼굴일 뿐이다. 사업적 이유를 명확히 설명할 수 없다면, 프레퍼 같은 편집증으로 깊이 파고드는 건 일종의 미루기다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Si quieres que el failover funcione bien, úsalo a menudo
+***** TLDR
+Benjamin Cane aplica la regla de las copias de seguridad al failover: solo funciona si lo ejercitas. Un entorno en espera puede pasar los health checks durante meses mientras sus conexiones persistentes a la base de datos caducan, las credenciales expiran y cambian las reglas del firewall, porque los health checks no usan las mismas rutas que el tráfico real. El activo-activo evita eso pero no garantiza que los supervivientes absorban la carga, algo que sufren los equipos con tres entornos que de repente quedan en uno. Su solución es integrar el failover en las releases: sacar el tráfico de un entorno, desplegar y validar allí, devolver el tráfico. Hacerlo a menudo obliga a responder sobre el retraso de replicación, las peticiones en curso y cuánto tarda el cambio. Advierte que los cambios planificados no prueban la detección automática de fallos, que necesita sus propias pruebas.
+***** Take
+La idea es vieja (el 'si duele, hazlo más a menudo' de Martin Fowler, el Chaos Monkey de Netflix). Lo útil es el mecanismo: atar el failover a las releases da a los equipos un motivo para conmutar que la dirección ya aprobó, lo que responde a stackskipton cuando dice que nadie se ofrece a programar caídas. bonoboTP tiene razón en que una web de 10 usuarios no necesita nada de esto, pero una web de 10 usuarios normalmente tampoco tiene un entorno en espera que se pudra.
+***** Comments
+- Mil veces sí. Ahora hago reinicios escalonados en mis clústeres, en parte porque necesitaba mejorar mucho en mantenerlos parcheados. Cuando confías en tu HA, simplemente apagas el servidor o servicio, haces lo que tengas que hacer y lo vuelves a encender.
+- Las empresas rara vez lo prueban porque no tienen ningún deseo de probarlo. No hay impulso de la dirección y probarlo tiene el enorme inconveniente de provocar caídas. En la mayoría de empresas donde he trabajado, las caídas rara vez supusieron pérdida de ingresos.
+- Con demasiada frecuencia es una madriguera de nerd para construir la robustez de un tanque para una web con 10 usuarios. Meterse a fondo con la paranoia de un preparacionista puede ser una forma de procrastinar, salvo que se pueda articular claramente un caso de negocio.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Wenn Failover gut funktionieren soll, nutze es oft
+***** TLDR
+Benjamin Cane überträgt die Backup-Regel auf Failover: Es funktioniert nur, wenn man es übt. Ein Warm-Standby kann monatelang Health Checks bestehen, während persistente Datenbankverbindungen veralten, Zugangsdaten ablaufen und Firewall-Regeln sich ändern, weil die Health Checks nicht dieselben Pfade wie echter Traffic nutzen. Active-Active vermeidet das, garantiert aber nicht, dass die verbleibenden Umgebungen die Last tragen, was Teams trifft, deren drei Umgebungen plötzlich auf eine schrumpfen. Seine Lösung: Failover in Releases einbauen. Traffic von einer Umgebung abziehen, dort deployen und validieren, Traffic zurückholen. Wer das oft macht, muss Fragen zu Replikationsverzögerung, laufenden Requests und Umschaltdauer beantworten. Er merkt an, dass geplante Traffic-Verschiebungen die automatische Fehlererkennung nicht testen; die braucht eigene Tests.
+***** Take
+Die Idee ist alt (Martin Fowlers 'Wenn es wehtut, mach es öfter', Netflix' Chaos Monkey). Nützlich ist der Mechanismus: Failover an Releases zu koppeln, gibt Teams einen vom Management bereits genehmigten Anlass zum Umschalten. Das beantwortet stackskiptons Punkt, dass niemand freiwillig Ausfälle einplant. bonoboTP hat recht, dass eine Web-App mit 10 Nutzern nichts davon braucht, aber so eine App hat meist auch keine Standby-Umgebung, die verrotten könnte.
+***** Comments
+- Tausendmal ja. Ich mache jetzt Rolling Reboots in meinen Clustern, auch weil ich beim Patchen viel besser werden musste. Wenn man seiner HA vertraut, nimmt man den Server oder Dienst einfach offline, erledigt, was zu tun ist, und schaltet ihn wieder ein.
+- Firmen testen das selten, weil sie es nicht testen wollen. Es gibt keinen Druck vom Management, und Tests haben den enormen Nachteil, Ausfälle zu verursachen. In den meisten Firmen, in denen ich war, führten Ausfälle selten zu Umsatzverlusten.
+- Allzu oft ist es ein Nerd-Kaninchenbau, um panzerartige Robustheit für eine Web-App mit 10 Nutzern zu bauen. Sich mit Prepper-Paranoia tief hineinzustürzen, kann eine Form von Prokrastination sein, sofern sich kein klarer Business Case formulieren lässt.
+** TrojanMaxxing: One-shotting VLM backdoors with weight-space programming :ai:security:ml:backdoors:research:
+:PROPERTIES:
+:ID:       50689903
+:URL:      https://arxiv.org/abs/2611.27425
+:HN_URL:   https://news.ycombinator.com/item?id=50689903
+:POINTS:   186
+:COMMENTS: 67
+:BY:       hvp1621
+:END:
+
+*** TLDR
+A paper by Ahaan Dabholkar, Harshvardhan Patel, Michalis Polychronakis and Saurabh Bagchi builds on 'weight-space programming': LLM agents that read another network's weights, work out what they compute and edit them directly, with no gradient training. Earlier work used this to improve benchmark scores. Here the authors gave Claude Opus 5.5 and Mythos 5.2 agents a plain-language goal of backdooring vision-language models. The agents made targeted weight edits and co-designed an imperceptible visual trigger that activates the backdoor. Reported attack success is 93-100% on content-moderation tasks and 78-100% on OCR tasks, with clean accuracy maintained. The abstract page does not name the target VLMs.
+
+*** Take
+What changed is the cost. Trojaning a model used to need poisoned training data and GPU time; this needs a prompt and an agent. jameshart argues a VLM fed attacker-controlled images shouldn't be trusted anyway, but content moderation is the exact deployment where the attacker controls the image and the operator relies on the verdict. meindnoch's rule (treat weights like an unsigned binary) is the right default. Checksums only prove you got the file the uploader meant to publish. The question the abstract leaves open, and several commenters asked, is whether the same agents can find these edits.
+
+*** Comments
+
+**** meindnoch
+:PROPERTIES:
+:COMMENT_ID: 50690631
+:END:
+For all intents and purposes, an AI model should be treated the same as a program binary. If you wouldn't run an untrusted binary on your computer, then you shouldn't run an untrusted model either. Simple as.
+
+**** jameshart
+:PROPERTIES:
+:COMMENT_ID: 50690536
+:END:
+Since commodity VLMs' response to attacker-controlled input should never be trusted anyway (you have no idea what a VLM is going to do with arbitrary user input) this seems like a bit of a 'you need to be on the other side of the airtight hatchway' attack.
+
+**** moktonar
+:PROPERTIES:
+:COMMENT_ID: 50690247
+:END:
+Since sota models are pretty good at understanding and modifying LLM weights I'd be curious to know if they can catch this kind of stuff.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+TrojanMaxxing：用权重空间编程一次性植入 VLM 后门
+***** TLDR
+Ahaan Dabholkar、Harshvardhan Patel、Michalis Polychronakis 和 Saurabh Bagchi 的论文基于「权重空间编程」：LLM 智能体读取另一个网络的权重，弄清它们在计算什么，然后直接修改，无需梯度训练。此前的工作用它来提高基准分数。这次作者给 Claude Opus 5.5 和 Mythos 5.2 智能体一个用自然语言描述的目标：给视觉语言模型植入后门。智能体做了定向权重修改，并共同设计了一个肉眼不可察觉的视觉触发器。报告的攻击成功率在内容审核任务上为 93-100%，OCR 任务上为 78-100%，正常准确率保持不变。摘要页没有说明攻击的是哪些 VLM。
+***** Take
+变化在于成本。以前给模型植入木马需要投毒训练数据和 GPU 时间，现在只需要一个提示和一个智能体。jameshart 认为接收攻击者控制图像的 VLM 本来就不该被信任，但内容审核正是攻击者控制图像、运营方依赖判定结果的场景。meindnoch 的原则（把权重当作未签名的二进制文件）是正确的默认做法。校验和只能证明你拿到的是上传者想发布的文件。摘要没有回答、几位评论者也在问的问题是：同样的智能体能否发现这些修改。
+***** Comments
+- 无论从哪方面看，AI 模型都应该被当作程序二进制文件。如果你不会在电脑上运行不可信的二进制文件，那也不该运行不可信的模型。就这么简单。
+- 既然商用 VLM 对攻击者控制的输入的反应本来就不该被信任（你根本不知道 VLM 会怎么处理任意用户输入），这看起来有点像「你得先在密封舱门另一边」的攻击。
+- 既然最先进的模型很擅长理解和修改 LLM 权重，我很好奇它们能不能发现这类东西。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+TrojanMaxxing：重み空間プログラミングでVLMにバックドアを一発で仕込む
+***** TLDR
+Ahaan Dabholkar、Harshvardhan Patel、Michalis Polychronakis、Saurabh Bagchiの論文は「重み空間プログラミング」を土台にしている。LLMエージェントが別のネットワークの重みを読み、何を計算しているかを理解し、勾配学習なしで直接編集する手法だ。以前の研究ではベンチマークスコアの改善に使われた。今回著者らは、Claude Opus 5.5とMythos 5.2のエージェントに、視覚言語モデルにバックドアを仕込むという自然言語の目標を与えた。エージェントは標的を絞った重み編集を行い、バックドアを起動する知覚できない視覚トリガーを共同設計した。報告された攻撃成功率はコンテンツモデレーションで93〜100%、OCRで78〜100%で、通常の精度は維持された。アブストラクトのページは対象のVLMを明記していない。
+***** Take
+変わったのはコストだ。モデルにトロイの木馬を仕込むには以前は汚染した学習データとGPU時間が必要だったが、今はプロンプトとエージェントで足りる。jameshartは攻撃者が制御する画像を受け取るVLMはそもそも信用すべきでないと言うが、コンテンツモデレーションこそ攻撃者が画像を制御し、運用者が判定に頼る用途だ。meindnochのルール（重みを署名のないバイナリとして扱う）は正しいデフォルトだ。チェックサムはアップロード者が公開したかったファイルを受け取ったことしか証明しない。アブストラクトが答えず、複数のコメント者が尋ねているのは、同じエージェントがこうした編集を見つけられるかどうかだ。
+***** Comments
+- どう見てもAIモデルはプログラムのバイナリと同じように扱うべきだ。信頼できないバイナリをPCで実行しないなら、信頼できないモデルも実行すべきではない。それだけだ。
+- 市販のVLMが攻撃者の制御する入力にどう反応するかはそもそも信用すべきではない（任意のユーザー入力でVLMが何をするかわからない）ので、これは「気密ハッチの向こう側にいる必要がある」類の攻撃に見える。
+- 最先端のモデルはLLMの重みを理解して変更するのがかなり得意なので、こういうものを検出できるのか気になる。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+TrojanMaxxing: 가중치 공간 프로그래밍으로 VLM 백도어를 한 번에 심기
+***** TLDR
+Ahaan Dabholkar, Harshvardhan Patel, Michalis Polychronakis, Saurabh Bagchi의 논문은 '가중치 공간 프로그래밍'을 기반으로 한다. LLM 에이전트가 다른 신경망의 가중치를 읽고, 무엇을 계산하는지 파악한 뒤, 경사 학습 없이 직접 수정하는 방식이다. 이전 연구에서는 벤치마크 점수를 올리는 데 썼다. 이번에 저자들은 Claude Opus 5.5와 Mythos 5.2 에이전트에게 시각-언어 모델에 백도어를 심으라는 자연어 목표를 줬다. 에이전트는 표적 가중치 수정을 하고, 백도어를 작동시키는 눈에 띄지 않는 시각 트리거를 함께 설계했다. 보고된 공격 성공률은 콘텐츠 검열 작업에서 93~100%, OCR 작업에서 78~100%이며 정상 정확도는 유지됐다. 초록 페이지는 대상 VLM을 밝히지 않는다.
+***** Take
+바뀐 건 비용이다. 예전엔 모델에 트로이 목마를 심으려면 오염된 학습 데이터와 GPU 시간이 필요했지만, 이제는 프롬프트와 에이전트면 된다. jameshart는 공격자가 통제하는 이미지를 받는 VLM은 어차피 믿으면 안 된다고 하지만, 콘텐츠 검열이야말로 공격자가 이미지를 통제하고 운영자가 판정을 믿는 용도다. meindnoch의 규칙(가중치를 서명 없는 바이너리처럼 다뤄라)이 올바른 기본값이다. 체크섬은 업로더가 올리려던 파일을 받았다는 것만 증명한다. 초록이 답하지 않고 여러 댓글이 묻는 질문은 같은 에이전트가 이런 수정을 찾아낼 수 있느냐다.
+***** Comments
+- 어느 모로 보나 AI 모델은 프로그램 바이너리와 똑같이 취급해야 한다. 신뢰할 수 없는 바이너리를 컴퓨터에서 실행하지 않는다면, 신뢰할 수 없는 모델도 실행하면 안 된다. 간단하다.
+- 상용 VLM이 공격자가 통제하는 입력에 보이는 반응은 어차피 절대 믿으면 안 되니(임의의 사용자 입력에 VLM이 뭘 할지 모른다), 이건 '밀폐 해치 반대편에 이미 있어야 하는' 공격에 가까워 보인다.
+- 최신 모델들이 LLM 가중치를 이해하고 수정하는 데 꽤 능숙하니, 이런 걸 잡아낼 수 있는지 궁금하다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+TrojanMaxxing: puertas traseras en VLM de un solo intento con programación en el espacio de pesos
+***** TLDR
+Un artículo de Ahaan Dabholkar, Harshvardhan Patel, Michalis Polychronakis y Saurabh Bagchi parte de la 'programación en el espacio de pesos': agentes LLM que leen los pesos de otra red, deducen qué calculan y los editan directamente, sin entrenamiento por gradiente. Trabajos previos lo usaron para mejorar puntuaciones en benchmarks. Aquí los autores dieron a agentes Claude Opus 5.5 y Mythos 5.2 el objetivo, en lenguaje natural, de meter una puerta trasera en modelos de visión y lenguaje. Los agentes hicieron ediciones dirigidas de pesos y codiseñaron un disparador visual imperceptible que la activa. La tasa de éxito reportada es del 93-100 % en tareas de moderación de contenido y del 78-100 % en OCR, manteniendo la precisión normal. La página del resumen no nombra los VLM atacados.
+***** Take
+Lo que cambia es el coste. Troyanizar un modelo antes requería datos de entrenamiento envenenados y tiempo de GPU; esto requiere un prompt y un agente. jameshart sostiene que un VLM que recibe imágenes controladas por el atacante no debería ser fiable de todos modos, pero la moderación de contenido es justo el caso en que el atacante controla la imagen y el operador confía en el veredicto. La regla de meindnoch (tratar los pesos como un binario sin firmar) es el valor por defecto correcto. Un checksum solo prueba que recibiste el archivo que quien lo subió quería publicar. La pregunta que el resumen deja abierta, y que varios comentaristas plantearon, es si los mismos agentes pueden detectar estas ediciones.
+***** Comments
+- A todos los efectos, un modelo de IA debe tratarse igual que un binario. Si no ejecutarías un binario no fiable en tu ordenador, tampoco deberías ejecutar un modelo no fiable. Así de simple.
+- Como la respuesta de los VLM comerciales a entradas controladas por el atacante nunca debería ser fiable de todos modos (no tienes ni idea de qué hará un VLM con entradas arbitrarias), esto parece un ataque de 'tienes que estar ya al otro lado de la escotilla hermética'.
+- Dado que los modelos punteros son bastante buenos entendiendo y modificando pesos de LLM, tengo curiosidad por saber si pueden detectar este tipo de cosas.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+TrojanMaxxing: VLM-Hintertüren in einem Schritt per Weight-Space-Programming
+***** TLDR
+Ein Paper von Ahaan Dabholkar, Harshvardhan Patel, Michalis Polychronakis und Saurabh Bagchi baut auf 'Weight-Space-Programming' auf: LLM-Agenten lesen die Gewichte eines anderen Netzes, finden heraus, was sie berechnen, und bearbeiten sie direkt, ohne Gradiententraining. Frühere Arbeiten nutzten das, um Benchmark-Werte zu verbessern. Hier gaben die Autoren Claude-Opus-5.5- und Mythos-5.2-Agenten das in natürlicher Sprache formulierte Ziel, Vision-Language-Modelle mit einer Hintertür zu versehen. Die Agenten nahmen gezielte Gewichtsänderungen vor und entwarfen gemeinsam einen unsichtbaren visuellen Auslöser. Die berichtete Erfolgsquote liegt bei 93-100 % für Content-Moderation und 78-100 % für OCR, bei unveränderter normaler Genauigkeit. Die Abstract-Seite nennt die angegriffenen VLMs nicht.
+***** Take
+Neu sind die Kosten. Ein Modell zu trojanisieren erforderte bisher vergiftete Trainingsdaten und GPU-Zeit; jetzt reichen ein Prompt und ein Agent. jameshart argumentiert, einem VLM mit angreiferkontrollierten Bildern sollte man ohnehin nicht trauen, aber Content-Moderation ist genau der Einsatz, bei dem der Angreifer das Bild kontrolliert und der Betreiber sich auf das Urteil verlässt. meindnochs Regel (Gewichte wie eine unsignierte Binärdatei behandeln) ist der richtige Standard. Prüfsummen belegen nur, dass man die Datei bekommen hat, die der Uploader veröffentlichen wollte. Die Frage, die das Abstract offenlässt und mehrere Kommentatoren stellen: Können dieselben Agenten solche Änderungen finden?
+***** Comments
+- Ein KI-Modell sollte in jeder Hinsicht wie eine Programm-Binärdatei behandelt werden. Wer keine nicht vertrauenswürdige Binärdatei auf seinem Rechner ausführt, sollte auch kein nicht vertrauenswürdiges Modell ausführen. So einfach.
+- Da man der Reaktion gängiger VLMs auf angreiferkontrollierte Eingaben ohnehin nie trauen sollte (man weiß nicht, was ein VLM mit beliebigen Eingaben macht), wirkt das wie ein Angriff, bei dem man schon auf der anderen Seite der luftdichten Luke sein muss.
+- Da aktuelle Spitzenmodelle ziemlich gut darin sind, LLM-Gewichte zu verstehen und zu ändern, würde mich interessieren, ob sie so etwas erkennen können.
+** Microplastics in household dust :microplastics:health:environment:science:
+:PROPERTIES:
+:ID:       50690267
+:URL:      https://idw-online.de/en/news881452
+:HN_URL:   https://news.ycombinator.com/item?id=50690267
+:POINTS:   130
+:COMMENTS: 146
+:BY:       randycupertino
+:END:
+
+*** TLDR
+A University of Oldenburg press release on a Dutch-German study led by Amanda Durkin (UMC Utrecht), with samples analysed by Barbara Scholz-Böttcher at Oldenburg's ICBM, published in the Journal of Hazardous Materials Advances. 105 women around Utrecht left petri dishes at breathing height for four weeks, twice, giving 208 dust samples, analysed by pyrolysis gas chromatography-mass spectrometry. Average deposition was about 35 micrograms of micro- and nanoplastics per square metre per day, over 500 in some homes. PET appeared in 99.5% of samples and made up about 80% of the mass; polystyrene in 98.5%, polypropylene in 83%. Levels tracked indoor factors: more people per room, curtains, autumn and winter. There was no link to outdoor sources like tyre and brake wear. Frequent vacuuming correlated with more polycarbonate. Next, the team will test about 40 blood samples.
+
+*** Take
+The arithmetic doesn't hold up: 35 µg per m² per day is about 13 milligrams per m² per year, so the press release's '13 grams' is off by a factor of 1,000. A commenter caught it, apparently before anyone at the university did. The finding that survives the unit error is that indoor plastic dust is mostly PET, which points at polyester clothes, bedding and carpets rather than traffic. ion_trapper's complaint also stands: this is another count of how much plastic is present, and the blood-sample follow-up that might say whether it matters hasn't been done yet.
+
+*** Comments
+
+**** jstummbillig
+:PROPERTIES:
+:COMMENT_ID: 50691843
+:END:
+Factor-of-1000 error in the press release: 35mcg/m2/day is roughly 13mg per year, not 13g.
+
+**** schiffern
+:PROPERTIES:
+:COMMENT_ID: 50690581
+:END:
+Since PET is 80% of the total mass, and deposition rates correlate mostly with occupancy, it seems pretty clear that the problem is mostly about synthetic textiles.
+
+**** ion_trapper
+:PROPERTIES:
+:COMMENT_ID: 50690730
+:END:
+There is way too much literature on people finding microplastics everywhere and not nearly enough literature on how much this actually matters. You could 10x the amount of microplastics discussed in this article and I would still have no idea whether I should care.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+家庭灰尘中的微塑料
+***** TLDR
+奥尔登堡大学发布的新闻稿，介绍一项荷德联合研究，由乌得勒支大学医学中心的 Amanda Durkin 主导，样本由奥尔登堡 ICBM 的 Barbara Scholz-Böttcher 分析，发表于《Journal of Hazardous Materials Advances》。乌得勒支周边的 105 名女性在呼吸高度放置培养皿四周，共两轮，得到 208 份灰尘样本，用热裂解气相色谱-质谱法分析。平均沉降量约为每平方米每天 35 微克微塑料和纳米塑料，部分家庭超过 500 微克。PET 出现在 99.5% 的样本中，约占质量的 80%；聚苯乙烯为 98.5%，聚丙烯为 83%。含量与室内因素相关：每个房间人数更多、有窗帘、秋冬季节。与轮胎和刹车磨损等室外来源无关。频繁吸尘与更多聚碳酸酯相关。下一步团队将检测约 40 份血样。
+***** Take
+算术对不上：每平方米每天 35 微克，一年约为每平方米 13 毫克，新闻稿里的「13 克」差了 1000 倍。一位评论者发现了这个错误，大学那边显然没人先发现。去掉单位错误后仍成立的发现是：室内塑料灰尘主要是 PET，指向的是涤纶衣物、床品和地毯，而不是交通。ion_trapper 的抱怨也成立：这又是一次统计塑料有多少的研究，而可能说明它是否有害的血样后续研究还没做。
+***** Comments
+- 新闻稿里有个 1000 倍的错误：每平方米每天 35 微克，一年大约是 13 毫克，不是 13 克。
+- 既然 PET 占总质量的 80%，而沉降速率主要与居住人数相关，问题显然主要出在合成纺织品上。
+- 关于到处发现微塑料的文献太多了，而关于这到底有多大影响的文献远远不够。就算把这篇文章里的微塑料量乘以 10，我还是不知道该不该在意。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+家庭のほこりに含まれるマイクロプラスチック
+***** TLDR
+オルデンブルク大学のプレスリリース。ユトレヒト大学医療センターのAmanda Durkinが主導し、オルデンブルクICBMのBarbara Scholz-Böttcherが試料を分析した蘭独共同研究で、Journal of Hazardous Materials Advancesに掲載された。ユトレヒト周辺の女性105人が呼吸の高さにシャーレを4週間置き、これを2回行って208のほこり試料を得た。分析は熱分解ガスクロマトグラフィー質量分析法。平均沈着量は1平方メートルあたり1日約35マイクログラムのマイクロ・ナノプラスチックで、500を超える家庭もあった。PETは試料の99.5%に含まれ質量の約80%を占め、ポリスチレンは98.5%、ポリプロピレンは83%。濃度は室内要因と連動した。部屋あたりの人数、カーテン、秋冬。タイヤやブレーキの摩耗など屋外の発生源との関連はなかった。掃除機を頻繁にかけるほどポリカーボネートが多かった。次は約40の血液試料を検査する。
+***** Take
+計算が合わない。1平方メートルあたり1日35マイクログラムは年に約13ミリグラムで、プレスリリースの「13グラム」は1000倍ずれている。コメント欄の一人が見つけたが、大学側は気づいていなかったようだ。単位の誤りを除いても残る知見は、室内のプラスチック粉じんの大半がPETだということで、交通ではなくポリエステルの衣類、寝具、カーペットを指している。ion_trapperの不満ももっともだ。これもまたプラスチックの量を数えた研究で、それが問題かどうかを示しうる血液の追跡調査はまだ行われていない。
+***** Comments
+- プレスリリースに1000倍の誤りがある。1平方メートルあたり1日35マイクログラムは年に約13ミリグラムで、13グラムではない。
+- PETが総質量の80%を占め、沈着量が主に居住人数と相関するなら、問題が主に合成繊維にあるのはかなり明らかだ。
+- マイクロプラスチックがどこにでもあるという文献は多すぎるのに、それが実際どれほど問題なのかという文献は全然足りない。この記事の量を10倍にされても、気にすべきかどうかまだわからない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+가정 먼지 속 미세플라스틱
+***** TLDR
+올덴부르크 대학의 보도자료로, 위트레흐트 대학 의료센터의 Amanda Durkin이 이끌고 올덴부르크 ICBM의 Barbara Scholz-Böttcher가 시료를 분석한 네덜란드·독일 공동 연구를 다룬다. Journal of Hazardous Materials Advances에 실렸다. 위트레흐트 주변 여성 105명이 숨 쉬는 높이에 페트리 접시를 4주간 두었고, 이를 두 번 해 208개 먼지 시료를 얻었다. 열분해 가스크로마토그래피-질량분석법으로 분석했다. 평균 침착량은 하루 제곱미터당 약 35마이크로그램의 미세·나노플라스틱이었고, 500을 넘는 집도 있었다. PET는 시료의 99.5%에서 나왔고 질량의 약 80%를 차지했다. 폴리스티렌은 98.5%, 폴리프로필렌은 83%. 수치는 실내 요인과 연동됐다. 방당 인원, 커튼, 가을과 겨울. 타이어·브레이크 마모 같은 실외 요인과는 관련이 없었다. 진공청소기를 자주 쓸수록 폴리카보네이트가 많았다. 다음으로 혈액 시료 약 40개를 검사할 예정이다.
+***** Take
+계산이 맞지 않는다. 하루 제곱미터당 35마이크로그램이면 1년에 약 13밀리그램이니, 보도자료의 '13그램'은 1000배 틀렸다. 댓글 작성자 한 명이 찾아냈고, 대학 측은 먼저 알아채지 못한 듯하다. 단위 오류를 빼고도 남는 결과는 실내 플라스틱 먼지가 대부분 PET라는 점으로, 교통이 아니라 폴리에스터 옷, 침구, 카펫을 가리킨다. ion_trapper의 불만도 타당하다. 이번에도 플라스틱이 얼마나 있는지를 센 연구이고, 그게 해로운지 알려줄 수 있는 혈액 후속 연구는 아직이다.
+***** Comments
+- 보도자료에 1000배 오류가 있다. 하루 제곱미터당 35마이크로그램은 1년에 약 13밀리그램이지 13그램이 아니다.
+- PET가 전체 질량의 80%이고 침착률이 주로 거주 인원과 상관있다면, 문제는 대부분 합성 섬유라는 게 꽤 분명해 보인다.
+- 미세플라스틱이 어디서나 발견된다는 문헌은 너무 많고, 그게 실제로 얼마나 중요한지에 대한 문헌은 턱없이 부족하다. 이 기사 속 미세플라스틱 양을 10배로 늘려도 내가 신경 써야 할지 여전히 모르겠다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Microplásticos en el polvo doméstico
+***** TLDR
+Nota de prensa de la Universidad de Oldemburgo sobre un estudio neerlandés-alemán dirigido por Amanda Durkin (UMC Utrecht), con muestras analizadas por Barbara Scholz-Böttcher en el ICBM de Oldemburgo, publicado en Journal of Hazardous Materials Advances. 105 mujeres de la zona de Utrecht dejaron placas de Petri a la altura de la respiración durante cuatro semanas, dos veces, lo que dio 208 muestras de polvo analizadas por pirólisis-cromatografía de gases-espectrometría de masas. El depósito medio fue de unos 35 microgramos de micro y nanoplásticos por metro cuadrado al día, más de 500 en algunas casas. El PET apareció en el 99,5 % de las muestras y supuso un 80 % de la masa; el poliestireno en el 98,5 % y el polipropileno en el 83 %. Los niveles siguieron factores interiores: más personas por habitación, cortinas, otoño e invierno. No hubo relación con fuentes exteriores como el desgaste de neumáticos y frenos. Pasar la aspiradora a menudo se asoció con más policarbonato. El siguiente paso es analizar unas 40 muestras de sangre.
+***** Take
+Las cuentas no cuadran: 35 µg por m² al día son unos 13 miligramos por m² al año, así que los '13 gramos' de la nota de prensa están mal por un factor de 1.000. Lo detectó un comentarista, al parecer antes que nadie en la universidad. Lo que sobrevive al error de unidades es que el polvo plástico interior es sobre todo PET, lo que apunta a ropa de poliéster, ropa de cama y alfombras más que al tráfico. La queja de ion_trapper también se sostiene: es otro recuento de cuánto plástico hay, y el seguimiento con sangre que podría decir si importa aún no se ha hecho.
+***** Comments
+- Error de factor 1000 en la nota de prensa: 35 mcg/m2/día son aproximadamente 13 mg al año, no 13 g.
+- Como el PET es el 80 % de la masa total y las tasas de depósito se correlacionan sobre todo con la ocupación, parece bastante claro que el problema son mayormente los textiles sintéticos.
+- Hay demasiada literatura de gente encontrando microplásticos en todas partes y muy poca sobre cuánto importa realmente. Podrías multiplicar por 10 la cantidad de microplásticos de este artículo y seguiría sin saber si debería preocuparme.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Mikroplastik im Hausstaub
+***** TLDR
+Eine Pressemitteilung der Universität Oldenburg zu einer niederländisch-deutschen Studie unter Leitung von Amanda Durkin (UMC Utrecht); die Proben analysierte Barbara Scholz-Böttcher am Oldenburger ICBM, veröffentlicht im Journal of Hazardous Materials Advances. 105 Frauen im Raum Utrecht stellten zweimal für vier Wochen Petrischalen auf Atemhöhe auf, was 208 Staubproben ergab, analysiert per Pyrolyse-Gaschromatographie-Massenspektrometrie. Die mittlere Ablagerung lag bei etwa 35 Mikrogramm Mikro- und Nanoplastik pro Quadratmeter und Tag, in manchen Haushalten über 500. PET fand sich in 99,5 % der Proben und machte etwa 80 % der Masse aus; Polystyrol in 98,5 %, Polypropylen in 83 %. Die Werte folgten Innenraumfaktoren: mehr Personen pro Raum, Vorhänge, Herbst und Winter. Mit Außenquellen wie Reifen- und Bremsabrieb gab es keinen Zusammenhang. Häufiges Staubsaugen ging mit mehr Polycarbonat einher. Als Nächstes sollen etwa 40 Blutproben untersucht werden.
+***** Take
+Die Rechnung stimmt nicht: 35 µg pro m² und Tag sind etwa 13 Milligramm pro m² und Jahr, die '13 Gramm' der Pressemitteilung liegen also um den Faktor 1.000 daneben. Ein Kommentator hat es bemerkt, offenbar bevor jemand an der Universität es tat. Was den Einheitenfehler übersteht: Plastikstaub in Innenräumen ist überwiegend PET, was auf Polyesterkleidung, Bettwäsche und Teppiche deutet statt auf Verkehr. ion_trappers Einwand gilt ebenfalls: Das ist eine weitere Zählung, wie viel Plastik da ist, und die Blutproben-Studie, die zeigen könnte, ob es eine Rolle spielt, steht noch aus.
+***** Comments
+- Fehler um den Faktor 1000 in der Pressemitteilung: 35 µg/m²/Tag sind etwa 13 mg pro Jahr, nicht 13 g.
+- Da PET 80 % der Gesamtmasse ausmacht und die Ablagerungsraten vor allem mit der Belegung korrelieren, scheint ziemlich klar, dass das Problem hauptsächlich synthetische Textilien sind.
+- Es gibt viel zu viel Literatur darüber, dass überall Mikroplastik gefunden wird, und viel zu wenig darüber, wie sehr das tatsächlich zählt. Man könnte die Menge in diesem Artikel verzehnfachen, und ich wüsste immer noch nicht, ob es mich kümmern sollte.
+** Claude and I found a dwarf planet candidate :astronomy:ai:science:space:
+:PROPERTIES:
+:ID:       50693649
+:URL:      https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate
+:HN_URL:   https://news.ycombinator.com/item?id=50693649
+:POINTS:   57
+:COMMENTS: 36
+:BY:       nhatcher
+:END:
+
+*** TLDR
+Joshua Wolk, working with Claude and collaborators Will DePue and Luke Farritor, none of them astronomers, spotted traces of an object in the Rubin Observatory's 2025 data, in a crowded strip of the Milky Way. For a week it didn't show up in any older survey, which was suspicious. Then Fable 5.2, a Claude model released mid-project, found a bug in their orbit code. After the fix they tested about 50 billion candidate orbits against public archive images and got one hit: 13 images from 2013 to 2019 in Dark Energy Camera and Canada-France-Hawaii Telescope data, a 12-year track that one orbit fits to within 0.08 arcseconds. Estimated width is about 590 km (likely 462-707 km, possibly over 1,000), at roughly twice Pluto's distance, on a 32-79 au orbit tilted 12° with a period of about 410 years. Rubin's Mario Juric verified it, University of Washington astronomers did further analysis, and it has been submitted to the Minor Planet Center. Next steps are an occultation or ALMA observation for size and a search for moons to get its mass.
+
+*** Take
+The headline credits Claude, and the post is clear about the split: Rubin supplied the data, a brute-force orbit search found the archival matches, and the model found the bug that had been hiding them. StellarScience compares that to crediting a linter, but without the fix there is no 12-year track. GuB-42 makes the more useful point: Rubin's public data now lets non-astronomers find 600 km objects, and this team had professionals verify the result before announcing it.
+
+*** Comments
+
+**** GuB-42
+:PROPERTIES:
+:COMMENT_ID: 50694039
+:END:
+I think that the star (pun not intended) of the show here is not Claude, it is the Vera Rubin observatory. We now have a state-of-the-art telescope scanning the whole sky repeatedly and making the data public. AI or not, I expect to see a lot of such discoveries.
+
+**** StellarScience
+:PROPERTIES:
+:COMMENT_ID: 50694319
+:END:
+'Claude ... spotted a bug in the orbit code.' This makes perfect sense as that role is well-suited to Claude's strengths. I'm not sure Claude deserves top billing for that, as I doubt many would publish or click on an article titled 'Clang-tidy and I Found a Dwarf Planet Candidate'.
+
+**** perceptron1958
+:PROPERTIES:
+:COMMENT_ID: 50694255
+:END:
+So, in other words, you found a dwarf planet candidate.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Claude 和我发现了一颗矮行星候选体
+***** TLDR
+Joshua Wolk 与 Claude 以及合作者 Will DePue 和 Luke Farritor（都不是天文学家）在鲁宾天文台 2025 年的数据中、银河系一段拥挤的区域里发现了一个天体的踪迹。整整一周，它没有出现在任何更早的巡天数据中，这很可疑。随后项目中途发布的 Claude 模型 Fable 5.2 在他们的轨道代码中找到了一个 bug。修复后，他们用约 500 亿条候选轨道比对公开档案图像，得到一个匹配：2013 至 2019 年暗能量相机和加拿大-法国-夏威夷望远镜数据中的 13 张图像，形成 12 年的轨迹，一条轨道就能以 0.08 角秒的精度拟合所有位置。估计直径约 590 公里（可能为 462-707 公里，也许超过 1000 公里），距离约为冥王星的两倍，轨道在 32-79 天文单位之间，倾角 12°，周期约 410 年。鲁宾天文台的 Mario Juric 做了验证，华盛顿大学的天文学家做了进一步分析，已提交给小行星中心。下一步是通过掩星或 ALMA 测量大小，并寻找卫星以确定质量。
+***** Take
+标题把功劳给了 Claude，而文章对分工交代得很清楚：鲁宾提供数据，暴力轨道搜索找到档案匹配，模型找到了一直让匹配无法出现的 bug。StellarScience 把这比作给代码检查工具记功，但没有这个修复就没有这条 12 年的轨迹。GuB-42 的观点更有用：鲁宾的公开数据如今让非天文学家也能发现 600 公里级的天体，而这个团队在宣布前请专业人士做了验证。
+***** Comments
+- 我觉得这场戏的明星（无意双关）不是 Claude，而是薇拉·鲁宾天文台。我们现在有了一台最先进的望远镜，反复扫描全天并公开数据。不管有没有 AI，我预计会看到很多这样的发现。
+- 「Claude……发现了轨道代码中的一个 bug。」这完全说得通，这个角色很适合 Claude 的长处。但我不确定 Claude 是否该因此挂头牌，我怀疑没多少人会发表或点开一篇叫「Clang-tidy 和我发现了一颗矮行星候选体」的文章。
+- 换句话说，是你发现了一颗矮行星候选体。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Claudeと私で準惑星候補を見つけた
+***** TLDR
+Joshua Wolkは、Claudeと協力者のWill DePue、Luke Farritor（全員天文学者ではない）とともに、ルービン天文台の2025年データの中、天の川の混み合った領域で天体の痕跡を見つけた。1週間、どの過去のサーベイにも写っておらず、怪しかった。その後、プロジェクトの途中でリリースされたClaudeモデルのFable 5.2が軌道計算コードのバグを見つけた。修正後、約500億の候補軌道を公開アーカイブ画像と照合し、一致は1件。2013〜2019年のダークエネルギーカメラとカナダ・フランス・ハワイ望遠鏡のデータにある13枚の画像で、12年分の軌跡を1つの軌道が0.08秒角以内で説明する。直径は推定約590km（462〜707kmの可能性が高く、1000kmを超えるかもしれない）、距離は冥王星の約2倍、軌道は32〜79au、傾斜12°、周期約410年。ルービンのMario Juricが検証し、ワシントン大学の天文学者がさらに分析し、小惑星センターに提出済み。次は掩蔽またはALMAで大きさを測り、質量を知るために衛星を探す。
+***** Take
+見出しはClaudeの手柄にしているが、記事は分担をはっきり書いている。ルービンがデータを提供し、総当たりの軌道探索がアーカイブの一致を見つけ、モデルはその一致を隠していたバグを見つけた。StellarScienceはそれをリンターの手柄にするようなものだと言うが、修正がなければ12年の軌跡はない。より有用なのはGuB-42の指摘だ。ルービンの公開データで、天文学者でない人でも600km級の天体を見つけられるようになり、このチームは発表前に専門家に検証してもらった。
+***** Comments
+- このショーの主役（ダジャレではない）はClaudeではなくヴェラ・ルービン天文台だと思う。最先端の望遠鏡が全天を繰り返しスキャンし、データを公開している。AIがあってもなくても、こうした発見はたくさん出てくるだろう。
+- 「Claudeが…軌道コードのバグを見つけた」。それならまったく納得で、Claudeの得意分野だ。ただそれで主役扱いに値するかは疑問だ。「Clang-tidyと私で準惑星候補を見つけた」という記事を公開したりクリックしたりする人は少ないだろう。
+- つまり、見つけたのはあなただということだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Claude와 내가 왜소행성 후보를 찾았다
+***** TLDR
+Joshua Wolk는 Claude, 그리고 협력자 Will DePue, Luke Farritor(모두 천문학자가 아님)와 함께 루빈 천문대의 2025년 데이터 중 은하수의 붐비는 구역에서 천체의 흔적을 발견했다. 일주일 동안 이전 관측 자료 어디에도 나타나지 않아 의심스러웠다. 그러다 프로젝트 도중 출시된 Claude 모델 Fable 5.2가 궤도 코드의 버그를 찾았다. 수정 후 약 500억 개의 후보 궤도를 공개 아카이브 이미지와 대조해 하나가 맞았다. 2013~2019년 암흑에너지카메라와 캐나다-프랑스-하와이 망원경 데이터의 이미지 13장으로, 하나의 궤도가 0.08각초 이내로 맞는 12년간의 궤적이다. 추정 지름은 약 590km(462~707km 가능성이 높고 1,000km를 넘을 수도 있음), 거리는 명왕성의 약 두 배, 궤도는 32~79au, 기울기 12°, 공전 주기 약 410년이다. 루빈의 Mario Juric이 검증했고 워싱턴 대학 천문학자들이 추가 분석했으며, 소행성센터에 제출됐다. 다음 단계는 엄폐나 ALMA로 크기를 재고, 질량을 알기 위해 위성을 찾는 것이다.
+***** Take
+제목은 Claude에게 공을 돌리지만, 글은 분업을 분명히 밝힌다. 루빈이 데이터를 제공했고, 무차별 궤도 탐색이 아카이브 일치를 찾았으며, 모델은 그 일치를 가리던 버그를 찾았다. StellarScience는 린터에 공을 돌리는 것과 같다고 하지만, 수정이 없었다면 12년 궤적도 없다. 더 유용한 건 GuB-42의 지적이다. 루빈의 공개 데이터 덕에 이제 천문학자가 아닌 사람도 600km급 천체를 찾을 수 있고, 이 팀은 발표 전에 전문가 검증을 받았다.
+***** Comments
+- 이 쇼의 스타(말장난 아님)는 Claude가 아니라 베라 루빈 천문대라고 생각한다. 이제 최첨단 망원경이 전천을 반복해서 훑고 데이터를 공개한다. AI가 있든 없든 이런 발견이 많이 나올 것이다.
+- 'Claude가… 궤도 코드의 버그를 찾았다.' 그건 Claude의 강점에 딱 맞는 역할이라 완전히 이해된다. 하지만 그걸로 주인공 대접을 받을 만한지는 모르겠다. 'Clang-tidy와 내가 왜소행성 후보를 찾았다'라는 글을 올리거나 클릭할 사람은 별로 없을 것이다.
+- 그러니까, 당신이 왜소행성 후보를 찾았다는 거네.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Claude y yo encontramos un candidato a planeta enano
+***** TLDR
+Joshua Wolk, junto con Claude y los colaboradores Will DePue y Luke Farritor, ninguno astrónomo, detectó rastros de un objeto en los datos de 2025 del Observatorio Rubin, en una franja abarrotada de la Vía Láctea. Durante una semana no apareció en ningún sondeo anterior, lo cual era sospechoso. Luego Fable 5.2, un modelo de Claude publicado a mitad del proyecto, encontró un bug en su código de órbitas. Tras corregirlo probaron unos 50.000 millones de órbitas candidatas contra imágenes de archivos públicos y obtuvieron una coincidencia: 13 imágenes de 2013 a 2019 de la Dark Energy Camera y el telescopio Canadá-Francia-Hawái, una trayectoria de 12 años que una sola órbita ajusta con un error menor de 0,08 segundos de arco. Su anchura estimada es de unos 590 km (probablemente 462-707, quizá más de 1.000), a unas dos veces la distancia de Plutón, en una órbita de 32-79 ua inclinada 12° con un periodo de unos 410 años. Mario Juric, de Rubin, lo verificó, astrónomos de la Universidad de Washington hicieron más análisis y se envió al Minor Planet Center. Lo siguiente es una ocultación u observación con ALMA para medir su tamaño y buscar lunas para obtener su masa.
+***** Take
+El titular da el mérito a Claude, y el post deja claro el reparto: Rubin aportó los datos, una búsqueda de órbitas por fuerza bruta encontró las coincidencias en archivo y el modelo encontró el bug que las ocultaba. StellarScience lo compara con dar el mérito a un linter, pero sin esa corrección no hay trayectoria de 12 años. GuB-42 hace la observación más útil: los datos públicos de Rubin permiten ya a no astrónomos encontrar objetos de 600 km, y este equipo pidió a profesionales que verificaran el resultado antes de anunciarlo.
+***** Comments
+- Creo que la estrella (sin juego de palabras) del espectáculo no es Claude, sino el observatorio Vera Rubin. Ahora tenemos un telescopio puntero que escanea todo el cielo repetidamente y hace públicos los datos. Con IA o sin ella, espero ver muchos descubrimientos así.
+- 'Claude... detectó un bug en el código de órbitas.' Eso tiene todo el sentido, ese papel encaja con los puntos fuertes de Claude. No estoy seguro de que merezca salir en el titular por eso; dudo que muchos publicaran o hicieran clic en un artículo titulado 'Clang-tidy y yo encontramos un candidato a planeta enano'.
+- O sea, que tú encontraste un candidato a planeta enano.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Claude und ich haben einen Zwergplaneten-Kandidaten gefunden
+***** TLDR
+Joshua Wolk entdeckte mit Claude und den Mitstreitern Will DePue und Luke Farritor, alle keine Astronomen, Spuren eines Objekts in den 2025er-Daten des Rubin-Observatoriums, in einem dichten Streifen der Milchstraße. Eine Woche lang tauchte es in keiner älteren Durchmusterung auf, was verdächtig war. Dann fand Fable 5.2, ein mitten im Projekt veröffentlichtes Claude-Modell, einen Bug in ihrem Bahncode. Nach der Korrektur prüften sie rund 50 Milliarden Kandidatenbahnen gegen öffentliche Archivbilder und erhielten einen Treffer: 13 Aufnahmen von 2013 bis 2019 aus Daten der Dark Energy Camera und des Canada-France-Hawaii Telescope, eine 12-jährige Spur, die eine einzige Bahn auf 0,08 Bogensekunden genau trifft. Der geschätzte Durchmesser liegt bei etwa 590 km (wahrscheinlich 462-707 km, eventuell über 1.000), in etwa doppelter Pluto-Entfernung, auf einer um 12° geneigten Bahn zwischen 32 und 79 AE mit rund 410 Jahren Umlaufzeit. Mario Juric vom Rubin-Team hat es bestätigt, Astronomen der University of Washington haben es weiter analysiert, und es wurde beim Minor Planet Center eingereicht. Als Nächstes sollen eine Sternbedeckung oder ALMA die Größe klären und eine Mondsuche die Masse.
+***** Take
+Die Überschrift schreibt Claude die Entdeckung zu, und der Beitrag benennt die Arbeitsteilung klar: Rubin lieferte die Daten, eine Brute-Force-Bahnsuche fand die Archivtreffer, und das Modell fand den Bug, der sie verborgen hatte. StellarScience vergleicht das damit, einem Linter die Ehre zu geben, aber ohne die Korrektur gäbe es keine 12-jährige Spur. GuB-42 macht den nützlicheren Punkt: Rubins öffentliche Daten erlauben inzwischen auch Nicht-Astronomen, 600-km-Objekte zu finden, und dieses Team ließ das Ergebnis vor der Ankündigung von Fachleuten prüfen.
+***** Comments
+- Ich finde, der Star (kein Wortspiel beabsichtigt) der Show ist nicht Claude, sondern das Vera-Rubin-Observatorium. Wir haben jetzt ein hochmodernes Teleskop, das wiederholt den ganzen Himmel abtastet und die Daten veröffentlicht. Mit oder ohne KI erwarte ich viele solcher Entdeckungen.
+- 'Claude ... fand einen Bug im Bahncode.' Das ergibt völlig Sinn, diese Rolle passt zu Claudes Stärken. Ich bin nicht sicher, ob Claude dafür die Hauptrolle verdient; kaum jemand würde einen Artikel namens 'Clang-tidy und ich haben einen Zwergplaneten-Kandidaten gefunden' veröffentlichen oder anklicken.
+- Mit anderen Worten: Du hast einen Zwergplaneten-Kandidaten gefunden.
