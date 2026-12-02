@@ -1,0 +1,546 @@
+#+TITLE: HN Digest 2026-12-02 16:00 UTC
+#+DATE: 2026-12-02T16:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+NSA tells its systems to move off current public-key crypto now, Nvidia and SpaceX plan GPU racks in orbit, and a 17-year freelancer closes shop
+
+* Highlights
+- NSA PQC advisory: AI labs disclosed crypto findings, Filippo Valsorda reads it as a hit on 256-bit curves
+- Ted Gioia on David Ellison: 'content engine' talk predicts how a studio will be run
+- Nvidia Kyber Galaxy: 72 Rubin GPUs headed to orbit on SpaceX satellites in 2027
+- A freelance web developer quits after 17 years, then describes two days of rebuilding dictionaries with Claude Code
+- Amber Eye: 90 wins in 100 Slay the Spire A20H runs from one desktop GPU
+
+* Stories
+
+** NSA advises immediate transition to post-quantum cryptography :security:cryptography:nsa:pqc:ai:
+:PROPERTIES:
+:ID:       50730738
+:URL:      https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+:HN_URL:   https://news.ycombinator.com/item?id=50730738
+:POINTS:   1001
+:COMMENTS: 631
+:BY:       intunderflow
+:END:
+
+*** TLDR
+NSA told owners, operators and vendors of National Security Systems to 'immediately accelerate' the move to post-quantum cryptography. The stated trigger: frontier SI companies reported recent discoveries affecting some cryptographic systems in use to the US government through responsible disclosure. A companion statement says these do not yet pose an immediate and widespread threat. Actions: implement CNSA 2.0, inventory public-key, signature and firmware-validation mechanisms, prioritize quantum-resistant firmware signatures and hardware roots of trust, and require CNSA 2.0 in contracts. No deadlines are given. The nsa.gov page blocks many visitors; read via proxy. Filippo Valsorda's analysis (words.filippo.io/nsa-advisory) reads the inventory list as pointing at 256-bit elliptic curves (P-256, X25519, Ed25519), treats RSA-3072 and P-384 as short-term stopgaps, and recommends X25519MLKEM768 for TLS and ML-DSA keys for SSH now.
+
+*** Take
+The advisory names no broken algorithm, so the useful information is in what it leaves out. If Valsorda is right, the most widely deployed key exchange on the internet has a classical problem found by AI labs, and 'post-quantum' is simply the name of the replacement that already ships. The practical step is the same under every reading: turn on hybrid ML-KEM in TLS and SSH now. The UK NCSC repeating its 2031 timeline on the same day is the outlier.
+
+*** Comments
+
+**** 6thbit
+:PROPERTIES:
+:COMMENT_ID: 50731699
+:END:
+I don't think they are ringing the bell on an RSA/ECDSA breakage. Their language is 'transition' and 'must prioritize implementation'. Another situation would call for language involving 'must immediately stop' using non-PQC.
+
+**** aftbit
+:PROPERTIES:
+:COMMENT_ID: 50731897
+:END:
+Why would we assume that post-quantum cryptography is stronger than the existing battle-tested classical algorithms when it comes to AI-driven classical attacks on the math?
+
+**** bux93
+:PROPERTIES:
+:COMMENT_ID: 50734741
+:END:
+The UK's NCSC statement is a lot less urgent: organisations should be working towards the NCSC's advised timelines, completing the highest priority actions by 1st January 2031.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+NSA 建议立即过渡到后量子密码
+***** TLDR
+NSA 要求国家安全系统的所有者、运营方和供应商"立即加速"向后量子密码迁移。给出的原因是：前沿 SI 公司通过负责任披露向美国政府报告了影响部分现有密码系统安全的新发现。另一份同日声明称，这些发现目前尚未构成迫在眉睫且大范围的威胁。具体行动：实施 CNSA 2.0，清点公钥、签名和固件验证机制，优先部署抗量子的固件签名和硬件信任根，并在合同中要求 CNSA 2.0。没有给出截止日期。nsa.gov 页面会拦截许多访问者，需通过代理阅读。Filippo Valsorda 的分析认为清单暗指 256 位椭圆曲线（P-256、X25519、Ed25519），把 RSA-3072 和 P-384 视为短期过渡方案，并建议现在就在 TLS 中启用 X25519MLKEM768、在 SSH 中使用 ML-DSA 密钥。
+***** Take
+公告没有点名任何被攻破的算法，所以有用的信息藏在它没写的部分。如果 Valsorda 的判断正确，互联网上部署最广的密钥交换存在由 AI 实验室发现的经典攻击问题，而"后量子"只是已经可用的替代方案的名字。无论哪种解读，实际该做的事都一样：现在就在 TLS 和 SSH 中开启混合 ML-KEM。英国 NCSC 同一天重申 2031 年时间表，反而显得格格不入。
+***** Comments
+- 我不认为他们在宣告 RSA/ECDSA 已被攻破。他们的措辞是"过渡"和"必须优先实施"。如果是另一种情况，措辞会是"必须立即停止"使用非 PQC。
+- 面对 AI 驱动的经典数学攻击，我们凭什么认为后量子密码比久经考验的经典算法更强？
+- 英国 NCSC 的声明就没那么紧迫：组织应按照 NCSC 建议的时间表推进，在 2031 年 1 月 1 日前完成最高优先级的工作。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+NSA、ポスト量子暗号への即時移行を勧告
+***** TLDR
+NSAは国家安全保障システムの所有者、運用者、ベンダーに対し、ポスト量子暗号への移行を「直ちに加速」するよう求めた。理由として、フロンティアSI企業が責任ある開示を通じて、現在使われている一部の暗号システムの安全性に関わる最近の発見を米政府に報告したことを挙げている。同日の別声明では、これらは現時点で差し迫った広範な脅威ではないとしている。行動項目はCNSA 2.0の実装、公開鍵・署名・ファームウェア検証の棚卸し、耐量子ファームウェア署名とハードウェア信頼の基点の優先、契約でのCNSA 2.0要求。期限は示されていない。nsa.govのページは多くの訪問者をブロックするため、プロキシ経由で読んだ。Filippo Valsordaの分析は、棚卸しリストが256ビット楕円曲線（P-256、X25519、Ed25519）を指していると読み、RSA-3072とP-384を短期のつなぎとし、TLSでX25519MLKEM768、SSHでML-DSA鍵を今すぐ使うよう勧めている。
+***** Take
+勧告は破られたアルゴリズムを名指ししていないので、有用な情報は書かれていない部分にある。Valsordaの読みが正しければ、インターネットで最も広く使われている鍵交換にAIラボが見つけた古典的な問題があり、「ポスト量子」はすでに出荷されている代替策の名前にすぎない。どの解釈でもやることは同じで、今すぐTLSとSSHでハイブリッドML-KEMを有効にすることだ。同じ日に2031年の目標を繰り返した英国NCSCの方が浮いている。
+***** Comments
+- RSA/ECDSAの破綻を告げているとは思わない。言葉は「移行」と「実装を優先しなければならない」だ。別の状況なら、非PQCの使用を「直ちに停止しなければならない」という言葉になるはずだ。
+- AIによる古典的な数学攻撃に対して、ポスト量子暗号が実績ある古典アルゴリズムより強いと考える根拠は何か？
+- 英国NCSCの声明はずっと緊急性が低い。組織はNCSCの推奨スケジュールに沿って進め、最優先の対応を2031年1月1日までに完了すべきだという。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+NSA, 양자내성암호로의 즉각 전환 권고
+***** TLDR
+NSA는 국가안보시스템의 소유자, 운영자, 공급업체에 양자내성암호로의 전환을 '즉시 가속'하라고 요구했다. 근거로는 프런티어 SI 기업들이 책임 있는 공개를 통해 현재 사용 중인 일부 암호 시스템의 보안에 영향을 주는 최근 발견을 미국 정부에 보고했다는 점을 들었다. 같은 날 별도 성명은 이것이 아직 즉각적이고 광범위한 위협은 아니라고 밝혔다. 조치 항목은 CNSA 2.0 구현, 공개키·서명·펌웨어 검증 메커니즘 목록화, 양자내성 펌웨어 서명과 하드웨어 신뢰 루트 우선 적용, 계약에 CNSA 2.0 요구다. 기한은 없다. nsa.gov 페이지는 많은 방문자를 차단해 프록시로 읽었다. Filippo Valsorda의 분석은 목록이 256비트 타원곡선(P-256, X25519, Ed25519)을 가리킨다고 보고, RSA-3072와 P-384를 단기 임시책으로 두며, 지금 TLS에 X25519MLKEM768, SSH에 ML-DSA 키를 쓰라고 권한다.
+***** Take
+권고문은 깨진 알고리즘을 하나도 지목하지 않았으니 유용한 정보는 빠진 부분에 있다. Valsorda의 해석이 맞다면 인터넷에서 가장 널리 쓰이는 키 교환에 AI 연구소가 찾은 고전적 문제가 있고, '양자내성'은 이미 출시된 대체재의 이름일 뿐이다. 어떤 해석이든 할 일은 같다. 지금 TLS와 SSH에서 하이브리드 ML-KEM을 켜는 것이다. 같은 날 2031년 일정을 되풀이한 영국 NCSC가 오히려 동떨어져 보인다.
+***** Comments
+- RSA/ECDSA가 깨졌다고 경보를 울리는 것 같지는 않다. 표현은 '전환'과 '구현을 우선해야 한다'이다. 다른 상황이었다면 비PQC 사용을 '즉시 중단해야 한다'는 표현이 나왔을 것이다.
+- AI가 주도하는 고전적 수학 공격에 대해 양자내성암호가 검증된 기존 알고리즘보다 강하다고 왜 가정하나?
+- 영국 NCSC 성명은 훨씬 덜 급하다. 조직은 NCSC 권고 일정에 맞춰 최우선 조치를 2031년 1월 1일까지 완료해야 한다고 한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+La NSA aconseja la transición inmediata a la criptografía poscuántica
+***** TLDR
+La NSA pidió a propietarios, operadores y proveedores de Sistemas de Seguridad Nacional que 'aceleren de inmediato' la migración a criptografía poscuántica. El motivo declarado: empresas de SI de frontera informaron al gobierno de EE. UU., mediante divulgación responsable, descubrimientos recientes que afectan a la seguridad de algunos sistemas criptográficos en uso. Un comunicado paralelo dice que aún no suponen una amenaza inmediata y generalizada. Acciones: implantar CNSA 2.0, inventariar mecanismos de clave pública, firma y validación de firmware, priorizar firmas de firmware y raíces de confianza de hardware resistentes a la computación cuántica, y exigir CNSA 2.0 en los contratos. No hay plazos. La página de nsa.gov bloquea a muchos visitantes; se leyó mediante proxy. El análisis de Filippo Valsorda interpreta que el inventario apunta a las curvas elípticas de 256 bits (P-256, X25519, Ed25519), trata RSA-3072 y P-384 como parches temporales y recomienda usar ya X25519MLKEM768 en TLS y claves ML-DSA en SSH.
+***** Take
+El aviso no nombra ningún algoritmo roto, así que la información útil está en lo que omite. Si Valsorda acierta, el intercambio de claves más desplegado de internet tiene un problema clásico descubierto por laboratorios de IA, y 'poscuántico' es solo el nombre del reemplazo que ya existe. El paso práctico es igual en cualquier lectura: activar ML-KEM híbrido en TLS y SSH ahora. El NCSC británico repitiendo su calendario de 2031 el mismo día es la nota discordante.
+***** Comments
+- No creo que estén anunciando que RSA/ECDSA está roto. Usan 'transición' y 'deben priorizar la implementación'. En otra situación dirían 'deben dejar de usar de inmediato' lo que no sea PQC.
+- ¿Por qué asumir que la criptografía poscuántica es más fuerte que los algoritmos clásicos probados frente a ataques clásicos impulsados por IA contra las matemáticas?
+- El comunicado del NCSC británico es mucho menos urgente: las organizaciones deben seguir los plazos recomendados y completar las acciones prioritarias antes del 1 de enero de 2031.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+NSA rät zur sofortigen Umstellung auf Post-Quanten-Kryptografie
+***** TLDR
+Die NSA fordert Betreiber, Eigentümer und Lieferanten von National Security Systems auf, die Umstellung auf Post-Quanten-Kryptografie 'sofort zu beschleunigen'. Als Anlass nennt sie, dass Frontier-SI-Unternehmen der US-Regierung per Responsible Disclosure jüngste Entdeckungen gemeldet haben, die die Sicherheit einiger eingesetzter Kryptosysteme betreffen. Eine Begleiterklärung sagt, diese seien noch keine unmittelbare und breite Bedrohung. Maßnahmen: CNSA 2.0 umsetzen, Public-Key-, Signatur- und Firmware-Prüfmechanismen inventarisieren, quantenresistente Firmware-Signaturen und Hardware-Vertrauensanker priorisieren, CNSA 2.0 in Verträgen verlangen. Fristen gibt es keine. Die nsa.gov-Seite sperrt viele Besucher; gelesen über einen Proxy. Filippo Valsordas Analyse liest die Inventarliste als Hinweis auf 256-Bit-Elliptische-Kurven (P-256, X25519, Ed25519), sieht RSA-3072 und P-384 als Übergangslösung und empfiehlt jetzt X25519MLKEM768 für TLS und ML-DSA-Schlüssel für SSH.
+***** Take
+Die Warnung nennt keinen gebrochenen Algorithmus, also steckt die nützliche Information im Weggelassenen. Hat Valsorda recht, hat der meistgenutzte Schlüsselaustausch im Internet ein klassisches Problem, das KI-Labore gefunden haben, und 'Post-Quanten' ist nur der Name des Ersatzes, der schon ausgeliefert wird. Der praktische Schritt ist bei jeder Lesart derselbe: hybrides ML-KEM in TLS und SSH jetzt einschalten. Dass das britische NCSC am selben Tag seinen Zeitplan bis 2031 wiederholt, wirkt wie der Ausreißer.
+***** Comments
+- Ich glaube nicht, dass sie einen Bruch von RSA/ECDSA verkünden. Die Wortwahl ist 'Übergang' und 'muss die Umsetzung priorisieren'. In einer anderen Lage hieße es 'muss sofort aufhören', Nicht-PQC zu verwenden.
+- Warum sollten wir annehmen, dass Post-Quanten-Kryptografie gegen KI-gestützte klassische Angriffe auf die Mathematik stärker ist als bewährte klassische Algorithmen?
+- Die Erklärung des britischen NCSC ist deutlich weniger dringlich: Organisationen sollen sich an die empfohlenen Zeitpläne halten und die wichtigsten Schritte bis zum 1. Januar 2031 abschließen.
+** Don't Trust People Who Talk Like This :media:culture:hollywood:business:
+:PROPERTIES:
+:ID:       50728302
+:URL:      https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this
+:HN_URL:   https://news.ycombinator.com/item?id=50728302
+:POINTS:   753
+:COMMENTS: 359
+:BY:       baud147258
+:END:
+
+*** TLDR
+Ted Gioia takes apart David Ellison's CNBC appearance after his $111 billion purchase of Warner Bros., which is being merged into Paramount with $40 billion in personal guarantees from Larry Ellison. David Ellison said the company is 'positioned to win in every single vertical', called it 'the greatest content engine' and praised an 'incredibly profitable linear portfolio'. Gioia lines this up with a music executive calling AI 'an incredible value creation opportunity' and argues that people who describe art in finance vocabulary treat artists as a cost in a value chain. He contrasts it with Shakespeare's 'fine frenzy' and older accounts of inspiration, and tells creators and fans to build their own channels.
+
+*** Take
+The commenters' rebuttal is fair: Ellison was pitching investors from the NYSE floor, and Louis B. Mayer ran MGM as a content factory with salaried talent. Gioia's stronger point is narrower than his headline. Vocabulary shows which numbers management will optimize, and a studio described as a 'content engine' will cut writers and license its catalog to AI training as soon as the spreadsheet says so. Read the jargon as a forecast, not as a character flaw.
+
+*** Comments
+
+**** LastTrain
+:PROPERTIES:
+:COMMENT_ID: 50728999
+:END:
+Instead of comparing Ellison to Picasso and Shakespeare, he should compare Ellison to whoever Shakespeare and Picasso's patrons were.
+
+**** JackFr
+:PROPERTIES:
+:COMMENT_ID: 50729137
+:END:
+During the golden age, I assure you Louis B. Mayer and Jack Warner considered themselves content creators. They were all about the content (and the IP).
+
+**** roughly
+:PROPERTIES:
+:COMMENT_ID: 50731528
+:END:
+I'm expecting a movement akin to what we've seen in journalism towards independent ownership and funding of content creation houses. There's too much of the value creation on the side of the creatives.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+别相信这样说话的人
+***** TLDR
+Ted Gioia 剖析了 David Ellison 在 CNBC 的发言。David Ellison 以 1110 亿美元收购华纳兄弟并将其并入派拉蒙，Larry Ellison 为此提供了 400 亿美元个人担保。David Ellison 说公司"在我们经营的每一个垂直领域都占据了获胜位置"，称其为"最强的内容引擎"，并称赞"利润惊人的线性资产组合"。Gioia 把这与一位音乐公司高管称 AI 是"难以置信的价值创造机会"放在一起，认为用金融词汇描述艺术的人把艺术家当成价值链里的成本。他用莎士比亚的"美妙的狂热"和古代关于灵感的说法作对比，呼吁创作者和观众建立自己的渠道。
+***** Take
+评论区的反驳有道理：Ellison 是在纽交所现场向投资者推销，Louis B. Mayer 当年也把米高梅当成雇佣人才的内容工厂来经营。Gioia 更有力的观点比标题窄：用词暴露了管理层要优化哪些数字。一家被称作"内容引擎"的公司，只要表格这么显示，就会裁减编剧、把片库授权给 AI 训练。把这些行话当作预告来读，而不是当作人品问题。
+***** Comments
+- 他不该拿 Ellison 和毕加索、莎士比亚比，应该拿他和毕加索、莎士比亚的赞助人比。
+- 黄金时代的 Louis B. Mayer 和 Jack Warner 绝对把自己当成内容创作者。他们关心的就是内容（和 IP）。
+- 我预计会出现类似新闻业近来的运动，转向独立拥有和资助的内容创作公司。价值创造太多在创作者一边。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+こういう話し方をする人を信用するな
+***** TLDR
+Ted GioiaはDavid EllisonのCNBC出演を分析する。David Ellisonは1110億ドルでワーナー・ブラザースを買収してパラマウントと統合中で、Larry Ellisonが400億ドルの個人保証を出した。David Ellisonは会社が「事業を行うすべてのバーティカルで勝てる位置にある」と語り、「最高のコンテンツエンジン」「非常に収益性の高いリニア・ポートフォリオ」と表現した。Gioiaはこれを、AIを「驚くべき価値創造の機会」と呼んだ音楽会社幹部と並べ、芸術を金融用語で語る人は芸術家をバリューチェーンのコストとして扱うと論じる。シェイクスピアの「美しい狂乱」や昔のインスピレーション観と対比し、作り手とファンに独自の流通経路を作るよう呼びかける。
+***** Take
+コメント欄の反論はもっともだ。Ellisonはニューヨーク証券取引所から投資家に売り込んでいたのであり、Louis B. MayerもMGMを専属契約の人材によるコンテンツ工場として運営していた。Gioiaのより強い論点は見出しより狭い。語彙は経営陣がどの数字を最適化するかを示し、「コンテンツエンジン」と呼ばれるスタジオは表計算がそう示せば脚本家を削り、カタログをAI学習用にライセンスする。業界用語は人格の欠陥ではなく予告として読むべきだ。
+***** Comments
+- Ellisonをピカソやシェイクスピアと比べるのではなく、ピカソやシェイクスピアのパトロンと比べるべきだ。
+- 黄金時代のLouis B. MayerやJack Warnerは間違いなく自分をコンテンツ制作者だと考えていた。彼らの関心はコンテンツ（とIP）だった。
+- ジャーナリズムで最近見られたような、独立所有・独立資金のコンテンツ制作会社への動きが起きると予想している。価値創造の大部分はクリエイター側にある。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+이렇게 말하는 사람을 믿지 마라
+***** TLDR
+Ted Gioia가 David Ellison의 CNBC 출연을 분석한다. David Ellison은 1,110억 달러에 워너브라더스를 인수해 파라마운트와 합병 중이며, Larry Ellison이 400억 달러의 개인 보증을 섰다. David Ellison은 회사가 '우리가 운영하는 모든 버티컬에서 이길 위치에 있다'고 했고, '최고의 콘텐츠 엔진', '매우 수익성 높은 리니어 포트폴리오'라고 표현했다. Gioia는 이를 AI를 '놀라운 가치 창출 기회'라고 부른 음악 업계 임원과 나란히 놓고, 예술을 금융 용어로 말하는 사람들은 예술가를 가치사슬의 비용으로 취급한다고 주장한다. 셰익스피어의 '아름다운 광기'와 옛 영감론을 대비시키며 창작자와 팬에게 자체 유통 경로를 만들라고 촉구한다.
+***** Take
+댓글의 반박은 타당하다. Ellison은 뉴욕증권거래소에서 투자자에게 홍보하고 있었고, Louis B. Mayer도 MGM을 전속 인력의 콘텐츠 공장으로 운영했다. Gioia의 더 강한 논점은 제목보다 좁다. 어휘는 경영진이 어떤 숫자를 최적화할지 보여주고, '콘텐츠 엔진'으로 불리는 스튜디오는 스프레드시트가 그렇게 말하면 작가를 줄이고 카탈로그를 AI 학습용으로 라이선스한다. 이 용어들은 인격 결함이 아니라 예고로 읽어야 한다.
+***** Comments
+- Ellison을 피카소나 셰익스피어와 비교할 게 아니라 피카소와 셰익스피어의 후원자와 비교해야 한다.
+- 황금기의 Louis B. Mayer와 Jack Warner는 분명 자신을 콘텐츠 제작자로 여겼다. 그들의 관심은 콘텐츠(와 IP)였다.
+- 최근 저널리즘에서 본 것처럼 독립 소유·독립 자금의 콘텐츠 제작사로 가는 움직임이 있을 것으로 본다. 가치 창출의 너무 많은 부분이 창작자 쪽에 있다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+No confíes en la gente que habla así
+***** TLDR
+Ted Gioia desmonta la aparición de David Ellison en CNBC tras comprar Warner Bros. por 111.000 millones de dólares para fusionarla con Paramount, con 40.000 millones en garantías personales de Larry Ellison. David Ellison dijo que la empresa está 'en posición de ganar en cada vertical en la que operamos', la llamó 'el mayor motor de contenido' y elogió una 'cartera lineal increíblemente rentable'. Gioia lo pone junto a un ejecutivo musical que llamó a la IA 'una increíble oportunidad de creación de valor' y sostiene que quien describe el arte con vocabulario financiero trata a los artistas como un coste en la cadena de valor. Lo contrasta con el 'fino frenesí' de Shakespeare y con relatos antiguos de inspiración, y pide a creadores y público que construyan sus propios canales.
+***** Take
+La réplica de los comentarios es justa: Ellison hablaba a inversores desde la Bolsa de Nueva York, y Louis B. Mayer dirigía MGM como una fábrica de contenido con talento asalariado. El argumento más sólido de Gioia es más estrecho que su titular. El vocabulario indica qué números va a optimizar la dirección, y un estudio descrito como 'motor de contenido' recortará guionistas y licenciará su catálogo para entrenar IA en cuanto la hoja de cálculo lo indique. Hay que leer la jerga como una previsión, no como un defecto de carácter.
+***** Comments
+- En vez de comparar a Ellison con Picasso y Shakespeare, debería compararlo con los mecenas de Picasso y Shakespeare.
+- En la edad de oro, Louis B. Mayer y Jack Warner se consideraban creadores de contenido. Lo suyo era el contenido (y la propiedad intelectual).
+- Espero un movimiento parecido al del periodismo hacia productoras de contenido con propiedad y financiación independientes. Demasiada creación de valor está del lado de los creativos.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Trau keinen Leuten, die so reden
+***** TLDR
+Ted Gioia nimmt David Ellisons CNBC-Auftritt auseinander. Ellison hat Warner Bros. für 111 Milliarden Dollar gekauft und verschmilzt es mit Paramount, abgesichert durch 40 Milliarden Dollar persönliche Garantien von Larry Ellison. David Ellison sagte, das Unternehmen sei 'in jeder einzelnen Vertikale, in der wir tätig sind, auf Sieg positioniert', nannte es 'die größte Content-Maschine' und lobte ein 'unglaublich profitables lineares Portfolio'. Gioia stellt das neben einen Musikmanager, der KI 'eine unglaubliche Chance zur Wertschöpfung' nannte, und argumentiert, wer Kunst in Finanzvokabular beschreibe, behandle Künstler als Kostenposten in der Wertschöpfungskette. Er kontrastiert das mit Shakespeares 'schönem Wahnsinn' und älteren Vorstellungen von Inspiration und ruft Kreative und Publikum auf, eigene Kanäle aufzubauen.
+***** Take
+Der Einwand der Kommentatoren ist berechtigt: Ellison sprach von der NYSE aus zu Investoren, und Louis B. Mayer führte MGM als Content-Fabrik mit festangestellten Talenten. Gioias stärkeres Argument ist enger als seine Überschrift. Das Vokabular zeigt, welche Zahlen das Management optimieren wird, und ein Studio, das sich 'Content-Maschine' nennt, streicht Autoren und lizenziert seinen Katalog für KI-Training, sobald die Tabelle es nahelegt. Den Jargon sollte man als Prognose lesen, nicht als Charakterfehler.
+***** Comments
+- Statt Ellison mit Picasso und Shakespeare zu vergleichen, sollte er ihn mit den Mäzenen von Picasso und Shakespeare vergleichen.
+- Im goldenen Zeitalter hielten sich Louis B. Mayer und Jack Warner ganz sicher für Content-Produzenten. Es ging ihnen um den Content (und das IP).
+- Ich erwarte eine Bewegung wie zuletzt im Journalismus, hin zu unabhängig besessenen und finanzierten Produktionshäusern. Zu viel der Wertschöpfung liegt auf Seiten der Kreativen.
+** Nvidia Partners with SpaceX to Launch Datacenters into Space :space:nvidia:spacex:datacenters:ai:
+:PROPERTIES:
+:ID:       50730556
+:URL:      https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880
+:HN_URL:   https://news.ycombinator.com/item?id=50730556
+:POINTS:   126
+:COMMENTS: 345
+:BY:       jonbaer
+:END:
+
+*** TLDR
+At GTC DC, Nvidia showed Kyber Galaxy, a rack designed with SpaceX that fits 72 Rubin GPUs and 32 Vera CPUs into about a third of the size of a Vera Rubin NVL72, with thermal, mechanical and electrical systems redesigned for space qualification. It is due to fly in 2027 inside SpaceX's solar-powered Starmind satellites, alongside a software stack (CUDA, NeMo, GeoNeMo, cuRF) for satellite data. The FCC has approved up to one million SpaceX satellites as AI datacenters by 2040. The Next Platform cites the GAO on cooling as an unsolved hurdle and BCG estimating orbital compute will cost 1.5x to 3x terrestrial for the next decade. The article gives no power or cooling figures.
+
+*** Take
+The workload that holds up is the one Nvidia mentions second: processing satellite imagery in orbit instead of downlinking all of it. The rest is a 1.5x to 3x cost premium to avoid zoning boards and grid queues, with no published number for how a 72-GPU rack rejects its heat by radiation alone. SpaceX now owns xAI, so the launch provider, the satellite operator and the GPU customer are the same company, and that explains the announcement better than the thermal design does.
+
+*** Comments
+
+**** dasKrokodil
+:PROPERTIES:
+:COMMENT_ID: 50731884
+:END:
+How could datacenters in space ever be more sustainable or more profitable than datacenters on earth which are powered by renewable energies and cooled with closed-loop cooling?
+
+**** agambrahma
+:PROPERTIES:
+:COMMENT_ID: 50734108
+:END:
+Large data centers are the 'twin towers' of our world, it's a target, not merely supporting infra. Space based versions make a lot more sense once you accept this combination of vulnerability + outsized importance.
+
+**** xnx
+:PROPERTIES:
+:COMMENT_ID: 50733798
+:END:
+Reminder that, while the concept as a whole is ridiculous, Google already has TPUs in space.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Nvidia 与 SpaceX 合作将数据中心送入太空
+***** TLDR
+Nvidia 在 GTC DC 上展示了与 SpaceX 共同设计的 Kyber Galaxy 机架：72 块 Rubin GPU 和 32 颗 Vera CPU，体积约为 Vera Rubin NVL72 的三分之一，散热、机械和电气系统都为航天认证重新设计。它计划于 2027 年搭载在 SpaceX 的太阳能 Starmind 卫星上发射，并配套处理卫星数据的软件栈（CUDA、NeMo、GeoNeMo、cuRF）。FCC 已批准 SpaceX 到 2040 年部署最多一百万颗作为 AI 数据中心的卫星。The Next Platform 引用 GAO 的说法，称散热仍是未解决的障碍，BCG 估计未来十年轨道算力成本是地面的 1.5 到 3 倍。文章没有给出功率或散热数据。
+***** Take
+站得住脚的用途是 Nvidia 排在第二位提到的那个：在轨道上直接处理卫星图像，而不是全部传回地面。其余部分是为了绕开地方审批和电网排队而付出 1.5 到 3 倍的成本溢价，而且没有公布一个 72 GPU 机架仅靠辐射如何散热的数字。SpaceX 现在拥有 xAI，发射商、卫星运营商和 GPU 客户是同一家公司，这比散热设计更能解释这次发布。
+***** Comments
+- 太空数据中心怎么可能比地面上用可再生能源供电、闭环冷却的数据中心更可持续或更赚钱？
+- 大型数据中心是我们这个时代的"双子塔"，它们是攻击目标，不只是配套设施。一旦接受这种脆弱性加超大重要性的组合，太空版本就合理得多。
+- 提醒一下，虽然整个概念很荒唐，但 Google 已经把 TPU 送上太空了。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+NvidiaがSpaceXと提携しデータセンターを宇宙へ
+***** TLDR
+NvidiaはGTC DCで、SpaceXと共同設計したラックKyber Galaxyを披露した。72基のRubin GPUと32基のVera CPUをVera Rubin NVL72の約3分の1のサイズに収め、熱・機械・電気系を宇宙認定向けに再設計している。2027年にSpaceXの太陽光発電衛星Starmindに搭載して打ち上げる予定で、衛星データ向けのソフトウェア群（CUDA、NeMo、GeoNeMo、cuRF）も用意される。FCCはAIデータセンターとして最大100万基のSpaceX衛星を2040年までに配備する計画を承認済み。The Next PlatformはGAOが冷却を未解決の課題としていること、BCGが今後10年の軌道上計算のコストを地上の1.5〜3倍と見積もっていることを紹介している。電力や冷却の数値は記事にない。
+***** Take
+成り立つ用途はNvidiaが2番目に挙げたもの、つまり衛星画像をすべて地上に送らず軌道上で処理することだ。残りは地元の許認可や送電網の順番待ちを避けるための1.5〜3倍のコスト上乗せで、72GPUのラックが放射だけでどう排熱するかの数字は公表されていない。SpaceXはxAIを所有しているので、打ち上げ業者、衛星運用者、GPUの顧客が同じ会社であり、それが熱設計よりも今回の発表をよく説明している。
+***** Comments
+- 再生可能エネルギーで動き、閉ループで冷却される地上のデータセンターより、宇宙のデータセンターが持続可能で儲かることなどあり得るのか？
+- 大規模データセンターは現代の「ツインタワー」で、単なる支援インフラではなく標的だ。この脆弱性と重要性の組み合わせを受け入れれば、宇宙版はずっと理にかなう。
+- 概念全体はばかげているが、GoogleはすでにTPUを宇宙に上げているということを思い出してほしい。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Nvidia, SpaceX와 손잡고 데이터센터를 우주로 발사
+***** TLDR
+Nvidia는 GTC DC에서 SpaceX와 공동 설계한 랙 Kyber Galaxy를 공개했다. Rubin GPU 72개와 Vera CPU 32개를 Vera Rubin NVL72의 약 3분의 1 크기에 담았고, 열·기계·전기 시스템을 우주 인증용으로 재설계했다. 2027년 SpaceX의 태양광 위성 Starmind에 실려 발사될 예정이며, 위성 데이터용 소프트웨어 스택(CUDA, NeMo, GeoNeMo, cuRF)도 함께 제공된다. FCC는 2040년까지 AI 데이터센터 역할의 SpaceX 위성 최대 100만 기를 승인했다. The Next Platform은 GAO가 냉각을 미해결 과제로 본다는 점과 BCG가 향후 10년간 궤도 컴퓨팅 비용을 지상의 1.5~3배로 추정한다는 점을 인용한다. 전력이나 냉각 수치는 기사에 없다.
+***** Take
+말이 되는 용도는 Nvidia가 두 번째로 언급한 것, 즉 위성 영상을 전부 내려보내지 않고 궤도에서 처리하는 것이다. 나머지는 지역 인허가와 전력망 대기열을 피하려고 1.5~3배의 비용을 더 내는 것이고, 72-GPU 랙이 복사만으로 어떻게 열을 버리는지에 대한 수치는 공개되지 않았다. SpaceX가 xAI를 소유하므로 발사업체, 위성 운영자, GPU 고객이 모두 같은 회사이며, 이것이 열 설계보다 이번 발표를 더 잘 설명한다.
+***** Comments
+- 재생에너지로 돌아가고 폐쇄 루프로 냉각되는 지상 데이터센터보다 우주 데이터센터가 어떻게 더 지속 가능하거나 수익성이 있을 수 있나?
+- 대형 데이터센터는 우리 시대의 '쌍둥이 빌딩'이다. 단순한 지원 인프라가 아니라 표적이다. 이 취약성과 막대한 중요성의 조합을 받아들이면 우주 버전이 훨씬 말이 된다.
+- 개념 전체는 터무니없지만, Google은 이미 TPU를 우주에 올려놓았다는 걸 상기하자.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Nvidia se asocia con SpaceX para lanzar centros de datos al espacio
+***** TLDR
+En GTC DC, Nvidia presentó Kyber Galaxy, un rack diseñado con SpaceX que mete 72 GPU Rubin y 32 CPU Vera en un tercio del tamaño de un Vera Rubin NVL72, con sistemas térmicos, mecánicos y eléctricos rediseñados para cualificación espacial. Volará en 2027 dentro de los satélites solares Starmind de SpaceX, junto con una pila de software (CUDA, NeMo, GeoNeMo, cuRF) para datos de satélite. La FCC ha aprobado hasta un millón de satélites de SpaceX como centros de datos de IA hasta 2040. The Next Platform cita a la GAO, que ve la refrigeración como un obstáculo sin resolver, y a BCG, que estima que el cómputo orbital costará entre 1,5 y 3 veces el terrestre durante la próxima década. El artículo no da cifras de potencia ni de refrigeración.
+***** Take
+El uso que se sostiene es el que Nvidia menciona en segundo lugar: procesar imágenes de satélite en órbita en vez de bajarlas todas. Lo demás es pagar de 1,5 a 3 veces más para esquivar permisos locales y colas de conexión a la red, sin ninguna cifra publicada sobre cómo un rack de 72 GPU disipa su calor solo por radiación. SpaceX es dueña de xAI, así que el lanzador, el operador del satélite y el cliente de las GPU son la misma empresa, y eso explica el anuncio mejor que el diseño térmico.
+***** Comments
+- ¿Cómo podrían los centros de datos en el espacio ser más sostenibles o rentables que los de la Tierra alimentados con renovables y refrigerados en circuito cerrado?
+- Los grandes centros de datos son las 'torres gemelas' de nuestro mundo: son un objetivo, no solo infraestructura de apoyo. Las versiones espaciales tienen mucho más sentido si aceptas esa combinación de vulnerabilidad e importancia desmedida.
+- Recordatorio: aunque el concepto en conjunto es ridículo, Google ya tiene TPU en el espacio.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Nvidia und SpaceX wollen Rechenzentren ins All bringen
+***** TLDR
+Auf der GTC DC zeigte Nvidia Kyber Galaxy, ein mit SpaceX entworfenes Rack mit 72 Rubin-GPUs und 32 Vera-CPUs auf etwa einem Drittel der Größe eines Vera Rubin NVL72, mit für die Raumfahrtqualifikation neu entworfenen thermischen, mechanischen und elektrischen Systemen. Es soll 2027 in SpaceX' solarbetriebenen Starmind-Satelliten starten, dazu ein Software-Stack (CUDA, NeMo, GeoNeMo, cuRF) für Satellitendaten. Die FCC hat bis 2040 bis zu eine Million SpaceX-Satelliten als KI-Rechenzentren genehmigt. The Next Platform zitiert das GAO, das Kühlung als ungelöste Hürde sieht, und BCG, das orbitale Rechenleistung im nächsten Jahrzehnt auf das 1,5- bis 3-Fache irdischer Kosten schätzt. Leistungs- oder Kühlzahlen nennt der Artikel nicht.
+***** Take
+Tragfähig ist der Anwendungsfall, den Nvidia an zweiter Stelle nennt: Satellitenbilder im Orbit verarbeiten, statt alles herunterzufunken. Der Rest ist ein Kostenaufschlag von 1,5 bis 3, um Baugenehmigungen und Netzanschluss-Warteschlangen zu umgehen, ohne veröffentlichte Zahl dazu, wie ein 72-GPU-Rack seine Wärme allein per Abstrahlung loswird. SpaceX besitzt xAI, also sind Startanbieter, Satellitenbetreiber und GPU-Kunde dieselbe Firma, und das erklärt die Ankündigung besser als das Thermikdesign.
+***** Comments
+- Wie sollen Rechenzentren im All je nachhaltiger oder profitabler sein als Rechenzentren auf der Erde, die mit erneuerbarer Energie laufen und im geschlossenen Kreislauf gekühlt werden?
+- Große Rechenzentren sind die 'Twin Towers' unserer Welt, ein Ziel und nicht bloß unterstützende Infrastruktur. Weltraumversionen ergeben viel mehr Sinn, wenn man diese Kombination aus Verwundbarkeit und übergroßer Bedeutung akzeptiert.
+- Zur Erinnerung: Auch wenn das Konzept insgesamt lächerlich ist, Google hat bereits TPUs im All.
+** The end of freelance web development :career:ai:webdev:freelance:
+:PROPERTIES:
+:ID:       50732864
+:URL:      https://marcarea.com/weblog/2026/11/04/ai-and-me
+:HN_URL:   https://news.ycombinator.com/item?id=50732864
+:POINTS:   143
+:COMMENTS: 114
+:BY:       vishnugupta
+:END:
+
+*** TLDR
+A French developer who has freelanced for 17 years says they are about to close their web development business: clients can now get comparable results from a few dollars of tokens, and the author's own work has turned into 'one endless code review' of agent output. Most of the post then covers personal projects done with Claude Code in a couple of days each: a Japanese-French macOS dictionary built from Jibiki data, a revived 2011 Le Petit Robert dictionary reverse-engineered from its PowerPC-era binary files with audio recovered, and a Demucs + WhisperX + Opus pipeline that subtitles Japanese video in French. The author says they have rarely had so much fun with technology and does not know what comes next professionally.
+
+*** Take
+The post argues against its own headline. Reverse-engineering a dead commercial dictionary format in two days is skilled work that most clients could neither specify nor check. What ended is selling brochure sites by the hour, a market Squarespace and WordPress themes had already shrunk. The freelancers in the thread reporting more work than ever sell maintenance and responsibility, not markup.
+
+*** Comments
+
+**** Arainach
+:PROPERTIES:
+:COMMENT_ID: 50733662
+:END:
+If people were paying you just to write some TypeScript and CSS, then yeah, you're probably obsolete. If people are paying you to build and maintain something, I disagree.
+
+**** joks
+:PROPERTIES:
+:COMMENT_ID: 50733771
+:END:
+I feel like most of this work was displaced years ago. For years now, it's been pretty easy for most people to just use a site builder or flexible WordPress template and get results they're happy with.
+
+**** dallen33
+:PROPERTIES:
+:COMMENT_ID: 50735035
+:END:
+As a freelance web developer, I've never been more busy. Businesses still need websites, and most are not going to go to Claude to ask it to build them one.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+自由职业网页开发的终结
+***** TLDR
+一位做了 17 年自由职业的法国开发者说，他们准备关掉自己的网页开发业务：客户现在花几美元的 token 就能得到相当的结果，而作者自己的工作已经变成对智能体输出"无休止的代码审查"。文章大部分篇幅讲的是用 Claude Code 各花几天完成的个人项目：用 Jibiki 数据做的日法 macOS 词典；从 PowerPC 时代二进制文件逆向工程复活的 2011 版 Le Petit Robert 词典，还恢复了发音音频；以及用 Demucs + WhisperX + Opus 给日语视频生成法语字幕的流程。作者说自己很少这么享受技术，也不知道职业上接下来做什么。
+***** Take
+这篇文章在反驳自己的标题。两天内逆向一个已经停产的商业词典格式，是大多数客户既说不清需求也无法验收的专业工作。真正结束的是按小时卖宣传型网站的生意，而这个市场早就被 Squarespace 和 WordPress 模板压缩了。讨论区里说活比以往更多的自由职业者，卖的是维护和责任，而不是写标记。
+***** Comments
+- 如果别人付钱只是让你写点 TypeScript 和 CSS，那你大概确实过时了。如果别人付钱让你构建并维护某个东西，我不同意。
+- 我觉得这类工作多年前就被取代了。这些年大多数人用建站工具或灵活的 WordPress 模板就能得到满意的结果。
+- 作为自由职业网页开发者，我从没这么忙过。企业仍然需要网站，大多数不会去找 Claude 让它给自己做一个。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+フリーランスWeb開発の終わり
+***** TLDR
+17年フリーランスを続けてきたフランスの開発者が、Web開発の事業を畳もうとしていると書く。顧客は数ドル分のトークンで同等の結果を得られるようになり、著者自身の仕事はエージェントの出力を延々とレビューする「終わりのないコードレビュー」になった。記事の大半は、Claude Codeでそれぞれ数日で仕上げた個人プロジェクトの話だ。Jibikiのデータから作った日仏macOS辞書、PowerPC時代のバイナリをリバースエンジニアリングして音声まで復元した2011年版Le Petit Robert辞書、そしてDemucs + WhisperX + Opusで日本語動画にフランス語字幕を付けるパイプライン。著者はこれほど技術を楽しんだことはめったにないと言い、仕事の次の一手はまだわからないという。
+***** Take
+この記事は自分の見出しに反論している。廃れた商用辞書フォーマットを2日でリバースエンジニアリングするのは、ほとんどの顧客が仕様も書けず検証もできない専門的な仕事だ。終わったのはパンフレット型サイトを時間単位で売る商売で、その市場はSquarespaceやWordPressテーマがとっくに縮めていた。スレッドで仕事が増えたと言っているフリーランサーが売っているのは、マークアップではなく保守と責任だ。
+***** Comments
+- TypeScriptとCSSを書くためだけにお金をもらっていたなら、たぶんもう不要だろう。何かを作って保守するためにお金をもらっているなら、そうは思わない。
+- この種の仕事は何年も前に置き換えられていたと思う。もう何年も、ほとんどの人はサイトビルダーや柔軟なWordPressテンプレートで満足できる結果を得られている。
+- フリーランスのWeb開発者として、今ほど忙しいことはない。企業にはまだWebサイトが必要で、ほとんどはClaudeに頼んで作らせたりしない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+프리랜스 웹 개발의 종말
+***** TLDR
+17년간 프리랜서로 일한 프랑스 개발자가 웹 개발 사업을 접으려 한다고 썼다. 고객은 이제 몇 달러어치 토큰으로 비슷한 결과를 얻고, 저자의 일은 에이전트 출력물에 대한 '끝없는 코드 리뷰'가 됐다. 글의 대부분은 Claude Code로 각각 며칠 만에 끝낸 개인 프로젝트 이야기다. Jibiki 데이터로 만든 일본어-프랑스어 macOS 사전, PowerPC 시절 바이너리 파일을 리버스 엔지니어링하고 음성까지 복구해 되살린 2011년판 Le Petit Robert 사전, Demucs + WhisperX + Opus로 일본어 영상에 프랑스어 자막을 다는 파이프라인이다. 저자는 기술을 이렇게 즐긴 적이 드물다고 하면서도 직업적으로 다음에 무엇을 할지는 모른다고 한다.
+***** Take
+이 글은 자기 제목을 반박한다. 단종된 상용 사전 포맷을 이틀 만에 리버스 엔지니어링하는 것은 대부분의 고객이 요구사항을 정의하지도, 검증하지도 못하는 전문 작업이다. 끝난 것은 홍보용 사이트를 시간 단위로 파는 사업이고, 그 시장은 이미 Squarespace와 WordPress 테마가 줄여놓았다. 스레드에서 일이 더 늘었다는 프리랜서들은 마크업이 아니라 유지보수와 책임을 판다.
+***** Comments
+- 사람들이 그냥 TypeScript와 CSS를 쓰라고 돈을 줬다면, 아마 이제 쓸모없을 것이다. 뭔가를 만들고 유지하라고 돈을 준다면 동의하지 않는다.
+- 이런 일은 몇 년 전에 이미 대체됐다고 본다. 오래전부터 대부분의 사람은 사이트 빌더나 유연한 WordPress 템플릿으로 만족스러운 결과를 얻었다.
+- 프리랜스 웹 개발자로서 지금처럼 바빴던 적이 없다. 기업은 여전히 웹사이트가 필요하고, 대부분은 Claude에게 만들어 달라고 하지 않는다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+El fin del desarrollo web freelance
+***** TLDR
+Un desarrollador francés con 17 años como freelance dice que va a cerrar su negocio de desarrollo web: los clientes ya obtienen resultados comparables con unos pocos dólares de tokens, y su propio trabajo se ha convertido en 'una revisión de código interminable' de lo que producen los agentes. La mayor parte del texto describe proyectos personales hechos con Claude Code en un par de días cada uno: un diccionario japonés-francés para macOS a partir de datos de Jibiki, el diccionario Le Petit Robert de 2011 recuperado mediante ingeniería inversa de sus binarios de la era PowerPC, con audio incluido, y una cadena Demucs + WhisperX + Opus que subtitula vídeo japonés en francés. Dice que pocas veces se ha divertido tanto con la tecnología y que no sabe qué hará profesionalmente.
+***** Take
+El texto contradice su propio titular. Hacer ingeniería inversa de un formato de diccionario comercial abandonado en dos días es trabajo cualificado que la mayoría de clientes no sabría especificar ni verificar. Lo que se acabó es vender webs de folleto por horas, un mercado que Squarespace y las plantillas de WordPress ya habían encogido. Los freelancers del hilo que dicen tener más trabajo que nunca venden mantenimiento y responsabilidad, no maquetación.
+***** Comments
+- Si te pagaban solo por escribir algo de TypeScript y CSS, sí, probablemente estás obsoleto. Si te pagan por construir y mantener algo, no estoy de acuerdo.
+- Creo que este trabajo quedó desplazado hace años. Desde hace tiempo la mayoría usa un creador de sitios o una plantilla flexible de WordPress y queda satisfecha.
+- Como desarrollador web freelance, nunca he estado tan ocupado. Las empresas siguen necesitando webs y la mayoría no va a pedirle a Claude que se la haga.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Das Ende der freiberuflichen Webentwicklung
+***** TLDR
+Ein französischer Entwickler, seit 17 Jahren freiberuflich, will sein Webentwicklungsgeschäft schließen: Kunden bekommen mit ein paar Dollar an Tokens vergleichbare Ergebnisse, und die eigene Arbeit ist zu einem 'endlosen Code-Review' von Agenten-Output geworden. Der Großteil des Beitrags beschreibt private Projekte, jeweils in ein paar Tagen mit Claude Code erledigt: ein japanisch-französisches macOS-Wörterbuch aus Jibiki-Daten, das Wörterbuch Le Petit Robert von 2011, per Reverse Engineering aus seinen Binärdateien der PowerPC-Ära samt Audio wiederbelebt, und eine Pipeline aus Demucs, WhisperX und Opus, die japanische Videos französisch untertitelt. Der Autor hatte nach eigener Aussage selten so viel Spaß mit Technik und weiß beruflich nicht, wie es weitergeht.
+***** Take
+Der Beitrag widerlegt seine eigene Überschrift. Ein eingestelltes kommerzielles Wörterbuchformat in zwei Tagen zu reverse-engineeren ist Facharbeit, die die meisten Kunden weder spezifizieren noch prüfen könnten. Vorbei ist der stundenweise Verkauf von Visitenkarten-Websites, ein Markt, den Squarespace und WordPress-Themes längst verkleinert hatten. Die Freiberufler im Thread, die mehr Arbeit denn je haben, verkaufen Wartung und Verantwortung, nicht Markup.
+***** Comments
+- Wenn man dich nur dafür bezahlt hat, etwas TypeScript und CSS zu schreiben, bist du wahrscheinlich überflüssig. Wenn man dich dafür bezahlt, etwas zu bauen und zu warten, sehe ich das anders.
+- Ich glaube, diese Arbeit wurde schon vor Jahren verdrängt. Seit Langem nutzen die meisten einen Baukasten oder ein flexibles WordPress-Template und sind mit dem Ergebnis zufrieden.
+- Als freiberuflicher Webentwickler war ich noch nie so beschäftigt. Unternehmen brauchen weiterhin Websites, und die meisten werden nicht Claude bitten, ihnen eine zu bauen.
+** Amber Eye: a Slay the Spire engine approaching top-level play :games:ai:reinforcement-learning:alphazero:
+:PROPERTIES:
+:ID:       50733552
+:URL:      https://8e9f.github.io/amber_eye/
+:HN_URL:   https://news.ycombinator.com/item?id=50733552
+:POINTS:   63
+:COMMENTS: 23
+:BY:       gcmeplz
+:END:
+
+*** TLDR
+A self-described mediocre player trained an AlphaZero-style engine for Slay the Spire's Ironclad at Ascension 20 with the Heart. It uses Gumbel AlphaZero search, Monte-Carlo graph search over a reimplemented simulator running about 800,000 positions per second, and one transformer over cards, relics, enemies and the map. Training took about a month on a single desktop GPU and 13.8 million self-play games, ending with a 5.4M-parameter network. Playing the real game, it won 90 of 100 evaluation runs, including a 19-win streak. Its deckbuilding resembles strong human exhaust and loop decks, but its turn-by-turn play wastes HP, damage and potions. Its rankings put Runic Pyramid first among boss relics, Offering first among cards, and most attack commons near useless.
+
+*** Take
+A 90% A20H win rate from one desktop GPU and a month says the hard part was the 800,000-positions-per-second simulator, not compute. The sloppy turn-by-turn play is the more useful result: commenters point out the engine hoards HP, probably to cover its own mistakes, so its card and relic rankings may describe what works for a clumsy player rather than what is best. Fixing the tactics could change the tier list.
+
+*** Comments
+
+**** b450
+:PROPERTIES:
+:COMMENT_ID: 50734633
+:END:
+The model rates Searing Blow as the worst card. I reckon the winning strategy around Searing Blow is a small, steeply-sloped optimum, so a neural network is very unlikely to find it by working up a gradient.
+
+**** bradleybuda
+:PROPERTIES:
+:COMMENT_ID: 50734185
+:END:
+The engine really does not want to lose HP; most top players are far more comfortable treating HP as a resource to be spent. I suspect the engine is 'correcting' for its bad micro by preserving HP to paper over mistakes.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Amber Eye：一个接近顶尖水平的《杀戮尖塔》引擎
+***** TLDR
+一位自称水平一般的玩家为《杀戮尖塔》铁甲战士在进阶 20 加心脏 Boss 难度下训练了一个 AlphaZero 风格的引擎。它使用 Gumbel AlphaZero 搜索、在每秒约 80 万个局面的重写模拟器上做蒙特卡洛图搜索，并用一个 transformer 处理卡牌、遗物、敌人和地图。训练在一块桌面 GPU 上进行了约一个月，自我对弈 1380 万局，最终网络有 540 万参数。在真实游戏中，它在 100 局评测中赢了 90 局，包括 19 连胜。它的构筑思路类似人类高手的消耗流和循环流，但逐回合操作会浪费血量、伤害和药水。它的评分把符文金字塔列为最佳 Boss 遗物，祭品列为最佳卡牌，大多数普通攻击牌几乎无用。
+***** Take
+一块桌面 GPU 加一个月就做到进阶 20 心脏 90% 胜率，说明难点在于每秒 80 万局面的模拟器，而不是算力。更有价值的结论是它糟糕的回合操作：评论指出引擎会囤积血量，大概是为了弥补自己的失误，所以它的卡牌和遗物排名可能反映的是笨手笨脚的玩家该怎么选，而不是最优解。把战术修好，梯度表可能就会变。
+***** Comments
+- 模型把灼热攻击评为最差的卡。我认为围绕灼热攻击的获胜策略是一个又小又陡的最优点，神经网络很难沿着梯度找到它。
+- 引擎真的很不想掉血；大多数顶尖玩家更愿意把血量当作可以花掉的资源。我怀疑引擎是在用保血来"纠正"自己糟糕的微操，掩盖失误。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Amber Eye：トップレベルに迫るSlay the Spireエンジン
+***** TLDR
+自称凡庸なプレイヤーが、Slay the SpireのアイアンクラッドをアセンションA20・心臓ありで遊ぶAlphaZero型エンジンを訓練した。Gumbel AlphaZero探索、毎秒約80万局面を処理する再実装シミュレータ上のモンテカルロ・グラフ探索、カード・レリック・敵・マップを扱う単一のTransformerを使う。訓練はデスクトップGPU1枚で約1か月、自己対戦1380万局、最終ネットワークは540万パラメータ。実際のゲームでは評価100ラン中90勝し、19連勝も含む。デッキ構築は人間の上級者の廃棄デッキやループデッキに似ているが、ターンごとのプレイではHP、ダメージ、ポーションを無駄にする。評価ではルーニックピラミッドがボスレリック1位、捧げ物がカード1位で、アタックのコモンの大半はほぼ役に立たないとされた。
+***** Take
+デスクトップGPU1枚と1か月でA20H勝率90%ということは、難所は計算量ではなく毎秒80万局面のシミュレータだったということだ。より有益なのは雑なターン運びの方だ。コメント欄はエンジンが自分のミスを補うためにHPを溜め込んでいると指摘しており、そのカードやレリックの順位は最善手ではなく、不器用なプレイヤーに合う選択を示しているのかもしれない。戦術を直せばティア表が変わる可能性がある。
+***** Comments
+- モデルはサーチングブロウを最弱カードと評価している。サーチングブロウで勝つ戦略は小さく急峻な最適点なので、ニューラルネットが勾配を上ってそれを見つけるのはまず無理だと思う。
+- エンジンはとにかくHPを失いたがらない。トッププレイヤーの多くはHPを使うべき資源として扱うのにずっと慣れている。エンジンは下手なミクロをHP温存でごまかして「補正」しているのだと思う。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Amber Eye: 최상위 수준에 근접한 Slay the Spire 엔진
+***** TLDR
+스스로 평범한 플레이어라고 밝힌 작성자가 Slay the Spire의 아이언클래드를 승천 20 + 심장 난이도로 플레이하는 AlphaZero 방식 엔진을 학습시켰다. Gumbel AlphaZero 탐색, 초당 약 80만 국면을 처리하는 재구현 시뮬레이터 위의 몬테카를로 그래프 탐색, 카드·유물·적·지도를 다루는 단일 트랜스포머를 쓴다. 학습은 데스크톱 GPU 한 장으로 약 한 달, 자가 대국 1,380만 판이 걸렸고 최종 네트워크는 540만 파라미터다. 실제 게임에서 평가 100판 중 90승, 19연승도 기록했다. 덱 구성은 인간 고수의 소멸·루프 덱과 비슷하지만 턴 단위 플레이에서는 체력, 피해, 포션을 낭비한다. 평가상 룬 피라미드가 최고의 보스 유물, 제물이 최고의 카드이며 공격 일반 카드 대부분은 거의 쓸모없다.
+***** Take
+데스크톱 GPU 한 장과 한 달로 A20H 승률 90%라면 어려운 부분은 연산량이 아니라 초당 80만 국면 시뮬레이터였다는 뜻이다. 더 쓸모 있는 결과는 엉성한 턴 플레이다. 댓글은 엔진이 자기 실수를 메우려고 체력을 아낀다고 지적하는데, 그렇다면 카드와 유물 순위는 최선이 아니라 서투른 플레이어에게 맞는 선택을 보여주는 것일 수 있다. 전술을 고치면 티어표가 바뀔 수 있다.
+***** Comments
+- 모델은 불타는 일격을 최악의 카드로 평가한다. 불타는 일격으로 이기는 전략은 작고 가파른 최적점이라 신경망이 경사를 따라 올라가며 찾기는 매우 어렵다고 본다.
+- 엔진은 정말 체력을 잃기 싫어한다. 대부분의 최상위 플레이어는 체력을 쓸 수 있는 자원으로 훨씬 편하게 다룬다. 엔진이 나쁜 미세 조작을 체력 보존으로 덮어 '보정'하는 것 같다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Amber Eye: un motor de Slay the Spire que se acerca al nivel de élite
+***** TLDR
+Un jugador que se describe como mediocre entrenó un motor al estilo AlphaZero para el Ironclad de Slay the Spire en Ascensión 20 con el Corazón. Usa búsqueda Gumbel AlphaZero, búsqueda Monte Carlo en grafo sobre un simulador reimplementado que procesa unas 800.000 posiciones por segundo y un único transformer sobre cartas, reliquias, enemigos y mapa. El entrenamiento llevó cerca de un mes en una sola GPU de escritorio y 13,8 millones de partidas contra sí mismo, con una red final de 5,4 millones de parámetros. En el juego real ganó 90 de 100 partidas de evaluación, con una racha de 19. Su construcción de mazos se parece a los mazos de agotar y de bucle de los buenos jugadores, pero turno a turno desperdicia vida, daño y pociones. Sus valoraciones ponen la Pirámide Rúnica como mejor reliquia de jefe, Ofrenda como mejor carta y casi todos los ataques comunes como inútiles.
+***** Take
+Un 90% de victorias en A20H con una GPU de escritorio y un mes indica que lo difícil fue el simulador de 800.000 posiciones por segundo, no el cómputo. El resultado más útil es su mal juego turno a turno: los comentarios señalan que el motor acapara vida, probablemente para compensar sus propios errores, así que sus clasificaciones de cartas y reliquias quizá describen lo que le sirve a un jugador torpe y no lo óptimo. Si se corrige la táctica, la tabla de niveles podría cambiar.
+***** Comments
+- El modelo considera Golpe Abrasador la peor carta. Creo que la estrategia ganadora con Golpe Abrasador es un óptimo pequeño y empinado, así que es muy improbable que una red neuronal lo encuentre subiendo por un gradiente.
+- El motor no quiere perder vida bajo ningún concepto; la mayoría de los mejores jugadores tratan la vida como un recurso que se gasta. Sospecho que el motor 'corrige' su mal micro conservando vida para tapar errores.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Amber Eye: eine Slay-the-Spire-Engine nahe am Spitzenniveau
+***** TLDR
+Ein nach eigener Aussage mittelmäßiger Spieler hat eine Engine im AlphaZero-Stil für den Ironclad in Slay the Spire auf Aufstieg 20 mit Herz trainiert. Sie nutzt Gumbel-AlphaZero-Suche, Monte-Carlo-Graphsuche auf einem neu implementierten Simulator mit etwa 800.000 Stellungen pro Sekunde und einen einzigen Transformer über Karten, Relikte, Gegner und Karte. Das Training dauerte rund einen Monat auf einer Desktop-GPU mit 13,8 Millionen Selbstspielpartien; das finale Netz hat 5,4 Millionen Parameter. Im echten Spiel gewann sie 90 von 100 Testläufen, darunter eine Serie von 19 Siegen. Ihr Deckbau ähnelt den Exhaust- und Loop-Decks starker Menschen, doch Zug für Zug verschwendet sie Lebenspunkte, Schaden und Tränke. Ihre Bewertungen sehen die Runenpyramide als bestes Boss-Relikt, Opfergabe als beste Karte und die meisten gewöhnlichen Angriffe als nahezu nutzlos.
+***** Take
+90 % Siegquote auf A20H mit einer Desktop-GPU und einem Monat zeigt, dass der schwierige Teil der Simulator mit 800.000 Stellungen pro Sekunde war, nicht die Rechenleistung. Aufschlussreicher ist das schwache Zugspiel: Kommentatoren merken an, dass die Engine Lebenspunkte hortet, vermutlich um eigene Fehler auszugleichen. Ihre Karten- und Relikt-Rankings beschreiben dann eher, was einem ungeschickten Spieler hilft, als was optimal ist. Bessere Taktik könnte die Tier-Liste verändern.
+***** Comments
+- Das Modell bewertet Sengender Schlag als schlechteste Karte. Ich vermute, die Siegstrategie mit Sengender Schlag ist ein kleines, steiles Optimum, das ein neuronales Netz per Gradientenaufstieg kaum findet.
+- Die Engine will auf keinen Fall Lebenspunkte verlieren; die meisten Topspieler behandeln Lebenspunkte viel lockerer als Ressource, die man ausgibt. Ich vermute, die Engine 'korrigiert' ihr schlechtes Mikro, indem sie Lebenspunkte spart, um Fehler zu überdecken.
