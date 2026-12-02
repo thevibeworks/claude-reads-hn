@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-02 06:00 UTC
+#+DATE: 2026-12-02T06:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+A security researcher asks for less vuln hype, Bluesky's protocol gets private spaces, a biologist proposes a Platonic realm, gamers map gut bacteria, and a newspaper drops its paywall and keeps 90% of payers
+
+* Highlights
+- Shubham Shah: stop turning every AI-found bug into a headline
+- ATProto spaces: group-scoped private data, live on 1,300 PDS hosts
+- Michael Levin says xenobot behavior comes from a nonphysical Platonic space
+- Borderlands 3 puzzle data helps link two gut bacteria to IBD
+- Salt Lake Tribune: no paywall, 90% of subscribers kept paying
+
+* Stories
+
+** Can we stop with the vulnerability fear, uncertainty and doubt, please :security:ai:vulnerabilities:infosec:
+:PROPERTIES:
+:ID:       50723511
+:URL:      https://shubs.io/can-we-stop-with-the-vulnerability-fear-uncertainty-and-doubt-please/
+:HN_URL:   https://news.ycombinator.com/item?id=50723511
+:POINTS:   180
+:COMMENTS: 127
+:BY:       infosecau
+:END:
+
+*** TLDR
+Shubham Shah (Assetnote co-founder, now at Searchlight Cyber) argues that AI labs and researchers are pushing every frontier-model-found bug into mainstream media, even ones like php2shell, nginx2shell and java4shell that are hard to exploit at scale. He says this burns out defenders, who will then react slowly when a real log4shell-class bug lands. His proposed bar for a drop-everything bug is two questions: how likely is mass compromise, and how easy is exploitation (one or two requests, or 100GB and a prayer). He also admits his team found the java4shell flaw on September 22 and did not report it to Oracle.
+
+*** Take
+The triage criteria are correct and useful. The post loses credibility on one detail: an offensive-security firm sat on java4shell for two months because it looked low-impact, then complained when someone else published it. HN noticed. Kostchei's point is the harder one to dismiss: agents chain three or four medium bugs, so 'needs XYZ first' no longer makes a bug low priority.
+
+*** Comments
+
+**** philipwhiuk
+:PROPERTIES:
+:COMMENT_ID: 50724872
+:END:
+So basically he had been using Java4Shell for ages (September 22!!) and now it's squashed globally and he's all sad. It really buries the lede that his company is doing offensive cyber.
+
+**** Kostchei
+:PROPERTIES:
+:COMMENT_ID: 50724674
+:END:
+Mythos class attacks are 3 or 4 low or medium vulns chained together. Ignoring them is no longer an option. So all that effort about sorting what to fix: stop it. Just fix them all, using agents in parallel to test.
+
+**** adamthegoalie
+:PROPERTIES:
+:COMMENT_ID: 50724276
+:END:
+Why do vulnerability practitioners have to kick it into high gear just because something ends up in the media?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+能不能别再制造漏洞恐慌了
+***** TLDR
+Shubham Shah（Assetnote 联合创始人，现就职于 Searchlight Cyber）认为，AI 实验室和研究人员正把前沿模型发现的每个漏洞都推上主流媒体，即使像 php2shell、nginx2shell、java4shell 这类很难大规模利用的漏洞也是如此。他说这会让防守方疲惫不堪，等真正的 log4shell 级漏洞出现时反应会变慢。他提出判断是否需要放下一切去处理的两个标准：大规模入侵的可能性有多大，利用难度有多低（一两个请求，还是发 100GB 数据碰运气）。他也承认团队在 9 月 22 日就发现了 java4shell 漏洞，却没有报告给 Oracle。
+***** Take
+分级标准本身是对的，也很实用。但文章在一个细节上失去了说服力：一家进攻型安全公司因为觉得影响小，把 java4shell 压了两个月，等别人公开后又来抱怨。HN 注意到了这一点。Kostchei 的观点更难反驳：智能体会把三四个中危漏洞串起来，所以“需要先满足某某条件”已经不能说明漏洞优先级低。
+***** Comments
+- 所以他从 9 月 22 日起就一直在用 Java4Shell，现在全球都修了，他就不高兴了。文章把他公司在做进攻性网络安全这件事藏得很深。
+- Mythos 级攻击是三四个低危或中危漏洞串在一起。忽视它们已经不是选项。所以别再花精力排序该修什么了，全部修掉，用并行的智能体去测试。
+- 为什么只因为某件事上了媒体，漏洞从业者就得全力以赴？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+脆弱性の恐怖・不安・疑念を煽るのはもうやめてくれないか
+***** TLDR
+Shubham Shah（Assetnote共同創業者、現Searchlight Cyber）は、AIラボや研究者がフロンティアモデルで見つけたバグをすべて一般メディアに売り込んでいると批判する。php2shell、nginx2shell、java4shellのように大規模な悪用が難しいものまで含めてだ。これが防御側を疲弊させ、本物のlog4shell級バグが来たときに対応が遅れると彼は言う。すべてを止めて対応すべきかの基準は二つ：大規模侵害の可能性はどれほどか、悪用はどれほど容易か（1、2回のリクエストか、100GB送って祈るか）。また彼のチームが9月22日にjava4shellの欠陥を見つけながらOracleに報告しなかったことも認めている。
+***** Take
+トリアージの基準は正しく有用だ。ただ一点で説得力を失っている。攻撃型セキュリティ企業が影響が小さそうだという理由でjava4shellを2か月抱え、他者が公開したら文句を言っている。HNはそこに気づいた。より反論しにくいのはKostcheiの指摘で、エージェントは中程度のバグを3つ4つ連鎖させるので「先にXYZが必要」はもう低優先度の理由にならない。
+***** Comments
+- つまり彼は9月22日からJava4Shellを使っていて、世界中で塞がれたから悲しんでいるわけだ。自社が攻撃型サイバーをやっているという点を記事は埋もれさせている。
+- Mythos級の攻撃は低・中程度の脆弱性3、4個の連鎖だ。無視はもう選択肢にない。何を直すか仕分ける努力はやめて、全部直せ。エージェントを並列で使ってテストしながら。
+- メディアに出たというだけで、なぜ脆弱性の実務家が全力を出さなければならないのか？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+취약점 공포 조장 좀 그만할 수 없을까
+***** TLDR
+Shubham Shah(Assetnote 공동 창업자, 현재 Searchlight Cyber)는 AI 연구소와 연구자들이 프런티어 모델이 찾은 버그를 전부 주류 언론에 내보내고 있다고 비판한다. php2shell, nginx2shell, java4shell처럼 대규모 악용이 어려운 버그까지 포함해서다. 그는 이것이 방어자들을 지치게 해서, 진짜 log4shell급 버그가 나왔을 때 대응이 늦어질 것이라고 말한다. 모든 일을 멈추고 대응할 버그인지 판단하는 기준은 두 가지다: 대규모 침해 가능성이 얼마나 되는가, 악용이 얼마나 쉬운가(요청 한두 번인가, 100GB를 보내고 기도해야 하는가). 그는 자기 팀이 9월 22일에 java4shell 결함을 발견하고도 Oracle에 보고하지 않았다는 사실도 인정한다.
+***** Take
+분류 기준 자체는 옳고 쓸모 있다. 하지만 한 가지에서 설득력을 잃는다. 공격형 보안 회사가 영향이 작아 보인다며 java4shell을 두 달간 쥐고 있다가, 남이 공개하자 불평하고 있다. HN은 이를 짚었다. 반박하기 더 어려운 건 Kostchei의 지적이다. 에이전트는 중간 등급 버그 서너 개를 연결하므로 'XYZ가 먼저 필요하다'는 이제 낮은 우선순위의 근거가 아니다.
+***** Comments
+- 결국 그는 9월 22일부터 Java4Shell을 쓰고 있었고, 이제 전 세계에서 막히니 서운한 거다. 자기 회사가 공격형 사이버 업무를 한다는 핵심을 글이 묻어버렸다.
+- Mythos급 공격은 낮음·중간 등급 취약점 3~4개를 연결한 것이다. 무시는 더 이상 선택지가 아니다. 무엇을 고칠지 분류하는 노력은 그만두고 전부 고쳐라. 에이전트를 병렬로 돌려 테스트하면서.
+- 언론에 나왔다는 이유만으로 왜 취약점 실무자들이 전력을 다해야 하나?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+¿Podemos dejar de sembrar miedo, incertidumbre y duda sobre las vulnerabilidades, por favor?
+***** TLDR
+Shubham Shah (cofundador de Assetnote, ahora en Searchlight Cyber) sostiene que los laboratorios de IA y los investigadores llevan a los medios generalistas cada bug que encuentra un modelo de frontera, incluso los que son difíciles de explotar a gran escala como php2shell, nginx2shell y java4shell. Dice que esto agota a los defensores, que luego reaccionarán despacio cuando llegue un bug real de la clase log4shell. Su criterio para dejarlo todo son dos preguntas: qué probabilidad hay de compromiso masivo y qué tan fácil es explotarlo (una o dos peticiones, o 100 GB y rezar). También admite que su equipo encontró el fallo de java4shell el 22 de septiembre y no lo reportó a Oracle.
+***** Take
+Los criterios de triaje son correctos y útiles. El texto pierde credibilidad en un detalle: una empresa de seguridad ofensiva se guardó java4shell dos meses porque parecía de poco impacto y luego se queja cuando otro lo publica. HN lo notó. El argumento de Kostchei es más difícil de rebatir: los agentes encadenan tres o cuatro bugs medios, así que 'primero necesita XYZ' ya no hace que un bug sea de baja prioridad.
+***** Comments
+- O sea, llevaba usando Java4Shell desde hace tiempo (¡22 de septiembre!) y ahora que está parcheado en todo el mundo está triste. El post esconde que su empresa hace ciberseguridad ofensiva.
+- Los ataques de clase Mythos son 3 o 4 vulnerabilidades bajas o medias encadenadas. Ignorarlas ya no es opción. Así que todo ese esfuerzo en ordenar qué arreglar: déjenlo. Arréglenlas todas, usando agentes en paralelo para probar.
+- ¿Por qué los profesionales de vulnerabilidades tienen que acelerar solo porque algo sale en los medios?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Können wir bitte mit der Panikmache um Sicherheitslücken aufhören
+***** TLDR
+Shubham Shah (Mitgründer von Assetnote, jetzt bei Searchlight Cyber) kritisiert, dass KI-Labore und Forscher jeden von Frontier-Modellen gefundenen Bug in die Massenmedien tragen, auch solche wie php2shell, nginx2shell und java4shell, die sich kaum massenhaft ausnutzen lassen. Das zermürbe Verteidiger, die dann bei einem echten Bug der log4shell-Klasse zu langsam reagieren. Sein Maßstab für einen Alles-stehen-und-liegen-lassen-Bug sind zwei Fragen: Wie wahrscheinlich ist eine Massenkompromittierung, und wie leicht ist die Ausnutzung (ein, zwei Requests oder 100 GB und Hoffen). Er räumt auch ein, dass sein Team die java4shell-Lücke am 22. September fand und nicht an Oracle meldete.
+***** Take
+Die Triage-Kriterien sind richtig und brauchbar. An einem Detail verliert der Text an Glaubwürdigkeit: Eine Offensive-Security-Firma hielt java4shell zwei Monate zurück, weil es harmlos wirkte, und beschwert sich, als jemand anderes es veröffentlicht. HN hat das bemerkt. Schwerer zu widerlegen ist Kostchei: Agenten verketten drei oder vier mittlere Bugs, also macht 'braucht zuerst XYZ' einen Bug nicht mehr niedrig priorisiert.
+***** Comments
+- Er hat Java4Shell also schon ewig genutzt (22. September!!), und jetzt ist es weltweit gepatcht und er ist traurig. Dass seine Firma offensive Cyberarbeit macht, versteckt der Text.
+- Angriffe der Mythos-Klasse sind 3 oder 4 niedrige oder mittlere Lücken in Kette. Sie zu ignorieren ist keine Option mehr. Also hört auf zu sortieren, was man fixt. Fixt einfach alles, mit parallelen Agenten zum Testen.
+- Warum müssen Schwachstellen-Praktiker Vollgas geben, nur weil etwas in den Medien landet?
+** ATProto's private data protocol is now in beta :atproto:bluesky:decentralization:privacy:protocols:
+:PROPERTIES:
+:ID:       50719485
+:URL:      https://atproto.com/blog/the-spaces-public-beta-is-now-live
+:HN_URL:   https://news.ycombinator.com/item?id=50719485
+:POINTS:   287
+:COMMENTS: 125
+:BY:       pfraze
+:END:
+
+*** TLDR
+AT Protocol, the network under Bluesky, launched the public beta of 'spaces': a way to share data with a defined group instead of the whole public network. A space works like a small private copy of atproto: data still lives in each user's PDS and is defined by lexicons, but access is limited to members, and anyone granted access sees everything in that space. Bluesky, Eurosky, Blacksky, Northsky and others enabled it, and over 1,300 PDS hosts turned it on within 24 hours. It ships with TypeScript and Go SDKs, an updated reference PDS, a Jetstream spaces utility, and a community spec called Atmosphere Groups, already used by the Grain photo app.
+
+*** Take
+This is the feature that decides whether atproto is a protocol or just Bluesky's backend: private repos for Tangled and Discord-style chat for Colibri were both blocked on it. The all-or-nothing access model is the weak point. lnxsxu's football club example shows the result: groups will have to be split into many spaces, one per permission level.
+
+*** Comments
+
+**** Analemma_
+:PROPERTIES:
+:COMMENT_ID: 50720043
+:END:
+I just don't see this gaining any traction. X/Twitter certainly isn't going to use it, and I doubt Threads or Mastodon will either. I predict it will remain a Bluesky-only thing, which in turn makes it pointless.
+
+**** jonstaab
+:PROPERTIES:
+:COMMENT_ID: 50721499
+:END:
+As a local nostr curmudgeon, this is quite good. ATProto bends over backwards to create a decentralized architecture with PDSes, only to re-centralize it with relays. Spaces expose PDSes as non-intermediated data stores.
+
+**** lnxsxu
+:PROPERTIES:
+:COMMENT_ID: 50720402
+:END:
+A kids' football club is one group of people, but I'd give the fixtures and the team photos separate spaces. A calendar app has a good reason to know kickoff moved to 10. I'd have a harder time explaining why it should browse the photo album too.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+ATProto 私有数据协议进入公测
+***** TLDR
+Bluesky 底层的 AT Protocol 推出了 “spaces” 公测：可以把数据分享给特定群组，而不是整个公开网络。一个 space 就像一个小型的私有 atproto：数据仍存放在每个用户的 PDS 中，由 lexicon 定义，但只有成员能访问，而且获得访问权的人能看到该 space 内的全部内容。Bluesky、Eurosky、Blacksky、Northsky 等已启用，24 小时内有超过 1300 个 PDS 主机开启支持。配套发布了 TypeScript 和 Go SDK、更新后的参考 PDS、Jetstream spaces 工具，以及社区规范 Atmosphere Groups，Grain 照片应用已经在用。
+***** Take
+这个功能决定了 atproto 是一个真正的协议，还是只是 Bluesky 的后端：Tangled 的私有仓库和 Colibri 的类 Discord 聊天都在等它。全有或全无的访问模型是弱点。lnxsxu 举的足球俱乐部例子说明了后果：群组将不得不按权限级别拆成很多个 space。
+***** Comments
+- 我看不出这能有什么起色。X/Twitter 肯定不会用，Threads 和 Mastodon 我也怀疑。我预测它只会是 Bluesky 自己的东西，那就没意义了。
+- 作为本地的 nostr 老顽固，我觉得这挺好。ATProto 费尽心思用 PDS 搭建去中心化架构，又用 relay 重新中心化。Spaces 把 PDS 作为无中介的数据存储暴露出来。
+- 儿童足球俱乐部是一群人，但我会把赛程和球队照片放在不同的 space。日历应用有充分理由知道开球改到了 10 点，但我很难向家长解释为什么它也能浏览相册。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+ATProtoのプライベートデータプロトコルがベータに
+***** TLDR
+Blueskyの基盤であるAT Protocolが「spaces」のパブリックベータを開始した。公開ネットワーク全体ではなく、特定のグループとデータを共有する仕組みだ。spaceは小さな非公開版atprotoのように動く。データは各ユーザーのPDSに保存されlexiconで定義されるが、アクセスはメンバーに限られ、アクセス権を得た者はそのspace内のすべてを見られる。Bluesky、Eurosky、Blacksky、Northskyなどが対応し、24時間以内に1,300以上のPDSホストが有効化した。TypeScriptとGoのSDK、更新版リファレンスPDS、Jetstream spacesユーティリティ、コミュニティ仕様Atmosphere Groupsも公開され、写真アプリGrainが既に採用している。
+***** Take
+atprotoが本物のプロトコルか、単なるBlueskyのバックエンドかを決める機能だ。Tangledのプライベートリポジトリも、ColibriのDiscord風チャットもこれ待ちだった。弱点は全か無かのアクセスモデル。lnxsxuのサッカークラブの例が示す通り、グループは権限レベルごとに多数のspaceに分割せざるを得ない。
+***** Comments
+- 普及するとは思えない。X/Twitterは使わないし、ThreadsやMastodonも怪しい。Bluesky専用のままで、それでは意味がないと予想する。
+- 地元のnostr頑固者として言うと、これはかなり良い。ATProtoはPDSで分散アーキテクチャを作るのに苦労したのに、リレーで再中央集権化している。SpacesはPDSを仲介なしのデータストアとして公開する。
+- 子どものサッカークラブは一つの集団だが、試合日程とチーム写真は別のspaceにする。カレンダーアプリがキックオフが10時に変わったと知る理由はあるが、写真アルバムまで見られる理由を保護者に説明するのは難しい。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+ATProto 비공개 데이터 프로토콜 베타 출시
+***** TLDR
+Bluesky의 기반인 AT Protocol이 'spaces' 공개 베타를 시작했다. 공개 네트워크 전체가 아니라 정해진 그룹과 데이터를 공유하는 방식이다. space는 작은 비공개 atproto처럼 동작한다. 데이터는 여전히 각 사용자의 PDS에 저장되고 lexicon으로 정의되지만, 접근은 구성원으로 제한되며 접근 권한을 받은 사람은 그 space의 모든 것을 볼 수 있다. Bluesky, Eurosky, Blacksky, Northsky 등이 지원을 켰고 24시간 안에 1,300개 이상의 PDS 호스트가 활성화했다. TypeScript·Go SDK, 갱신된 레퍼런스 PDS, Jetstream spaces 유틸리티, 커뮤니티 사양 Atmosphere Groups가 함께 나왔고 사진 앱 Grain이 이미 사용 중이다.
+***** Take
+atproto가 프로토콜인지 그냥 Bluesky 백엔드인지를 가르는 기능이다. Tangled의 비공개 저장소와 Colibri의 Discord식 채팅이 모두 이것을 기다렸다. 약점은 전부 아니면 전무인 접근 모델이다. lnxsxu의 축구 클럽 예처럼 그룹을 권한 수준별로 여러 space로 쪼개야 한다.
+***** Comments
+- 이게 자리 잡을 거라고 안 본다. X/Twitter는 안 쓸 거고 Threads나 Mastodon도 의문이다. Bluesky 전용으로 남을 텐데, 그러면 의미가 없다.
+- 동네 nostr 고집쟁이로서 말하면 꽤 좋다. ATProto는 PDS로 탈중앙 구조를 애써 만들고는 릴레이로 다시 중앙화한다. Spaces는 PDS를 중개자 없는 데이터 저장소로 노출한다.
+- 어린이 축구 클럽은 한 집단이지만 경기 일정과 팀 사진은 다른 space에 두겠다. 캘린더 앱이 킥오프가 10시로 바뀐 걸 알 이유는 있지만, 사진 앨범까지 볼 이유를 부모들에게 설명하긴 어렵다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+El protocolo de datos privados de ATProto entra en beta
+***** TLDR
+AT Protocol, la red bajo Bluesky, lanzó la beta pública de 'spaces': una forma de compartir datos con un grupo definido en lugar de con toda la red pública. Un space funciona como una pequeña copia privada de atproto: los datos siguen en el PDS de cada usuario y se definen con lexicons, pero el acceso se limita a los miembros, y quien obtiene acceso ve todo lo que hay en ese space. Bluesky, Eurosky, Blacksky, Northsky y otros lo activaron, y más de 1.300 hosts PDS lo habilitaron en 24 horas. Incluye SDKs en TypeScript y Go, un PDS de referencia actualizado, una utilidad Jetstream spaces y una especificación comunitaria llamada Atmosphere Groups, ya usada por la app de fotos Grain.
+***** Take
+Esta es la función que decide si atproto es un protocolo o solo el backend de Bluesky: los repos privados de Tangled y el chat estilo Discord de Colibri esperaban por ella. El punto débil es el acceso de todo o nada. El ejemplo del club de fútbol de lnxsxu muestra la consecuencia: los grupos tendrán que dividirse en muchos spaces, uno por nivel de permisos.
+***** Comments
+- No veo que esto gane tracción. X/Twitter no lo va a usar, y dudo que Threads o Mastodon lo hagan. Predigo que seguirá siendo algo solo de Bluesky, lo que lo vuelve inútil.
+- Como gruñón local de nostr, esto está bastante bien. ATProto se esfuerza en crear una arquitectura descentralizada con PDSes, solo para recentralizarla con relays. Spaces expone los PDSes como almacenes de datos sin intermediarios.
+- Un club de fútbol infantil es un grupo de personas, pero yo pondría el calendario de partidos y las fotos del equipo en spaces distintos. Una app de calendario tiene buena razón para saber que el partido se movió a las 10. Me costaría más explicar a los padres por qué también puede ver el álbum de fotos.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+ATProtos Protokoll für private Daten ist in der Beta
+***** TLDR
+Das AT Protocol, das Netz unter Bluesky, hat die öffentliche Beta von 'spaces' gestartet: Daten lassen sich mit einer festgelegten Gruppe teilen statt mit dem gesamten öffentlichen Netz. Ein Space funktioniert wie eine kleine private Kopie von atproto: Die Daten liegen weiter im PDS jedes Nutzers und werden über Lexicons definiert, aber nur Mitglieder haben Zugriff, und wer Zugriff hat, sieht alles im Space. Bluesky, Eurosky, Blacksky, Northsky und andere haben es aktiviert, über 1.300 PDS-Hosts innerhalb von 24 Stunden. Dazu kommen SDKs für TypeScript und Go, ein aktualisierter Referenz-PDS, ein Jetstream-Spaces-Tool und die Community-Spezifikation Atmosphere Groups, die die Foto-App Grain bereits nutzt.
+***** Take
+Diese Funktion entscheidet, ob atproto ein Protokoll ist oder nur Blueskys Backend: Private Repos für Tangled und Discord-artiger Chat für Colibri warteten beide darauf. Die Schwachstelle ist das Alles-oder-nichts-Zugriffsmodell. lnxsxus Fußballverein-Beispiel zeigt die Folge: Gruppen müssen in viele Spaces aufgeteilt werden, einen pro Berechtigungsstufe.
+***** Comments
+- Ich sehe nicht, dass das Fuß fasst. X/Twitter wird es sicher nicht nutzen, Threads und Mastodon bezweifle ich. Ich sage voraus, es bleibt eine reine Bluesky-Sache, und dann ist es sinnlos.
+- Als örtlicher nostr-Griesgram: Das ist ziemlich gut. ATProto verrenkt sich, um mit PDSes eine dezentrale Architektur zu bauen, nur um sie mit Relays wieder zu zentralisieren. Spaces machen PDSes zu Datenspeichern ohne Vermittler.
+- Ein Kinder-Fußballverein ist eine Gruppe, aber Spielplan und Mannschaftsfotos würde ich in getrennte Spaces legen. Eine Kalender-App hat guten Grund zu wissen, dass der Anstoß auf 10 Uhr verlegt wurde. Warum sie auch das Fotoalbum durchsehen darf, könnte ich den Eltern schwer erklären.
+** Michael Levin's "Platonic Space Hypothesis" aims to explain emergent behavior :biology:philosophy:science:emergence:
+:PROPERTIES:
+:ID:       50718594
+:URL:      https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/
+:HN_URL:   https://news.ycombinator.com/item?id=50718594
+:POINTS:   156
+:COMMENTS: 85
+:BY:       ivell
+:END:
+
+*** TLDR
+A Quanta essay on Tufts biologist Michael Levin's paper in Philosophies, which argues that behaviors seen in cells, organisms and AI come from a nonphysical 'Platonic space' and 'ingress' into physical bodies. His evidence is his own lab work: xenobots built from frog embryo cells that swim, learn and self-replicate in a way no organism does, two-headed planaria, and a bubble sort that temporarily unsorts numbers to get around blocked elements. Collaborators like Sara Walker and Ricard Solé praise his experiments but reject the conclusion. Walker suggests atavism (old gene programs switching back on) as an explanation for xenobots and calls the bubble sort result ordinary deterministic behavior. The author ends up unconvinced too.
+
+*** Take
+The experiments are real and strange. The hypothesis does not yet predict anything that 'cells are complicated and we have not mapped gene expression' fails to predict. Levin says he wants predictive power, and that is the test to hold him to: if mapping Platonic space lets his lab design a new behavior in advance, people will listen. Until then, the bubble sort example only shows that edge-case outputs of a deterministic algorithm can be surprising.
+
+*** Comments
+
+**** metroholografix
+:PROPERTIES:
+:COMMENT_ID: 50723305
+:END:
+Levin is a lateral-thinking genius (his work on bioelectricity alone made that clear) but he's also the rare kind of scientist that's not afraid to strongly pursue insights that go against the grain. I'd be surprised if he doesn't win a Nobel prize.
+
+**** meredithbloom
+:PROPERTIES:
+:COMMENT_ID: 50724280
+:END:
+'Xenobots did not evolve to do these tasks.' I think this is wrong. The cells did evolve to do these tasks. Previously evolved behaviors still encoded in their genetics can be kept there, dormant and unused.
+
+**** lgessler
+:PROPERTIES:
+:COMMENT_ID: 50724324
+:END:
+I'm sure he's a brilliant experimentalist, but this is a very long way to go before tossing your hands up and explaining that "it is God".
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Michael Levin 的“柏拉图空间假说”试图解释涌现行为
+***** TLDR
+Quanta 的一篇文章介绍塔夫茨大学生物学家 Michael Levin 在《Philosophies》上发表的论文。他认为细胞、生物体和 AI 表现出的行为来自一个非物理的“柏拉图空间”，并“进入”物理载体。他的证据来自自己实验室：用青蛙胚胎细胞造出的 xenobot 会游动、学习，并以任何生物都没有的方式自我复制；双头涡虫；以及一个冒泡排序算法会暂时打乱数字来绕过被卡住的元素。合作者 Sara Walker 和 Ricard Solé 称赞他的实验，但不认同结论。Walker 认为 xenobot 可能是返祖现象（古老的基因程序重新开启），并指出冒泡排序的结果只是普通的确定性行为。作者最后也没有被说服。
+***** Take
+实验是真实的，也很奇特。但这个假说目前还没有预测出任何“细胞很复杂、基因表达还没搞清楚”预测不了的东西。Levin 说他追求预测能力，这正是该用来检验他的标准：如果绘制柏拉图空间能让他的实验室提前设计出新行为，大家自然会认真对待。在那之前，冒泡排序的例子只说明确定性算法在边界情况下的输出可能出人意料。
+***** Comments
+- Levin 是横向思维的天才（光是他在生物电方面的工作就足以证明），而且是如今少见的敢于坚持逆潮流见解的科学家。如果他拿不到诺贝尔奖我会很意外。
+- “Xenobot 并不是为这些任务进化出来的。”我认为这是错的。这些细胞确实进化出了这些能力。之前进化出的行为仍编码在基因里，可以一直保留，只是休眠未用。
+- 我相信他是出色的实验家，但离摊手说“这是上帝”还差得远。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Michael Levinの「プラトン空間仮説」が創発的振る舞いの説明を試みる
+***** TLDR
+タフツ大学の生物学者Michael Levinが『Philosophies』誌に発表した論文を紹介するQuantaのエッセイ。細胞、生物、AIに見られる振る舞いは非物理的な「プラトン空間」から来て、物理的な身体に「流入」すると主張する。根拠は自身の研究室の実験だ。カエル胚細胞から作ったxenobotは泳ぎ、学習し、どの生物にもない方法で自己複製する。双頭のプラナリア、ブロックされた要素を回避するため一時的に並びを崩すバブルソートもある。共同研究者のSara WalkerやRicard Soléは実験を称賛しつつ結論は否定する。Walkerはxenobotについて先祖返り（古い遺伝子プログラムの再活性化）で説明できるとし、バブルソートの結果は普通の決定論的挙動だとする。著者も最終的に納得していない。
+***** Take
+実験は本物で奇妙だ。だがこの仮説は「細胞は複雑で遺伝子発現はまだ解明されていない」で予測できないことを、まだ何も予測していない。Levinは予測力を求めていると言う。それこそが彼を評価する基準だ。プラトン空間の地図で新しい振る舞いを事前に設計できれば、人々は耳を傾ける。それまでは、バブルソートの例は決定論的アルゴリズムの境界ケースが意外な出力を出すことを示すだけだ。
+***** Comments
+- Levinは水平思考の天才だ（生体電気の研究だけでも明らか）。そして今では珍しい、主流に逆らう洞察を恐れず追う科学者だ。ノーベル賞を取らなかったら驚く。
+- 「xenobotはこれらのタスクのために進化したのではない」。これは間違いだと思う。細胞は確かにこれらのタスクのために進化した。以前に進化した振る舞いは遺伝子に符号化されたまま、休眠状態で残りうる。
+- 優れた実験家なのは確かだろうが、お手上げで「それは神だ」と説明するにはまだずっと早い。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Michael Levin의 '플라톤 공간 가설', 창발적 행동을 설명하려 하다
+***** TLDR
+터프츠대 생물학자 Michael Levin이 『Philosophies』에 낸 논문을 다룬 Quanta 에세이. 그는 세포, 생물, AI에서 보이는 행동이 비물리적인 '플라톤 공간'에서 와서 물리적 몸에 '유입'된다고 주장한다. 근거는 자기 연구실 실험이다. 개구리 배아 세포로 만든 xenobot은 헤엄치고, 학습하고, 어떤 생물에도 없는 방식으로 자기 복제를 한다. 머리 둘 달린 플라나리아, 막힌 원소를 우회하려고 잠시 정렬을 흐트러뜨리는 버블 정렬도 있다. 공동 연구자인 Sara Walker와 Ricard Solé는 실험은 칭찬하지만 결론은 거부한다. Walker는 xenobot을 격세유전(오래된 유전자 프로그램의 재활성화)으로 설명할 수 있다고 보고, 버블 정렬 결과는 평범한 결정론적 동작이라고 한다. 필자도 결국 설득되지 않는다.
+***** Take
+실험은 진짜고 기묘하다. 하지만 이 가설은 아직 '세포는 복잡하고 유전자 발현은 아직 다 밝혀지지 않았다'로 예측 못 하는 것을 하나도 예측하지 않는다. Levin은 예측력을 원한다고 하는데, 바로 그 기준으로 그를 평가하면 된다. 플라톤 공간 지도로 새로운 행동을 미리 설계할 수 있다면 사람들은 귀를 기울일 것이다. 그전까지 버블 정렬 예시는 결정론적 알고리즘의 경계 사례가 의외의 결과를 낼 수 있다는 것만 보여준다.
+***** Comments
+- Levin은 수평적 사고의 천재다(생체전기 연구만 봐도 분명하다). 그리고 요즘 드물게 주류를 거스르는 통찰을 두려움 없이 밀어붙이는 과학자다. 노벨상을 못 받으면 놀랄 것이다.
+- 'Xenobot은 이런 일을 하도록 진화하지 않았다.' 틀렸다고 본다. 세포는 실제로 이런 일을 하도록 진화했다. 이전에 진화한 행동이 유전자에 암호화된 채 휴면 상태로 남아 있을 수 있다.
+- 뛰어난 실험가인 건 분명하겠지만, 손을 들고 '그건 신이다'라고 설명하기엔 아직 한참 멀었다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+La "hipótesis del espacio platónico" de Michael Levin busca explicar el comportamiento emergente
+***** TLDR
+Un ensayo de Quanta sobre el artículo del biólogo de Tufts Michael Levin en Philosophies, que sostiene que los comportamientos de células, organismos e IA provienen de un 'espacio platónico' no físico e 'ingresan' en cuerpos físicos. Su evidencia es el trabajo de su propio laboratorio: xenobots hechos con células de embrión de rana que nadan, aprenden y se autorreplican de un modo que ningún organismo usa, planarias de dos cabezas y un bubble sort que desordena números temporalmente para sortear elementos bloqueados. Colaboradores como Sara Walker y Ricard Solé elogian sus experimentos pero rechazan la conclusión. Walker propone el atavismo (programas genéticos antiguos que se reactivan) para explicar los xenobots y dice que el resultado del bubble sort es comportamiento determinista corriente. El autor tampoco queda convencido.
+***** Take
+Los experimentos son reales y extraños. La hipótesis todavía no predice nada que 'las células son complicadas y no hemos mapeado la expresión génica' no prediga. Levin dice que busca poder predictivo, y esa es la prueba que hay que exigirle: si mapear el espacio platónico permite a su laboratorio diseñar un comportamiento nuevo de antemano, la gente escuchará. Hasta entonces, el ejemplo del bubble sort solo muestra que los casos límite de un algoritmo determinista pueden sorprender.
+***** Comments
+- Levin es un genio del pensamiento lateral (su trabajo en bioelectricidad lo dejó claro), pero también es el raro tipo de científico que no teme perseguir ideas a contracorriente. Me sorprendería que no ganara un Nobel.
+- 'Los xenobots no evolucionaron para hacer estas tareas.' Creo que es un error. Las células sí evolucionaron para hacerlas. Los comportamientos evolucionados antes pueden seguir codificados en su genética, latentes y sin uso.
+- Seguro que es un experimentalista brillante, pero falta muchísimo antes de rendirse y explicar que "es Dios".
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Michael Levins "Hypothese des platonischen Raums" soll emergentes Verhalten erklären
+***** TLDR
+Ein Quanta-Essay über einen Aufsatz des Tufts-Biologen Michael Levin in Philosophies. Er argumentiert, dass Verhalten von Zellen, Organismen und KI aus einem nichtphysischen 'platonischen Raum' stammt und in physische Körper 'eintritt'. Seine Belege stammen aus dem eigenen Labor: Xenobots aus Froschembryozellen, die schwimmen, lernen und sich auf eine Weise vermehren, die kein Organismus nutzt, zweiköpfige Planarien und ein Bubble Sort, der Zahlen zeitweise wieder durcheinanderbringt, um blockierte Elemente zu umgehen. Kollegen wie Sara Walker und Ricard Solé loben die Experimente, lehnen die Schlussfolgerung aber ab. Walker nennt Atavismus (alte Genprogramme, die wieder anspringen) als Erklärung für Xenobots und hält das Bubble-Sort-Ergebnis für gewöhnliches deterministisches Verhalten. Auch der Autor bleibt unüberzeugt.
+***** Take
+Die Experimente sind echt und seltsam. Die Hypothese sagt aber bisher nichts voraus, was 'Zellen sind kompliziert und die Genexpression ist nicht kartiert' nicht auch vorhersagt. Levin sagt, er wolle Vorhersagekraft, und genau daran sollte man ihn messen: Wenn eine Karte des platonischen Raums seinem Labor erlaubt, ein neues Verhalten vorab zu entwerfen, wird man zuhören. Bis dahin zeigt das Bubble-Sort-Beispiel nur, dass Randfälle eines deterministischen Algorithmus überraschen können.
+***** Comments
+- Levin ist ein Genie des Querdenkens (seine Arbeit zur Bioelektrizität allein zeigt das), aber auch die seltene Art Wissenschaftler, die keine Angst hat, Ideen gegen den Strom zu verfolgen. Es würde mich wundern, wenn er keinen Nobelpreis bekommt.
+- 'Xenobots haben sich nicht für diese Aufgaben entwickelt.' Ich halte das für falsch. Die Zellen haben sich sehr wohl dafür entwickelt. Früher entwickeltes Verhalten kann in der Genetik erhalten bleiben, ruhend und ungenutzt.
+- Sicher ein brillanter Experimentator, aber bis man die Hände hebt und erklärt "es ist Gott", ist es noch ein sehr weiter Weg.
+** Bacteria linked to inflammatory bowel disease identified with help from gamers :science:microbiome:citizenscience:gaming:health:
+:PROPERTIES:
+:ID:       50720734
+:URL:      https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers
+:HN_URL:   https://news.ycombinator.com/item?id=50720734
+:POINTS:   208
+:COMMENTS: 72
+:BY:       gmays
+:END:
+
+*** TLDR
+Researchers at UC San Diego and McGill trained an AI system on sequence-alignment puzzle solutions from Borderlands Science, a minigame inside Borderlands 3 that more than six million players have used since 2020. Applied to microbiome datasets, it linked inflammatory bowel disease to levels of two gut bacteria, Alistipes and Pseudoruminococcus. Earlier studies on Alistipes gave mixed results, and Pseudoruminococcus is a recently reclassified genus that older analyses may have missed. The authors say mouse and human experiments are needed to confirm any mechanism. Gearbox and the Swiss firm MMOS collaborated; the paper is in iMeta.
+
+*** Take
+The gamers improved sequence alignments, which made the microbe tree more accurate, which made the association study sharper. That is a real contribution, but an indirect one, and the press release blurs it. One HN commenter says the '20,000' figure refers to stool samples, not players; the paper was not reachable to check. The findings are associations that still need follow-up experiments.
+
+*** Comments
+
+**** owenpalmer
+:PROPERTIES:
+:COMMENT_ID: 50722273
+:END:
+The article has serious misinformation. It wasn't 20,000 gamers, it was data from 20,000 stool samples.
+
+**** earleybird
+:PROPERTIES:
+:COMMENT_ID: 50722030
+:END:
+I don't understand. What was the methodology used here? Did it amount to a gamified survey?
+
+**** runsonrum
+:PROPERTIES:
+:COMMENT_ID: 50724869
+:END:
+If anyone has been told by their doctor that they have IBS, I suggest requesting a faecal calprotectin test to check inflammation levels for IBD. I am not a doctor, just my experience.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+借助玩家之力，发现与炎症性肠病相关的细菌
+***** TLDR
+加州大学圣地亚哥分校和麦吉尔大学的研究人员，用 Borderlands Science 中的序列比对谜题解答训练了一个 AI 系统。Borderlands Science 是《无主之地 3》内置的小游戏，自 2020 年以来有超过 600 万玩家参与。将该系统应用于微生物组数据后，研究发现炎症性肠病与两种肠道细菌 Alistipes 和 Pseudoruminococcus 的水平相关。此前关于 Alistipes 的研究结论不一，而 Pseudoruminococcus 是最近才重新分类的菌属，早期分析可能遗漏了它。作者表示需要小鼠和人体实验来确认机制。Gearbox 和瑞士公司 MMOS 参与合作，论文发表在 iMeta 上。
+***** Take
+玩家改进了序列比对，使微生物进化树更准确，从而让关联研究更精确。这是实际贡献，但是间接的，新闻稿把这一点说得很模糊。一位 HN 评论者说“20,000”指的是粪便样本而不是玩家；论文无法访问，未能核实。这些发现只是相关性，仍需后续实验验证。
+***** Comments
+- 文章有严重的错误信息。不是 20,000 名玩家，而是 20,000 份粪便样本的数据。
+- 我没看懂。这里用的是什么方法？就是一个游戏化的问卷吗？
+- 如果医生告诉你得了 IBS，建议要求做粪便钙卫蛋白检测，查看炎症水平以排查 IBD。我不是医生，只是个人经验。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+ゲーマーの協力で炎症性腸疾患に関連する細菌を特定
+***** TLDR
+UCサンディエゴとマギル大学の研究者が、Borderlands Scienceの配列アライメントパズルの解答でAIを訓練した。Borderlands ScienceはBorderlands 3内のミニゲームで、2020年以降600万人以上のプレイヤーが参加している。これを微生物叢データに適用し、炎症性腸疾患と腸内細菌AlistipesおよびPseudoruminococcusの量との関連を見つけた。Alistipesに関する過去の研究は結果がまちまちで、Pseudoruminococcusは最近再分類された属のため以前の解析で見落とされた可能性がある。著者らはメカニズム確認にはマウスとヒトでの実験が必要としている。GearboxとスイスのMMOSが協力し、論文はiMetaに掲載。
+***** Take
+ゲーマーが配列アライメントを改善し、それで微生物の系統樹が正確になり、関連研究の精度が上がった。本物の貢献だが間接的なもので、プレスリリースはそこを曖昧にしている。HNのあるコメントは「2万」はプレイヤー数ではなく便サンプル数だと指摘する。論文にはアクセスできず確認できなかった。結果は関連性であり、追加実験が必要だ。
+***** Comments
+- 記事には重大な誤情報がある。2万人のゲーマーではなく、2万件の便サンプルのデータだ。
+- わからない。どんな方法を使ったのか？ゲーム化したアンケートのようなもの？
+- 医者からIBSと言われたなら、IBDかどうか炎症レベルを確認するため便中カルプロテクチン検査を頼むことを勧める。医者ではなく、自分の経験だ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+게이머의 도움으로 염증성 장질환 관련 세균 확인
+***** TLDR
+UC 샌디에이고와 맥길대 연구진이 Borderlands Science의 서열 정렬 퍼즐 풀이로 AI 시스템을 학습시켰다. Borderlands Science는 보더랜드 3 안의 미니게임으로, 2020년 이후 600만 명 이상이 참여했다. 이를 마이크로바이옴 데이터에 적용해 염증성 장질환과 장내 세균 Alistipes 및 Pseudoruminococcus 수치 사이의 연관성을 찾았다. Alistipes에 대한 이전 연구는 결과가 엇갈렸고, Pseudoruminococcus는 최근 재분류된 속이라 예전 분석에서 놓쳤을 수 있다. 저자들은 메커니즘 확인에 쥐와 사람 대상 실험이 필요하다고 말한다. Gearbox와 스위스 기업 MMOS가 협력했고 논문은 iMeta에 실렸다.
+***** Take
+게이머들은 서열 정렬을 개선했고, 그 덕에 미생물 계통수가 정확해졌으며, 연관 연구가 더 정밀해졌다. 실제 기여지만 간접적이고, 보도자료는 이 부분을 흐린다. 한 HN 댓글은 '2만'이 플레이어가 아니라 대변 샘플 수라고 말한다. 논문에 접근할 수 없어 확인하지 못했다. 결과는 연관성이며 후속 실험이 필요하다.
+***** Comments
+- 기사에 심각한 오정보가 있다. 2만 명의 게이머가 아니라 2만 개 대변 샘플의 데이터였다.
+- 이해가 안 된다. 어떤 방법론을 쓴 건가? 게임화된 설문조사 같은 건가?
+- 의사에게 IBS 진단을 받았다면 IBD 여부를 보기 위해 분변 칼프로텍틴 검사로 염증 수치를 확인해 달라고 요청하길 권한다. 의사는 아니고 내 경험이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Identifican bacterias vinculadas a la enfermedad inflamatoria intestinal con ayuda de jugadores
+***** TLDR
+Investigadores de UC San Diego y McGill entrenaron un sistema de IA con soluciones de puzles de alineamiento de secuencias de Borderlands Science, un minijuego dentro de Borderlands 3 que más de seis millones de jugadores han usado desde 2020. Aplicado a conjuntos de datos de microbioma, vinculó la enfermedad inflamatoria intestinal con los niveles de dos bacterias intestinales, Alistipes y Pseudoruminococcus. Los estudios previos sobre Alistipes dieron resultados mixtos, y Pseudoruminococcus es un género reclasificado hace poco que análisis anteriores pudieron pasar por alto. Los autores dicen que hacen falta experimentos en ratones y humanos para confirmar cualquier mecanismo. Colaboraron Gearbox y la empresa suiza MMOS; el artículo está en iMeta.
+***** Take
+Los jugadores mejoraron los alineamientos de secuencias, eso hizo más preciso el árbol de microbios y eso afinó el estudio de asociación. Es una contribución real pero indirecta, y la nota de prensa la difumina. Un comentarista de HN dice que la cifra de '20.000' se refiere a muestras de heces, no a jugadores; no se pudo acceder al artículo para comprobarlo. Los hallazgos son asociaciones que aún necesitan experimentos de seguimiento.
+***** Comments
+- El artículo tiene desinformación seria. No fueron 20.000 jugadores, fueron datos de 20.000 muestras de heces.
+- No lo entiendo. ¿Qué metodología se usó? ¿Fue una encuesta gamificada?
+- Si tu médico te dijo que tienes SII, sugiero pedir una prueba de calprotectina fecal para comprobar niveles de inflamación y descartar EII. No soy médico, es mi experiencia.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Mit Hilfe von Gamern: Bakterien mit Bezug zu chronisch-entzündlichen Darmerkrankungen identifiziert
+***** TLDR
+Forscher der UC San Diego und der McGill University trainierten ein KI-System mit Lösungen von Sequenz-Alignment-Rätseln aus Borderlands Science, einem Minispiel in Borderlands 3, das seit 2020 über sechs Millionen Spieler genutzt haben. Auf Mikrobiom-Datensätze angewandt, verband es chronisch-entzündliche Darmerkrankungen mit den Mengen zweier Darmbakterien, Alistipes und Pseudoruminococcus. Frühere Studien zu Alistipes waren widersprüchlich, und Pseudoruminococcus ist eine kürzlich neu eingeordnete Gattung, die ältere Analysen übersehen haben könnten. Die Autoren sagen, Experimente an Mäusen und Menschen seien nötig, um einen Mechanismus zu bestätigen. Gearbox und die Schweizer Firma MMOS waren beteiligt; die Studie erschien in iMeta.
+***** Take
+Die Spieler verbesserten Sequenz-Alignments, das machte den Stammbaum der Mikroben genauer, und das schärfte die Assoziationsstudie. Ein echter, aber indirekter Beitrag, den die Pressemitteilung verwischt. Ein HN-Kommentator sagt, die Zahl '20.000' beziehe sich auf Stuhlproben, nicht auf Spieler; die Studie war zum Prüfen nicht erreichbar. Die Ergebnisse sind Assoziationen, die noch Folgeexperimente brauchen.
+***** Comments
+- Der Artikel enthält gravierende Fehlinformationen. Es waren nicht 20.000 Gamer, sondern Daten aus 20.000 Stuhlproben.
+- Ich verstehe es nicht. Welche Methodik wurde verwendet? Lief es auf eine gamifizierte Umfrage hinaus?
+- Wenn dein Arzt dir Reizdarm diagnostiziert hat, frag nach einem fäkalen Calprotectin-Test, um die Entzündungswerte auf CED zu prüfen. Ich bin kein Arzt, nur meine Erfahrung.
+** The cost of a story, and how it's gone since we removed the paywall :journalism:media:paywall:nonprofit:business:
+:PROPERTIES:
+:ID:       50721097
+:URL:      https://www.sltrib.com/annual-report-2026/
+:HN_URL:   https://news.ycombinator.com/item?id=50721097
+:POINTS:   102
+:COMMENTS: 34
+:BY:       danso
+:END:
+
+*** TLDR
+The nonprofit Salt Lake Tribune's 2026 annual report. A routine daily story costs about $1,300 to produce; its data-center investigation cost nearly $35,000. The paper dropped its paywall in May and moved subscribers to voluntary donations: 90% of May's paying subscribers were still paying in October, and readers view about six stories on average before donating. Donations are now just over half of revenue, operating net revenue is projected at $1.31M (up from $1.03M), and staff grew from 80 to 83. Google search traffic is down about 33%, which the paper attributes to AI answers. The $4M reserve covers only four months of costs, so it is launching an endowment fund.
+
+*** Take
+The $1,300 per routine story is the number every 'news should be free' argument skips. The 90% retention is impressive but self-selected: people who already paid for the Tribune were its most loyal readers. bell-cot's caveat matters: Salt Lake City has a dense community and civic-giving culture most US towns lack, so the model may not travel. Even so, a newspaper adding staff and surplus in 2026 is rare.
+
+*** Comments
+
+**** bawolff
+:PROPERTIES:
+:COMMENT_ID: 50721839
+:END:
+I always thought paywalls were kind of self defeating for a news site. You aren't going to get your links on aggregators like reddit or facebook if there is a paywall.
+
+**** bell-cot
+:PROPERTIES:
+:COMMENT_ID: 50721808
+:END:
+In a generally prosperous and well-educated place like Salt Lake City, which also has a very strong community social network, that can work quite well. Sadly, most of modern America lacks those advantages.
+
+**** cibyr
+:PROPERTIES:
+:COMMENT_ID: 50722270
+:END:
+Can I pay to get an ad-free experience? Traditional newspapers would rather take money from advertisers than from readers (or insist on double-dipping, like the New York Times).
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+一篇报道的成本，以及取消付费墙后的情况
+***** TLDR
+非营利报纸《盐湖论坛报》的 2026 年度报告。一篇日常报道的制作成本约 1300 美元；关于数据中心的调查报道花了近 35000 美元。该报在 5 月取消付费墙，把订户转为自愿捐款：5 月的付费订户中有 90% 到 10 月仍在付款，读者平均看约 6 篇报道后才捐款。捐款现在占收入的一半多一点，预计运营净收入 131 万美元（去年 103 万），员工从 80 人增至 83 人。来自 Google 搜索的流量下降约 33%，报社归因于 AI 答案。400 万美元储备金只够四个月开支，因此正在设立捐赠基金。
+***** Take
+每篇日常报道 1300 美元，这是所有“新闻应该免费”论点都会跳过的数字。90% 的留存率令人印象深刻，但有自我选择偏差：原本就付费的人本来就是最忠实的读者。bell-cot 的提醒很重要：盐湖城有大多数美国城镇缺乏的紧密社区和公民捐赠文化，这个模式未必能复制。即便如此，2026 年还能增员并有盈余的报纸非常少见。
+***** Comments
+- 我一直觉得付费墙对新闻网站来说是自我挫败。有付费墙的话，你的链接就上不了 reddit 或 facebook 这类聚合平台。
+- 在盐湖城这种总体富裕、教育水平高、社区社交网络又非常强的地方，这种模式可以运作得很好。可惜现代美国大部分地方没有这些优势。
+- 我能付钱换取无广告体验吗？传统报纸宁愿拿广告商的钱也不愿拿读者的钱（或者像《纽约时报》那样两头收）。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+記事1本のコストと、ペイウォール撤廃後の状況
+***** TLDR
+非営利紙ソルトレーク・トリビューンの2026年年次報告。通常の日刊記事1本の制作費は約1,300ドル、データセンター調査報道は約35,000ドルかかった。同紙は5月にペイウォールを撤廃し購読者を任意の寄付に移行したが、5月の有料購読者の90%が10月時点でも支払いを続けている。読者は寄付する前に平均約6本の記事を読む。寄付は収入の半分強を占め、営業純収入は131万ドル（前年103万ドル）の見込み、職員は80人から83人に増えた。Google検索からの流入は約33%減で、同紙はAIによる回答が原因と見ている。400万ドルの準備金は4か月分の経費しか賄えず、基金を立ち上げる。
+***** Take
+日常記事1本1,300ドルという数字は、「ニュースは無料であるべき」という主張がいつも飛ばす部分だ。90%の継続率は見事だが自己選択の結果でもある。もともと払っていた人は最も忠実な読者だ。bell-cotの注意点は重要で、ソルトレークシティには米国の多くの町にない密なコミュニティと寄付文化がある。このモデルが他所で通用するとは限らない。それでも2026年に人員と黒字を増やした新聞は珍しい。
+***** Comments
+- ペイウォールはニュースサイトにとって自滅的だとずっと思っていた。ペイウォールがあるとredditやfacebookのようなアグリゲーターにリンクが載らない。
+- ソルトレークシティのように全体的に裕福で教育水準が高く、非常に強いコミュニティのつながりがある場所なら、かなりうまくいく。残念ながら現代アメリカの大半にはその利点がない。
+- お金を払って広告なしの体験を得られる？伝統的な新聞は読者より広告主からお金をもらいたがる（あるいはNew York Timesのように二重取りする）。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+기사 한 편의 비용, 그리고 유료화 장벽 제거 후의 결과
+***** TLDR
+비영리 신문 솔트레이크 트리뷴의 2026년 연례 보고서. 일상 기사 한 편의 제작비는 약 1,300달러, 데이터센터 탐사 보도는 약 35,000달러가 들었다. 신문은 5월에 유료화 장벽을 없애고 구독자를 자발적 후원으로 전환했는데, 5월 유료 구독자의 90%가 10월에도 계속 내고 있다. 독자는 후원 전 평균 약 6개 기사를 읽는다. 후원이 수입의 절반을 조금 넘고, 영업 순수익은 131만 달러(작년 103만 달러)로 예상되며, 직원은 80명에서 83명으로 늘었다. 구글 검색 유입은 약 33% 줄었고 신문은 이를 AI 답변 탓으로 본다. 400만 달러 준비금은 넉 달 운영비밖에 안 돼 기금을 새로 만든다.
+***** Take
+일상 기사 한 편에 1,300달러라는 숫자는 '뉴스는 무료여야 한다'는 주장이 늘 건너뛰는 부분이다. 90% 유지율은 인상적이지만 자기 선택 효과가 있다. 원래 돈을 내던 사람들은 가장 충성도 높은 독자였다. bell-cot의 지적이 중요하다. 솔트레이크시티에는 대부분의 미국 도시에 없는 촘촘한 공동체와 기부 문화가 있어 이 모델이 다른 곳에서도 통할지는 알 수 없다. 그래도 2026년에 인력과 흑자를 늘린 신문은 드물다.
+***** Comments
+- 유료화 장벽은 뉴스 사이트에 자멸적이라고 늘 생각했다. 장벽이 있으면 reddit이나 facebook 같은 애그리게이터에 링크가 올라가지 않는다.
+- 솔트레이크시티처럼 전반적으로 부유하고 교육 수준이 높으며 공동체 네트워크가 아주 강한 곳에서는 꽤 잘 될 수 있다. 안타깝게도 현대 미국 대부분은 그런 이점이 없다.
+- 돈을 내고 광고 없는 경험을 살 수 있나? 전통 신문은 독자보다 광고주 돈을 받으려 한다(아니면 New York Times처럼 양쪽에서 받거나).
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+El coste de una noticia y cómo nos ha ido desde que quitamos el muro de pago
+***** TLDR
+El informe anual 2026 del Salt Lake Tribune, un diario sin ánimo de lucro. Una noticia diaria rutinaria cuesta unos 1.300 dólares; su investigación sobre centros de datos costó casi 35.000. El diario quitó el muro de pago en mayo y pasó a los suscriptores a donaciones voluntarias: el 90% de quienes pagaban en mayo seguían pagando en octubre, y los lectores ven unas seis noticias de media antes de donar. Las donaciones son ya algo más de la mitad de los ingresos, el resultado operativo neto previsto es de 1,31 millones (frente a 1,03), y la plantilla pasó de 80 a 83. El tráfico desde Google bajó cerca de un 33%, algo que el diario atribuye a las respuestas con IA. La reserva de 4 millones solo cubre cuatro meses de gastos, así que lanza un fondo patrimonial.
+***** Take
+Los 1.300 dólares por noticia rutinaria son la cifra que se salta todo argumento de 'las noticias deberían ser gratis'. La retención del 90% impresiona, pero hay autoselección: quienes ya pagaban eran los lectores más fieles. La advertencia de bell-cot importa: Salt Lake City tiene una comunidad densa y una cultura de donación cívica que falta en la mayoría de ciudades de EE. UU., así que el modelo puede no ser exportable. Aun así, un periódico que suma plantilla y superávit en 2026 es raro.
+***** Comments
+- Siempre pensé que los muros de pago eran contraproducentes para un sitio de noticias. Tus enlaces no van a llegar a agregadores como reddit o facebook si hay muro de pago.
+- En un lugar en general próspero y educado como Salt Lake City, que además tiene una red social comunitaria muy fuerte, eso puede funcionar bastante bien. Por desgracia, a la mayor parte de EE. UU. le faltan esas ventajas.
+- ¿Puedo pagar para tener una experiencia sin anuncios? Los periódicos tradicionales prefieren cobrar a los anunciantes que a los lectores (o cobrar a ambos, como el New York Times).
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Was ein Artikel kostet und wie es seit dem Ende der Paywall läuft
+***** TLDR
+Der Jahresbericht 2026 der gemeinnützigen Salt Lake Tribune. Ein normaler Tagesartikel kostet etwa 1.300 Dollar; die Recherche zu Rechenzentren kostete fast 35.000. Die Zeitung schaffte im Mai die Paywall ab und stellte Abonnenten auf freiwillige Spenden um: 90% der zahlenden Abonnenten vom Mai zahlten im Oktober noch, und Leser sehen im Schnitt etwa sechs Artikel, bevor sie spenden. Spenden machen jetzt gut die Hälfte der Einnahmen aus, der operative Überschuss wird auf 1,31 Mio. Dollar geschätzt (Vorjahr 1,03 Mio.), die Belegschaft wuchs von 80 auf 83. Der Google-Suchverkehr ist um etwa 33% gesunken, was die Zeitung KI-Antworten zuschreibt. Die Reserve von 4 Mio. Dollar deckt nur vier Monate Kosten, daher startet ein Stiftungsfonds.
+***** Take
+Die 1.300 Dollar pro Routineartikel sind die Zahl, die jedes 'Nachrichten sollten kostenlos sein'-Argument überspringt. Die 90% Bindung beeindrucken, sind aber selbstselektiert: Wer schon zahlte, gehörte zu den treuesten Lesern. bell-cots Einwand zählt: Salt Lake City hat eine dichte Gemeinschaft und eine Spendenkultur, die den meisten US-Städten fehlt, das Modell ist also womöglich nicht übertragbar. Trotzdem ist eine Zeitung, die 2026 Personal und Überschuss aufbaut, selten.
+***** Comments
+- Ich hielt Paywalls für Nachrichtenseiten immer für selbstschädigend. Mit Paywall landen deine Links nicht auf Aggregatoren wie reddit oder facebook.
+- An einem allgemein wohlhabenden und gebildeten Ort wie Salt Lake City, der zudem ein sehr starkes Gemeinschaftsnetz hat, kann das gut funktionieren. Leider fehlen dem Großteil der heutigen USA diese Vorteile.
+- Kann ich für ein werbefreies Erlebnis zahlen? Traditionelle Zeitungen nehmen lieber Geld von Werbekunden als von Lesern (oder kassieren doppelt, wie die New York Times).
