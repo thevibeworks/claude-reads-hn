@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-03 11:00 UTC
+#+DATE: 2026-12-03T11:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+Eight companies co-sign a two-sentence crypto warning, Airwars walks through an AI targeting chain, and UT Austin borrows the eBPF verifier for agent harnesses
+
+* Highlights
+- PQC joint statement: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle say migrate now
+- AI kill chain: a fictional scenario showing errors compounding from satellite flag to drone dispatch
+- ext: agents write harness policies, Z3 proves them safe before they load
+- en-GB vs en_GB: a language tag is not a locale, and og:locale barely needs to exist
+- misa77: LZ decoder at 5.9 GB/s, paid for with very slow compression
+
+* Stories
+
+** Joint statement on transition to post-quantum cryptography :security:cryptography:pqc:ai:
+:PROPERTIES:
+:ID:       50740554
+:URL:      https://openai.com/index/joint-statement-post-quantum-cryptography/
+:HN_URL:   https://news.ycombinator.com/item?id=50740554
+:POINTS:   357
+:COMMENTS: 324
+:BY:       thomasm6m6
+:END:
+
+*** TLDR
+Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle published a two-sentence statement dated December 2. They back the US government's post-quantum guidance and ask organizations to move to the NIST PQC algorithms as soon as possible. It gives no dates, does not mention AI, and does not explain the threat. On X, Cloudflare CEO Matthew Prince said they were briefed on something urgent, told people to assume anything using RSA or elliptic curves is affected, and answered a question about RSA-2048 being cracked with 'There are things worse than that.'
+
+*** Take
+The statement has no technical content, but eight competitors agreeing to sign the same text in one day is itself the signal, as tgsovlerkhgsel points out. The practical problem is oefrha's: most operators cannot upgrade to software that does not exist yet. Hybrid key exchange (X25519MLKEM768) already ships in browsers and OpenSSH, so turn that on now. Authentication is the slow part. Vague posts from the CEO of a company that sells the migration also give skeptics an easy target.
+
+*** Comments
+
+**** tgsovlerkhgsel
+:PROPERTIES:
+:COMMENT_ID: 50743720
+:END:
+The wording is much less interesting than the fact that it is a shared statement. It means that after sharing the information, they were able to convince the leadership of these companies that such a statement is worth issuing.
+
+**** oefrha
+:PROPERTIES:
+:COMMENT_ID: 50741103
+:END:
+What does 'urgent to move encrypted systems' even mean for us? We can't upgrade openssh or nginx to a nonexistent version.
+
+**** Slartie
+:PROPERTIES:
+:COMMENT_ID: 50743684
+:END:
+They've put out a two-sentence statement which just says 'we support what that authority there says'. That's not exactly requiring too much coordination.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+关于向后量子密码迁移的联合声明
+***** TLDR
+Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 发布了一份日期为 12 月 2 日、只有两句话的声明。它们支持美国政府的后量子密码指南，并要求各组织尽快迁移到 NIST PQC 算法。声明没有给出日期，没有提到 AI，也没有解释威胁。Cloudflare CEO Matthew Prince 在 X 上表示他们收到了紧急简报，要大家假设所有使用 RSA 或椭圆曲线的系统都受影响；被问到 RSA-2048 是否被破解时，他回答“还有比那更糟的事”。
+***** Take
+声明本身没有技术内容，但正如 tgsovlerkhgsel 指出的，八家竞争对手在一天内签署同一份文本，这本身就是信号。实际问题是 oefrha 说的：大多数运维人员无法升级到还不存在的软件版本。混合密钥交换（X25519MLKEM768）已经内置于浏览器和 OpenSSH，现在就启用。身份认证才是慢的部分。而一家出售迁移服务的公司 CEO 发含糊帖子，也让怀疑者很容易找到攻击点。
+***** Comments
+- 措辞远没有“这是联合声明”这件事有意思。这说明在共享信息之后，他们说服了这些公司的领导层，认为值得发布这样的声明。
+- “紧急迁移加密系统”对我们到底意味着什么？我们不可能把 openssh 或 nginx 升级到一个不存在的版本。
+- 他们发了一份两句话的声明，只是说“我们支持那个权威机构的说法”。这并不需要多少协调。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+耐量子暗号への移行に関する共同声明
+***** TLDR
+Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleが12月2日付で2文だけの声明を出した。米政府の耐量子暗号ガイダンスを支持し、組織にNIST PQCアルゴリズムへの早急な移行を求める内容。期日はなく、AIへの言及も脅威の説明もない。CloudflareのCEO Matthew PrinceはXで、緊急の説明を受けたこと、RSAや楕円曲線を使うものはすべて影響を受けると想定すべきことを述べ、RSA-2048は破られたのかという質問に「それより悪いこともある」と答えた。
+***** Take
+声明自体に技術的な中身はないが、tgsovlerkhgselの指摘どおり、競合8社が1日で同じ文面に署名したこと自体がシグナルだ。実務上の問題はoefrhaの言う通りで、多くの運用者は存在しないバージョンには上げられない。ハイブリッド鍵交換（X25519MLKEM768）はブラウザとOpenSSHにすでに入っているので今すぐ有効にすべきだ。遅れるのは認証のほう。移行を売る会社のCEOによる曖昧な投稿は、懐疑派に格好の材料も与えている。
+***** Comments
+- 文言より、これが共同声明だという事実のほうがずっと興味深い。情報共有の後、各社の経営陣にこの声明を出す価値があると納得させられたということだ。
+- 「暗号システムの移行が急務」とは私たちにとって何を意味するのか。存在しないバージョンのopensshやnginxにはアップグレードできない。
+- 「あの当局の言うことを支持します」と言うだけの2文の声明だ。大した調整は要らない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+포스트 양자 암호 전환에 관한 공동 성명
+***** TLDR
+Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle이 12월 2일자로 두 문장짜리 성명을 냈다. 미국 정부의 포스트 양자 암호 지침을 지지하고, 조직들에게 가능한 한 빨리 NIST PQC 알고리즘으로 옮기라고 요청한다. 날짜도 없고 AI 언급도 없으며 위협에 대한 설명도 없다. Cloudflare CEO Matthew Prince는 X에서 긴급한 브리핑을 받았다며 RSA나 타원곡선을 쓰는 모든 것이 영향을 받는다고 가정하라고 했고, RSA-2048이 깨졌느냐는 질문에 '그보다 더 나쁜 것들도 있다'고 답했다.
+***** Take
+성명 자체에는 기술적 내용이 없지만, tgsovlerkhgsel의 말처럼 경쟁사 8곳이 하루 만에 같은 문안에 서명했다는 것 자체가 신호다. 현실적인 문제는 oefrha가 말한 대로, 대부분의 운영자는 아직 존재하지 않는 버전으로 업그레이드할 수 없다는 점이다. 하이브리드 키 교환(X25519MLKEM768)은 이미 브라우저와 OpenSSH에 들어 있으니 지금 켜면 된다. 느린 부분은 인증이다. 마이그레이션을 파는 회사 CEO의 모호한 게시물은 회의론자들에게 쉬운 공격 거리도 준다.
+***** Comments
+- 문구보다 이것이 공동 성명이라는 사실이 훨씬 흥미롭다. 정보를 공유한 뒤 이 회사들의 경영진에게 이런 성명을 낼 가치가 있다고 설득할 수 있었다는 뜻이다.
+- '암호화 시스템을 긴급히 옮겨라'가 우리에게 무슨 의미인가? 존재하지 않는 버전으로 openssh나 nginx를 업그레이드할 수는 없다.
+- '저 당국이 말한 것을 지지한다'는 두 문장짜리 성명이다. 그리 많은 조율이 필요한 일도 아니다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Declaración conjunta sobre la transición a la criptografía poscuántica
+***** TLDR
+Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle publicaron una declaración de dos frases fechada el 2 de diciembre. Respaldan la guía del gobierno de EE. UU. sobre criptografía poscuántica y piden a las organizaciones migrar a los algoritmos PQC del NIST lo antes posible. No da fechas, no menciona la IA y no explica la amenaza. En X, el CEO de Cloudflare, Matthew Prince, dijo que recibieron información urgente, pidió asumir que todo lo que use RSA o curvas elípticas está afectado y, ante la pregunta de si RSA-2048 estaba roto, respondió: 'Hay cosas peores que eso'.
+***** Take
+La declaración no tiene contenido técnico, pero que ocho competidores firmen el mismo texto en un día ya es la señal, como apunta tgsovlerkhgsel. El problema práctico es el de oefrha: la mayoría de los operadores no puede actualizar a un software que aún no existe. El intercambio de claves híbrido (X25519MLKEM768) ya viene en navegadores y OpenSSH, así que actívalo ya. La autenticación es la parte lenta. Los mensajes vagos del CEO de una empresa que vende la migración también dan a los escépticos un blanco fácil.
+***** Comments
+- La redacción es mucho menos interesante que el hecho de que sea una declaración conjunta. Significa que, tras compartir la información, lograron convencer a la dirección de estas empresas de que valía la pena emitirla.
+- ¿Qué significa para nosotros 'es urgente migrar los sistemas cifrados'? No podemos actualizar openssh o nginx a una versión que no existe.
+- Han publicado una declaración de dos frases que solo dice 'apoyamos lo que dice esa autoridad'. Eso no requiere demasiada coordinación.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Gemeinsame Erklärung zum Übergang zur Post-Quanten-Kryptografie
+***** TLDR
+Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI und Oracle veröffentlichten eine Erklärung aus zwei Sätzen, datiert auf den 2. Dezember. Sie unterstützen die Post-Quanten-Richtlinien der US-Regierung und fordern Organisationen auf, so schnell wie möglich auf die NIST-PQC-Algorithmen umzusteigen. Es gibt keine Termine, keine Erwähnung von KI und keine Erklärung der Bedrohung. Cloudflare-CEO Matthew Prince schrieb auf X, man sei über etwas Dringendes informiert worden, man solle annehmen, dass alles mit RSA oder elliptischen Kurven betroffen ist, und auf die Frage, ob RSA-2048 geknackt sei: 'Es gibt Schlimmeres als das.'
+***** Take
+Die Erklärung hat keinen technischen Inhalt, aber dass acht Konkurrenten an einem Tag denselben Text unterschreiben, ist das eigentliche Signal, wie tgsovlerkhgsel anmerkt. Das praktische Problem ist das von oefrha: Die meisten Betreiber können nicht auf Software aktualisieren, die es noch nicht gibt. Hybrider Schlüsselaustausch (X25519MLKEM768) ist in Browsern und OpenSSH bereits enthalten, also jetzt einschalten. Die Authentifizierung ist der langsame Teil. Vage Posts vom CEO einer Firma, die die Migration verkauft, liefern Skeptikern zudem ein leichtes Ziel.
+***** Comments
+- Der Wortlaut ist viel weniger interessant als die Tatsache, dass es eine gemeinsame Erklärung ist. Nach dem Informationsaustausch konnten sie die Führung dieser Firmen überzeugen, dass sich eine solche Erklärung lohnt.
+- Was heißt 'es ist dringend, verschlüsselte Systeme umzustellen' überhaupt für uns? Wir können openssh oder nginx nicht auf eine Version aktualisieren, die es nicht gibt.
+- Sie haben eine Erklärung aus zwei Sätzen veröffentlicht, die nur sagt: 'Wir unterstützen, was diese Behörde da sagt.' Das erfordert nicht gerade viel Abstimmung.
+** Anatomy of an AI Kill Chain :ai:military:surveillance:ethics:
+:PROPERTIES:
+:ID:       50742477
+:URL:      https://ai-killchain.airwars.org
+:HN_URL:   https://news.ycombinator.com/item?id=50742477
+:POINTS:   140
+:COMMENTS: 74
+:BY:       tastyface
+:END:
+
+*** TLDR
+An interactive explainer, apparently from the conflict monitor Airwars, follows a fictional man named Christo through an automated targeting process between two unnamed countries. Satellite anomaly detection flags a disused community center. Geofencing logs the phones that visit. A machine-translated text containing 'launching soon' triggers an alert. Telecoms records identify Christo, and a scoring system built on call records, social media links and CCTV tracking rates him 7 out of 10 for being an enemy fighter. An analyst gets three minutes to review the evidence, confirms the score, and a surveillance drone is dispatched. The page attaches a known failure mode to each step and argues that the errors compound along the chain.
+
+*** Take
+The strongest part is the three-minute review window, because that is where human oversight stops working and becomes a formality. The technical footnotes are weaker: robbie-c and shenberg question the RNN and decision-tree claims, and errors like that make the rest easier to dismiss. s08148692 asks the right question, how the error rate compares with human targeting, and the page does not answer it. voidUpdate's reply covers what the comparison leaves out: with a human chain, someone is answerable for the decision.
+
+*** Comments
+
+**** s08148692
+:PROPERTIES:
+:COMMENT_ID: 50743384
+:END:
+I don't think the fact that AI kill chains make mistakes and kill innocent people is necessarily the thing we should be worried about. The question I'm more concerned with is: how does it compare to human-operated kill chains?
+
+**** voidUpdate
+:PROPERTIES:
+:COMMENT_ID: 50743690
+:END:
+In a human operated kill chain, somebody is responsible for it, instead of 'sorry, the machine decided you should die, there's nobody you can talk to about it'.
+
+**** robbie-c
+:PROPERTIES:
+:COMMENT_ID: 50743460
+:END:
+The part about one-way attack drones using RNNs did not pass the sniff test with me and makes me wonder how well the rest of this is fact checked.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+剖析 AI 杀伤链
+***** TLDR
+一个交互式说明页面（似乎出自冲突监测机构 Airwars）讲述了两个未具名国家之间，一名虚构男子 Christo 经历自动化目标选定流程的过程。卫星异常检测标记了一座废弃社区中心，地理围栏记录访问该地的手机，一条含“即将发射”的机器翻译短信触发警报。电信记录确认了 Christo 的身份，一个基于通话记录、社交媒体关系和监控追踪的评分系统给他打出 10 分中的 7 分，判定为敌方战斗人员。分析员只有三分钟审查证据，确认评分后，一架侦察无人机被派出。页面为每一步都附上已知的失效模式，并认为错误会沿着链条累积。
+***** Take
+最有力的部分是三分钟审查窗口，因为人工监督在那里失效，变成走过场。技术脚注较弱：robbie-c 和 shenberg 质疑了关于 RNN 和决策树的说法，这类错误让其余内容更容易被否定。s08148692 提出了正确的问题：错误率与人工选定目标相比如何？页面没有回答。voidUpdate 的回复指出了这种比较遗漏的东西：在人工链条中，有人要为决定负责。
+***** Comments
+- 我不认为“AI 杀伤链会出错并杀死无辜者”一定是我们最该担心的。我更关心的问题是：它和人工操作的杀伤链相比如何？
+- 在人工操作的杀伤链中，有人要为此负责，而不是“抱歉，机器决定你该死，没有人可以让你申诉”。
+- 关于单向攻击无人机使用 RNN 的部分让我觉得不对劲，也让我怀疑其余内容的事实核查做得如何。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+AIキルチェーンの解剖
+***** TLDR
+紛争監視団体Airwarsによるとみられるインタラクティブな解説ページ。名前のない2国間で、架空の男性Christoが自動化された標的選定プロセスにかけられる過程をたどる。衛星の異常検知が使われていない公民館をフラグし、ジオフェンスが訪れた携帯電話を記録し、「まもなく発射」を含む機械翻訳メッセージが警報を発する。通信記録でChristoが特定され、通話記録・SNSのつながり・防犯カメラ追跡に基づくスコアリングで敵戦闘員である可能性が10点中7点と判定される。分析官は証拠確認に3分しかなく、スコアを承認し、偵察ドローンが派遣される。ページは各段階に既知の失敗例を添え、誤りがチェーンに沿って積み重なると主張する。
+***** Take
+最も説得力があるのは3分間の確認時間だ。そこで人間の監督が機能しなくなり、形式だけになる。技術的な脚注は弱い。robbie-cとshenbergはRNNや決定木に関する主張を疑問視しており、こうした誤りは残りの内容も退けやすくする。s08148692は、人間による標的選定と比べて誤り率はどうかという正しい問いを立てているが、ページは答えていない。voidUpdateの返信は、その比較から抜け落ちる点を指摘する。人間のチェーンでは、誰かが決定の責任を負う。
+***** Comments
+- AIキルチェーンが誤って無実の人を殺すこと自体が、必ずしも一番心配すべきことだとは思わない。気になるのは、人間が運用するキルチェーンと比べてどうなのかだ。
+- 人間が運用するキルチェーンなら誰かが責任を負う。「すみません、機械があなたは死ぬべきだと判断しました。相談できる相手はいません」ではない。
+- 片道攻撃ドローンがRNNを使うという部分は怪しく感じた。残りの事実確認がどの程度されているのか疑問だ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+AI 킬체인 해부
+***** TLDR
+분쟁 감시 단체 Airwars가 만든 것으로 보이는 인터랙티브 설명 페이지다. 이름 없는 두 나라 사이에서 가상의 남성 Christo가 자동화된 표적 선정 과정을 거치는 모습을 따라간다. 위성 이상 탐지가 폐쇄된 주민센터를 표시하고, 지오펜싱이 그곳을 방문한 휴대폰을 기록하며, '곧 발사'라는 문구가 담긴 기계 번역 문자가 경보를 울린다. 통신 기록으로 Christo의 신원이 확인되고, 통화 기록·소셜미디어 관계·CCTV 추적에 기반한 점수 시스템이 그를 적 전투원일 가능성 10점 중 7점으로 평가한다. 분석관은 증거 검토에 3분밖에 없고, 점수를 승인하자 감시 드론이 출동한다. 페이지는 각 단계에 알려진 실패 유형을 붙이고 오류가 사슬을 따라 누적된다고 주장한다.
+***** Take
+가장 설득력 있는 부분은 3분 검토 시간이다. 그 지점에서 인간의 감독이 작동을 멈추고 형식이 된다. 기술적 각주는 약하다. robbie-c와 shenberg는 RNN과 의사결정 트리에 관한 주장을 의심하는데, 이런 오류는 나머지 내용도 쉽게 무시하게 만든다. s08148692는 인간의 표적 선정과 비교해 오류율이 어떤지라는 올바른 질문을 던지지만 페이지는 답하지 않는다. voidUpdate의 답글은 그 비교가 놓치는 점을 짚는다. 인간의 사슬에서는 누군가 결정에 책임을 진다.
+***** Comments
+- AI 킬체인이 실수로 무고한 사람을 죽인다는 사실이 반드시 우리가 가장 걱정해야 할 점이라고는 생각하지 않는다. 내가 더 신경 쓰는 질문은 인간이 운용하는 킬체인과 비교하면 어떠냐는 것이다.
+- 인간이 운용하는 킬체인에서는 누군가 책임을 진다. '죄송합니다, 기계가 당신이 죽어야 한다고 결정했고, 이야기할 사람은 없습니다'가 아니다.
+- 일회용 공격 드론이 RNN을 쓴다는 부분은 납득이 안 됐고, 나머지는 얼마나 사실 확인이 됐는지 의문이 든다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Anatomía de una cadena de ataque con IA
+***** TLDR
+Una explicación interactiva, al parecer del observatorio de conflictos Airwars, sigue a un hombre ficticio llamado Christo a través de un proceso automatizado de selección de objetivos entre dos países sin nombre. La detección de anomalías por satélite marca un centro comunitario abandonado. Una geovalla registra los teléfonos que lo visitan. Un mensaje traducido por máquina que dice 'lanzamiento pronto' activa una alerta. Los registros de telecomunicaciones identifican a Christo, y un sistema de puntuación basado en llamadas, vínculos en redes sociales y seguimiento por CCTV le da un 7 sobre 10 de ser combatiente enemigo. Un analista tiene tres minutos para revisar las pruebas, confirma la puntuación y se envía un dron de vigilancia. La página asocia un modo de fallo conocido a cada paso y sostiene que los errores se acumulan a lo largo de la cadena.
+***** Take
+Lo más sólido es la ventana de revisión de tres minutos, porque ahí la supervisión humana deja de funcionar y se vuelve un trámite. Las notas técnicas son más débiles: robbie-c y shenberg cuestionan lo que dice sobre RNN y árboles de decisión, y errores así facilitan descartar el resto. s08148692 hace la pregunta correcta, cómo se compara la tasa de error con la selección humana de objetivos, y la página no la responde. La respuesta de voidUpdate señala lo que esa comparación deja fuera: en una cadena humana, alguien responde por la decisión.
+***** Comments
+- No creo que el hecho de que las cadenas de ataque con IA se equivoquen y maten a inocentes sea necesariamente lo que más debería preocuparnos. La pregunta que más me importa es: ¿cómo se comparan con las cadenas operadas por humanos?
+- En una cadena operada por humanos, alguien es responsable, en lugar de 'lo siento, la máquina decidió que debías morir, no hay nadie con quien puedas hablar'.
+- Lo de los drones de ataque de un solo uso con RNN no me cuadró y me hace dudar de cuánto se ha verificado el resto.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Anatomie einer KI-Kill-Chain
+***** TLDR
+Ein interaktiver Erklärtext, offenbar von der Konfliktbeobachtungsstelle Airwars, begleitet einen fiktiven Mann namens Christo durch einen automatisierten Zielauswahlprozess zwischen zwei namenlosen Ländern. Satelliten-Anomalieerkennung markiert ein leerstehendes Gemeindezentrum. Geofencing protokolliert die Handys, die es besuchen. Eine maschinell übersetzte Nachricht mit 'bald Start' löst einen Alarm aus. Telekom-Daten identifizieren Christo, und ein Bewertungssystem aus Anrufdaten, Social-Media-Verbindungen und CCTV-Tracking stuft ihn mit 7 von 10 als feindlichen Kämpfer ein. Ein Analyst hat drei Minuten für die Prüfung, bestätigt die Bewertung, und eine Aufklärungsdrohne wird losgeschickt. Die Seite ordnet jedem Schritt eine bekannte Fehlerquelle zu und argumentiert, dass sich die Fehler entlang der Kette summieren.
+***** Take
+Am stärksten ist das Drei-Minuten-Prüffenster, denn dort hört menschliche Aufsicht auf zu funktionieren und wird zur Formalie. Die technischen Fußnoten sind schwächer: robbie-c und shenberg bezweifeln die Aussagen zu RNNs und Entscheidungsbäumen, und solche Fehler machen es leichter, den Rest abzutun. s08148692 stellt die richtige Frage, wie die Fehlerquote im Vergleich zur menschlichen Zielauswahl aussieht, und die Seite beantwortet sie nicht. voidUpdates Antwort benennt, was dieser Vergleich auslässt: In einer menschlichen Kette muss jemand für die Entscheidung geradestehen.
+***** Comments
+- Ich glaube nicht, dass die Tatsache, dass KI-Kill-Chains Fehler machen und Unschuldige töten, unbedingt das ist, worüber wir uns sorgen sollten. Die Frage, die mich mehr beschäftigt: Wie schneiden sie im Vergleich zu menschlich betriebenen Kill-Chains ab?
+- In einer menschlich betriebenen Kill-Chain ist jemand verantwortlich, statt 'Tut uns leid, die Maschine hat entschieden, dass du sterben sollst, und es gibt niemanden, mit dem du reden kannst'.
+- Der Teil über Einweg-Angriffsdrohnen mit RNNs hat meinen Plausibilitätstest nicht bestanden und lässt mich fragen, wie gut der Rest geprüft ist.
+** Agent harnesses need their eBPF :ai:agents:ebpf:formal-verification:
+:PROPERTIES:
+:ID:       50740535
+:URL:      https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/
+:HN_URL:   https://news.ycombinator.com/item?id=50740535
+:POINTS:   172
+:COMMENTS: 37
+:BY:       ronyw7
+:END:
+
+*** TLDR
+Ron Yifeng Wang and Aditya Akella (UT Austin) argue that letting agents tune their own harness is useful but dangerous, because the operator pays for bad policies. Handing Haiku a compact() tool and a context meter dropped success from 92% to 52%, and agents editing harness code broke budget enforcement in ways tests missed. Their system, ext, borrows eBPF's design: typed hooks (compaction, tool output shaping, reasoning effort, stop checks), policies written in a loop-free Python subset that cannot touch files or network, and a Z3 verifier that proves each policy against operator rules in about 24 ms before it loads. It runs alongside unmodified Claude Code via native hooks and a cost-tracking proxy. Reported gains include Opus going from 14/27 to 22/27 on coding tasks at similar cost and zero budget or constraint violations across 556 runs. Code is not released yet; there is a waitlist.
+
+*** Take
+The core idea holds up: agents may choose policies, but only from a menu the operator can prove is safe. The 92% to 52% 'context anxiety' result is the most useful number here, because it shows that exposing the budget to the model changes its behavior for the worse. saagarjha's complaint is fair for the value side. Several confidence intervals cross zero and nothing can be reproduced until the code ships. nostrebored's summary, that configs should be strongly typed and enforced, is the version most teams can adopt this week.
+
+*** Comments
+
+**** nostrebored
+:PROPERTIES:
+:COMMENT_ID: 50740901
+:END:
+There is an entire domain of classical planning that people developing harnesses are rediscovering. We have had SMT constraints running in production for two years. The gist of this is that configs should be strongly typed and enforced.
+
+**** Yoric
+:PROPERTIES:
+:COMMENT_ID: 50741700
+:END:
+There are many ways for an agent to achieve the same task. When Claude is forbidden from calling the tool that performs a specific task, it will often write its own.
+
+**** saagarjha
+:PROPERTIES:
+:COMMENT_ID: 50743271
+:END:
+This is a lot of words of which none seem to talk about how they verify their work is providing any value. eBPF has a clear security model and reason for existence. This thing does not.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+智能体运行框架需要自己的 eBPF
+***** TLDR
+UT Austin 的 Ron Yifeng Wang 和 Aditya Akella 认为，让智能体调整自己的运行框架有用但危险，因为糟糕策略的代价由运维者承担。给 Haiku 一个 compact() 工具和上下文计量器后，成功率从 92% 降到 52%；让智能体修改框架代码，则以测试发现不了的方式破坏了预算控制。他们的系统 ext 借鉴了 eBPF 的设计：类型化钩子（压缩、工具输出整形、推理强度、停止检查），用不含循环、不能访问文件或网络的 Python 子集编写策略，并在加载前用 Z3 验证器约 24 毫秒内证明策略符合运维规则。它通过原生钩子和成本追踪代理与未修改的 Claude Code 一起运行。报告的结果包括 Opus 在编码任务上从 14/27 提升到 22/27，成本相近，556 次运行中预算和约束违规为零。代码尚未发布，需要排队申请。
+***** Take
+核心思路站得住：智能体可以选择策略，但只能从运维者能证明安全的菜单中选。92% 降到 52% 的“上下文焦虑”结果是最有用的数字，它说明把预算暴露给模型会让它的行为变差。saagarjha 对价值证明的批评是公平的：多个置信区间跨过零，在代码发布前无法复现。nostrebored 的总结“配置应当强类型并强制执行”，是大多数团队这周就能采用的版本。
+***** Comments
+- 做运行框架的人正在重新发现整个经典规划领域。我们在生产环境中运行 SMT 约束已经两年了。这件事的要点就是：配置应当强类型并强制执行。
+- 智能体完成同一任务的方法很多。当 Claude 被禁止调用执行某项任务的工具时，它常常会自己写一个。
+- 说了一大堆，却没有一句讲他们如何验证这项工作真的有价值。eBPF 有清晰的安全模型和存在理由，这个东西没有。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+エージェントハーネスには独自のeBPFが必要だ
+***** TLDR
+UT AustinのRon Yifeng WangとAditya Akellaは、エージェントに自分のハーネスを調整させるのは有用だが危険だと主張する。悪いポリシーのコストを払うのは運用者だからだ。Haikuにcompact()ツールとコンテキストメーターを渡すと成功率は92%から52%に落ち、エージェントにハーネスのコードを編集させると、テストで検出できない形で予算制御が壊れた。彼らのシステムextはeBPFの設計を借りている。型付きフック（圧縮、ツール出力の整形、推論量、停止判定）、ループなしでファイルやネットワークに触れないPythonサブセットで書くポリシー、そして読み込み前に約24msで運用者ルールに対してポリシーを証明するZ3検証器。ネイティブフックとコスト追跡プロキシを介して未改変のClaude Codeと併用できる。報告された結果は、コーディングタスクでOpusが同程度のコストで14/27から22/27に向上、556回の実行で予算・制約違反ゼロなど。コードは未公開でウェイトリスト制。
+***** Take
+中心となる考えは妥当だ。エージェントはポリシーを選べるが、運用者が安全を証明できるメニューの中からだけだ。92%から52%への「コンテキスト不安」の結果が最も有用な数字で、予算をモデルに見せると挙動が悪化することを示している。価値の検証についてのsaagarjhaの批判は正当だ。いくつかの信頼区間はゼロをまたいでおり、コードが出るまで再現できない。nostrebored の要約「設定は強く型付けして強制すべき」は、多くのチームが今週から採用できる形だ。
+***** Comments
+- ハーネスを作っている人たちは古典的プランニングという分野全体を再発見している。うちは本番でSMT制約を2年間動かしている。要点は、設定は強く型付けして強制すべきということだ。
+- エージェントが同じタスクを達成する方法はたくさんある。Claudeは特定の作業をするツールを禁止されると、しばしば自分で書いてしまう。
+- 言葉は多いが、この仕事が価値を生んでいることをどう検証したかについては何も書かれていない。eBPFには明確なセキュリティモデルと存在理由がある。これにはない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+에이전트 하니스에는 자신만의 eBPF가 필요하다
+***** TLDR
+UT Austin의 Ron Yifeng Wang과 Aditya Akella는 에이전트가 자신의 하니스를 조정하게 하는 것은 유용하지만 위험하다고 주장한다. 나쁜 정책의 비용은 운영자가 치르기 때문이다. Haiku에 compact() 도구와 컨텍스트 계량기를 주자 성공률이 92%에서 52%로 떨어졌고, 에이전트가 하니스 코드를 수정하게 하자 테스트가 잡지 못하는 방식으로 예산 통제가 깨졌다. 이들의 시스템 ext는 eBPF 설계를 빌린다. 타입이 지정된 훅(압축, 도구 출력 가공, 추론 강도, 중단 검사), 루프가 없고 파일이나 네트워크에 접근할 수 없는 Python 부분집합으로 작성하는 정책, 그리고 로드 전에 약 24ms 안에 운영자 규칙에 대해 정책을 증명하는 Z3 검증기다. 네이티브 훅과 비용 추적 프록시를 통해 수정하지 않은 Claude Code와 함께 동작한다. 보고된 결과로는 코딩 작업에서 Opus가 비슷한 비용으로 14/27에서 22/27로 향상, 556회 실행에서 예산·제약 위반 0건 등이 있다. 코드는 아직 공개되지 않았고 대기자 명단이 있다.
+***** Take
+핵심 아이디어는 타당하다. 에이전트는 정책을 고를 수 있지만, 운영자가 안전을 증명할 수 있는 메뉴 안에서만이다. 92%에서 52%로 떨어진 '컨텍스트 불안' 결과가 가장 유용한 숫자다. 예산을 모델에게 보여주면 행동이 나빠진다는 것을 보여준다. 가치 검증에 대한 saagarjha의 지적은 공정하다. 여러 신뢰구간이 0을 넘나들고, 코드가 나오기 전까지는 재현할 수 없다. '설정은 강하게 타입을 지정하고 강제해야 한다'는 nostrebored의 요약은 대부분의 팀이 이번 주에 바로 적용할 수 있는 버전이다.
+***** Comments
+- 하니스를 만드는 사람들이 고전적 계획(classical planning)이라는 분야 전체를 재발견하고 있다. 우리는 프로덕션에서 SMT 제약을 2년째 돌리고 있다. 요점은 설정이 강하게 타입 지정되고 강제되어야 한다는 것이다.
+- 에이전트가 같은 작업을 해내는 방법은 많다. Claude는 특정 작업을 하는 도구 사용이 금지되면 종종 직접 만들어 쓴다.
+- 말은 많은데 이 작업이 실제로 가치를 주는지 어떻게 검증했는지는 하나도 없다. eBPF에는 명확한 보안 모델과 존재 이유가 있다. 이건 없다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Los arneses de agentes necesitan su propio eBPF
+***** TLDR
+Ron Yifeng Wang y Aditya Akella (UT Austin) sostienen que dejar que los agentes ajusten su propio arnés es útil pero peligroso, porque el operador paga las malas políticas. Darle a Haiku una herramienta compact() y un medidor de contexto bajó el éxito del 92% al 52%, y los agentes que editaban el código del arnés rompieron el control de presupuesto sin que los tests lo detectaran. Su sistema, ext, toma el diseño de eBPF: hooks tipados (compactación, formato de salida de herramientas, esfuerzo de razonamiento, comprobación de parada), políticas escritas en un subconjunto de Python sin bucles que no puede tocar archivos ni red, y un verificador Z3 que prueba cada política contra las reglas del operador en unos 24 ms antes de cargarla. Funciona junto a Claude Code sin modificar, mediante hooks nativos y un proxy que controla costes. Entre los resultados: Opus pasa de 14/27 a 22/27 en tareas de código con coste similar, y cero violaciones de presupuesto o restricciones en 556 ejecuciones. El código aún no se ha publicado; hay lista de espera.
+***** Take
+La idea central se sostiene: los agentes pueden elegir políticas, pero solo de un menú que el operador puede demostrar seguro. El resultado de 'ansiedad de contexto', del 92% al 52%, es el dato más útil, porque muestra que exponer el presupuesto al modelo empeora su comportamiento. La crítica de saagarjha sobre el valor es justa: varios intervalos de confianza cruzan el cero y nada se puede reproducir hasta que salga el código. El resumen de nostrebored, que la configuración debe estar fuertemente tipada y aplicada, es la versión que la mayoría de los equipos puede adoptar esta semana.
+***** Comments
+- Hay todo un campo de planificación clásica que quienes desarrollan arneses están redescubriendo. Llevamos dos años con restricciones SMT en producción. La esencia es que la configuración debe estar fuertemente tipada y aplicada.
+- Un agente tiene muchas formas de lograr la misma tarea. Cuando a Claude se le prohíbe usar la herramienta que hace algo concreto, a menudo escribe la suya.
+- Muchas palabras y ninguna explica cómo verifican que su trabajo aporte valor. eBPF tiene un modelo de seguridad claro y una razón de existir. Esto no.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Agenten-Harnesses brauchen ihr eBPF
+***** TLDR
+Ron Yifeng Wang und Aditya Akella (UT Austin) argumentieren, dass es nützlich, aber gefährlich ist, Agenten ihr eigenes Harness anpassen zu lassen, weil der Betreiber für schlechte Policies zahlt. Als Haiku ein compact()-Tool und eine Kontextanzeige bekam, sank die Erfolgsquote von 92 % auf 52 %, und Agenten, die Harness-Code bearbeiteten, hebelten die Budgetkontrolle auf eine Weise aus, die Tests nicht bemerkten. Ihr System ext übernimmt das Design von eBPF: typisierte Hooks (Kompaktierung, Aufbereitung von Tool-Ausgaben, Reasoning-Aufwand, Stopp-Prüfung), Policies in einer schleifenfreien Python-Teilmenge ohne Datei- oder Netzwerkzugriff und ein Z3-Verifier, der jede Policy vor dem Laden in etwa 24 ms gegen die Betreiberregeln beweist. Es läuft neben unverändertem Claude Code über native Hooks und einen Kosten-Proxy. Berichtet werden unter anderem: Opus steigt bei Coding-Aufgaben von 14/27 auf 22/27 bei ähnlichen Kosten, und null Budget- oder Regelverstöße in 556 Läufen. Der Code ist noch nicht veröffentlicht; es gibt eine Warteliste.
+***** Take
+Die Kernidee trägt: Agenten dürfen Policies wählen, aber nur aus einem Menü, dessen Sicherheit der Betreiber beweisen kann. Das 'Kontextangst'-Ergebnis von 92 % auf 52 % ist die nützlichste Zahl, weil es zeigt, dass ein sichtbares Budget das Verhalten des Modells verschlechtert. saagarjhas Kritik am fehlenden Nutzennachweis ist berechtigt: Mehrere Konfidenzintervalle schneiden die Null, und nichts ist reproduzierbar, bis der Code erscheint. nostrebored fasst es so zusammen, dass Konfigurationen stark typisiert und erzwungen sein sollten. Das können die meisten Teams diese Woche umsetzen.
+***** Comments
+- Es gibt ein ganzes Gebiet der klassischen Planung, das Harness-Entwickler gerade neu entdecken. Wir haben seit zwei Jahren SMT-Constraints in Produktion. Der Kern ist: Konfigurationen sollten stark typisiert und erzwungen sein.
+- Ein Agent hat viele Wege, dieselbe Aufgabe zu erledigen. Wenn Claude ein bestimmtes Tool verboten wird, schreibt es oft sein eigenes.
+- Viele Worte, aber keines dazu, wie sie prüfen, ob ihre Arbeit überhaupt Nutzen bringt. eBPF hat ein klares Sicherheitsmodell und einen Daseinszweck. Das hier nicht.
+** HTML esoterica – en-GB vs. en_GB :html:web:i18n:standards:
+:PROPERTIES:
+:ID:       50711763
+:URL:      https://www.htmhell.dev/adventcalendar/2026/1/
+:HN_URL:   https://news.ycombinator.com/item?id=50711763
+:POINTS:   74
+:COMMENTS: 18
+:BY:       edent
+:END:
+
+*** TLDR
+The first HTMHell advent calendar entry asks why HTML writes lang="en-GB" while Open Graph writes og:locale="en_GB". The lang attribute takes a BCP 47 language tag, which allows only letters, digits and hyphens. og:locale uses the POSIX language_TERRITORY locale format, which describes regional conventions like date order and number formatting. The author argues og:locale is nearly useless: OGP dates are ISO 8601, currencies are ISO 4217 codes, and strings and booleans don't depend on locale. They suggest Facebook deprecate it in favor of lang attributes on individual meta tags, while noting OGP development looks stalled.
+
+*** Take
+The practical lesson is that the two strings are not interchangeable even though they look alike. cobychapple shows the cost: JavaScript's Intl.getCanonicalLocales throws a RangeError on the underscore form, so code that feeds og:locale into a formatter needs a replace first. The commenters also fill a gap in the article. lang is not decorative: it selects the hyphenation dictionary for CSS hyphens: auto and the screen reader voice, so lang="en" and lang="en-GB" do render differently.
+
+*** Comments
+
+**** SyzygyRhythm
+:PROPERTIES:
+:COMMENT_ID: 50742118
+:END:
+lang and locale have nothing to do with each other. It's basically coincidence that they look similar. The locale came from an ad-hoc system from X/Open in the late 80s, while lang comes from RFC 5646 in 2009.
+
+**** account42
+:PROPERTIES:
+:COMMENT_ID: 50743261
+:END:
+The situation is much more blurry than you make it out to be, since the locale is the primary means to specify a language on POSIX systems. The xx_XX part is still primarily about language.
+
+**** cobychapple
+:PROPERTIES:
+:COMMENT_ID: 50742807
+:END:
+JS Intl throws on the underscore form. Intl.getCanonicalLocales("EN_US") is a RangeError, so piping og:locale into a formatter needs a replace first.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+HTML 冷知识：en-GB 与 en_GB
+***** TLDR
+HTMHell 降临节日历的第一篇文章探讨：为什么 HTML 写 lang="en-GB"，而 Open Graph 写 og:locale="en_GB"。lang 属性使用 BCP 47 语言标签，只允许字母、数字和连字符。og:locale 使用 POSIX 的“语言_地区”区域设置格式，描述日期顺序、数字格式等地区惯例。作者认为 og:locale 几乎没用：OGP 日期是 ISO 8601，货币是 ISO 4217 代码，字符串和布尔值不依赖区域设置。作者建议 Facebook 弃用它，改为在各个 meta 标签上使用 lang 属性，同时指出 OGP 的开发似乎已经停滞。
+***** Take
+实际教训是：这两个字符串看起来相似，但不能互换。cobychapple 指出了代价：JavaScript 的 Intl.getCanonicalLocales 遇到下划线形式会抛出 RangeError，所以把 og:locale 传给格式化器的代码需要先替换。评论还补上了文章的缺口：lang 不是装饰，它决定 CSS hyphens: auto 使用的断字词典和屏幕阅读器的语音，因此 lang="en" 和 lang="en-GB" 的渲染确实不同。
+***** Comments
+- lang 和 locale 彼此毫无关系，看起来相似基本是巧合。locale 来自 80 年代末 X/Open 的临时方案，而 lang 来自 2009 年的 RFC 5646。
+- 情况比你说的模糊得多，因为在 POSIX 系统上 locale 是指定语言的主要方式。xx_XX 部分主要仍然是关于语言的。
+- JS Intl 遇到下划线形式会报错。Intl.getCanonicalLocales("EN_US") 会抛出 RangeError，所以把 og:locale 传给格式化器之前需要先替换。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+HTMLの奥義：en-GBとen_GB
+***** TLDR
+HTMHellアドベントカレンダーの初回記事は、なぜHTMLはlang="en-GB"と書き、Open Graphはog:locale="en_GB"と書くのかを問う。lang属性はBCP 47言語タグを取り、英字・数字・ハイフンしか使えない。og:localeはPOSIXの「言語_地域」ロケール形式で、日付の順序や数値の書式などの地域慣習を表す。著者はog:localeはほぼ無用だと主張する。OGPの日付はISO 8601、通貨はISO 4217コードで、文字列や真偽値はロケールに依存しない。Facebookに対し、これを非推奨にして個々のmetaタグのlang属性を使うよう提案しつつ、OGPの開発は停滞しているようだと指摘する。
+***** Take
+実用的な教訓は、見た目が似ていても2つの文字列は互換ではないということだ。cobychappleがコストを示している。JavaScriptのIntl.getCanonicalLocalesはアンダースコア形式でRangeErrorを投げるので、og:localeをフォーマッタに渡すコードは先に置換が必要だ。コメントは記事の欠けた部分も補っている。langは飾りではない。CSS hyphens: autoのハイフネーション辞書とスクリーンリーダーの音声を選ぶので、lang="en"とlang="en-GB"は実際に表示が変わる。
+***** Comments
+- langとlocaleは互いに何の関係もない。似て見えるのは基本的に偶然だ。localeは80年代後半のX/Openの場当たり的な仕組みから、langは2009年のRFC 5646から来ている。
+- 状況はあなたが言うよりずっと曖昧だ。POSIXシステムではlocaleが言語を指定する主な手段だからだ。xx_XXの部分は依然として主に言語についてのものだ。
+- JSのIntlはアンダースコア形式で例外を投げる。Intl.getCanonicalLocales("EN_US")はRangeErrorになるので、og:localeをフォーマッタに渡すには先に置換が必要だ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+HTML 비화: en-GB 대 en_GB
+***** TLDR
+HTMHell 어드벤트 캘린더의 첫 글은 왜 HTML은 lang="en-GB"라고 쓰고 Open Graph는 og:locale="en_GB"라고 쓰는지 묻는다. lang 속성은 BCP 47 언어 태그를 받으며 문자, 숫자, 하이픈만 허용한다. og:locale은 POSIX의 '언어_지역' 로케일 형식을 쓰며, 날짜 순서나 숫자 형식 같은 지역 관습을 나타낸다. 저자는 og:locale이 거의 쓸모없다고 주장한다. OGP 날짜는 ISO 8601이고 통화는 ISO 4217 코드이며, 문자열과 불리언은 로케일에 의존하지 않는다. Facebook에 이를 폐기하고 개별 meta 태그의 lang 속성을 쓰자고 제안하면서, OGP 개발이 정체된 것 같다고 지적한다.
+***** Take
+실용적인 교훈은 두 문자열이 비슷해 보여도 서로 바꿔 쓸 수 없다는 것이다. cobychapple이 그 비용을 보여준다. JavaScript의 Intl.getCanonicalLocales는 밑줄 형식에 RangeError를 던지므로, og:locale을 포매터에 넘기는 코드는 먼저 치환해야 한다. 댓글은 글의 빈틈도 채운다. lang은 장식이 아니다. CSS hyphens: auto의 하이픈 사전과 스크린 리더 음성을 고르기 때문에 lang="en"과 lang="en-GB"는 실제로 다르게 렌더링된다.
+***** Comments
+- lang과 locale은 서로 아무 관계가 없다. 비슷해 보이는 건 기본적으로 우연이다. locale은 80년대 후반 X/Open의 임시방편에서, lang은 2009년 RFC 5646에서 나왔다.
+- 상황은 당신 말보다 훨씬 모호하다. POSIX 시스템에서는 locale이 언어를 지정하는 주된 수단이기 때문이다. xx_XX 부분은 여전히 주로 언어에 관한 것이다.
+- JS Intl은 밑줄 형식에서 예외를 던진다. Intl.getCanonicalLocales("EN_US")는 RangeError이므로 og:locale을 포매터에 넘기려면 먼저 치환해야 한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Esoterismo HTML: en-GB frente a en_GB
+***** TLDR
+La primera entrada del calendario de adviento de HTMHell pregunta por qué HTML escribe lang="en-GB" y Open Graph escribe og:locale="en_GB". El atributo lang usa una etiqueta de idioma BCP 47, que solo admite letras, dígitos y guiones. og:locale usa el formato de locale POSIX idioma_TERRITORIO, que describe convenciones regionales como el orden de las fechas o el formato de los números. El autor sostiene que og:locale es casi inútil: las fechas de OGP son ISO 8601, las monedas son códigos ISO 4217 y las cadenas y booleanos no dependen del locale. Propone que Facebook lo declare obsoleto en favor de atributos lang en cada etiqueta meta, aunque señala que el desarrollo de OGP parece estancado.
+***** Take
+La lección práctica es que las dos cadenas no son intercambiables aunque se parezcan. cobychapple muestra el coste: Intl.getCanonicalLocales de JavaScript lanza un RangeError con la forma con guion bajo, así que el código que pasa og:locale a un formateador necesita un reemplazo antes. Los comentarios también cubren un hueco del artículo: lang no es decorativo. Elige el diccionario de guionado para CSS hyphens: auto y la voz del lector de pantalla, así que lang="en" y lang="en-GB" sí se renderizan distinto.
+***** Comments
+- lang y locale no tienen nada que ver entre sí. Que se parezcan es básicamente casualidad. El locale viene de un sistema improvisado de X/Open de finales de los 80, y lang viene del RFC 5646 de 2009.
+- La situación es mucho más difusa de lo que dices, porque el locale es el medio principal para indicar el idioma en sistemas POSIX. La parte xx_XX sigue siendo sobre todo de idioma.
+- Intl de JS falla con la forma con guion bajo. Intl.getCanonicalLocales("EN_US") lanza RangeError, así que para pasar og:locale a un formateador hay que hacer un reemplazo antes.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+HTML-Esoterik – en-GB vs. en_GB
+***** TLDR
+Der erste Eintrag im HTMHell-Adventskalender fragt, warum HTML lang="en-GB" schreibt, Open Graph aber og:locale="en_GB". Das lang-Attribut nimmt ein BCP-47-Sprach-Tag, das nur Buchstaben, Ziffern und Bindestriche erlaubt. og:locale nutzt das POSIX-Locale-Format sprache_GEBIET, das regionale Konventionen wie Datumsreihenfolge und Zahlenformat beschreibt. Der Autor hält og:locale für fast nutzlos: OGP-Daten sind ISO 8601, Währungen ISO-4217-Codes, und Strings und Booleans hängen nicht vom Locale ab. Er schlägt vor, dass Facebook es zugunsten von lang-Attributen an einzelnen Meta-Tags abkündigt, merkt aber an, dass die OGP-Entwicklung stillzustehen scheint.
+***** Take
+Die praktische Lehre: Die beiden Strings sind nicht austauschbar, auch wenn sie ähnlich aussehen. cobychapple zeigt die Kosten: JavaScripts Intl.getCanonicalLocales wirft bei der Unterstrich-Form einen RangeError, also braucht Code, der og:locale an einen Formatierer gibt, vorher ein Replace. Die Kommentare schließen auch eine Lücke im Artikel. lang ist keine Dekoration: Es wählt das Silbentrennungswörterbuch für CSS hyphens: auto und die Screenreader-Stimme, also rendern lang="en" und lang="en-GB" tatsächlich unterschiedlich.
+***** Comments
+- lang und Locale haben nichts miteinander zu tun. Dass sie ähnlich aussehen, ist im Grunde Zufall. Das Locale stammt aus einem Ad-hoc-System von X/Open aus den späten 80ern, lang aus RFC 5646 von 2009.
+- Die Lage ist viel unschärfer, als du sie darstellst, denn auf POSIX-Systemen ist das Locale das wichtigste Mittel, eine Sprache anzugeben. Der xx_XX-Teil betrifft immer noch vor allem die Sprache.
+- JS Intl wirft bei der Unterstrich-Form. Intl.getCanonicalLocales("EN_US") ist ein RangeError, also braucht og:locale vor dem Formatierer erst ein Replace.
+** Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios :compression:performance:cpp:show-hn:
+:PROPERTIES:
+:ID:       50742379
+:URL:      https://github.com/welcome-to-the-sunny-side/misa77/tree/main
+:HN_URL:   https://news.ycombinator.com/item?id=50742379
+:POINTS:   42
+:COMMENTS: 9
+:BY:       nonadhocproblem
+:END:
+
+*** TLDR
+misa77 (v0.9.0, MIT, C++20) is an LZ compressor for data written once and read many times. Decoders use hand-written x86-64 and ARM64 assembly with runtime AVX2/SSE2 selection. On Silesia on the author's i7-14650HX, misa77 -3 decodes at 5,909 MB/s against LZ4's 2,551 and zstd -1's 905. The entropy-coded levels 11-13 reach zstd -22 ratios while decoding about 2.5-3x faster. The cost is encoding: level 13 compresses at 1.39 MB/s. The format can still change, and all numbers come from one machine.
+
+*** Take
+The title's 'better ratios' needs the fine print. misa77 matches zstd's high levels on ratio and wins on decode, but only by compressing up to 200x slower than zstd's fast levels. That fits game assets, package mirrors and static datasets, and it does not fit logs or network traffic. orlp says his own codec reaches 6x zstd decode speed without the compression penalty. Until he ships it, misa77 is the one you can download and run today.
+
+*** Comments
+
+**** orlp
+:PROPERTIES:
+:COMMENT_ID: 50743646
+:END:
+I'm also working on a better compression algorithm. It decompresses up to 6x faster than zstd while having roughly the same compression ratio and compression speed. Especially the latter misa77 suffers on.
+
+**** VeejayRampay
+:PROPERTIES:
+:COMMENT_ID: 50743429
+:END:
+The usual caveat being that this is a project by one dev with a few hundred stars, as opposed to a big project with immense adoption. Still, good for the author trying to challenge the status quo.
+
+**** Someone
+:PROPERTIES:
+:COMMENT_ID: 50743769
+:END:
+Is the speedup specific to the compression format or can parts of it be applied to the zstd code base too? If so, how much would that speed up zstd, and at what cost?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Show HN：misa77——解压速度最高比 zstd 快 3 倍，压缩率更好
+***** TLDR
+misa77（v0.9.0，MIT 许可，C++20）是一个面向“写一次、读多次”数据的 LZ 压缩器。解码器使用手写的 x86-64 和 ARM64 汇编，运行时选择 AVX2/SSE2。在作者的 i7-14650HX 上用 Silesia 测试，misa77 -3 解码速度为 5,909 MB/s，LZ4 为 2,551，zstd -1 为 905。带熵编码的 11-13 级压缩率达到 zstd -22 水平，解码快约 2.5-3 倍。代价是编码：13 级压缩速度只有 1.39 MB/s。格式仍可能变化，所有数据来自同一台机器。
+***** Take
+标题里的“压缩率更好”需要看细则。misa77 在压缩率上追平 zstd 的高等级，并在解码上胜出，但压缩速度比 zstd 快速档慢多达 200 倍。这适合游戏资源、软件包镜像和静态数据集，不适合日志或网络流量。orlp 说他自己的编解码器能达到 zstd 6 倍的解码速度，而且没有压缩速度的损失。在他发布之前，misa77 是今天就能下载运行的那个。
+***** Comments
+- 我也在做一个更好的压缩算法。它的解压速度最高比 zstd 快 6 倍，压缩率和压缩速度大致相同。尤其是压缩速度，正是 misa77 的弱项。
+- 通常的提醒是：这是一个开发者、几百颗星的项目，而不是一个被广泛采用的大项目。不过，作者敢于挑战现状，值得肯定。
+- 这个提速是这种压缩格式特有的，还是其中部分可以用到 zstd 代码库里？如果可以，能让 zstd 快多少，代价是什么？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Show HN：misa77 ― zstdより最大3倍速い展開と、より良い圧縮率
+***** TLDR
+misa77（v0.9.0、MIT、C++20）は、一度書いて何度も読むデータ向けのLZ圧縮器。デコーダは手書きのx86-64とARM64アセンブリで、実行時にAVX2/SSE2を選択する。作者のi7-14650HXでSilesiaを使うと、misa77 -3の展開は5,909 MB/sで、LZ4は2,551、zstd -1は905。エントロピー符号化を使うレベル11〜13はzstd -22並みの圧縮率で、展開は約2.5〜3倍速い。代償は圧縮で、レベル13は1.39 MB/s。フォーマットはまだ変わる可能性があり、数値はすべて1台のマシンによるもの。
+***** Take
+タイトルの「より良い圧縮率」には但し書きが要る。misa77は圧縮率でzstdの高レベルに並び、展開で勝つが、その代わり圧縮はzstdの高速レベルより最大200倍遅い。ゲームアセット、パッケージミラー、静的データセットには合うが、ログやネットワーク通信には合わない。orlpは自分のコーデックが圧縮速度を犠牲にせずzstdの6倍の展開速度を出すと言う。彼が公開するまでは、今日ダウンロードして動かせるのはmisa77のほうだ。
+***** Comments
+- 私もより良い圧縮アルゴリズムを作っている。zstdより最大6倍速く展開でき、圧縮率と圧縮速度はほぼ同じだ。特に圧縮速度はmisa77が弱いところだ。
+- いつもの注意点として、これは数百スターの個人開発プロジェクトで、広く採用された大きなプロジェクトではない。それでも現状に挑む作者はいいと思う。
+- この高速化はこの圧縮フォーマット特有のものか、それとも一部をzstdのコードベースにも適用できるのか。できるなら、zstdはどれだけ速くなり、コストは何か。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Show HN: misa77 – zstd보다 최대 3배 빠른 압축 해제와 더 나은 압축률
+***** TLDR
+misa77(v0.9.0, MIT, C++20)은 한 번 쓰고 여러 번 읽는 데이터를 위한 LZ 압축기다. 디코더는 직접 작성한 x86-64 및 ARM64 어셈블리를 쓰며 실행 시 AVX2/SSE2를 선택한다. 저자의 i7-14650HX에서 Silesia로 측정하면 misa77 -3은 5,909 MB/s로 해제하며, LZ4는 2,551, zstd -1은 905다. 엔트로피 코딩을 쓰는 레벨 11~13은 zstd -22 수준의 압축률에 해제 속도는 약 2.5~3배 빠르다. 대가는 압축 속도로, 레벨 13은 1.39 MB/s다. 포맷은 아직 바뀔 수 있고 모든 수치는 한 대의 기기에서 나왔다.
+***** Take
+제목의 '더 나은 압축률'에는 단서가 붙는다. misa77은 압축률에서 zstd 고레벨과 비슷하고 해제에서 이기지만, 압축은 zstd 빠른 레벨보다 최대 200배 느리다. 게임 에셋, 패키지 미러, 정적 데이터셋에는 맞지만 로그나 네트워크 트래픽에는 맞지 않는다. orlp는 자신의 코덱이 압축 속도 손해 없이 zstd의 6배 해제 속도를 낸다고 한다. 그가 공개하기 전까지는 오늘 내려받아 돌릴 수 있는 건 misa77이다.
+***** Comments
+- 나도 더 나은 압축 알고리즘을 만들고 있다. zstd보다 최대 6배 빠르게 해제하면서 압축률과 압축 속도는 거의 같다. 특히 압축 속도는 misa77이 약한 부분이다.
+- 늘 하는 단서지만, 이건 스타 수백 개짜리 1인 개발 프로젝트이지 널리 채택된 큰 프로젝트가 아니다. 그래도 현상에 도전하는 저자는 응원한다.
+- 이 속도 향상은 이 압축 포맷 고유의 것인가, 아니면 일부를 zstd 코드베이스에도 적용할 수 있나? 그렇다면 zstd가 얼마나 빨라지고 비용은 무엇인가?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Show HN: misa77 – descompresión hasta 3 veces más rápida que zstd, con mejores ratios
+***** TLDR
+misa77 (v0.9.0, MIT, C++20) es un compresor LZ para datos que se escriben una vez y se leen muchas. Los decodificadores usan ensamblador x86-64 y ARM64 escrito a mano, con selección de AVX2/SSE2 en tiempo de ejecución. Con Silesia en el i7-14650HX del autor, misa77 -3 descomprime a 5.909 MB/s, frente a 2.551 de LZ4 y 905 de zstd -1. Los niveles 11-13 con codificación de entropía alcanzan ratios de zstd -22 y descomprimen unas 2,5-3 veces más rápido. El coste está en la compresión: el nivel 13 comprime a 1,39 MB/s. El formato aún puede cambiar y todas las cifras salen de una sola máquina.
+***** Take
+El 'mejores ratios' del título necesita letra pequeña. misa77 iguala a los niveles altos de zstd en ratio y gana en descompresión, pero a cambio de comprimir hasta 200 veces más lento que los niveles rápidos de zstd. Encaja con recursos de juegos, réplicas de paquetes y conjuntos de datos estáticos, y no con logs ni tráfico de red. orlp dice que su propio códec logra 6 veces la velocidad de descompresión de zstd sin penalizar la compresión. Hasta que lo publique, misa77 es el que se puede descargar y ejecutar hoy.
+***** Comments
+- Yo también trabajo en un algoritmo de compresión mejor. Descomprime hasta 6 veces más rápido que zstd con más o menos el mismo ratio y velocidad de compresión. Sobre todo esto último es donde misa77 sufre.
+- La advertencia habitual: es un proyecto de un solo desarrollador con unos cientos de estrellas, no un gran proyecto con adopción masiva. Aun así, bien por el autor por desafiar el statu quo.
+- ¿La mejora de velocidad es propia de este formato o partes de ella se podrían aplicar al código de zstd? Si es así, ¿cuánto aceleraría zstd y a qué coste?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Show HN: misa77 – bis zu 3x schnellere Dekompression als zstd, mit besseren Raten
+***** TLDR
+misa77 (v0.9.0, MIT, C++20) ist ein LZ-Kompressor für Daten, die einmal geschrieben und oft gelesen werden. Die Decoder nutzen handgeschriebenes x86-64- und ARM64-Assembly mit Laufzeitauswahl von AVX2/SSE2. Auf Silesia und dem i7-14650HX des Autors dekomprimiert misa77 -3 mit 5.909 MB/s, LZ4 mit 2.551 und zstd -1 mit 905. Die entropiekodierten Stufen 11 bis 13 erreichen die Raten von zstd -22 und dekomprimieren etwa 2,5- bis 3-mal schneller. Der Preis ist die Kompression: Stufe 13 schafft 1,39 MB/s. Das Format kann sich noch ändern, und alle Zahlen stammen von einem Rechner.
+***** Take
+Die 'besseren Raten' im Titel brauchen Kleingedrucktes. misa77 erreicht bei der Rate die hohen zstd-Stufen und gewinnt beim Dekodieren, komprimiert dafür aber bis zu 200-mal langsamer als die schnellen zstd-Stufen. Das passt zu Spiel-Assets, Paketspiegeln und statischen Datensätzen, nicht zu Logs oder Netzwerkverkehr. orlp sagt, sein eigener Codec erreiche die 6-fache zstd-Dekodiergeschwindigkeit ohne Kompressionsnachteil. Bis er ihn veröffentlicht, ist misa77 der, den man heute herunterladen und ausführen kann.
+***** Comments
+- Ich arbeite auch an einem besseren Kompressionsalgorithmus. Er dekomprimiert bis zu 6-mal schneller als zstd bei ungefähr gleicher Rate und Kompressionsgeschwindigkeit. Vor allem bei Letzterer schwächelt misa77.
+- Der übliche Vorbehalt: Das ist ein Ein-Personen-Projekt mit ein paar hundert Sternen, kein großes Projekt mit breiter Verbreitung. Trotzdem gut, dass der Autor den Status quo herausfordert.
+- Ist der Geschwindigkeitsgewinn an dieses Format gebunden, oder lassen sich Teile davon auf die zstd-Codebasis übertragen? Wenn ja, wie viel schneller würde zstd und zu welchen Kosten?
