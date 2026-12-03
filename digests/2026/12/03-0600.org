@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-03 06:00 UTC
+#+DATE: 2026-12-03T06:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+Filippo reads the NSA's omissions, Yegge's agent factory waits on Yegge, and the space datacenter thread moves from physics to motive
+
+* Highlights
+- NSA advisory: Filippo Valsorda reads it as P-256, X25519 and Ed25519 being weakened
+- Steve Yegge's sixth agent factory is now blocked on his own approvals
+- Zig's new float code: 2x faster, 3x smaller, f128 parsing 9,000x faster
+- E-ink challenge: a student wrote two theses on a Boox tablet
+- Revisit: Nvidia and SpaceX orbital racks, 1,128 comments later
+
+* Stories
+
+** What to Make of the NSA Advisory :security:cryptography:nsa:pqc:
+:PROPERTIES:
+:ID:       50734452
+:URL:      https://words.filippo.io/nsa-advisory/
+:HN_URL:   https://news.ycombinator.com/item?id=50734452
+:POINTS:   735
+:COMMENTS: 216
+:BY:       jvdheyden
+:END:
+
+*** TLDR
+Filippo Valsorda reads the NSA's new CNSA 2.0 advisory line by line. The list of algorithms to inventory and replace includes EdDSA, pairing-based crypto and every elliptic curve except P-384 and P-521. He takes that to mean 256-bit curves (P-256, X25519, Ed25519) are broken or much weaker than believed. He thinks the attack is probably classical, not quantum, because the joint ONCD/NSA/CISA statement credits disclosures from frontier AI companies and mentions no quantum progress. RSA 3072 and P-384 are allowed as stopgaps, and ML-KEM and ML-DSA look sound. His advice: move TLS to X25519MLKEM768 now, move private PKI to ML-DSA (or RSA 3072/P-384), prepare to rotate WebPKI certificates, and upgrade to OpenSSH 10.6 with ssh-mldsa44-ed25519 keys.
+
+*** Take
+Key exchange can be fixed this week, because X25519MLKEM768 already ships in browsers and OpenSSH. Authentication cannot. int0x29 found that GitHub and Forgejo reject the recommended SSH key type. Let's Encrypt does not issue post-quantum certificates, and ramblurr notes no hardware security key supports ML-DSA. mikece is right that the whole reading rests on what the NSA left off a list. But NSA algorithm lists are not written carelessly, so start the inventory now instead of waiting for a paper.
+
+*** Comments
+
+**** mikece
+:PROPERTIES:
+:COMMENT_ID: 50734994
+:END:
+This infers a classical break of 256-bit ECC purely from what the NSA left off its inventory list. What's the strongest alternative reading of that list, and is there any independent evidence for a practical attack on P-256 or Curve25519?
+
+**** int0x29
+:PROPERTIES:
+:COMMENT_ID: 50735373
+:END:
+Just tried to set up ssh-mldsa44-ed25519 and found that neither github nor forgejo supports it.
+
+**** galadran
+:PROPERTIES:
+:COMMENT_ID: 50735151
+:END:
+The best part of this advice is that it is exactly what everyone should have been doing already. Moving to MLKEM768-X25519 hybrids for key exchange as soon as possible and building in agility for authorisation.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+如何解读 NSA 的公告
+***** TLDR
+Filippo Valsorda 逐行解读了 NSA 新发布的 CNSA 2.0 公告。需要清点并替换的算法清单里包括 EdDSA、基于配对的密码学，以及除 P-384 和 P-521 之外的所有椭圆曲线。他据此认为 256 位曲线（P-256、X25519、Ed25519）已被攻破或比预想的弱得多。他认为攻击很可能是经典算法而非量子算法，因为 ONCD/NSA/CISA 联合声明称这些发现来自前沿 AI 公司的披露，且没有提到量子进展。RSA 3072 和 P-384 可作为过渡方案，ML-KEM 和 ML-DSA 看起来是安全的。他的建议：现在就把 TLS 切换到 X25519MLKEM768，把私有 PKI 迁移到 ML-DSA（或 RSA 3072/P-384），准备轮换 WebPKI 证书，并升级到 OpenSSH 10.6、改用 ssh-mldsa44-ed25519 密钥。
+***** Take
+密钥交换这周就能改，因为 X25519MLKEM768 已经内置在浏览器和 OpenSSH 里。认证就不行了。int0x29 发现 GitHub 和 Forgejo 都不接受推荐的 SSH 密钥类型。Let's Encrypt 不签发后量子证书，ramblurr 还指出没有任何硬件安全密钥支持 ML-DSA。mikece 说得对，整个解读建立在 NSA 从清单上漏掉了什么。但 NSA 的算法清单不会随手写，所以现在就开始清点，不要等论文。
+***** Comments
+- 这完全是根据 NSA 清单上漏掉的东西推断出 256 位 ECC 被经典算法攻破。对这份清单最有力的另一种解读是什么？有没有独立证据（论文、披露、厂商声明）表明 P-256 或 Curve25519 存在实际攻击？
+- 刚试着配置 ssh-mldsa44-ed25519，发现 GitHub 和 Forgejo 都不支持。
+- 这条建议最好的地方在于，它本来就是大家早该做的事：尽快改用 MLKEM768-X25519 混合密钥交换，并为认证留出算法灵活性。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+NSA勧告をどう読むか
+***** TLDR
+Filippo ValsordaがNSAの新しいCNSA 2.0勧告を一行ずつ読み解いた。棚卸しして置き換えるべきアルゴリズムの一覧には、EdDSA、ペアリング暗号、そしてP-384とP-521以外のすべての楕円曲線が含まれる。彼はこれを、256ビット曲線（P-256、X25519、Ed25519）が破られたか、想定よりずっと弱いという意味だと解釈する。ONCD/NSA/CISAの共同声明がフロンティアAI企業からの開示に言及し、量子の進展には触れていないため、攻撃はおそらく量子ではなく古典的なものだと見る。RSA 3072とP-384は暫定策として認められ、ML-KEMとML-DSAは健全に見える。助言は、TLSを今すぐX25519MLKEM768へ移行し、プライベートPKIをML-DSA（またはRSA 3072/P-384）へ移し、WebPKI証明書のローテーションに備え、OpenSSH 10.6に上げてssh-mldsa44-ed25519鍵に替えること。
+***** Take
+鍵交換は今週中に直せる。X25519MLKEM768はすでにブラウザとOpenSSHに入っているからだ。認証はそうはいかない。int0x29はGitHubもForgejoも推奨SSH鍵タイプを受け付けないことを確認した。Let's Encryptはポスト量子証明書を発行せず、ramblurrによればML-DSA対応のハードウェアセキュリティキーもない。mikeceの言う通り、この解釈はNSAが一覧から外したものに依存している。だがNSAのアルゴリズム一覧は適当に書かれない。論文を待たずに今すぐ棚卸しを始めるべきだ。
+***** Comments
+- NSAが棚卸し一覧から外したものだけを根拠に、256ビットECCの古典的な破綻を推測している。この一覧の最も有力な別の読み方は何か。P-256やCurve25519への実用的な攻撃を示す独立した証拠（論文、開示、ベンダー声明）はあるのか？
+- ssh-mldsa44-ed25519を設定しようとしたら、GitHubもForgejoも対応していなかった。
+- この助言の一番いいところは、本来みんながすでにやっているべきことそのものだという点だ。鍵交換をできるだけ早くMLKEM768-X25519ハイブリッドに移し、認証にはアルゴリズムの切り替え余地を持たせること。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+NSA 권고를 어떻게 읽을 것인가
+***** TLDR
+Filippo Valsorda가 NSA의 새 CNSA 2.0 권고를 한 줄씩 분석했다. 목록화하고 교체해야 할 알고리즘 목록에는 EdDSA, 페어링 기반 암호, 그리고 P-384와 P-521을 제외한 모든 타원곡선이 들어 있다. 그는 이를 256비트 곡선(P-256, X25519, Ed25519)이 깨졌거나 생각보다 훨씬 약하다는 뜻으로 본다. ONCD/NSA/CISA 공동 성명이 프론티어 AI 기업의 공개를 언급하고 양자 진전은 언급하지 않으므로, 공격은 양자가 아닌 고전적 방식일 가능성이 높다고 본다. RSA 3072와 P-384는 임시 방안으로 허용되고, ML-KEM과 ML-DSA는 건전해 보인다. 그의 조언: TLS를 지금 X25519MLKEM768로 옮기고, 사설 PKI를 ML-DSA(또는 RSA 3072/P-384)로 이전하고, WebPKI 인증서 교체를 준비하고, OpenSSH 10.6으로 올려 ssh-mldsa44-ed25519 키로 바꿀 것.
+***** Take
+키 교환은 이번 주에 고칠 수 있다. X25519MLKEM768은 이미 브라우저와 OpenSSH에 들어 있다. 인증은 그렇지 않다. int0x29는 GitHub와 Forgejo 모두 권장 SSH 키 유형을 거부한다는 것을 확인했다. Let's Encrypt는 양자 내성 인증서를 발급하지 않고, ramblurr에 따르면 ML-DSA를 지원하는 하드웨어 보안 키도 없다. mikece 말대로 이 해석은 NSA가 목록에서 뺀 것에 기대고 있다. 하지만 NSA 알고리즘 목록은 대충 쓰이지 않는다. 논문을 기다리지 말고 지금 목록화를 시작하라.
+***** Comments
+- NSA가 목록에서 뺀 것만으로 256비트 ECC의 고전적 붕괴를 추론하고 있다. 이 목록에 대한 가장 강력한 다른 해석은 무엇인가? P-256이나 Curve25519에 대한 실용적 공격의 독립적 증거(논문, 공개, 벤더 성명)가 있는가?
+- ssh-mldsa44-ed25519를 설정해 봤는데 GitHub도 Forgejo도 지원하지 않는다.
+- 이 조언의 가장 좋은 점은 원래 모두가 이미 하고 있어야 했던 일이라는 것이다. 키 교환을 최대한 빨리 MLKEM768-X25519 하이브리드로 옮기고 인증에 알고리즘 교체 여지를 두는 것.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Cómo interpretar el aviso de la NSA
+***** TLDR
+Filippo Valsorda lee línea por línea el nuevo aviso CNSA 2.0 de la NSA. La lista de algoritmos que hay que inventariar y reemplazar incluye EdDSA, la criptografía basada en emparejamientos y todas las curvas elípticas salvo P-384 y P-521. Él lo interpreta como que las curvas de 256 bits (P-256, X25519, Ed25519) están rotas o son mucho más débiles de lo que se creía. Cree que el ataque probablemente es clásico, no cuántico, porque la declaración conjunta de ONCD/NSA/CISA atribuye los hallazgos a empresas de IA de frontera y no menciona avances cuánticos. RSA 3072 y P-384 se permiten como solución temporal, y ML-KEM y ML-DSA parecen sólidos. Su consejo: pasar TLS a X25519MLKEM768 ya, migrar la PKI privada a ML-DSA (o RSA 3072/P-384), prepararse para rotar certificados WebPKI y actualizar a OpenSSH 10.6 con claves ssh-mldsa44-ed25519.
+***** Take
+El intercambio de claves se puede arreglar esta semana, porque X25519MLKEM768 ya viene en los navegadores y en OpenSSH. La autenticación no. int0x29 comprobó que GitHub y Forgejo rechazan el tipo de clave SSH recomendado. Let's Encrypt no emite certificados poscuánticos y, según ramblurr, ninguna llave de seguridad física admite ML-DSA. mikece tiene razón en que toda la lectura se basa en lo que la NSA dejó fuera de una lista. Pero las listas de algoritmos de la NSA no se escriben a la ligera, así que conviene empezar el inventario ya en vez de esperar un paper.
+***** Comments
+- Esto deduce una ruptura clásica de ECC de 256 bits solo a partir de lo que la NSA dejó fuera de su lista. ¿Cuál es la lectura alternativa más sólida de esa lista, y hay alguna prueba independiente (un paper, una divulgación, una declaración de un fabricante) de un ataque práctico contra P-256 o Curve25519?
+- Acabo de intentar configurar ssh-mldsa44-ed25519 y ni GitHub ni Forgejo lo admiten.
+- Lo mejor de este consejo es que es exactamente lo que todos deberían haber estado haciendo ya: pasar cuanto antes a híbridos MLKEM768-X25519 para el intercambio de claves y preparar la autenticación para poder cambiar de algoritmo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Was von der NSA-Empfehlung zu halten ist
+***** TLDR
+Filippo Valsorda liest die neue CNSA-2.0-Empfehlung der NSA Zeile für Zeile. Die Liste der zu inventarisierenden und zu ersetzenden Algorithmen umfasst EdDSA, paarungsbasierte Kryptografie und alle elliptischen Kurven außer P-384 und P-521. Er schließt daraus, dass 256-Bit-Kurven (P-256, X25519, Ed25519) gebrochen oder deutlich schwächer als angenommen sind. Er hält den Angriff eher für klassisch als für quantenbasiert, weil die gemeinsame Erklärung von ONCD/NSA/CISA Enthüllungen von Frontier-KI-Firmen nennt und keinen Quantenfortschritt erwähnt. RSA 3072 und P-384 sind als Übergangslösung erlaubt, ML-KEM und ML-DSA wirken solide. Sein Rat: TLS jetzt auf X25519MLKEM768 umstellen, private PKI auf ML-DSA (oder RSA 3072/P-384) migrieren, die Rotation von WebPKI-Zertifikaten vorbereiten und auf OpenSSH 10.6 mit ssh-mldsa44-ed25519-Schlüsseln wechseln.
+***** Take
+Der Schlüsselaustausch lässt sich diese Woche umstellen, weil X25519MLKEM768 schon in Browsern und OpenSSH steckt. Die Authentifizierung nicht. int0x29 stellte fest, dass GitHub und Forgejo den empfohlenen SSH-Schlüsseltyp ablehnen. Let's Encrypt stellt keine Post-Quanten-Zertifikate aus, und laut ramblurr unterstützt kein Hardware-Sicherheitsschlüssel ML-DSA. mikece hat recht, dass die ganze Deutung auf dem beruht, was die NSA von einer Liste weggelassen hat. Aber NSA-Algorithmuslisten entstehen nicht nachlässig. Mit der Inventur also jetzt anfangen, statt auf ein Paper zu warten.
+***** Comments
+- Hier wird ein klassischer Bruch von 256-Bit-ECC allein aus dem abgeleitet, was die NSA von ihrer Liste weggelassen hat. Was ist die stärkste alternative Lesart dieser Liste, und gibt es unabhängige Belege (ein Paper, eine Offenlegung, eine Herstellererklärung) für einen praktischen Angriff auf P-256 oder Curve25519?
+- Habe gerade versucht, ssh-mldsa44-ed25519 einzurichten, und festgestellt, dass weder GitHub noch Forgejo es unterstützen.
+- Das Beste an diesem Rat ist, dass er genau das ist, was alle ohnehin schon hätten tun sollen: so schnell wie möglich auf MLKEM768-X25519-Hybride für den Schlüsselaustausch umsteigen und die Authentifizierung algorithmenflexibel machen.
+** After a year of tinkering, my factory is finally running smoothly :ai:agents:devtools:software-engineering:
+:PROPERTIES:
+:ID:       50736864
+:URL:      https://twitter.com/Steve_Yegge/status/2127977854944288923
+:HN_URL:   https://news.ycombinator.com/item?id=50736864
+:POINTS:   156
+:COMMENTS: 217
+:BY:       flimp
+:END:
+
+*** TLDR
+Steve Yegge says Gas Town, the agent 'software factory' he launched on January 1, is on its sixth version after more than half a trillion tokens, and he has cut his Claude subscriptions from 22 to 11 while output went up. He uses it to run a 20-year-old online game, with agents talking to players daily. The bottleneck is now his attention: several hundred work items are blocked on him or other admins for credentials, accounts, design calls and release approvals, and he clears about 20 a day. He predicts that in 2027 people will deal with each other mostly through agent 'entourages', and warns against flooding others: his finance agent emailed his accountant so often that the emails appeared as line items on her bill. His players also asked him to slow down the feature releases.
+
+*** Take
+The post's own numbers argue against it. Half a trillion tokens produced a game that commenters count at 5 to 10 active players, plus a backlog of hundreds of items waiting on one human. kohukohunui makes the practical point: most of the 'needs-me' items are accounts and credentials that infrastructure-as-code would remove. The accountant invoice is the most useful thing in the post. Agent output costs money for whoever has to read it, and that person is not the one running the agents.
+
+*** Comments
+
+**** juanre
+:PROPERTIES:
+:COMMENT_ID: 50739774
+:END:
+Software factories are the latest incarnation of waterfall development. They are predicated on the illusion that, once you have fully specified your program (UML, anyone?), someone else can do the essentially mundane task of implementing it.
+
+**** kohukohunui
+:PROPERTIES:
+:COMMENT_ID: 50739510
+:END:
+This is a really poor use of human input, these should all just be IaC, then its just another prod deploy, however you decide to gate that.
+
+**** mjr00
+:PROPERTIES:
+:COMMENT_ID: 50737205
+:END:
+Am I left behind in the permanent underclass because I'm a dunce just using Claude in git worktrees, instead of a factory of AI agents who apparently have names and genders sending each other invoices?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+折腾了一年，我的工厂终于运转顺畅了
+***** TLDR
+Steve Yegge 说，他在 1 月 1 日推出的智能体“软件工厂” Gas Town 已经迭代到第六版，累计消耗超过五千亿 token，他把 Claude 订阅从 22 个减到 11 个，产出反而更高。他用它运营一款有 20 年历史的网络游戏，智能体每天和玩家互动。现在的瓶颈是他的注意力：几百个工作项卡在他或其他管理员身上，涉及凭证、账号、设计决策和发布审批，他每天处理大约 20 个。他预测 2027 年人们主要通过智能体“随从团”打交道，并提醒别用智能体淹没别人：他的财务智能体给会计发了太多邮件，这些邮件出现在了会计的账单明细里。他的玩家也要求他放慢功能更新的速度。
+***** Take
+这篇帖子自己的数字就在反驳它。五千亿 token 换来一款评论者估计只有 5 到 10 名活跃玩家的游戏，外加几百个等着一个人处理的事项。kohukohunui 说到了实处：大多数“需要我”的事项是账号和凭证，用基础设施即代码就能消除。会计的账单是帖子里最有用的信息。智能体的产出要由读它的人买单，而这个人不是运行智能体的人。
+***** Comments
+- 软件工厂是瀑布式开发的最新化身。它们建立在一个幻觉上：只要你把程序完整规格化（还记得 UML 吗？），别人就能完成实现这种基本上很机械的工作。
+- 这是对人力输入非常糟糕的使用方式，这些都应该写成 IaC，那就只是又一次生产部署，你想怎么设卡都行。
+- 我只是在 git worktree 里用 Claude，而不是用一个有名字、有性别、还互相开发票的 AI 智能体工厂，难道我就因为太笨而被甩进永久底层了吗？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+1年いじり続けて、ようやく私の工場が順調に動き出した
+***** TLDR
+Steve Yeggeによると、1月1日に立ち上げたエージェント「ソフトウェア工場」Gas Townは5千億トークン以上を使って第6版に達し、Claudeのサブスクリプションを22から11に減らしても生産量は上がったという。彼はこれで20年続くオンラインゲームを運営しており、エージェントが毎日プレイヤーとやり取りしている。今のボトルネックは彼自身の注意力だ。認証情報、アカウント、設計判断、リリース承認などで数百件の作業が彼や他の管理者待ちになっており、1日に約20件を処理している。2027年には人々が主にエージェントの「取り巻き」を通じて付き合うようになると予測し、他人を圧倒しないよう警告する。彼の財務エージェントが会計士に大量のメールを送り、そのメールが会計士の請求書の明細に載っていた。プレイヤーからも機能追加のペースを落としてほしいと頼まれた。
+***** Take
+投稿自身の数字が反論になっている。5千億トークンで生まれたのは、コメント欄の数えではアクティブプレイヤー5〜10人のゲームと、1人の人間を待つ数百件の積み残しだ。kohukohunuiの指摘が実用的だ。「自分待ち」の項目の大半はアカウントや認証情報で、Infrastructure as Codeにすれば消える。会計士の請求書がこの投稿で一番役に立つ情報だ。エージェントの出力は読む側にコストがかかり、それを払うのはエージェントを動かしている本人ではない。
+***** Comments
+- ソフトウェア工場はウォーターフォール開発の最新の姿だ。プログラムを完全に仕様化すれば（UMLを覚えている？）、実装という本質的に単調な作業は他の誰かができる、という幻想を前提にしている。
+- これは人間の入力の使い方としてかなりまずい。全部IaCにすべきで、そうすれば単なる本番デプロイの一つになる。ゲートはどう設けてもいい。
+- git worktreeでClaudeを使っているだけで、名前と性別があって互いに請求書を送り合うAIエージェントの工場を持っていない私は、間抜けだから永遠の下層階級に取り残されるのか？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+1년간 손본 끝에 내 공장이 드디어 순조롭게 돌아간다
+***** TLDR
+Steve Yegge에 따르면 1월 1일에 출시한 에이전트 '소프트웨어 공장' Gas Town은 5천억 토큰 이상을 쓰며 여섯 번째 버전에 이르렀고, Claude 구독을 22개에서 11개로 줄였는데도 생산량은 늘었다. 그는 이것으로 20년 된 온라인 게임을 운영하며, 에이전트가 매일 플레이어와 소통한다. 이제 병목은 그의 주의력이다. 인증 정보, 계정, 디자인 결정, 릴리스 승인 등으로 수백 건의 작업이 그나 다른 관리자를 기다리고 있으며, 그는 하루 약 20건을 처리한다. 2027년에는 사람들이 주로 에이전트 '수행단'을 통해 교류할 것이라고 예측하고, 남을 압도하지 말라고 경고한다. 그의 재무 에이전트가 회계사에게 메일을 너무 많이 보내 그 메일이 회계사 청구서의 항목으로 올라왔다. 플레이어들도 기능 출시 속도를 늦춰 달라고 요청했다.
+***** Take
+글 자체의 숫자가 반박이 된다. 5천억 토큰으로 나온 것은 댓글 추산으로 활성 플레이어 5~10명인 게임과, 한 사람을 기다리는 수백 건의 적체다. kohukohunui의 지적이 실용적이다. '내가 필요한' 항목 대부분은 계정과 인증 정보이고, 코드형 인프라로 없앨 수 있다. 회계사 청구서가 이 글에서 가장 쓸모 있는 정보다. 에이전트의 출력은 읽는 사람에게 비용이 들고, 그 비용을 내는 사람은 에이전트를 돌리는 사람이 아니다.
+***** Comments
+- 소프트웨어 공장은 워터폴 개발의 최신 버전이다. 프로그램을 완전히 명세하면(UML 기억나나?) 구현이라는 본질적으로 단조로운 일은 다른 누군가가 할 수 있다는 환상에 기반한다.
+- 인간의 입력을 아주 형편없이 쓰는 방식이다. 이건 전부 IaC로 만들어야 하고, 그러면 그냥 또 하나의 프로덕션 배포일 뿐이다. 게이트는 원하는 대로 두면 된다.
+- 이름과 성별이 있고 서로 청구서를 보내는 AI 에이전트 공장 대신 git worktree에서 Claude를 쓰는 바보라서 내가 영원한 하층민으로 남겨지는 건가?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Tras un año de ajustes, mi fábrica por fin funciona bien
+***** TLDR
+Steve Yegge cuenta que Gas Town, la 'fábrica de software' de agentes que lanzó el 1 de enero, va por su sexta versión tras más de medio billón de tokens, y que redujo sus suscripciones de Claude de 22 a 11 mientras su producción subía. La usa para gestionar un juego online de 20 años, con agentes que hablan con los jugadores a diario. El cuello de botella ahora es su atención: varios cientos de tareas esperan por él u otros administradores (credenciales, cuentas, decisiones de diseño, aprobaciones de versiones) y despacha unas 20 al día. Predice que en 2027 la gente tratará con los demás sobre todo a través de 'séquitos' de agentes, y advierte de no saturar a otros: su agente de finanzas escribió tanto a su contable que esos correos aparecieron como partidas en la factura de ella. Sus jugadores también le pidieron que frenara el ritmo de novedades.
+***** Take
+Las propias cifras del post juegan en su contra. Medio billón de tokens produjo un juego que los comentaristas cifran en 5 a 10 jugadores activos, más una cola de cientos de tareas que esperan a una sola persona. kohukohunui da el punto práctico: casi todo lo que 'necesita a Yegge' son cuentas y credenciales que la infraestructura como código eliminaría. La factura de la contable es lo más útil del post. Lo que producen los agentes le cuesta dinero a quien tiene que leerlo, y esa persona no es la que los ejecuta.
+***** Comments
+- Las fábricas de software son la última encarnación del desarrollo en cascada. Se basan en la ilusión de que, una vez especificado por completo el programa (¿alguien dijo UML?), otro puede hacer la tarea esencialmente mecánica de implementarlo.
+- Es un uso muy pobre del trabajo humano; todo esto debería ser IaC, y entonces es solo otro despliegue a producción, con el control que decidas.
+- ¿Me quedo atrás en la clase baja permanente por ser un tonto que solo usa Claude en git worktrees, en vez de una fábrica de agentes de IA que al parecer tienen nombre y género y se mandan facturas entre ellos?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Nach einem Jahr Basteln läuft meine Fabrik endlich rund
+***** TLDR
+Steve Yegge schreibt, dass Gas Town, die Agenten-'Softwarefabrik', die er am 1. Januar gestartet hat, nach über einer halben Billion Tokens in der sechsten Version läuft und er seine Claude-Abos von 22 auf 11 reduziert hat, während der Output stieg. Er betreibt damit ein 20 Jahre altes Onlinespiel, dessen Agenten täglich mit Spielern sprechen. Der Engpass ist jetzt seine Aufmerksamkeit: Mehrere hundert Aufgaben warten auf ihn oder andere Admins (Zugangsdaten, Konten, Designentscheidungen, Release-Freigaben), und er erledigt etwa 20 pro Tag. Er sagt voraus, dass Menschen 2027 vor allem über Agenten-'Gefolge' miteinander verkehren, und warnt davor, andere zu überfluten: Sein Finanzagent schrieb seiner Steuerberaterin so viele Mails, dass sie als Posten auf ihrer Rechnung auftauchten. Auch seine Spieler baten ihn, das Tempo neuer Features zu drosseln.
+***** Take
+Die eigenen Zahlen des Posts sprechen gegen ihn. Eine halbe Billion Tokens ergab ein Spiel, das Kommentatoren auf 5 bis 10 aktive Spieler schätzen, plus einen Rückstau von Hunderten Aufgaben, die auf einen Menschen warten. kohukohunui bringt den praktischen Punkt: Die meisten 'braucht mich'-Aufgaben sind Konten und Zugangsdaten, die Infrastructure as Code beseitigen würde. Die Rechnung der Steuerberaterin ist das Nützlichste am Post. Agenten-Output kostet den Geld, der ihn lesen muss, und das ist nicht der, der die Agenten betreibt.
+***** Comments
+- Softwarefabriken sind die neueste Inkarnation der Wasserfallentwicklung. Sie beruhen auf der Illusion, dass jemand anderes die im Grunde stumpfe Implementierung übernehmen kann, sobald das Programm vollständig spezifiziert ist (UML, irgendwer?).
+- Das ist eine sehr schlechte Nutzung menschlicher Arbeit; das sollte alles IaC sein, dann ist es nur ein weiteres Produktiv-Deployment, wie auch immer man das absichert.
+- Bleibe ich in der dauerhaften Unterschicht zurück, weil ich Trottel nur Claude in Git-Worktrees nutze statt einer Fabrik von KI-Agenten, die offenbar Namen und Geschlechter haben und sich gegenseitig Rechnungen schicken?
+** Zig gets improved float parser/formatter :zig:programming-languages:performance:floating-point:
+:PROPERTIES:
+:ID:       50733624
+:URL:      https://codeberg.org/ziglang/zig/pulls/37793
+:HN_URL:   https://news.ycombinator.com/item?id=50733624
+:POINTS:   205
+:COMMENTS: 49
+:BY:       Retro_Dev
+:END:
+
+*** TLDR
+Marc Tiehuis merged a new floating-point formatting and parsing implementation into Zig's std.fmt. It is based on Russ Cox's published algorithm and extended to every float type from f16 to f128. On his Ryzen 5 5600X, shortest f64 formatting drops from 28.6 ns to 14.5 ns, f64 parsing from 19.1 ns to 16.5 ns, and f128 parsing from about 1.1 ms (an old big-integer fallback) to 120 ns. Binary size for the f64 engine in small mode falls from 30.4 KiB to 10.6 KiB. f16 and f32 were tested exhaustively against the old code; f64, f80 and f128 were fuzzed against it and a C reference implementation.
+
+*** Take
+The f128 parsing fix matters most: the old path was about 9,000x slower than the new one. It is rare for a change to be both faster and three times smaller, and this one got there by porting Russ Cox's published work instead of inventing a new algorithm. zokier notes that the 'same speed as zmij' result contradicts other benchmarks, so treat the comparisons as measurements from one machine.
+
+*** Comments
+
+**** mitchellh
+:PROPERTIES:
+:COMMENT_ID: 50735113
+:END:
+Based on Russ Cox's work. I take every opportunity I get to implore people who care about computer science and/or software engineering to read everything Russ Cox writes.
+
+**** cromka
+:PROPERTIES:
+:COMMENT_ID: 50735365
+:END:
+Honest question: given the popularity of Rust with AI projects and how things have turned upside down in general, isn't Zig doomed at this point?
+
+**** zokier
+:PROPERTIES:
+:COMMENT_ID: 50737981
+:END:
+Most benchmarks I've seen put zmij significantly faster than uscale, so does this imply that the zig port of zmij is sufficiently slower to put them on more equal footing?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Zig 迎来改进的浮点数解析器和格式化器
+***** TLDR
+Marc Tiehuis 把一套新的浮点数格式化和解析实现合并进了 Zig 的 std.fmt。它基于 Russ Cox 公开发表的算法，并扩展到从 f16 到 f128 的所有浮点类型。在他的 Ryzen 5 5600X 上，f64 最短格式化从 28.6 ns 降到 14.5 ns，f64 解析从 19.1 ns 降到 16.5 ns，f128 解析从约 1.1 ms（旧的大整数回退路径）降到 120 ns。f64 引擎在 small 模式下的二进制体积从 30.4 KiB 降到 10.6 KiB。f16 和 f32 与旧代码做了穷举测试；f64、f80 和 f128 与旧代码及一个 C 参考实现做了模糊测试。
+***** Take
+最重要的是 f128 解析的修复：旧路径比新路径慢约 9000 倍。一个改动同时更快、体积又小三倍的情况很少见，而它靠的是移植 Russ Cox 已发表的成果，而不是发明新算法。zokier 指出“与 zmij 速度相同”的结论与其他基准测试矛盾，所以这些对比应视为单台机器上的测量。
+***** Comments
+- 基于 Russ Cox 的工作。我一有机会就恳请关心计算机科学和/或软件工程的人去读 Russ Cox 写的所有东西。
+- 说真的：鉴于 Rust 在 AI 项目中的流行，以及整体形势的天翻地覆，Zig 现在是不是已经没戏了？
+- 我看过的大多数基准测试都显示 zmij 明显比 uscale 快，那这是否意味着 zmij 的 Zig 移植版慢到让两者打平了？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Zigの浮動小数点パーサー/フォーマッターが改良
+***** TLDR
+Marc TiehuisがZigのstd.fmtに新しい浮動小数点のフォーマット・パース実装をマージした。Russ Coxが公開したアルゴリズムを基に、f16からf128まですべての浮動小数点型に拡張している。彼のRyzen 5 5600Xでは、f64の最短フォーマットが28.6 nsから14.5 nsに、f64のパースが19.1 nsから16.5 nsに、f128のパースは約1.1 ms（古い多倍長整数のフォールバック）から120 nsに短縮された。smallモードのf64エンジンのバイナリサイズは30.4 KiBから10.6 KiBに減った。f16とf32は旧コードと網羅的にテストし、f64、f80、f128は旧コードとCの参照実装に対してファジングした。
+***** Take
+最も重要なのはf128パースの修正で、旧経路は新経路の約9000倍遅かった。速くなると同時に3分の1のサイズになる変更は珍しく、新しいアルゴリズムを発明するのではなくRuss Coxの公開済みの成果を移植して実現した。zokierは「zmijと同等の速度」という結果が他のベンチマークと食い違うと指摘しており、比較は1台のマシンでの測定と見るべきだ。
+***** Comments
+- Russ Coxの成果がベースだ。コンピュータサイエンスやソフトウェア工学を大事に思う人には、Russ Coxが書いたものを全部読むよう、機会があるたびに頼んでいる。
+- 素朴な疑問：AIプロジェクトでのRustの人気と、全体的に状況がひっくり返ったことを考えると、Zigはもう終わりでは？
+- 私が見たベンチマークの大半ではzmijがuscaleよりかなり速い。ということは、zmijのZig移植版が互角になるほど遅いということか？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Zig, 개선된 부동소수점 파서/포매터 도입
+***** TLDR
+Marc Tiehuis가 Zig의 std.fmt에 새 부동소수점 포매팅·파싱 구현을 병합했다. Russ Cox가 공개한 알고리즘을 기반으로 f16부터 f128까지 모든 부동소수점 타입으로 확장했다. 그의 Ryzen 5 5600X에서 f64 최단 포매팅은 28.6 ns에서 14.5 ns로, f64 파싱은 19.1 ns에서 16.5 ns로, f128 파싱은 약 1.1 ms(예전 큰 정수 폴백 경로)에서 120 ns로 줄었다. small 모드에서 f64 엔진의 바이너리 크기는 30.4 KiB에서 10.6 KiB로 줄었다. f16과 f32는 기존 코드와 전수 테스트했고, f64, f80, f128은 기존 코드 및 C 참조 구현과 퍼징했다.
+***** Take
+가장 중요한 것은 f128 파싱 수정이다. 예전 경로는 새 경로보다 약 9,000배 느렸다. 더 빠르면서 크기도 3분의 1이 되는 변경은 드물며, 새 알고리즘을 발명하는 대신 Russ Cox가 공개한 성과를 이식해서 이뤘다. zokier는 'zmij와 같은 속도'라는 결과가 다른 벤치마크와 어긋난다고 지적하므로, 비교 수치는 한 대의 기기에서 잰 것으로 봐야 한다.
+***** Comments
+- Russ Cox의 작업이 기반이다. 컴퓨터 과학이나 소프트웨어 공학에 관심 있는 사람이라면 Russ Cox가 쓴 모든 글을 읽으라고 기회가 될 때마다 간청한다.
+- 솔직한 질문: AI 프로젝트에서 Rust의 인기와 전반적으로 뒤집힌 상황을 보면, Zig는 이제 끝난 것 아닌가?
+- 내가 본 대부분의 벤치마크에서는 zmij가 uscale보다 훨씬 빠르다. 그렇다면 zmij의 Zig 포트가 둘을 비슷하게 만들 만큼 느리다는 뜻인가?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Zig estrena un parser/formateador de coma flotante mejorado
+***** TLDR
+Marc Tiehuis fusionó en std.fmt de Zig una nueva implementación para formatear y parsear números de coma flotante. Se basa en el algoritmo publicado por Russ Cox y la extiende a todos los tipos, de f16 a f128. En su Ryzen 5 5600X, el formateo más corto de f64 baja de 28,6 ns a 14,5 ns, el parseo de f64 de 19,1 ns a 16,5 ns y el parseo de f128 de unos 1,1 ms (un antiguo camino con enteros grandes) a 120 ns. El tamaño binario del motor f64 en modo small baja de 30,4 KiB a 10,6 KiB. f16 y f32 se probaron de forma exhaustiva contra el código anterior; f64, f80 y f128 se sometieron a fuzzing contra este y contra una implementación de referencia en C.
+***** Take
+Lo más importante es el arreglo del parseo de f128: el camino anterior era unas 9.000 veces más lento que el nuevo. Es raro que un cambio sea a la vez más rápido y tres veces más pequeño, y este lo consiguió portando el trabajo publicado de Russ Cox en vez de inventar un algoritmo nuevo. zokier señala que el resultado de 'misma velocidad que zmij' contradice otros benchmarks, así que conviene tomar las comparaciones como mediciones en una sola máquina.
+***** Comments
+- Basado en el trabajo de Russ Cox. Aprovecho cada ocasión para rogar a quien le importe la informática o la ingeniería de software que lea todo lo que escribe Russ Cox.
+- Pregunta honesta: con lo popular que es Rust en proyectos de IA y cómo ha dado la vuelta todo en general, ¿no está Zig condenado a estas alturas?
+- La mayoría de benchmarks que he visto ponen a zmij bastante más rápido que uscale. ¿Significa esto que el port de zmij a Zig es lo bastante lento como para igualarlos?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Zig bekommt verbesserten Float-Parser/-Formatierer
+***** TLDR
+Marc Tiehuis hat eine neue Implementierung zum Formatieren und Parsen von Gleitkommazahlen in Zigs std.fmt gemergt. Sie basiert auf dem veröffentlichten Algorithmus von Russ Cox und ist auf alle Float-Typen von f16 bis f128 erweitert. Auf seinem Ryzen 5 5600X sinkt die kürzeste f64-Formatierung von 28,6 ns auf 14,5 ns, das f64-Parsen von 19,1 ns auf 16,5 ns und das f128-Parsen von etwa 1,1 ms (ein alter Big-Integer-Fallback) auf 120 ns. Die Binärgröße der f64-Engine im Small-Modus fällt von 30,4 KiB auf 10,6 KiB. f16 und f32 wurden erschöpfend gegen den alten Code getestet, f64, f80 und f128 per Fuzzing gegen diesen und eine C-Referenzimplementierung.
+***** Take
+Am wichtigsten ist die Korrektur beim f128-Parsen: Der alte Pfad war etwa 9.000-mal langsamer als der neue. Selten ist eine Änderung zugleich schneller und dreimal kleiner, und hier gelang das durch Portieren der veröffentlichten Arbeit von Russ Cox statt durch einen neuen Algorithmus. zokier merkt an, dass das Ergebnis 'gleich schnell wie zmij' anderen Benchmarks widerspricht, die Vergleiche sind also Messungen auf einer einzigen Maschine.
+***** Comments
+- Basiert auf der Arbeit von Russ Cox. Ich nutze jede Gelegenheit, alle, denen Informatik oder Softwareentwicklung wichtig ist, anzuflehen, alles zu lesen, was Russ Cox schreibt.
+- Ehrliche Frage: Angesichts der Beliebtheit von Rust bei KI-Projekten und wie sich alles allgemein auf den Kopf gestellt hat, ist Zig an diesem Punkt nicht verloren?
+- Die meisten Benchmarks, die ich gesehen habe, zeigen zmij deutlich schneller als uscale. Heißt das, dass der Zig-Port von zmij langsam genug ist, um beide gleichzuziehen?
+** The E-ink Computing Challenge :hardware:e-ink:productivity:focus:
+:PROPERTIES:
+:ID:       50705804
+:URL:      https://riddle.press/the-e-ink-computing-challenge/
+:HN_URL:   https://news.ycombinator.com/item?id=50705804
+:POINTS:   96
+:COMMENTS: 37
+:BY:       wilabroard
+:END:
+
+*** TLDR
+A computer science student moved most focused work from a MacBook to e-ink: a high-refresh Android Boox tablet, a cheap Bluetooth keyboard and a stand. He says he wrote two theses in two weeks this way after productivity apps, blockers and meditation had not helped. The 'challenge' asks readers to do serious reading and writing on e-ink: audit what they actually use on the laptop, find e-ink-friendly tools (VS Code, Overleaf, Obsidian, a folder of PDFs), and keep email and Slack off the device, checking them on a laptop once or twice a day. He recommends the Boox Note Air 6C (about $580) and Supernote tablets for handwriting, and argues that coding agents and LLM handwriting recognition make the setup practical now.
+
+*** Take
+The part that does the work is the rule about keeping email and Slack off the device. The hardware is an expensive way to enforce it. al_borland's Daylight tablet has sat unused since its first 20 minutes, and tziporahdagwood's Boox monitor lists at over $2,500 CAD. Try the free version first: cut the internet for an afternoon of writing, and buy the tablet only if that works.
+
+*** Comments
+
+**** bawolff
+:PROPERTIES:
+:COMMENT_ID: 50740510
+:END:
+One thing I miss from my childhood of the 90s is that different devices did different things and you could get away from the ones you dont want. Now a days everything does everything, and it makes it harder to get away from everything.
+
+**** al_borland
+:PROPERTIES:
+:COMMENT_ID: 50740891
+:END:
+I fell into the hype of the Daylight tablet. For me, the novelty wore off within the first 20 minutes. It's not even a software problem, but an Internet access problem. Want to focus on writing? Unplug your modem.
+
+**** lemming
+:PROPERTIES:
+:COMMENT_ID: 50740091
+:END:
+Since most of my day is now spent corralling agents, I might as well do that on a device I can use under a tree by the river.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+电子墨水计算挑战
+***** TLDR
+一名计算机专业学生把大部分专注工作从 MacBook 转到了电子墨水设备上：一台高刷新率的安卓 Boox 平板、一个便宜的蓝牙键盘和一个支架。他说，在效率软件、屏蔽工具和冥想都没用之后，他用这套设备两周内写完了两篇论文。这个“挑战”要求读者在电子墨水设备上做严肃的阅读和写作：梳理自己在笔记本上真正用到的东西，找到适合电子墨水的工具（VS Code、Overleaf、Obsidian、一个 PDF 文件夹），并让邮件和 Slack 远离这台设备，每天只在笔记本上查看一两次。他推荐 Boox Note Air 6C（约 580 美元）和用于手写的 Supernote 平板，并认为编程智能体和 LLM 手写识别让这套方案现在变得可行。
+***** Take
+真正起作用的是让邮件和 Slack 远离设备这条规则，硬件只是执行它的昂贵方式。al_borland 的 Daylight 平板用了 20 分钟后就一直闲置，tziporahdagwood 的 Boox 显示器标价超过 2500 加元。先试免费版：写作的一个下午断开网络，行得通再买平板。
+***** Comments
+- 我怀念 90 年代童年的一点是，不同设备做不同的事，你可以远离不想用的那些。如今什么设备都能做所有事，这让人更难远离一切。
+- 我被 Daylight 平板的宣传冲昏了头。对我来说，新鲜感 20 分钟就没了。这甚至不是软件问题，而是上网问题。想专心写作？拔掉调制解调器。
+- 既然我现在大部分时间都在管理智能体，不如在一台能拿到河边树下用的设备上做这件事。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+E-inkコンピューティング・チャレンジ
+***** TLDR
+コンピュータサイエンスの学生が、集中作業の大半をMacBookからE-inkに移した。高リフレッシュレートのAndroid版Booxタブレット、安いBluetoothキーボード、スタンドの組み合わせだ。生産性アプリ、ブロッカー、瞑想が効かなかった後、この方法で2週間に論文を2本書いたという。この「チャレンジ」は、真剣な読み書きをE-inkでやるよう読者に勧める。ノートPCで実際に使っているものを洗い出し、E-ink向きのツール（VS Code、Overleaf、Obsidian、PDFのフォルダ）を見つけ、メールとSlackはこのデバイスに入れず、ノートPCで1日1〜2回確認する。彼はBoox Note Air 6C（約580ドル）と手書き用のSupernoteを薦め、コーディングエージェントとLLMの手書き認識で今ならこの構成が実用的だと主張する。
+***** Take
+効いているのはメールとSlackをデバイスから外すというルールで、ハードウェアはそれを強制する高価な手段にすぎない。al_borlandのDaylightタブレットは最初の20分以降使われておらず、tziporahdagwoodのBooxモニターは定価2,500カナダドル超だ。まず無料版を試すべきだ。書く午後の間ネットを切り、それがうまくいったらタブレットを買えばいい。
+***** Comments
+- 90年代の子供時代で懐かしいのは、機器ごとに役割が違っていて、使いたくないものから離れられたことだ。今は何でも何でもできるので、すべてから離れるのが難しい。
+- Daylightタブレットの宣伝に乗ってしまった。新鮮さは最初の20分で消えた。これはソフトウェアの問題ですらなく、ネット接続の問題だ。書くことに集中したい？モデムを抜けばいい。
+- 今は1日の大半をエージェントの取りまとめに使っているので、川辺の木の下で使えるデバイスでやってもいいと思った。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+E-ink 컴퓨팅 챌린지
+***** TLDR
+컴퓨터공학 학생이 집중 작업 대부분을 MacBook에서 E-ink로 옮겼다. 고주사율 안드로이드 Boox 태블릿, 저렴한 블루투스 키보드, 거치대 조합이다. 생산성 앱, 차단 도구, 명상이 소용없던 끝에 이 방식으로 2주 만에 논문 두 편을 썼다고 한다. 이 '챌린지'는 진지한 읽기와 쓰기를 E-ink에서 하라고 권한다. 노트북에서 실제로 쓰는 것을 점검하고, E-ink에 맞는 도구(VS Code, Overleaf, Obsidian, PDF 폴더)를 찾고, 이메일과 Slack은 이 기기에 두지 말고 노트북에서 하루 한두 번만 확인하라는 것이다. 그는 Boox Note Air 6C(약 580달러)와 필기용 Supernote 태블릿을 추천하며, 코딩 에이전트와 LLM 필기 인식 덕분에 이제 이 구성이 실용적이라고 주장한다.
+***** Take
+실제로 효과를 내는 것은 이메일과 Slack을 기기에서 떼어 놓는 규칙이고, 하드웨어는 그것을 강제하는 비싼 수단이다. al_borland의 Daylight 태블릿은 처음 20분 이후 방치됐고, tziporahdagwood의 Boox 모니터는 정가가 2,500캐나다달러가 넘는다. 무료 버전부터 해 보라. 글 쓰는 오후 동안 인터넷을 끊어 보고, 효과가 있으면 그때 태블릿을 사면 된다.
+***** Comments
+- 90년대 어린 시절에서 그리운 점은 기기마다 하는 일이 달라서 원치 않는 것에서 벗어날 수 있었다는 것이다. 요즘은 모든 기기가 모든 걸 해서 모든 것에서 벗어나기가 더 어렵다.
+- Daylight 태블릿 광고에 넘어갔다. 신선함은 처음 20분 만에 사라졌다. 이건 소프트웨어 문제도 아니고 인터넷 접속 문제다. 글쓰기에 집중하고 싶나? 모뎀을 뽑아라.
+- 이제 하루 대부분을 에이전트 관리에 쓰니, 강가 나무 아래에서 쓸 수 있는 기기로 하는 게 낫겠다고 생각했다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+El reto de la informática con tinta electrónica
+***** TLDR
+Un estudiante de informática pasó casi todo su trabajo de concentración de un MacBook a tinta electrónica: una tableta Boox Android de alta frecuencia de refresco, un teclado Bluetooth barato y un soporte. Dice que así escribió dos tesis en dos semanas, después de que las apps de productividad, los bloqueadores y la meditación no le funcionaran. El 'reto' pide a los lectores leer y escribir en serio con tinta electrónica: revisar qué usan realmente en el portátil, buscar herramientas compatibles (VS Code, Overleaf, Obsidian, una carpeta de PDFs) y dejar el correo y Slack fuera del dispositivo, revisándolos en un portátil una o dos veces al día. Recomienda la Boox Note Air 6C (unos 580 dólares) y las tabletas Supernote para escribir a mano, y sostiene que los agentes de programación y el reconocimiento de escritura con LLM hacen viable el montaje hoy.
+***** Take
+Lo que funciona es la regla de dejar el correo y Slack fuera del dispositivo. El hardware es una forma cara de imponerla. La tableta Daylight de al_borland no se ha vuelto a usar desde sus primeros 20 minutos, y el monitor Boox de tziporahdagwood cuesta más de 2.500 dólares canadienses. Prueba antes la versión gratuita: corta internet durante una tarde de escritura y compra la tableta solo si eso funciona.
+***** Comments
+- Algo que echo de menos de mi infancia en los 90 es que cada aparato hacía una cosa distinta y podías alejarte de los que no querías. Hoy todo lo hace todo, y cuesta más alejarse de todo.
+- Me dejé llevar por el bombo de la tableta Daylight. La novedad se me pasó en los primeros 20 minutos. Ni siquiera es un problema de software, sino de acceso a internet. ¿Quieres concentrarte en escribir? Desenchufa el módem.
+- Como ahora paso casi todo el día coordinando agentes, mejor hacerlo en un dispositivo que pueda usar bajo un árbol junto al río.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Die E-Ink-Computing-Challenge
+***** TLDR
+Ein Informatikstudent hat den Großteil seiner konzentrierten Arbeit vom MacBook auf E-Ink verlegt: ein Android-Boox-Tablet mit hoher Bildwiederholrate, eine billige Bluetooth-Tastatur und einen Ständer. Er schreibt, dass er so zwei Abschlussarbeiten in zwei Wochen fertigstellte, nachdem Produktivitäts-Apps, Blocker und Meditation nicht geholfen hatten. Die 'Challenge' fordert dazu auf, ernsthaftes Lesen und Schreiben auf E-Ink zu verlegen: prüfen, was man am Laptop wirklich nutzt, E-Ink-taugliche Werkzeuge finden (VS Code, Overleaf, Obsidian, ein Ordner mit PDFs) und E-Mail und Slack vom Gerät fernhalten, also nur ein- oder zweimal täglich am Laptop prüfen. Er empfiehlt das Boox Note Air 6C (etwa 580 Dollar) und Supernote-Tablets für Handschrift und meint, dass Coding-Agenten und LLM-Handschrifterkennung das Setup heute praktikabel machen.
+***** Take
+Was wirkt, ist die Regel, E-Mail und Slack vom Gerät fernzuhalten. Die Hardware ist eine teure Art, sie durchzusetzen. al_borlands Daylight-Tablet liegt seit den ersten 20 Minuten ungenutzt herum, und tziporahdagwoods Boox-Monitor kostet laut Liste über 2.500 kanadische Dollar. Erst die kostenlose Variante testen: einen Schreibnachmittag lang das Internet abschalten und das Tablet nur kaufen, wenn das funktioniert.
+***** Comments
+- Was ich an meiner Kindheit in den 90ern vermisse: Verschiedene Geräte machten verschiedene Dinge, und man konnte sich von denen fernhalten, die man nicht wollte. Heute kann alles alles, und es ist schwerer, sich von allem fernzuhalten.
+- Ich bin auf den Hype um das Daylight-Tablet hereingefallen. Der Reiz war nach den ersten 20 Minuten weg. Es ist nicht mal ein Softwareproblem, sondern ein Internetproblem. Du willst dich aufs Schreiben konzentrieren? Zieh den Stecker vom Modem.
+- Da ich inzwischen den Großteil meines Tages mit dem Koordinieren von Agenten verbringe, kann ich das auch auf einem Gerät tun, das ich unter einem Baum am Fluss nutzen kann.
+** Nvidia partners with SpaceX to launch datacenters into space :space:nvidia:spacex:datacenters:revisit:
+:PROPERTIES:
+:ID:       50730556
+:URL:      https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880
+:HN_URL:   https://news.ycombinator.com/item?id=50730556
+:POINTS:   394
+:COMMENTS: 1128
+:BY:       jonbaer
+:END:
+
+*** TLDR
+REVISIT (345 comments at the 2026-12-02 16:00 edition, 1,128 now). The article is unchanged: Nvidia's Kyber Galaxy packs 72 Rubin GPUs and 32 Vera CPUs into a third of an NVL72 rack, built with SpaceX to fly next year in solar-powered Starmind satellites. The Next Platform gives no power or cooling figures and cites BCG putting orbital compute at 1.5x to 3x the cost of ground datacenters for the next decade. What changed is the thread, which has largely stopped arguing about radiators and started arguing about why anyone would pay the premium.
+
+*** Take
+The thread's most common answer is that the premium buys distance from regulators. highfrequency calls it arbitrage against grid queues and permits. 7e argues that at 20x the cost you could build 20 ground sites and lose 18, so orbit only buys distance from local governments. nova22033 points out that Nvidia owns 130 million SpaceX shares, so Nvidia gains from the announcement even if the satellites never compute anything. None of the three explanations depends on the heat problem being solved, which is why the announcement could go ahead without cooling numbers.
+
+*** Comments
+
+**** highfrequency
+:PROPERTIES:
+:COMMENT_ID: 50734147
+:END:
+It's regulatory arbitrage - there are multi-year bureaucratic delays in standing up a new data center, primarily queues for grid connections and various permitting bottlenecks. Space trades off bureaucratic delay for engineering challenges.
+
+**** 7e
+:PROPERTIES:
+:COMMENT_ID: 50736415
+:END:
+At the high cost of an orbital data center (let's say 20x) you could replicate it on the ground 20 times over, lose 18 of them, and still have twice your orbital capacity remaining.
+
+**** kqp
+:PROPERTIES:
+:COMMENT_ID: 50732079
+:END:
+For a while people were saying it's dumb because cooling, but radiative cooling works. Then because power, but solar panels work better in space. The part I can't figure out is how it can possibly be cheaper.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Nvidia 与 SpaceX 合作将数据中心送入太空
+***** TLDR
+重访（2026-12-02 16:00 那期时有 345 条评论，现在 1128 条）。文章内容没变：Nvidia 的 Kyber Galaxy 把 72 块 Rubin GPU 和 32 颗 Vera CPU 装进三分之一个 NVL72 机架的体积，与 SpaceX 合作，计划明年搭载在太阳能 Starmind 卫星上发射。The Next Platform 没有给出功率或散热数据，并引用 BCG 的估计：未来十年轨道算力成本是地面数据中心的 1.5 到 3 倍。变化的是讨论串：大家基本不再争论散热器，转而争论为什么会有人愿意付这笔溢价。
+***** Take
+讨论串里最常见的答案是：溢价买的是离监管远一点。highfrequency 称之为绕开电网排队和审批的套利。7e 认为在 20 倍成本下，你可以在地面建 20 个站点、损失 18 个，所以轨道买到的只是远离地方政府。nova22033 指出 Nvidia 持有 1.3 亿股 SpaceX 股票，所以即使卫星从未算过任何东西，Nvidia 也能从这次发布中获益。这三种解释都不依赖散热问题被解决，这也是这次发布可以不给散热数据的原因。
+***** Comments
+- 这是监管套利：新建数据中心要经历多年的官僚拖延，主要是电网接入排队和各种审批瓶颈。太空是用工程难题换掉官僚拖延。
+- 以轨道数据中心的高昂成本（假设 20 倍），你可以在地面复制 20 份，损失 18 份，剩下的仍是轨道容量的两倍。
+- 有一阵子大家说它蠢是因为散热，但辐射散热是可行的。然后说是因为电力，但太阳能板在太空效果更好。我想不通的是它怎么可能更便宜。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+NvidiaがSpaceXと提携しデータセンターを宇宙へ
+***** TLDR
+再訪（2026-12-02 16:00号の時点で345コメント、現在1,128）。記事の内容は変わらない。NvidiaのKyber Galaxyは72基のRubin GPUと32基のVera CPUをNVL72ラックの3分の1の大きさに収め、SpaceXと共同で開発し、来年太陽光発電のStarmind衛星に載せて打ち上げる予定だ。The Next Platformは電力や冷却の数値を示しておらず、今後10年は軌道上の計算コストが地上の1.5〜3倍というBCGの推計を引用している。変わったのはスレッドのほうで、放熱器の議論はほぼ終わり、なぜ誰かがその割増分を払うのかという議論に移った。
+***** Take
+スレッドで最も多い答えは、割増分で買っているのは規制当局からの距離だというものだ。highfrequencyは送電網の接続待ちと許認可に対する裁定取引と呼ぶ。7eは、コスト20倍なら地上に20か所建てて18か所失っても足りるので、軌道で買えるのは地方政府からの距離だけだと論じる。nova22033はNvidiaがSpaceX株を1億3千万株保有していると指摘しており、衛星が何も計算しなくてもNvidiaは発表から利益を得る。3つの説明はどれも放熱問題の解決を前提としておらず、だから冷却の数値なしで発表できた。
+***** Comments
+- 規制の裁定取引だ。新しいデータセンターを立ち上げるには何年もの官僚的遅延があり、主に送電網接続の順番待ちとさまざまな許認可のボトルネックだ。宇宙は官僚的遅延を工学的課題と引き換えにする。
+- 軌道上データセンターの高いコスト（仮に20倍）なら、地上に20回複製して18か所失っても、軌道上の2倍の容量が残る。
+- しばらくは冷却があるからダメだと言われていたが、放射冷却は機能する。次は電力だと言われたが、太陽光パネルは宇宙のほうが効率がいい。わからないのは、どうやったら安くなり得るのかだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Nvidia, SpaceX와 손잡고 데이터센터를 우주로 발사
+***** TLDR
+재방문(2026-12-02 16:00호 당시 댓글 345개, 현재 1,128개). 기사 내용은 그대로다. Nvidia의 Kyber Galaxy는 72개의 Rubin GPU와 32개의 Vera CPU를 NVL72 랙의 3분의 1 크기에 담았고, SpaceX와 함께 만들어 내년에 태양광 Starmind 위성에 실어 발사할 예정이다. The Next Platform은 전력이나 냉각 수치를 제시하지 않았고, 향후 10년간 궤도 컴퓨팅 비용이 지상의 1.5~3배라는 BCG 추정을 인용한다. 바뀐 것은 스레드다. 방열판 논쟁은 거의 끝났고, 누가 왜 그 웃돈을 내는지로 논쟁이 옮겨 갔다.
+***** Take
+스레드에서 가장 많은 답은 웃돈으로 사는 것이 규제 당국과의 거리라는 것이다. highfrequency는 전력망 연결 대기와 인허가에 대한 차익거래라고 부른다. 7e는 20배 비용이면 지상에 20곳을 짓고 18곳을 잃어도 되므로 궤도가 주는 것은 지방 정부와의 거리뿐이라고 주장한다. nova22033은 Nvidia가 SpaceX 주식 1억 3천만 주를 보유하고 있다고 지적한다. 위성이 아무것도 계산하지 않아도 Nvidia는 발표만으로 이득을 본다. 세 설명 모두 냉각 문제 해결을 전제로 하지 않으며, 그래서 냉각 수치 없이도 발표할 수 있었다.
+***** Comments
+- 규제 차익거래다. 새 데이터센터를 세우려면 수년간의 관료적 지연이 있는데, 주로 전력망 연결 대기열과 각종 인허가 병목이다. 우주는 관료적 지연을 공학적 난제와 맞바꾼다.
+- 궤도 데이터센터의 높은 비용(20배라고 치자)이면 지상에 20번 복제하고 18개를 잃어도 궤도 용량의 두 배가 남는다.
+- 한동안은 냉각 때문에 멍청하다고 했지만 복사 냉각은 작동한다. 그다음엔 전력 때문이라고 했지만 태양광 패널은 우주에서 더 잘 작동한다. 내가 이해 못 하는 건 이게 어떻게 더 쌀 수 있느냐다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Nvidia se alía con SpaceX para lanzar centros de datos al espacio
+***** TLDR
+REVISITA (345 comentarios en la edición del 2026-12-02 16:00, 1.128 ahora). El artículo no ha cambiado: el Kyber Galaxy de Nvidia mete 72 GPU Rubin y 32 CPU Vera en un tercio de un rack NVL72, diseñado con SpaceX para volar el año que viene en los satélites solares Starmind. The Next Platform no da cifras de potencia ni de refrigeración y cita a BCG, que calcula que la computación en órbita costará entre 1,5 y 3 veces más que en tierra durante la próxima década. Lo que cambió es el hilo, que casi ha dejado de discutir sobre radiadores y ahora discute por qué alguien pagaría ese sobrecoste.
+***** Take
+La respuesta más repetida en el hilo es que el sobrecoste compra distancia de los reguladores. highfrequency lo llama arbitraje frente a las colas de conexión a la red y los permisos. 7e sostiene que a 20 veces el coste se podrían construir 20 sitios en tierra y perder 18, así que la órbita solo compra distancia de los gobiernos locales. nova22033 señala que Nvidia posee 130 millones de acciones de SpaceX, así que Nvidia gana con el anuncio aunque los satélites nunca calculen nada. Ninguna de las tres explicaciones depende de resolver el problema del calor, y por eso el anuncio pudo salir sin cifras de refrigeración.
+***** Comments
+- Es arbitraje regulatorio: montar un centro de datos nuevo supone años de retrasos burocráticos, sobre todo colas para conectarse a la red y cuellos de botella en permisos. El espacio cambia retraso burocrático por retos de ingeniería.
+- Con el alto coste de un centro de datos orbital (digamos 20 veces), podrías replicarlo 20 veces en tierra, perder 18 y aún tener el doble de capacidad que en órbita.
+- Durante un tiempo se decía que era absurdo por la refrigeración, pero la refrigeración por radiación funciona. Luego por la energía, pero los paneles solares rinden mejor en el espacio. Lo que no entiendo es cómo puede salir más barato.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Nvidia und SpaceX wollen Rechenzentren ins All schießen
+***** TLDR
+REVISIT (345 Kommentare bei der Ausgabe vom 2026-12-02 16:00, jetzt 1.128). Der Artikel ist unverändert: Nvidias Kyber Galaxy packt 72 Rubin-GPUs und 32 Vera-CPUs in ein Drittel eines NVL72-Racks, entwickelt mit SpaceX und für den Start im nächsten Jahr in solarbetriebenen Starmind-Satelliten vorgesehen. The Next Platform nennt keine Zahlen zu Leistung oder Kühlung und zitiert BCG, wonach Rechenleistung im Orbit im nächsten Jahrzehnt 1,5- bis 3-mal so viel kostet wie am Boden. Geändert hat sich der Thread: Über Radiatoren wird kaum noch gestritten, stattdessen darüber, warum jemand den Aufpreis zahlen sollte.
+***** Take
+Die häufigste Antwort im Thread lautet, dass der Aufpreis Abstand zu den Regulierern kauft. highfrequency nennt es Arbitrage gegen Netzanschluss-Warteschlangen und Genehmigungen. 7e argumentiert, dass man bei 20-fachen Kosten 20 Standorte am Boden bauen und 18 verlieren könnte, der Orbit also nur Abstand zu lokalen Regierungen kauft. nova22033 weist darauf hin, dass Nvidia 130 Millionen SpaceX-Aktien hält und von der Ankündigung profitiert, selbst wenn die Satelliten nie etwas rechnen. Keine der drei Erklärungen setzt voraus, dass das Wärmeproblem gelöst ist, deshalb kam die Ankündigung ohne Kühlungszahlen aus.
+***** Comments
+- Es ist Regulierungsarbitrage: Ein neues Rechenzentrum aufzubauen bedeutet jahrelange bürokratische Verzögerungen, vor allem Warteschlangen für Netzanschlüsse und diverse Genehmigungsengpässe. Der Weltraum tauscht bürokratische Verzögerung gegen technische Herausforderungen.
+- Bei den hohen Kosten eines Orbit-Rechenzentrums (sagen wir 20-fach) könnte man es am Boden 20-mal nachbauen, 18 davon verlieren und hätte immer noch die doppelte Kapazität des Orbits.
+- Eine Weile hieß es, es sei dumm wegen der Kühlung, aber Strahlungskühlung funktioniert. Dann wegen der Energie, aber Solarzellen arbeiten im All besser. Was ich nicht verstehe: Wie kann das jemals günstiger sein?
