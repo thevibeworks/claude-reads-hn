@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-08 06:00 UTC
+#+DATE: 2026-12-08T06:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+Linux lets local users steal TCP ports, Allstate says its week-long outage was on purpose, and a $3 shirt revives a Microsoft domain
+
+* Highlights
+- Linux TCP port hijack: a bind-cache shortcut skipped the conflict check for 9 years
+- Allstate CEO: the outage was intentional, but no word on the cause and no 8-K
+- Cohere Transcribe 2: Apache 2.0 speech model beats Whisper on benchmarks, not on everyone's audio
+- Ask HN: is 'AI skill' real, or just domain knowledge plus a good model?
+- defyallchallenges.com: a lapsed 2007 Visual Studio campaign URL, rebuilt by a thrift-store shopper
+
+* Stories
+
+** Unprivileged users can hijack TCP ports on Linux kernels since 4.11 :linux:security:kernel:networking:
+:PROPERTIES:
+:ID:       50800677
+:URL:      https://www.openwall.com/lists/oss-security/2026/12/07/3
+:HN_URL:   https://news.ycombinator.com/item?id=50800677
+:POINTS:   515
+:COMMENTS: 118
+:BY:       acossta
+:END:
+
+*** TLDR
+CVE-2026-143532 (CVSS 7.8): since kernel 4.11 (2017), Linux caches one socket per port so later SO_REUSEPORT binds can skip the conflict check. The cache compared only addresses, ignoring IPV6_V6ONLY and SO_BINDTODEVICE. An unprivileged user binds an IPv6-only ［::］:P socket, then a dual-stack ［::］:P socket that slips past the check, and starts receiving connections meant for a service listening on 0.0.0.0:P. The victim gets no error. Fixed in 7.4-rc4 and stable releases 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8. Found by Juan Agustin Niccolini.
+
+*** Take
+The bug is a shortcut cache that left out two of the fields that make the shortcut safe. Ports below 1024 still need privileges, so the real exposure is shared hosts, jump boxes and multi-tenant machines running high-port services on 0.0.0.0 only. Update the kernel, and bind services to dual-stack or specific addresses where you can.
+
+*** Comments
+
+**** josephcsible
+:PROPERTIES:
+:COMMENT_ID: 50802115
+:END:
+This one doesn't seem that bad, since you're not vulnerable if the legitimate service supports IPv6, and you're not vulnerable if there's any reason the attacker couldn't bind to the port, in particular the privilege check for ports < 1024.
+
+**** gumbo
+:PROPERTIES:
+:COMMENT_ID: 50802511
+:END:
+Based on the code, it seems that the reverse also works. If victim is listening on IPv6 only at ［::］:port, the attacker can seed with AF_INET 0.0.0.0:port and then bind dual stack ［::］:port.
+
+**** mschuster91
+:PROPERTIES:
+:COMMENT_ID: 50801906
+:END:
+Another patch-me-right-now vulnerability? Is there any way the large distributions, the kernel and the major application developers can coordinate on a shared patchday like MS does?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+自 4.11 起的 Linux 内核中，非特权用户可劫持 TCP 端口
+***** TLDR
+CVE-2026-143532（CVSS 7.8）：自 2017 年的 4.11 内核起，Linux 为每个端口缓存一个套接字，让后续的 SO_REUSEPORT 绑定跳过冲突检查。该缓存只比较地址，忽略了 IPV6_V6ONLY 和 SO_BINDTODEVICE。非特权用户先绑定一个仅 IPv6 的 ［::］:P 套接字，再绑定一个双栈 ［::］:P 套接字绕过检查，就能接收本应发往监听 0.0.0.0:P 的服务的连接，受害服务不会收到任何错误。已在 7.4-rc4 以及稳定版 6.1.194、6.6.164、6.12.121、6.18.67 和 7.3.8 中修复。由 Juan Agustin Niccolini 发现。
+***** Take
+这个漏洞来自一个快捷缓存，它漏掉了保证快捷路径安全的两个字段。1024 以下的端口仍需特权，所以真正的风险在共享主机、跳板机和多租户机器上只监听 0.0.0.0 的高端口服务。升级内核，并尽量让服务绑定双栈或具体地址。
+***** Comments
+- 这个看起来没那么糟：如果正规服务支持 IPv6 就不受影响；如果攻击者因为其他原因无法绑定该端口也不受影响，尤其是 1024 以下端口的特权检查。
+- 从代码看，反过来似乎也行。如果受害者只在 ［::］:port 上监听 IPv6，攻击者可以先用 AF_INET 绑定 0.0.0.0:port，再绑定双栈 ［::］:port。
+- 又一个必须马上打补丁的漏洞？大发行版、内核和主要应用开发者能不能像微软那样协调一个统一的补丁日？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+カーネル4.11以降のLinuxで非特権ユーザーがTCPポートを乗っ取れる
+***** TLDR
+CVE-2026-143532（CVSS 7.8）：2017年のカーネル4.11以降、Linuxはポートごとにソケットを1つキャッシュし、後続のSO_REUSEPORTバインドが競合チェックを省略できるようにしていた。このキャッシュはアドレスしか比較せず、IPV6_V6ONLYとSO_BINDTODEVICEを無視していた。非特権ユーザーがIPv6専用の［::］:Pをバインドし、次にデュアルスタックの［::］:Pをバインドするとチェックをすり抜け、0.0.0.0:Pで待ち受けるサービス宛ての接続を受け取れる。被害側にはエラーが出ない。7.4-rc4と安定版6.1.194、6.6.164、6.12.121、6.18.67、7.3.8で修正済み。発見者はJuan Agustin Niccolini。
+***** Take
+原因は、近道を安全にするための2つのフィールドを比較し忘れたキャッシュだ。1024未満のポートは依然として特権が必要なので、実際に危ないのは共有ホスト、踏み台サーバー、マルチテナント環境で0.0.0.0だけに高番ポートで待ち受けるサービスだ。カーネルを更新し、可能ならデュアルスタックか特定アドレスにバインドすること。
+***** Comments
+- それほど深刻ではなさそうだ。正規のサービスがIPv6に対応していれば影響はないし、攻撃者が別の理由でポートをバインドできない場合、特に1024未満のポートの特権チェックがあれば影響はない。
+- コードを見る限り逆も成り立つ。被害者が［::］:portでIPv6のみ待ち受けているなら、攻撃者はAF_INETで0.0.0.0:portを先にバインドし、その後デュアルスタックの［::］:portをバインドできる。
+- また今すぐパッチを当てろ系の脆弱性？大手ディストリ、カーネル、主要アプリ開発者でMSのような共通パッチデーを調整できないのか？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+리눅스 커널 4.11 이후 비특권 사용자가 TCP 포트를 가로챌 수 있는 취약점
+***** TLDR
+CVE-2026-143532(CVSS 7.8): 2017년 커널 4.11부터 리눅스는 포트마다 소켓 하나를 캐시해 이후 SO_REUSEPORT 바인드가 충돌 검사를 건너뛰게 했다. 이 캐시는 주소만 비교하고 IPV6_V6ONLY와 SO_BINDTODEVICE는 무시했다. 비특권 사용자가 IPv6 전용 ［::］:P 소켓을 바인드한 뒤 듀얼스택 ［::］:P 소켓을 바인드하면 검사를 통과해, 0.0.0.0:P에서 대기하는 서비스로 가야 할 연결을 받게 된다. 피해 서비스에는 오류가 나지 않는다. 7.4-rc4와 안정 버전 6.1.194, 6.6.164, 6.12.121, 6.18.67, 7.3.8에서 수정됐다. 발견자는 Juan Agustin Niccolini.
+***** Take
+원인은 지름길을 안전하게 만드는 필드 두 개를 빠뜨린 캐시다. 1024 미만 포트는 여전히 특권이 필요하므로, 실제 위험은 공유 호스트, 점프 서버, 멀티테넌트 장비에서 0.0.0.0에만 바인드한 고번호 포트 서비스다. 커널을 업데이트하고, 가능하면 듀얼스택이나 특정 주소에 바인드하라.
+***** Comments
+- 그렇게 심각해 보이진 않는다. 정상 서비스가 IPv6를 지원하면 취약하지 않고, 공격자가 다른 이유로 포트를 바인드할 수 없을 때, 특히 1024 미만 포트의 특권 검사가 있으면 취약하지 않다.
+- 코드를 보면 반대 방향도 되는 것 같다. 피해자가 ［::］:port에서 IPv6 전용으로 대기 중이면, 공격자는 AF_INET으로 0.0.0.0:port를 먼저 잡고 듀얼스택 ［::］:port를 바인드할 수 있다.
+- 또 당장 패치해야 하는 취약점? 대형 배포판, 커널, 주요 애플리케이션 개발자가 MS처럼 공통 패치 데이를 맞출 방법은 없나?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Usuarios sin privilegios pueden secuestrar puertos TCP en kernels Linux desde la 4.11
+***** TLDR
+CVE-2026-143532 (CVSS 7.8): desde el kernel 4.11 (2017), Linux guarda en caché un socket por puerto para que los binds posteriores con SO_REUSEPORT se salten la comprobación de conflictos. La caché solo comparaba direcciones e ignoraba IPV6_V6ONLY y SO_BINDTODEVICE. Un usuario sin privilegios hace bind de un socket ［::］:P solo IPv6 y luego de uno dual-stack ［::］:P que pasa la comprobación, y empieza a recibir conexiones destinadas a un servicio que escucha en 0.0.0.0:P. La víctima no recibe ningún error. Corregido en 7.4-rc4 y en las versiones estables 6.1.194, 6.6.164, 6.12.121, 6.18.67 y 7.3.8. Lo encontró Juan Agustin Niccolini.
+***** Take
+El fallo es una caché de atajo que olvidó dos de los campos que hacen seguro el atajo. Los puertos por debajo de 1024 siguen requiriendo privilegios, así que la exposición real está en hosts compartidos, jump boxes y máquinas multiinquilino con servicios en puertos altos escuchando solo en 0.0.0.0. Actualiza el kernel y, donde puedas, enlaza los servicios en dual-stack o a direcciones concretas.
+***** Comments
+- Este no parece tan grave: no eres vulnerable si el servicio legítimo soporta IPv6, ni si hay alguna razón por la que el atacante no pueda hacer bind al puerto, en particular la comprobación de privilegios para puertos < 1024.
+- Por el código, parece que al revés también funciona. Si la víctima escucha solo IPv6 en ［::］:port, el atacante puede sembrar con AF_INET 0.0.0.0:port y luego hacer bind dual-stack de ［::］:port.
+- ¿Otra vulnerabilidad de parchear ya mismo? ¿No pueden las grandes distribuciones, el kernel y los principales desarrolladores coordinar un día de parches común como hace MS?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Unprivilegierte Nutzer können seit Linux 4.11 TCP-Ports kapern
+***** TLDR
+CVE-2026-143532 (CVSS 7.8): Seit Kernel 4.11 (2017) speichert Linux pro Port einen Socket im Cache, damit spätere SO_REUSEPORT-Binds die Konfliktprüfung überspringen können. Der Cache verglich nur Adressen und ignorierte IPV6_V6ONLY und SO_BINDTODEVICE. Ein unprivilegierter Nutzer bindet einen reinen IPv6-Socket ［::］:P und danach einen Dual-Stack-Socket ［::］:P, der an der Prüfung vorbeikommt, und erhält dann Verbindungen, die für einen Dienst auf 0.0.0.0:P bestimmt sind. Das Opfer bekommt keinen Fehler. Behoben in 7.4-rc4 und den Stable-Versionen 6.1.194, 6.6.164, 6.12.121, 6.18.67 und 7.3.8. Gefunden von Juan Agustin Niccolini.
+***** Take
+Ursache ist ein Abkürzungs-Cache, dem zwei der Felder fehlten, die die Abkürzung sicher machen. Ports unter 1024 brauchen weiterhin Privilegien, also betrifft es vor allem geteilte Hosts, Jump-Server und Multi-Tenant-Maschinen mit Diensten auf hohen Ports, die nur auf 0.0.0.0 lauschen. Kernel aktualisieren und Dienste wo möglich Dual-Stack oder an konkrete Adressen binden.
+***** Comments
+- Das wirkt nicht so schlimm: Man ist nicht verwundbar, wenn der legitime Dienst IPv6 unterstützt, und auch nicht, wenn der Angreifer den Port aus anderen Gründen nicht binden kann, insbesondere wegen der Privilegienprüfung für Ports < 1024.
+- Laut Code funktioniert es offenbar auch umgekehrt. Lauscht das Opfer nur per IPv6 auf ［::］:port, kann der Angreifer mit AF_INET 0.0.0.0:port vorlegen und dann Dual-Stack ［::］:port binden.
+- Schon wieder eine Sofort-patchen-Lücke? Können sich die großen Distributionen, der Kernel und die wichtigsten Anwendungsentwickler nicht auf einen gemeinsamen Patchday wie bei MS einigen?
+** Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally' :security:insurance:outage:incident-response:
+:PROPERTIES:
+:ID:       50803268
+:URL:      https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/
+:HN_URL:   https://news.ycombinator.com/item?id=50803268
+:POINTS:   162
+:COMMENTS: 83
+:BY:       wglb
+:END:
+
+*** TLDR
+Allstate's systems went down on November 23 and stayed out for more than a week; agents could not quote, bind policies or reach records, and as of December 7 the eAgent system was still down. On an internal agent podcast obtained by TechCrunch, CEO Tom Wilson said the shutdown was 'necessary', 'done intentionally' and part of the company's operational resilience plan. He would not say what triggered it, discussed unauthorized access and AI threats in general terms, and neither confirmed nor denied a cyberattack. Allstate has filed no 8-K. Agencies say they lost customers; Allstate offered them about $2,000 each on average.
+
+*** Take
+'We did it intentionally' explains the response, not the cause. A planned shutdown with no warning to agents, no stated trigger and no SEC filing leaves the breach theory as the default reading, and Allstate has chosen not to correct it. Agencies that lost customers permanently got roughly $2,000 for the trouble.
+
+*** Comments
+
+**** vermarish
+:PROPERTIES:
+:COMMENT_ID: 50803682
+:END:
+Sounds like executive-speak for 'We encountered a worst-case-scenario cybersecurity issue, and just barely managed to avoid data leakage by shutting everything down.'
+
+**** altcognito
+:PROPERTIES:
+:COMMENT_ID: 50803595
+:END:
+With the assumption that you don't have access to your computers, being able to still do business, even on a shorter basis, is pretty valuable. I hope that's what this was.
+
+**** toddwprice
+:PROPERTIES:
+:COMMENT_ID: 50803816
+:END:
+Nobody plans a week long shutdown without intense communication prior to the shutdown. I would surmise that they were hacked, and would lose substantial money if they admitted so.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Allstate CEO：大范围技术故障是“必要的”且“有意为之”
+***** TLDR
+Allstate 的系统于 11 月 23 日宕机，持续一周多；代理人无法报价、出单或调取记录，截至 12 月 7 日 eAgent 系统仍未恢复。在 TechCrunch 获得的一期内部代理人播客中，CEO Tom Wilson 称这次停机是“必要的”“有意为之”，属于公司运营韧性计划的一部分。他拒绝说明触发原因，只笼统谈到未授权访问和 AI 威胁，既未确认也未否认遭受网络攻击。Allstate 至今未提交 8-K。代理机构称流失了客户，Allstate 平均给每家约 2000 美元补偿。
+***** Take
+“我们是有意这么做的”解释的是应对措施，而不是原因。事先不通知代理人、不说明触发原因、也不向 SEC 报备的“计划内”停机，让外界默认是遭到入侵，而 Allstate 选择不去纠正。永久失去客户的代理机构平均只拿到约 2000 美元。
+***** Comments
+- 听起来像是高管话术，意思是“我们遇到了最坏情况的网络安全问题，靠关掉一切才勉强避免了数据泄露”。
+- 假设你无法访问自己的电脑，仍然能继续做生意，哪怕时间短一些，也很有价值。希望这次就是这种情况。
+- 没人会在事先不大量沟通的情况下计划一周的停机。我猜他们被黑了，而且承认的话会损失一大笔钱。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Allstate CEO：大規模なシステム障害は「必要」で「意図的」だった
+***** TLDR
+Allstateのシステムは11月23日に停止し、1週間以上復旧しなかった。代理店は見積もりや契約締結、記録の参照ができず、12月7日時点でもeAgentは停止したままだった。TechCrunchが入手した代理店向け社内ポッドキャストで、CEOのTom Wilsonは停止を「必要」で「意図的」なもの、運用レジリエンス計画の一部だと述べた。何がきっかけかは明かさず、不正アクセスやAIの脅威を一般論として語り、サイバー攻撃を肯定も否定もしなかった。Allstateは8-Kを提出していない。代理店は顧客を失ったと訴え、Allstateは平均約2,000ドルを支払うとした。
+***** Take
+「意図的にやった」は対応の説明であって原因の説明ではない。代理店への事前通知もきっかけの説明もSEC届出もない「計画的」停止では、侵害説が既定の解釈になり、Allstateはそれを訂正しないことを選んでいる。顧客を永久に失った代理店への補償は約2,000ドルだ。
+***** Comments
+- 経営陣の言い回しで「最悪のサイバーセキュリティ問題に遭遇し、全部止めることで辛うじてデータ漏洩を防いだ」という意味に聞こえる。
+- コンピューターにアクセスできない前提でも、短期間でも業務を続けられるのはかなり価値がある。今回がそうだったならいいが。
+- 事前に入念な連絡もなく1週間の停止を計画する人はいない。おそらくハッキングされ、認めれば大損するのだろう。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Allstate CEO: 대규모 IT 장애는 '필요했고' '의도적이었다'
+***** TLDR
+Allstate 시스템은 11월 23일 중단돼 일주일 넘게 복구되지 않았다. 대리점은 견적, 계약 체결, 기록 조회를 못 했고 12월 7일 기준 eAgent는 여전히 다운 상태였다. TechCrunch가 입수한 대리점 대상 내부 팟캐스트에서 CEO Tom Wilson은 중단이 '필요했고' '의도적이었으며' 운영 회복력 계획의 일부였다고 말했다. 계기가 무엇인지는 밝히지 않았고, 무단 접근과 AI 위협을 일반론으로 언급하며 사이버 공격을 인정도 부인도 하지 않았다. Allstate는 8-K를 제출하지 않았다. 대리점들은 고객을 잃었다고 하며, Allstate는 평균 약 2,000달러를 지원하겠다고 했다.
+***** Take
+'의도적으로 했다'는 대응에 대한 설명이지 원인에 대한 설명이 아니다. 대리점에 사전 통보도, 계기 설명도, SEC 공시도 없는 '계획된' 중단이라면 침해설이 기본 해석이 되고, Allstate는 이를 바로잡지 않기로 했다. 고객을 영영 잃은 대리점이 받은 건 약 2,000달러다.
+***** Comments
+- '최악의 사이버보안 문제가 생겼고, 전부 꺼서 간신히 데이터 유출을 막았다'는 경영진식 표현처럼 들린다.
+- 컴퓨터에 접근할 수 없다는 가정하에서도 짧게나마 영업을 계속할 수 있다는 건 꽤 가치 있다. 이번이 그런 경우였길 바란다.
+- 사전에 치밀한 소통 없이 일주일짜리 중단을 계획하는 곳은 없다. 해킹당했고, 인정하면 큰돈을 잃게 되는 것이라고 추측한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+CEO de Allstate: la caída tecnológica generalizada fue 'necesaria' y 'intencionada'
+***** TLDR
+Los sistemas de Allstate cayeron el 23 de noviembre y estuvieron fuera más de una semana; los agentes no podían cotizar, emitir pólizas ni acceder a registros, y a 7 de diciembre eAgent seguía caído. En un podcast interno para agentes obtenido por TechCrunch, el CEO Tom Wilson dijo que el apagado fue 'necesario', 'intencionado' y parte del plan de resiliencia operativa. No dijo qué lo provocó, habló de accesos no autorizados y amenazas de IA en términos generales, y no confirmó ni negó un ciberataque. Allstate no ha presentado un 8-K. Las agencias dicen haber perdido clientes; Allstate les ofreció unos 2.000 dólares de media.
+***** Take
+'Lo hicimos a propósito' explica la respuesta, no la causa. Un apagado planificado sin aviso a los agentes, sin causa declarada y sin informe a la SEC deja la teoría del hackeo como lectura por defecto, y Allstate ha decidido no corregirla. Las agencias que perdieron clientes para siempre recibieron unos 2.000 dólares.
+***** Comments
+- Suena a jerga ejecutiva para 'Tuvimos un problema de ciberseguridad del peor escenario posible y por poco evitamos una fuga de datos apagándolo todo'.
+- Suponiendo que no tienes acceso a tus ordenadores, poder seguir operando, aunque sea por menos tiempo, es bastante valioso. Espero que fuera eso.
+- Nadie planifica un apagado de una semana sin una comunicación intensa previa. Supongo que los hackearon y perderían mucho dinero si lo admitieran.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Allstate-CEO: Großflächiger IT-Ausfall war 'notwendig' und 'absichtlich'
+***** TLDR
+Die Systeme von Allstate fielen am 23. November aus und blieben über eine Woche gestört; Agenten konnten keine Angebote erstellen, keine Policen abschließen und nicht auf Daten zugreifen, und am 7. Dezember war eAgent noch immer offline. In einem internen Agenten-Podcast, den TechCrunch erhielt, nannte CEO Tom Wilson die Abschaltung 'notwendig', 'absichtlich' und Teil des Plans für operative Resilienz. Was sie auslöste, sagte er nicht; er sprach allgemein über unbefugte Zugriffe und KI-Bedrohungen und bestätigte oder dementierte keinen Cyberangriff. Allstate hat kein 8-K eingereicht. Agenturen berichten von verlorenen Kunden; Allstate bot ihnen im Schnitt etwa 2.000 Dollar.
+***** Take
+'Wir haben es absichtlich getan' erklärt die Reaktion, nicht die Ursache. Eine geplante Abschaltung ohne Vorwarnung an die Agenten, ohne genannten Auslöser und ohne SEC-Meldung macht die Einbruchstheorie zur Standardlesart, und Allstate korrigiert sie nicht. Agenturen, die Kunden dauerhaft verloren haben, bekamen rund 2.000 Dollar.
+***** Comments
+- Klingt nach Vorstandssprech für 'Wir hatten ein Cybersicherheitsproblem im schlimmsten Fall und haben ein Datenleck nur knapp verhindert, indem wir alles abgeschaltet haben.'
+- Unter der Annahme, dass man keinen Zugriff auf seine Computer hat, ist es ziemlich wertvoll, trotzdem weiter Geschäfte machen zu können, wenn auch kürzer. Ich hoffe, das war es.
+- Niemand plant eine einwöchige Abschaltung ohne intensive Kommunikation vorab. Ich vermute, sie wurden gehackt und würden viel Geld verlieren, wenn sie es zugäben.
+** Cohere Transcribe 2: Open-Weight Speech Recognition :ai:speech-recognition:open-weights:cohere:
+:PROPERTIES:
+:ID:       50799662
+:URL:      https://cohere.com/blog/transcribe-2
+:HN_URL:   https://news.ycombinator.com/item?id=50799662
+:POINTS:   318
+:COMMENTS: 100
+:BY:       handfuloflight
+:END:
+
+*** TLDR
+Cohere released Transcribe 2 (2B parameters) and Transcribe 2 Nano (450M) under Apache 2.0, with weights on Hugging Face. Both are Conformer encoder-decoder models trained from scratch for 14 languages. Cohere reports 4.39% average word error rate on the Open ASR English leaderboard versus about 7.8% for Whisper large-v3, and roughly half Whisper's error rate on noisy, distant-mic and accented-English sets. New in this release: word-level timestamps, automatic language detection, and verbatim or clean transcription modes. Nano serves at about 8,100x real time on one H100 via vLLM.
+
+*** Take
+Apache 2.0 weights that beat Whisper large-v3 on paper are worth having either way. The thread is less sure about the paper: one commenter's police-scanner test and another's paid customer benchmarks both put it behind or near Whisper, and MAI-Transcribe 2.5 shipped a day earlier with better closed numbers. Test it on your own audio before switching.
+
+*** Comments
+
+**** boomskats
+:PROPERTIES:
+:COMMENT_ID: 50801003
+:END:
+I use cohere transcribe all day, every day, for everything. It is baffling how accurate it is, and how accurate it stays when I mutter techno-gibberish at it under my breath.
+
+**** ShameWow
+:PROPERTIES:
+:COMMENT_ID: 50800397
+:END:
+I have several paying customers for ASR that rely on low latency and high domain recognition. This model is doing very poorly on my internal benchmark compared to whisper v3 stock.
+
+**** jjcm
+:PROPERTIES:
+:COMMENT_ID: 50800682
+:END:
+Numbers for this haven't been updated with mai-transcribe-2.5, which dropped yesterday. The advantage cohere has is that this is open weights, but mai-transcribe-2.5 appears to have better results.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Cohere Transcribe 2：开放权重语音识别模型
+***** TLDR
+Cohere 以 Apache 2.0 许可发布了 Transcribe 2（20 亿参数）和 Transcribe 2 Nano（4.5 亿参数），权重放在 Hugging Face 上。两者都是从零训练的 Conformer 编码器-解码器模型，支持 14 种语言。Cohere 称其在 Open ASR 英语榜上平均词错误率为 4.39%，Whisper large-v3 约为 7.8%；在嘈杂、远场麦克风和口音英语数据集上错误率约为 Whisper 的一半。新增功能包括词级时间戳、自动语言检测，以及逐字或清理两种转写模式。Nano 通过 vLLM 在单张 H100 上可达约 8100 倍实时速度。
+***** Take
+纸面上超过 Whisper large-v3 的 Apache 2.0 权重无论如何都值得拥有。但评论区对纸面成绩没那么有信心：有人用警用电台录音测试，有人用付费客户的基准测试，结果都落后于或接近 Whisper；而前一天发布的 MAI-Transcribe 2.5 闭源成绩更好。切换前先用自己的音频测一下。
+***** Comments
+- 我每天整天用 cohere transcribe 处理一切。它准确得令人费解，就算我低声嘟囔技术黑话也依然准确。
+- 我有好几个依赖低延迟和高领域识别率的付费 ASR 客户。在我的内部基准上，这个模型比原版 whisper v3 差很多。
+- 这些数据还没和昨天发布的 mai-transcribe-2.5 比较。Cohere 的优势是开放权重，但 mai-transcribe-2.5 看起来效果更好。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Cohere Transcribe 2：オープンウェイトの音声認識モデル
+***** TLDR
+CohereはTranscribe 2（20億パラメータ）とTranscribe 2 Nano（4.5億）をApache 2.0で公開し、重みをHugging Faceに置いた。どちらも14言語向けにゼロから学習したConformerエンコーダ・デコーダモデル。Open ASRの英語リーダーボードで平均単語誤り率4.39%（Whisper large-v3は約7.8%）、雑音・遠距離マイク・訛りのある英語のデータセットではWhisperの約半分の誤り率だとしている。今回の新機能は単語単位のタイムスタンプ、自動言語判定、逐語モードと整形モード。NanoはvLLMで1枚のH100上、実時間の約8,100倍で処理できる。
+***** Take
+紙の上でWhisper large-v3を上回るApache 2.0の重みは、どちらにせよ持っておく価値がある。ただスレッドは数字に懐疑的で、警察無線での検証や有料顧客向けのベンチマークではWhisperと同等か劣るという報告があり、前日に出たMAI-Transcribe 2.5はクローズドながら数字で上回る。乗り換える前に自分の音声で試すこと。
+***** Comments
+- cohere transcribeを毎日一日中、あらゆる用途に使っている。驚くほど正確で、小声で技術用語をぼそぼそ言っても正確なままだ。
+- 低遅延と専門用語の認識精度に頼るASRの有料顧客が何社かいる。社内ベンチマークでは素のwhisper v3よりかなり悪い。
+- この数字は昨日出たmai-transcribe-2.5と比較されていない。Cohereの強みはオープンウェイトだが、結果はmai-transcribe-2.5の方が良さそうだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Cohere Transcribe 2: 오픈 웨이트 음성 인식 모델
+***** TLDR
+Cohere가 Transcribe 2(20억 파라미터)와 Transcribe 2 Nano(4.5억)를 Apache 2.0으로 공개하고 가중치를 Hugging Face에 올렸다. 둘 다 14개 언어용으로 처음부터 학습한 Conformer 인코더-디코더 모델이다. Cohere는 Open ASR 영어 리더보드 평균 단어 오류율 4.39%(Whisper large-v3는 약 7.8%), 소음, 원거리 마이크, 억양 있는 영어 데이터셋에서는 Whisper의 약 절반 오류율을 보고했다. 이번에 단어 단위 타임스탬프, 자동 언어 감지, 축어 및 정리 전사 모드가 추가됐다. Nano는 vLLM으로 H100 한 장에서 실시간의 약 8,100배 속도를 낸다.
+***** Take
+서류상 Whisper large-v3를 이기는 Apache 2.0 가중치는 어쨌든 가질 가치가 있다. 다만 스레드는 수치를 덜 믿는다. 경찰 무선 녹음 테스트와 유료 고객 벤치마크 모두 Whisper와 비슷하거나 뒤처진다는 결과였고, 하루 전 나온 MAI-Transcribe 2.5는 비공개 모델이지만 수치가 더 좋다. 바꾸기 전에 자기 오디오로 테스트하라.
+***** Comments
+- 나는 cohere transcribe를 매일 하루 종일 모든 일에 쓴다. 놀라울 정도로 정확하고, 내가 작게 기술 용어를 중얼거려도 여전히 정확하다.
+- 저지연과 높은 도메인 인식률에 의존하는 유료 ASR 고객이 여럿 있다. 내부 벤치마크에서 이 모델은 기본 whisper v3보다 훨씬 성능이 나쁘다.
+- 이 수치는 어제 나온 mai-transcribe-2.5와 비교되지 않았다. Cohere의 장점은 오픈 웨이트지만, 결과는 mai-transcribe-2.5가 더 좋아 보인다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Cohere Transcribe 2: reconocimiento de voz con pesos abiertos
+***** TLDR
+Cohere publicó Transcribe 2 (2.000 millones de parámetros) y Transcribe 2 Nano (450 millones) bajo Apache 2.0, con los pesos en Hugging Face. Ambos son modelos Conformer codificador-decodificador entrenados desde cero para 14 idiomas. Cohere reporta una tasa media de error por palabra del 4,39% en el ranking Open ASR de inglés frente a cerca del 7,8% de Whisper large-v3, y aproximadamente la mitad del error de Whisper en conjuntos con ruido, micrófono lejano e inglés con acento. Novedades: marcas de tiempo por palabra, detección automática de idioma y modos de transcripción literal o limpia. Nano sirve a unas 8.100 veces tiempo real en una sola H100 con vLLM.
+***** Take
+Unos pesos Apache 2.0 que superan a Whisper large-v3 sobre el papel valen la pena de todos modos. El hilo duda más del papel: una prueba con escáner de radio policial y los benchmarks de clientes de pago de otro usuario lo dejan igual o por detrás de Whisper, y MAI-Transcribe 2.5 salió un día antes con mejores cifras, aunque cerrado. Pruébalo con tu propio audio antes de cambiar.
+***** Comments
+- Uso cohere transcribe todo el día, todos los días, para todo. Es desconcertante lo preciso que es, y lo preciso que sigue siendo cuando le murmuro jerga técnica.
+- Tengo varios clientes de pago de ASR que dependen de baja latencia y alto reconocimiento de dominio. Este modelo rinde muy mal en mi benchmark interno comparado con whisper v3 estándar.
+- Las cifras no se han actualizado con mai-transcribe-2.5, que salió ayer. La ventaja de Cohere es que son pesos abiertos, pero mai-transcribe-2.5 parece dar mejores resultados.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Cohere Transcribe 2: Spracherkennung mit offenen Gewichten
+***** TLDR
+Cohere hat Transcribe 2 (2 Mrd. Parameter) und Transcribe 2 Nano (450 Mio.) unter Apache 2.0 veröffentlicht, die Gewichte liegen auf Hugging Face. Beide sind von Grund auf trainierte Conformer-Encoder-Decoder-Modelle für 14 Sprachen. Cohere meldet 4,39% durchschnittliche Wortfehlerrate auf dem Open-ASR-Englisch-Leaderboard gegenüber etwa 7,8% für Whisper large-v3 und ungefähr die halbe Fehlerrate von Whisper bei verrauschten Aufnahmen, Fernmikrofonen und Englisch mit Akzent. Neu sind Zeitstempel pro Wort, automatische Spracherkennung sowie wörtliche oder bereinigte Transkription. Nano schafft per vLLM auf einer H100 etwa das 8.100-Fache der Echtzeit.
+***** Take
+Apache-2.0-Gewichte, die Whisper large-v3 auf dem Papier schlagen, lohnen sich so oder so. Der Thread traut dem Papier weniger: Ein Test mit Polizeifunk und die Kunden-Benchmarks eines anderen Nutzers sehen es gleichauf mit oder hinter Whisper, und MAI-Transcribe 2.5 kam einen Tag früher mit besseren, aber geschlossenen Zahlen. Vor dem Wechsel mit eigenem Audio testen.
+***** Comments
+- Ich nutze cohere transcribe den ganzen Tag, jeden Tag, für alles. Es ist verblüffend, wie genau es ist und wie genau es bleibt, wenn ich Technik-Kauderwelsch vor mich hin murmle.
+- Ich habe mehrere zahlende ASR-Kunden, die auf niedrige Latenz und hohe Fachbegriff-Erkennung angewiesen sind. Dieses Modell schneidet in meinem internen Benchmark deutlich schlechter ab als Standard-Whisper v3.
+- Die Zahlen wurden nicht mit mai-transcribe-2.5 abgeglichen, das gestern erschien. Coheres Vorteil sind die offenen Gewichte, aber mai-transcribe-2.5 scheint bessere Ergebnisse zu liefern.
+** Ask HN: Is AI "Skill" Irrelevant? :ai:ask-hn:llm:productivity:
+:PROPERTIES:
+:ID:       50796504
+:URL:      https://news.ycombinator.com/item?id=50796504
+:HN_URL:   https://news.ycombinator.com/item?id=50796504
+:POINTS:   263
+:COMMENTS: 245
+:BY:       nonethewiser
+:END:
+
+*** TLDR
+After a round of internal sessions where colleagues shared their AI workflows, the poster argues that 'AI skill' barely exists: output quality is set almost entirely by the user's domain knowledge and the model's ability. Wikis, graph databases, project frameworks and skill files feel like personal preference rather than something that raises the ceiling. The one caveat is that you can still be plainly incompetent, for example by not giving basic context. Replies split between 'there is skill, it is knowing what to attempt and what context to give' and 'the skill shrinks with every model release'.
+
+*** Take
+The poster's own caveat carries most of the argument. Prompt tricks lose value with every model generation, but knowing which tasks to hand off, what context the model needs, and when the output is wrong still separates people. That is domain knowledge plus judgment, which is what skill has always meant.
+
+*** Comments
+
+**** nitwit005
+:PROPERTIES:
+:COMMENT_ID: 50800018
+:END:
+Do you see other people doing things wrong? If the answer is yes, there must be some skill. If no one ever fails, then there isn't.
+
+**** trio8453
+:PROPERTIES:
+:COMMENT_ID: 50797108
+:END:
+Some people don't know what agents are capable of or what to even ask, and others are overcomplicating things with unnecessary process, planning, skills, specs and end up wasting time and producing garbage.
+
+**** CuriouslyC
+:PROPERTIES:
+:COMMENT_ID: 50800061
+:END:
+AI skill will eventually just reduce to taste and clarity of communication.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Ask HN：AI“技能”无关紧要吗？
+***** TLDR
+公司内部开了几场同事分享 AI 工作流的会后，发帖人认为“AI 技能”几乎不存在：产出质量几乎完全取决于用户的领域知识和模型能力。Wiki、图数据库、项目管理框架和 skill 文件更像个人偏好，并不能抬高上限。唯一的例外是你仍可能明显不会用，比如不提供基本上下文。回复分成两派：“技能存在，就是知道该尝试什么、该给什么上下文”和“技能随着每次模型发布而缩水”。
+***** Take
+发帖人自己的那个例外承担了大部分论证。提示技巧每代模型都在贬值，但知道该交出哪些任务、模型需要什么上下文、输出何时出错，仍然能拉开人与人的差距。这就是领域知识加判断力，而技能本来就是这个意思。
+***** Comments
+- 你看到别人用错了吗？如果是，那就一定存在技能。如果没人失败过，那就没有。
+- 有些人不知道 agent 能做什么，甚至不知道该问什么；另一些人则用不必要的流程、规划、skill 和规格把事情搞复杂，结果浪费时间、产出垃圾。
+- AI 技能最终只会归结为品味和表达的清晰度。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Ask HN：AIの「スキル」は無意味か？
+***** TLDR
+社内で同僚がAIワークフローを共有する会が何度かあった後、投稿者は「AIスキル」はほとんど存在しないと主張する。成果の質はユーザーのドメイン知識とモデルの能力でほぼ決まる。Wiki、グラフDB、プロジェクト管理フレームワーク、スキルファイルは個人の好みであって上限を引き上げるものではない。唯一の例外は、基本的なコンテキストを渡さないなど明らかに使い方が下手な場合だ。返信は「スキルはある、何を試しどんな文脈を与えるかを知ることだ」と「モデルが出るたびにスキルは縮む」に分かれた。
+***** Take
+投稿者自身の但し書きが議論の大半を担っている。プロンプトの小技はモデルの世代ごとに価値を失うが、どの作業を任せるか、モデルに何の文脈が必要か、出力がいつ間違っているかを見抜けるかで人の差はまだつく。それはドメイン知識と判断力で、スキルとは昔からそういう意味だ。
+***** Comments
+- 他の人がやり方を間違えているのを見るか？答えがイエスなら何らかのスキルがある。誰も失敗しないならスキルはない。
+- エージェントに何ができるか、何を頼めばいいかすら知らない人もいれば、不要なプロセスや計画、スキル、仕様で物事を複雑にして時間を無駄にし、ゴミを生み出す人もいる。
+- AIスキルは最終的にセンスと伝える明快さに還元されるだろう。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Ask HN: AI '스킬'은 의미가 없나?
+***** TLDR
+사내에서 동료들이 AI 워크플로를 공유하는 세션을 몇 차례 연 뒤, 글쓴이는 'AI 스킬'이 거의 존재하지 않는다고 주장한다. 결과물의 질은 사용자의 도메인 지식과 모델 성능으로 거의 결정된다는 것이다. 위키, 그래프 DB, 프로젝트 관리 프레임워크, 스킬 파일은 개인 취향일 뿐 상한을 올리지 않는다. 유일한 예외는 기본 맥락조차 주지 않는 식으로 명백히 서툰 경우다. 답글은 '스킬은 있다, 무엇을 시도하고 어떤 맥락을 줄지 아는 것이다'와 '모델이 나올 때마다 스킬은 줄어든다'로 갈렸다.
+***** Take
+글쓴이 본인이 단 단서가 논증의 대부분을 떠맡고 있다. 프롬프트 요령은 모델 세대마다 가치가 떨어지지만, 어떤 일을 맡길지, 모델에 어떤 맥락이 필요한지, 출력이 언제 틀렸는지 아는 능력은 여전히 사람 간 차이를 만든다. 그것은 도메인 지식과 판단력이고, 스킬은 원래 그런 뜻이었다.
+***** Comments
+- 다른 사람들이 잘못하는 걸 본 적 있나? 그렇다면 어떤 스킬이 있다는 뜻이다. 아무도 실패하지 않는다면 스킬은 없는 것이다.
+- 어떤 사람은 에이전트가 무엇을 할 수 있는지, 무엇을 요청해야 할지조차 모르고, 어떤 사람은 불필요한 프로세스, 계획, 스킬, 스펙으로 일을 복잡하게 만들어 시간만 낭비하고 쓰레기를 만든다.
+- AI 스킬은 결국 안목과 명확한 소통으로 귀결될 것이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Ask HN: ¿Es irrelevante la "habilidad" con la IA?
+***** TLDR
+Tras varias sesiones internas en las que los compañeros compartieron sus flujos de trabajo con IA, el autor sostiene que la 'habilidad con IA' apenas existe: la calidad del resultado la determinan casi por completo el conocimiento del dominio del usuario y la capacidad del modelo. Wikis, bases de datos de grafos, marcos de gestión de proyectos y archivos de skills parecen preferencias personales, no algo que eleve el techo. La única salvedad es que aún se puede ser claramente incompetente, por ejemplo al no dar contexto básico. Las respuestas se dividen entre 'la habilidad existe, es saber qué intentar y qué contexto dar' y 'la habilidad se reduce con cada nuevo modelo'.
+***** Take
+La propia salvedad del autor sostiene casi todo el argumento. Los trucos de prompt pierden valor con cada generación de modelos, pero saber qué tareas delegar, qué contexto necesita el modelo y cuándo la salida está mal sigue marcando diferencias entre personas. Eso es conocimiento del dominio más criterio, que es lo que siempre ha significado habilidad.
+***** Comments
+- ¿Ves a otras personas haciéndolo mal? Si la respuesta es sí, debe haber alguna habilidad. Si nadie falla nunca, entonces no la hay.
+- Algunos no saben de qué son capaces los agentes ni qué pedirles, y otros complican las cosas con procesos, planificación, skills y especificaciones innecesarios, y acaban perdiendo tiempo y produciendo basura.
+- La habilidad con IA acabará reduciéndose a buen gusto y claridad de comunicación.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Ask HN: Ist KI-"Skill" irrelevant?
+***** TLDR
+Nach mehreren internen Runden, in denen Kollegen ihre KI-Workflows vorstellten, argumentiert der Autor, dass 'KI-Skill' kaum existiert: Die Qualität des Ergebnisses hängt fast vollständig vom Fachwissen des Nutzers und der Leistung des Modells ab. Wikis, Graphdatenbanken, Projektframeworks und Skill-Dateien seien persönliche Vorlieben, die die Obergrenze nicht anheben. Einzige Einschränkung: Man kann sich immer noch klar ungeschickt anstellen, etwa ohne grundlegenden Kontext. Die Antworten teilen sich in 'Skill gibt es, nämlich zu wissen, was man versucht und welchen Kontext man gibt' und 'der Skill schrumpft mit jedem neuen Modell'.
+***** Take
+Die eigene Einschränkung des Autors trägt den Großteil des Arguments. Prompt-Tricks verlieren mit jeder Modellgeneration an Wert, aber zu wissen, welche Aufgaben man abgibt, welchen Kontext das Modell braucht und wann die Ausgabe falsch ist, unterscheidet Menschen weiterhin. Das ist Fachwissen plus Urteilsvermögen, und genau das hat Skill schon immer bedeutet.
+***** Comments
+- Siehst du andere Leute Dinge falsch machen? Wenn ja, muss es einen Skill geben. Wenn nie jemand scheitert, dann nicht.
+- Manche wissen nicht, was Agenten können oder was sie überhaupt fragen sollen, und andere verkomplizieren alles mit unnötigen Prozessen, Planung, Skills und Specs und verschwenden am Ende Zeit und produzieren Müll.
+- KI-Skill wird sich am Ende auf Geschmack und klare Kommunikation reduzieren.
+** Show HN: I found a dead Microsoft URL on a $3 shirt and registered it :show-hn:microsoft:web-design:domains:
+:PROPERTIES:
+:ID:       50799160
+:URL:      https://defyallchallenges.com/
+:HN_URL:   https://news.ycombinator.com/item?id=50799160
+:POINTS:   255
+:COMMENTS: 60
+:BY:       blnkhz
+:END:
+
+*** TLDR
+The author collects pre-2010 tech T-shirts and bought a Visual Studio 2008 shirt at a thrift store for $3. The back printed www.defyallchallenges.com, the address of Microsoft's 2007 'Defy All Challenges' campaign, which sold Visual Studio with machinima videos that turned developer problems into video game fights and launched on a Visual Studio island in Second Life. The domain had lapsed, so the author registered it and built a scroll-driven retro site about the shirt and the campaign, with a disclaimer that it is not affiliated with Microsoft.
+
+*** Take
+Most of the thread is people praising the scroll handling, which is rare for a site that takes over scrolling. A commenter found that Microsoft still holds scroogled.com from its 2013 anti-Google campaign but let this Visual Studio domain lapse, which shows which of the two campaigns it still cared about.
+
+*** Comments
+
+**** varun_ch
+:PROPERTIES:
+:COMMENT_ID: 50802492
+:END:
+I normally don't like it when websites take over scrolling, but this website does it so well. I think it's because it respects the momentum scrolling and still has text scrolling normally.
+
+**** mv4
+:PROPERTIES:
+:COMMENT_ID: 50802857
+:END:
+I decided to check another old Microsoft domain from when they were aggressively making fun of Google. Turns out they still own it: scroogled.com redirects to microsoft.com.
+
+**** thephyber
+:PROPERTIES:
+:COMMENT_ID: 50802589
+:END:
+Amazing quip: 'If this were LinkedIn, I'd turn it into a post about how a multi-trillion-dollar company made merch for my website before I even owned it.'
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Show HN：我在一件 3 美元的 T 恤上发现了一个失效的微软网址，并把它注册了
+***** TLDR
+作者收藏 2010 年以前的科技 T 恤，在二手店花 3 美元买到一件 Visual Studio 2008 T 恤。背面印着 www.defyallchallenges.com，这是微软 2007 年“Defy All Challenges”营销活动的网址：活动用 machinima 视频把开发者的难题变成电子游戏对战来推销 Visual Studio，并在 Second Life 的 Visual Studio 岛上启动。该域名已过期，作者便注册下来，做了一个以滚动驱动的复古网站介绍这件 T 恤和那次活动，并声明与微软无关。
+***** Take
+评论区大多在夸它的滚动处理，对一个接管滚动的网站来说这很少见。有评论者发现微软仍持有 2013 年反谷歌活动的 scroogled.com，却让这个 Visual Studio 域名过期了，可见两次活动中微软还在乎的是哪一个。
+***** Comments
+- 我通常不喜欢网站接管滚动，但这个网站做得非常好。我想是因为它尊重惯性滚动，文字也照常滚动。
+- 我去查了另一个微软当年猛烈嘲讽谷歌时的旧域名，结果他们还持有：scroogled.com 会跳转到 microsoft.com。
+- 妙语：“如果这是 LinkedIn，我会写一篇帖子，讲一家市值数万亿美元的公司在我拥有这个网站之前就为它做了周边。”
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Show HN：3ドルのシャツに書かれた失効済みのMicrosoft URLを見つけて登録した
+***** TLDR
+作者は2010年以前のテック系Tシャツを集めており、古着屋でVisual Studio 2008のシャツを3ドルで買った。背中にはwww.defyallchallenges.comと印刷されていた。これはMicrosoftの2007年「Defy All Challenges」キャンペーンのアドレスで、開発者の課題をゲームの戦いに見立てたマシニマ動画でVisual Studioを売り込み、Second LifeのVisual Studio島で開始された。ドメインが失効していたので作者が登録し、シャツとキャンペーンを紹介するスクロール駆動のレトロなサイトを作った。Microsoftとは無関係という注記付き。
+***** Take
+スレッドの大半はスクロールの扱いを褒めていて、スクロールを乗っ取るサイトとしては珍しい。あるコメント者は、Microsoftが2013年の反Googleキャンペーンのscroogled.comはまだ保有している一方、このVisual Studioのドメインは失効させたと指摘した。どちらのキャンペーンをまだ気にかけているかがわかる。
+***** Comments
+- 普段はスクロールを乗っ取るサイトは嫌いだが、このサイトは実にうまい。慣性スクロールを尊重し、テキストも普通にスクロールするからだと思う。
+- MicrosoftがGoogleを激しく揶揄していた頃の別の古いドメインを調べてみた。まだ保有していた。scroogled.comはmicrosoft.comにリダイレクトされる。
+- 見事な一言：「これがLinkedInなら、私がサイトを所有する前に数兆ドル企業がそのグッズを作ってくれたという投稿にするところだ。」
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Show HN: 3달러짜리 셔츠에서 죽은 마이크로소프트 URL을 발견해 등록했다
+***** TLDR
+작성자는 2010년 이전 테크 티셔츠를 수집하는데, 중고 가게에서 Visual Studio 2008 셔츠를 3달러에 샀다. 등에는 www.defyallchallenges.com이 인쇄돼 있었다. 이는 마이크로소프트의 2007년 'Defy All Challenges' 캠페인 주소로, 개발자의 문제를 비디오 게임 전투로 그린 머시니마 영상으로 Visual Studio를 홍보했고 Second Life의 Visual Studio 섬에서 시작됐다. 도메인이 만료돼 있어 작성자가 등록했고, 셔츠와 캠페인을 소개하는 스크롤 기반 레트로 사이트를 만들었다. 마이크로소프트와 무관하다는 고지도 달았다.
+***** Take
+스레드 대부분은 스크롤 처리를 칭찬하는데, 스크롤을 가로채는 사이트로서는 드문 일이다. 한 댓글러는 마이크로소프트가 2013년 반구글 캠페인의 scroogled.com은 아직 갖고 있으면서 이 Visual Studio 도메인은 만료시켰다는 걸 찾아냈다. 두 캠페인 중 어느 쪽을 아직 신경 쓰는지 보여준다.
+***** Comments
+- 보통 웹사이트가 스크롤을 가로채는 걸 싫어하는데, 이 사이트는 정말 잘했다. 관성 스크롤을 존중하고 텍스트는 평소처럼 스크롤되기 때문인 것 같다.
+- 마이크로소프트가 구글을 공격적으로 조롱하던 시절의 다른 옛 도메인을 확인해 봤다. 아직 소유하고 있었다. scroogled.com은 microsoft.com으로 리디렉션된다.
+- 멋진 한마디: '이게 LinkedIn이었다면, 내가 웹사이트를 소유하기도 전에 수조 달러 기업이 내 사이트 굿즈를 만들어 줬다는 글을 올렸을 것이다.'
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Show HN: Encontré una URL muerta de Microsoft en una camiseta de 3 dólares y la registré
+***** TLDR
+El autor colecciona camisetas tecnológicas anteriores a 2010 y compró una de Visual Studio 2008 en una tienda de segunda mano por 3 dólares. En la espalda ponía www.defyallchallenges.com, la dirección de la campaña 'Defy All Challenges' de Microsoft de 2007, que vendía Visual Studio con vídeos machinima que convertían los problemas de los desarrolladores en peleas de videojuego y se lanzó en una isla de Visual Studio en Second Life. El dominio había caducado, así que el autor lo registró y construyó un sitio retro guiado por el scroll sobre la camiseta y la campaña, con un aviso de que no está afiliado a Microsoft.
+***** Take
+Casi todo el hilo elogia cómo maneja el scroll, algo raro en un sitio que toma el control del desplazamiento. Un comentarista descubrió que Microsoft aún conserva scroogled.com, de su campaña anti-Google de 2013, pero dejó caducar este dominio de Visual Studio, lo que muestra cuál de las dos campañas le seguía importando.
+***** Comments
+- Normalmente no me gusta que las webs tomen el control del scroll, pero esta lo hace muy bien. Creo que es porque respeta el scroll con inercia y el texto sigue desplazándose con normalidad.
+- Decidí comprobar otro dominio antiguo de Microsoft de cuando se burlaban agresivamente de Google. Resulta que aún lo tienen: scroogled.com redirige a microsoft.com.
+- Frase genial: 'Si esto fuera LinkedIn, lo convertiría en un post sobre cómo una empresa de varios billones de dólares hizo merchandising de mi web antes de que fuera mía.'
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Show HN: Ich fand eine tote Microsoft-URL auf einem 3-Dollar-Shirt und registrierte sie
+***** TLDR
+Der Autor sammelt Tech-T-Shirts von vor 2010 und kaufte im Secondhandladen ein Visual-Studio-2008-Shirt für 3 Dollar. Auf dem Rücken stand www.defyallchallenges.com, die Adresse von Microsofts Kampagne 'Defy All Challenges' von 2007. Sie bewarb Visual Studio mit Machinima-Videos, die Entwicklerprobleme als Videospielkämpfe darstellten, und startete auf einer Visual-Studio-Insel in Second Life. Die Domain war ausgelaufen, also registrierte der Autor sie und baute eine scrollgesteuerte Retro-Seite über das Shirt und die Kampagne, mit dem Hinweis, nicht mit Microsoft verbunden zu sein.
+***** Take
+Der Großteil des Threads lobt das Scrollverhalten, was bei einer Seite, die das Scrollen übernimmt, selten ist. Ein Kommentator fand heraus, dass Microsoft scroogled.com aus der Anti-Google-Kampagne von 2013 noch besitzt, diese Visual-Studio-Domain aber auslaufen ließ. Daran sieht man, welche der beiden Kampagnen Microsoft noch wichtig war.
+***** Comments
+- Normalerweise mag ich es nicht, wenn Websites das Scrollen übernehmen, aber diese macht es sehr gut. Ich glaube, weil sie das Momentum-Scrollen respektiert und der Text weiterhin normal scrollt.
+- Ich habe eine andere alte Microsoft-Domain aus der Zeit geprüft, als sie sich aggressiv über Google lustig machten. Sie gehört ihnen noch: scroogled.com leitet auf microsoft.com weiter.
+- Toller Spruch: 'Wäre das LinkedIn, würde ich daraus einen Post machen, wie ein Billionen-Dollar-Konzern Merch für meine Website gemacht hat, bevor sie mir überhaupt gehörte.'
