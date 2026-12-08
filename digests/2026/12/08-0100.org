@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-08 01:00 UTC
+#+DATE: 2026-12-08T01:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+TeamViewer patches a CVSS 10, reef scientists build their own tools with Claude, and HN asks if learning still pays while one reader finishes a maths Master's for fun
+
+* Highlights
+- TeamViewer: CVSS 10.0 remote code execution chain, patch to 15.84.7
+- Reef conservationists with no coding background are shipping their own software
+- Ask HN: 3,100 hours on an app, then a stranger 'clones' it with AI in 25 minutes
+- GitHub maintainers want shared blocklists for LLM pull request spam
+- susam: six years of Open University modules, one Master's with Distinction
+
+* Stories
+
+** Critical Vulnerability Chain in TeamViewer Clients :security:teamviewer:rce:remote-access:
+:PROPERTIES:
+:ID:       50793983
+:URL:      https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/
+:HN_URL:   https://news.ycombinator.com/item?id=50793983
+:POINTS:   518
+:COMMENTS: 142
+:BY:       gaybees
+:END:
+
+*** TLDR
+TeamViewer bulletin TV-2026-1017 discloses CVE-2026-125690, a vulnerability chain rated CVSS 10.0 that lets an attacker run code on a device over the network with no credentials and no user interaction. It affects TeamViewer Remote, Tensor and ONE on Windows, macOS, Linux, Android and iOS, plus legacy v13, v14 and v15.64 clients. Desktop clients are fixed in 15.84.7. It came in through the bug bounty program and TeamViewer says there is no sign of exploitation. Technical details are withheld until users patch. As a stopgap, TeamViewer's servers now only let unpatched devices accept connections from partners that have connected to them before.
+
+*** Take
+The stopgap tells you more than the CVE does: TeamViewer can decide from its own servers who is allowed to reach your machine, which is the product's whole risk model. Withholding details buys little now that anyone can point an agent at a binary diff of 15.84.7. Update today, or stop the service until you can.
+
+*** Comments
+
+**** tensegrist
+:PROPERTIES:
+:COMMENT_ID: 50794644
+:END:
+Strange how much less withholding details matters these days, given it's trivial to tell $agent to diff across the update to find out how the RCE works.
+
+**** bariumbitmap
+:PROPERTIES:
+:COMMENT_ID: 50794885
+:END:
+I wish remote access software offered a client-only install: I can provide support but nobody can access my machine. This is standard in SSH.
+
+**** pavlov
+:PROPERTIES:
+:COMMENT_ID: 50794322
+:END:
+I was expecting the stock to take a hit, but it's up 1.45% in Frankfurt. I guess all bad news is already priced in.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+TeamViewer 客户端存在严重漏洞链
+***** TLDR
+TeamViewer 安全公告 TV-2026-1017 披露了 CVE-2026-125690，这是一个 CVSS 评分 10.0 的漏洞链，攻击者无需凭据、无需用户交互即可通过网络在设备上执行代码。受影响的有 Windows、macOS、Linux、Android 和 iOS 上的 TeamViewer Remote、Tensor 和 ONE，以及旧版 v13、v14 和 v15.64 客户端。桌面客户端已在 15.84.7 中修复。漏洞来自漏洞赏金计划，TeamViewer 称没有被利用的迹象。技术细节在用户完成更新前不公开。作为临时措施，TeamViewer 服务器现在只允许未打补丁的设备接受此前连接过的伙伴的连接。
+***** Take
+临时措施比 CVE 本身更说明问题：TeamViewer 可以在自己的服务器上决定谁能连到你的机器，这就是这个产品全部的风险模型。如今任何人都能让智能体去比对 15.84.7 的二进制差异，隐瞒细节作用不大。今天就更新，做不到就先停掉服务。
+***** Comments
+- 奇怪的是，如今隐瞒细节已经没那么重要了，因为让 $agent 对比更新前后的差异就能轻松弄清 RCE 的原理。
+- 我希望远程访问软件能提供只装客户端的选项：我可以提供支持，但没人能访问我的机器。这在 SSH 里是标准做法。
+- 我以为股价会受打击，结果在法兰克福涨了 1.45%。看来所有坏消息都已经被计入价格了。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+TeamViewerクライアントに重大な脆弱性チェーン
+***** TLDR
+TeamViewerのセキュリティ情報TV-2026-1017がCVE-2026-125690を公開。CVSS 10.0の脆弱性チェーンで、認証情報もユーザー操作もなしにネットワーク経由でデバイス上のコードを実行できる。対象はWindows、macOS、Linux、Android、iOSのTeamViewer Remote、Tensor、ONEと、旧版のv13、v14、v15.64クライアント。デスクトップ版は15.84.7で修正済み。バグバウンティ経由で報告され、悪用の兆候はないという。技術的詳細はユーザーの更新後まで非公開。暫定措置として、TeamViewerのサーバー側で未修正デバイスは過去に接続したことのある相手からの接続のみ受け付けるようにした。
+***** Take
+CVEより暫定措置のほうが多くを語っている。TeamViewerは自社サーバーから誰があなたのマシンに接続できるかを決められる。これがこの製品のリスクモデルそのものだ。15.84.7のバイナリ差分をエージェントに解析させれば誰でも分かる今、詳細を伏せる効果は小さい。今日更新するか、できないならサービスを止めること。
+***** Comments
+- 今どき詳細を伏せる意味は薄い。$agentにアップデート前後の差分を取らせればRCEの仕組みは簡単に分かる。
+- リモートアクセスソフトにクライアント専用のインストールがあればいいのに。サポートはできるが誰も自分のマシンには入れない形。SSHでは標準だ。
+- 株価が下がると思ったらフランクフルトで1.45%上昇。悪いニュースは全部織り込み済みらしい。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+TeamViewer 클라이언트의 치명적 취약점 체인
+***** TLDR
+TeamViewer 보안 공지 TV-2026-1017이 CVE-2026-125690을 공개했다. CVSS 10.0 등급의 취약점 체인으로, 공격자가 자격 증명이나 사용자 상호작용 없이 네트워크를 통해 기기에서 코드를 실행할 수 있다. Windows, macOS, Linux, Android, iOS의 TeamViewer Remote, Tensor, ONE과 구버전 v13, v14, v15.64 클라이언트가 영향을 받는다. 데스크톱 클라이언트는 15.84.7에서 수정됐다. 버그 바운티로 제보됐고 악용 정황은 없다고 한다. 기술 세부 사항은 사용자들이 업데이트할 때까지 비공개다. 임시 조치로 TeamViewer 서버는 패치되지 않은 기기가 이전에 연결한 적 있는 상대의 연결만 받도록 제한했다.
+***** Take
+CVE보다 임시 조치가 더 많은 것을 말해준다. TeamViewer는 자사 서버에서 누가 당신의 기기에 접속할 수 있는지 결정할 수 있고, 그게 이 제품의 리스크 모델 전부다. 누구나 에이전트에게 15.84.7의 바이너리 diff를 맡길 수 있는 지금, 세부 사항을 숨겨도 얻는 시간은 적다. 오늘 업데이트하거나, 못 한다면 서비스를 꺼 두자.
+***** Comments
+- 요즘은 세부 사항을 숨기는 게 별 의미가 없다. $agent에게 업데이트 전후 diff를 시키면 RCE 원리를 쉽게 알아낸다.
+- 원격 접속 소프트웨어에 클라이언트 전용 설치가 있으면 좋겠다. 지원은 할 수 있지만 아무도 내 기기에 접근할 수 없는 방식. SSH에서는 표준이다.
+- 주가가 떨어질 줄 알았는데 프랑크푸르트에서 1.45% 올랐다. 나쁜 소식은 이미 다 반영된 모양이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Cadena de vulnerabilidades crítica en los clientes de TeamViewer
+***** TLDR
+El boletín TV-2026-1017 de TeamViewer revela CVE-2026-125690, una cadena de vulnerabilidades con CVSS 10.0 que permite a un atacante ejecutar código en un dispositivo por la red sin credenciales ni interacción del usuario. Afecta a TeamViewer Remote, Tensor y ONE en Windows, macOS, Linux, Android e iOS, además de los clientes antiguos v13, v14 y v15.64. Los clientes de escritorio están corregidos en 15.84.7. Llegó por el programa de bug bounty y TeamViewer dice que no hay indicios de explotación. Los detalles técnicos se publicarán cuando los usuarios hayan actualizado. Como medida provisional, los servidores de TeamViewer solo permiten que los dispositivos sin parche acepten conexiones de equipos que ya se hayan conectado antes.
+***** Take
+La medida provisional dice más que el CVE: TeamViewer puede decidir desde sus propios servidores quién llega a tu máquina, y ese es todo el modelo de riesgo del producto. Ocultar los detalles sirve de poco cuando cualquiera puede pedirle a un agente que compare los binarios de 15.84.7. Actualiza hoy o detén el servicio hasta poder hacerlo.
+***** Comments
+- Es curioso lo poco que importa ocultar detalles hoy en día, cuando basta con pedirle a $agent que compare la actualización para ver cómo funciona el RCE.
+- Ojalá el software de acceso remoto ofreciera una instalación solo de cliente: puedo dar soporte pero nadie puede entrar en mi máquina. En SSH es lo normal.
+- Esperaba que la acción cayera, pero sube un 1,45% en Fráncfort. Supongo que todas las malas noticias ya están descontadas.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Kritische Schwachstellenkette in TeamViewer-Clients
+***** TLDR
+Das TeamViewer-Bulletin TV-2026-1017 veröffentlicht CVE-2026-125690, eine Schwachstellenkette mit CVSS 10.0, über die ein Angreifer ohne Zugangsdaten und ohne Nutzerinteraktion Code auf einem Gerät im Netzwerk ausführen kann. Betroffen sind TeamViewer Remote, Tensor und ONE unter Windows, macOS, Linux, Android und iOS sowie die Altversionen v13, v14 und v15.64. Desktop-Clients sind in 15.84.7 behoben. Gemeldet wurde die Lücke über das Bug-Bounty-Programm, laut TeamViewer gibt es keine Hinweise auf Ausnutzung. Technische Details bleiben bis nach dem Update unter Verschluss. Als Notmaßnahme lassen die TeamViewer-Server ungepatchte Geräte nur noch Verbindungen von Partnern annehmen, die schon einmal verbunden waren.
+***** Take
+Die Notmaßnahme sagt mehr als die CVE: TeamViewer kann von den eigenen Servern aus entscheiden, wer Ihren Rechner erreicht, und das ist das gesamte Risikomodell des Produkts. Details zurückzuhalten bringt wenig, wenn jeder einen Agenten auf einen Binär-Diff von 15.84.7 ansetzen kann. Heute aktualisieren oder den Dienst stoppen, bis es geht.
+***** Comments
+- Seltsam, wie wenig das Zurückhalten von Details heute noch bringt, wenn man $agent einfach das Update diffen lassen kann, um die RCE zu verstehen.
+- Ich wünschte, Fernwartungssoftware böte eine reine Client-Installation: Ich kann Support leisten, aber niemand kommt auf meinen Rechner. Bei SSH ist das Standard.
+- Ich hatte einen Kurseinbruch erwartet, aber die Aktie ist in Frankfurt 1,45% im Plus. Offenbar ist jede schlechte Nachricht schon eingepreist.
+** They are vibecoding in the field :ai:vibecoding:science:conservation:
+:PROPERTIES:
+:ID:       50797510
+:URL:      https://fig.blue/posts/they-are-vibecoding-in-the-field/
+:HN_URL:   https://news.ycombinator.com/item?id=50797510
+:POINTS:   424
+:COMMENTS: 256
+:BY:       nathanfig
+:END:
+
+*** TLDR
+Nathan, who builds tools for ocean scientists, reports from the Reef Futures conservation conference that field workers with no coding background, unreliable electricity and no support staff are building their own software with AI agents. Examples: tagging and annotation systems for tracking coral health, fundraising and merchandise sites, integrations that used to need git and package managers, and an ecologist on a beach asking Claude to run a published coral disease classifier on that day's GoPro dive footage. Two lessons for builders: talk to users closely, or they will settle for whatever the agent produces; and being the system of record with a good API matters more, because agents steer users to whatever API they can reach.
+
+*** Take
+The API point is the one to act on. If your product holds the data and has no usable API, a reef ecologist with Claude will route around it, and the replacement will be good enough for them. The best example is in the comments: a US Army Corps of Engineers worker replaced paper sea turtle reports with a self-built Retool app. The unanswered question is who maintains these tools after the one person who built them moves on.
+
+*** Comments
+
+**** dvdhsu
+:PROPERTIES:
+:COMMENT_ID: 50798897
+:END:
+I work at Retool and saw a payment from the US Navy. It was the Army Corps of Engineers: dredging crews must file paper reports on sea turtle sightings, and someone who used to fill out those forms built an app to replace them.
+
+**** giobox
+:PROPERTIES:
+:COMMENT_ID: 50800620
+:END:
+If your internal tool causes enough friction, someone, engineer or not, will vibe-code past it. I've seen management ban those tools to protect internal politics, and other teams make their APIs easier to consume instead.
+
+**** deadbabe
+:PROPERTIES:
+:COMMENT_ID: 50798276
+:END:
+Stop thinking you'll build something better for specific users than what they get by asking a capable agent for exactly what they want. Those days are over.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+一线人员正在用 AI 写代码
+***** TLDR
+为海洋科学家开发工具的 Nathan 在 Reef Futures 珊瑚保护会议上发现，许多没有编程背景、电力不稳定、没有技术支持人员的一线工作者正在用 AI 智能体自己写软件。例子包括：追踪珊瑚健康的标注系统、募捐和周边商品网站、过去需要 git 和包管理知识的集成，以及一位生态学家在有信号的海滩上让 Claude 用已发表的珊瑚疾病分类模型分析当天的 GoPro 潜水视频。作者给开发者两条结论：要和用户密切沟通，否则他们会接受智能体给出的任何“够用”的结果；成为拥有良好 API 的权威数据源更加重要，因为智能体会把用户引向可以访问的 API。
+***** Take
+API 这一点最值得行动。如果你的产品掌握数据却没有可用的 API，拿着 Claude 的珊瑚生态学家会绕过你，而替代品对他们来说已经够用。最好的例子在评论里：美国陆军工兵部队的一名员工用自建的 Retool 应用取代了纸质海龟报告。没人回答的问题是，搭建这些工具的那个人离开后由谁维护。
+***** Comments
+- 我在 Retool 工作，看到一笔来自美国海军的付款。原来是陆军工兵部队：疏浚作业必须用纸质表格报告海龟目击情况，一位以前填这些表的人做了个应用来取代它们。
+- 如果你的内部工具摩擦太大，总会有人（不管是不是工程师）用 AI 写个东西绕过它。我见过管理层为了维护内部政治禁止这类工具，也见过别的团队干脆让自己的 API 更易用。
+- 别再以为你能为特定用户做出比他们直接向强大智能体要的东西更好的产品了。那个时代结束了。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+現場の人たちがバイブコーディングしている
+***** TLDR
+海洋科学者向けのツールを作るNathanが、サンゴ保全の会議Reef Futuresで見たことを報告。プログラミング経験がなく、電力も不安定で、サポートスタッフもいない現場の人々がAIエージェントで自分のソフトを作っている。例として、サンゴの健康状態を追跡するタグ付け・注釈システム、募金やグッズ販売サイト、以前ならgitやパッケージ管理の知識が必要だった連携、そして電波の届く浜辺で生態学者がClaudeに、公開済みのサンゴ病分類モデルをその日のGoProダイブ映像に適用させた例。開発者への教訓は二つ。ユーザーと密に話すこと、さもなければエージェントが出した「十分な」結果で妥協される。そして良いAPIを持つ記録システムであることがより重要になる。エージェントはユーザーをアクセス可能なAPIに導くからだ。
+***** Take
+行動に移すべきはAPIの話だ。データを持っているのに使えるAPIがない製品は、Claudeを持ったサンゴ生態学者に迂回され、その代替品は彼らには十分なものになる。最良の例はコメントにある。米陸軍工兵隊の職員が紙のウミガメ報告書を自作のRetoolアプリで置き換えた。答えが出ていないのは、作った一人が異動した後に誰がこれらを保守するのかという点だ。
+***** Comments
+- Retoolで働いていて、米海軍からの支払いを見つけた。実は陸軍工兵隊で、浚渫作業ではウミガメの目撃を紙で報告する必要があり、その用紙を書いていた人が置き換えるアプリを作った。
+- 社内ツールの摩擦が大きければ、エンジニアかどうかに関係なく誰かがバイブコーディングで回避する。社内政治を守るために経営陣がそうしたツールを禁止した例も、APIを使いやすくして受け入れたチームも見た。
+- 特定のユーザー向けに、彼らが有能なエージェントに直接頼んで得るものより良いものを作れると思うのはやめろ。そんな時代は終わった。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+현장에서 바이브코딩을 하고 있다
+***** TLDR
+해양 과학자용 도구를 만드는 Nathan이 산호 보전 회의 Reef Futures에서 본 것을 전한다. 코딩 경험도 없고 전기도 불안정하며 지원 인력도 없는 현장 인력들이 AI 에이전트로 직접 소프트웨어를 만들고 있다. 예시: 산호 건강 추적용 태깅·주석 시스템, 모금 및 굿즈 판매 사이트, 예전엔 git과 패키지 관리 지식이 필요했던 연동 작업, 그리고 신호가 잡히는 해변에서 한 생태학자가 Claude에게 공개된 산호 질병 분류 모델을 그날 찍은 GoPro 다이빙 영상에 돌려 달라고 한 사례. 개발자를 위한 교훈은 두 가지다. 사용자와 긴밀히 대화하지 않으면 그들은 에이전트가 내놓은 '그럭저럭 쓸 만한' 결과에 만족할 것이다. 그리고 좋은 API를 갖춘 기준 데이터 시스템이 되는 것이 더 중요해졌다. 에이전트는 사용자를 접근 가능한 API로 이끌기 때문이다.
+***** Take
+실행에 옮길 만한 건 API 이야기다. 데이터를 쥐고 있으면서 쓸 만한 API가 없는 제품은 Claude를 든 산호 생태학자에게 우회당하고, 그 대체품은 그들에게 충분히 쓸 만하다. 가장 좋은 사례는 댓글에 있다. 미 육군 공병단 직원이 종이 바다거북 보고서를 직접 만든 Retool 앱으로 대체했다. 답이 없는 질문은, 만든 한 사람이 떠난 뒤 이 도구들을 누가 유지보수하느냐다.
+***** Comments
+- Retool에서 일하는데 미 해군에서 결제가 들어왔다. 알고 보니 육군 공병단이었다. 준설 작업 중 바다거북을 발견하면 종이로 보고해야 하는데, 그 양식을 작성하던 사람이 이를 대체할 앱을 만들었다.
+- 내부 도구가 충분히 불편하면 엔지니어든 아니든 누군가는 바이브코딩으로 우회한다. 사내 정치를 지키려고 경영진이 그런 도구를 금지한 경우도, API를 쓰기 쉽게 만들어 받아들인 팀도 봤다.
+- 특정 사용자를 위해, 그들이 유능한 에이전트에게 원하는 걸 직접 요청해 얻는 것보다 나은 걸 만들 수 있다는 생각은 버려라. 그런 시대는 끝났다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Están haciendo vibecoding sobre el terreno
+***** TLDR
+Nathan, que desarrolla herramientas para científicos oceánicos, cuenta desde la conferencia de conservación Reef Futures que trabajadores de campo sin formación en programación, con electricidad poco fiable y sin personal de apoyo, están creando su propio software con agentes de IA. Ejemplos: sistemas de etiquetado y anotación para seguir la salud del coral, webs de recaudación y merchandising, integraciones que antes exigían saber git y gestores de paquetes, y una ecóloga en una playa con cobertura pidiendo a Claude que ejecutara un clasificador publicado de enfermedades del coral sobre el vídeo GoPro de la inmersión de ese día. Dos lecciones para quien construye software: hablar de cerca con los usuarios, o se conformarán con lo que produzca el agente; y ser el sistema de referencia con una buena API importa más, porque los agentes llevan a los usuarios a las API que pueden usar.
+***** Take
+Lo de la API es lo que hay que aplicar. Si tu producto tiene los datos y no ofrece una API usable, un ecólogo de arrecifes con Claude lo esquivará, y el sustituto le bastará. El mejor ejemplo está en los comentarios: un trabajador del Cuerpo de Ingenieros del Ejército de EE. UU. sustituyó los informes en papel sobre tortugas marinas por una app de Retool hecha por él mismo. La pregunta sin respuesta es quién mantiene estas herramientas cuando la única persona que las hizo se va.
+***** Comments
+- Trabajo en Retool y vi un pago de la Marina de EE. UU. Era el Cuerpo de Ingenieros del Ejército: en los dragados hay que informar en papel de los avistamientos de tortugas marinas, y alguien que rellenaba esos formularios creó una app para sustituirlos.
+- Si tu herramienta interna genera suficiente fricción, alguien, ingeniero o no, la esquivará con vibecoding. He visto a directivos prohibir esas herramientas para proteger la política interna, y a otros equipos facilitar sus API.
+- Deja de pensar que harás algo mejor para usuarios concretos que lo que obtienen pidiéndole a un agente capaz exactamente lo que quieren. Esos tiempos se acabaron.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Draußen im Einsatz wird vibecodet
+***** TLDR
+Nathan, der Werkzeuge für Meeresforscher baut, berichtet von der Riffschutz-Konferenz Reef Futures: Feldkräfte ohne Programmiererfahrung, mit unzuverlässigem Strom und ohne Support-Personal bauen ihre eigene Software mit KI-Agenten. Beispiele: Tagging- und Annotationssysteme zur Verfolgung der Korallengesundheit, Spenden- und Merchandise-Seiten, Integrationen, für die man früher git und Paketmanager beherrschen musste, und eine Ökologin, die an einem Strand mit Netz Claude ein veröffentlichtes Klassifikationsmodell für Korallenkrankheiten auf die GoPro-Tauchaufnahmen des Tages anwenden ließ. Zwei Lehren für Entwickler: eng mit Nutzern reden, sonst geben sie sich mit dem zufrieden, was der Agent liefert; und das führende System mit guter API zu sein wird wichtiger, weil Agenten Nutzer zu erreichbaren APIs lenken.
+***** Take
+Der API-Punkt ist der, nach dem man handeln sollte. Hält Ihr Produkt die Daten, hat aber keine brauchbare API, umgeht eine Riffökologin mit Claude es, und der Ersatz reicht ihr. Das beste Beispiel steht in den Kommentaren: Ein Mitarbeiter des US Army Corps of Engineers ersetzte Papierberichte über Meeresschildkröten durch eine selbstgebaute Retool-App. Offen bleibt, wer diese Werkzeuge pflegt, wenn die eine Person, die sie gebaut hat, weiterzieht.
+***** Comments
+- Ich arbeite bei Retool und sah eine Zahlung der US Navy. Es war das Army Corps of Engineers: Bei Baggerarbeiten müssen Sichtungen von Meeresschildkröten auf Papier gemeldet werden, und jemand, der diese Formulare ausfüllte, baute eine App als Ersatz.
+- Verursacht ein internes Tool genug Reibung, vibecodet sich irgendwer, Ingenieur oder nicht, darum herum. Ich habe Management gesehen, das solche Tools aus internen Machtgründen verbietet, und Teams, die stattdessen ihre APIs zugänglicher machen.
+- Hört auf zu glauben, ihr baut für bestimmte Nutzer etwas Besseres als das, was sie bekommen, wenn sie einen fähigen Agenten genau darum bitten. Diese Zeiten sind vorbei.
+** Ask HN: Is Learning a Waste of Time? :ai:careers:learning:ask-hn:
+:PROPERTIES:
+:ID:       50797973
+:URL:      https://news.ycombinator.com/item?id=50797973
+:HN_URL:   https://news.ycombinator.com/item?id=50797973
+:POINTS:   294
+:COMMENTS: 295
+:BY:       dylanhouli
+:END:
+
+*** TLDR
+The poster spent about three years and 3,100 hours building a time tracker, learning time zones, offline sync across devices, IndexedDB, cross-tab state and web locks along the way. After sharing a timer design on Reddit, a commenter said they could clone the app with AI in 25 minutes and came back 5 minutes later with a badly broken copy. The poster asks what to invest in career-wise if AI can one-shot whole apps within five to ten years, and whether to give up and start a dog-poop-scooping business.
+
+*** Take
+The clone was fast because the poster had already spent 3,100 hours deciding what the app should do; copying a finished design is the cheap part. The career question is real, and "learn for its own sake" does not pay rent, so the most useful replies are the practical ones: polish, judgment about what to build, and debugging the broken last 10% are what stay scarce. The thread has no answer for what that market will pay.
+
+*** Comments
+
+**** david_shaw
+:PROPERTIES:
+:COMMENT_ID: 50802174
+:END:
+Learning for its own sake might be the most valuable thing you can do when it's so easy to skip. If AI removes the critical thinking from your workday, scholarly hobbies have never mattered more.
+
+**** archeantus
+:PROPERTIES:
+:COMMENT_ID: 50802505
+:END:
+What I told my kids: embrace that AI will keep getting more powerful, stop stuffing your brain with random knowledge, get good at problem-solving with AI on the fly, and develop an awesome personality.
+
+**** anigbrowl
+:PROPERTIES:
+:COMMENT_ID: 50800133
+:END:
+Nobody installs software because they were moved by the creator's story. Let the software speak for itself. Going forward, what sets software apart is whether it is really polished.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Ask HN：学习是在浪费时间吗？
+***** TLDR
+发帖人花了大约三年、3100 小时开发一个时间追踪应用，过程中学会了时区处理、跨设备离线同步、IndexedDB、跨标签页状态和 Web Locks。在 Reddit 上分享计时器设计后，有人说用 AI 25 分钟就能克隆这个应用，5 分钟后拿出了一个问题百出的版本。发帖人问：如果 AI 在五到十年内能一次性生成整个应用，职业上该投资什么？是不是干脆去做铲狗屎的生意？
+***** Take
+克隆之所以快，是因为发帖人已经花了 3100 小时决定这个应用该做什么；照抄一个成品设计是最便宜的部分。职业问题是真实的，“为学而学”付不了房租，所以最有用的回复是务实的那些：打磨、判断该做什么、调试最后那 10% 的问题，这些仍然稀缺。至于市场会为此付多少钱，帖子里没有答案。
+***** Comments
+- 在学习如此容易被跳过的时代，为学而学可能是你能做的最有价值的事。如果 AI 把批判性思考从你的工作日中拿走了，学术型爱好就从未如此重要。
+- 我对孩子们说：接受 AI 会越来越强大，别再往脑子里塞零散知识，学会随时借助 AI 解决问题，并培养出色的个性。
+- 没人会因为被开发者的故事打动而安装软件。让软件自己说话。今后让软件脱颖而出的，是它是否真正打磨到位。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Ask HN：学ぶことは時間の無駄か？
+***** TLDR
+投稿者は約3年、3,100時間をかけてタイムトラッカーを作り、その過程でタイムゾーン、デバイス間のオフライン同期、IndexedDB、タブ間の状態共有、Web Locksを学んだ。Redditでタイマーのデザインを共有したところ、AIなら25分でクローンできると言う人が現れ、5分後にひどく壊れたコピーを持ってきた。AIが5〜10年で丸ごとアプリを一発生成できるなら、キャリアとして何に投資すべきか、いっそ犬のフン掃除業を始めるべきかと問う。
+***** Take
+クローンが速かったのは、投稿者が3,100時間かけてアプリが何をすべきかを決め終えていたからだ。完成したデザインを真似るのは安い部分にすぎない。キャリアの問いは本物で、「学ぶこと自体のために学べ」では家賃は払えない。だから役に立つのは実務的な返信だ。仕上げの質、何を作るかの判断、壊れた最後の10%のデバッグは今も希少だ。その市場がいくら払うかについては、スレッドに答えはない。
+***** Comments
+- 簡単に飛ばせる時代だからこそ、学ぶこと自体のために学ぶのが最も価値あることかもしれない。AIが仕事から批判的思考を奪うなら、学問的な趣味はかつてないほど重要だ。
+- 子どもたちにはこう話した。AIはもっと強力になると受け入れ、雑多な知識を詰め込むのはやめ、AIを使ってその場で問題を解く力を磨き、素晴らしい人柄を育てなさい。
+- 作者の物語に感動してソフトをインストールする人はいない。ソフト自身に語らせよう。今後ソフトを差別化するのは、本当に磨き込まれているかどうかだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Ask HN: 배우는 건 시간 낭비일까?
+***** TLDR
+글쓴이는 약 3년, 3,100시간을 들여 타임 트래커를 만들면서 시간대 처리, 기기 간 오프라인 동기화, IndexedDB, 탭 간 상태 공유, Web Locks를 배웠다. Reddit에 타이머 디자인을 올렸더니 누군가 AI로 25분이면 복제할 수 있다고 했고, 5분 뒤 심하게 망가진 복제본을 들고 왔다. 글쓴이는 AI가 5~10년 안에 앱 전체를 한 번에 만들어낼 수 있다면 커리어를 위해 무엇에 투자해야 하는지, 차라리 개똥 치우는 사업을 시작해야 하는지 묻는다.
+***** Take
+복제가 빨랐던 건 글쓴이가 이미 3,100시간을 들여 앱이 무엇을 해야 하는지 정해 놓았기 때문이다. 완성된 디자인을 베끼는 건 싼 부분이다. 커리어 고민은 진짜이고, '배움 자체를 위해 배워라'로는 월세를 못 낸다. 그래서 가장 쓸모 있는 답은 실용적인 것들이다. 완성도, 무엇을 만들지에 대한 판단, 망가진 마지막 10%를 고치는 능력은 여전히 희소하다. 그 시장이 얼마를 지불할지에 대해서는 스레드에 답이 없다.
+***** Comments
+- 건너뛰기 쉬운 시대이기에, 배움 자체를 위한 배움이 가장 가치 있는 일일 수 있다. AI가 업무에서 비판적 사고를 덜어낸다면 학문적 취미는 그 어느 때보다 중요하다.
+- 아이들에게 이렇게 말했다. AI는 계속 강력해질 것임을 받아들이고, 잡다한 지식을 머리에 채우는 건 그만두고, AI로 즉석에서 문제를 푸는 능력을 키우고, 멋진 성격을 길러라.
+- 개발자의 사연에 감동해서 소프트웨어를 설치하는 사람은 없다. 소프트웨어가 스스로 말하게 하라. 앞으로 소프트웨어를 차별화하는 건 정말 잘 다듬어졌느냐다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Ask HN: ¿Aprender es una pérdida de tiempo?
+***** TLDR
+El autor pasó unos tres años y 3.100 horas creando un registrador de tiempo, y por el camino aprendió zonas horarias, sincronización offline entre dispositivos, IndexedDB, estado compartido entre pestañas y Web Locks. Al compartir el diseño de un temporizador en Reddit, alguien dijo que podía clonar la app con IA en 25 minutos y volvió 5 minutos después con una copia muy rota. Pregunta en qué invertir profesionalmente si la IA puede generar apps completas de una vez en cinco a diez años, y si debería montar un negocio de recoger cacas de perro.
+***** Take
+El clon fue rápido porque el autor ya había pasado 3.100 horas decidiendo qué debía hacer la app; copiar un diseño terminado es la parte barata. La pregunta profesional es real y "aprender por aprender" no paga el alquiler, así que las respuestas útiles son las prácticas: el pulido, el criterio sobre qué construir y depurar el último 10% roto siguen siendo escasos. El hilo no responde cuánto pagará el mercado por eso.
+***** Comments
+- Aprender por aprender puede ser lo más valioso que puedes hacer cuando es tan fácil saltárselo. Si la IA quita el pensamiento crítico de tu jornada, las aficiones intelectuales nunca han importado más.
+- Lo que les dije a mis hijos: aceptad que la IA será cada vez más potente, dejad de llenaros la cabeza de datos sueltos, aprended a resolver problemas con IA sobre la marcha y desarrollad una gran personalidad.
+- Nadie instala software porque le conmovió la historia de su creador. Deja que el software hable por sí mismo. A partir de ahora, lo que distingue al software es si está realmente pulido.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Ask HN: Ist Lernen Zeitverschwendung?
+***** TLDR
+Der Autor hat rund drei Jahre und 3.100 Stunden an einem Zeiterfassungs-Tool gebaut und dabei Zeitzonen, Offline-Sync über Geräte hinweg, IndexedDB, tabübergreifenden Zustand und Web Locks gelernt. Als er ein Timer-Design auf Reddit teilte, behauptete jemand, er könne die App mit KI in 25 Minuten klonen, und kam fünf Minuten später mit einer stark kaputten Kopie zurück. Die Frage: Worin soll man beruflich investieren, wenn KI in fünf bis zehn Jahren ganze Apps auf einmal erzeugen kann, und sollte man lieber ein Hundekot-Entsorgungsgeschäft gründen?
+***** Take
+Der Klon war schnell, weil der Autor bereits 3.100 Stunden damit verbracht hatte festzulegen, was die App tun soll; ein fertiges Design zu kopieren ist der billige Teil. Die Karrierefrage ist echt, und "Lernen um des Lernens willen" zahlt keine Miete. Nützlich sind daher die praktischen Antworten: Feinschliff, das Urteil darüber, was man baut, und das Debuggen der kaputten letzten 10% bleiben knapp. Was der Markt dafür zahlt, beantwortet der Thread nicht.
+***** Comments
+- Lernen um seiner selbst willen könnte das Wertvollste sein, was man tun kann, wenn es so leicht zu überspringen ist. Wenn KI das kritische Denken aus dem Arbeitstag nimmt, waren gelehrte Hobbys nie wichtiger.
+- Was ich meinen Kindern gesagt habe: Akzeptiert, dass KI immer mächtiger wird, hört auf, euch zufälliges Wissen einzutrichtern, lernt, Probleme spontan mit KI zu lösen, und entwickelt eine tolle Persönlichkeit.
+- Niemand installiert Software, weil ihn die Geschichte des Entwicklers berührt hat. Lass die Software für sich sprechen. Künftig unterscheidet sich Software dadurch, ob sie wirklich ausgefeilt ist.
+** GitHub needs collective moderation primitives :github:open-source:moderation:ai:
+:PROPERTIES:
+:ID:       50797440
+:URL:      https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives
+:HN_URL:   https://news.ycombinator.com/item?id=50797440
+:POINTS:   177
+:COMMENTS: 89
+:BY:       woodruffw
+:END:
+
+*** TLDR
+William Woodruff, who maintains zizmor, says GitHub is flooded with low-effort LLM pull requests that are often not malicious, but since the submitter is just relaying an LLM, iterating with them is pointless: the maintainer can run their own model. GitHub's moderation is scoped per repo and per organization, so banning a spammer in one place does nothing elsewhere and copying bans is manual. The proposal: opt-in subscriptions to independently maintained blocklists, stored as plaintext files in Git repos and reviewed through pull requests, like adblock lists. The author flags two risks: lists drifting into "people we dislike", and ossification that locks out newcomers, which the author considers the worst.
+
+*** Take
+The adblock model fits because GitHub already has the parts: ban records with reasons, block APIs and pull request review. What is missing is subscription. The real cost is the newcomer whose first sloppy PR lands them on a list used by a hundred projects they never touched. Several maintainers in the thread have already switched to auto-closing every unsolicited PR, which is where things go if nothing gets built.
+
+*** Comments
+
+**** stbenjam
+:PROPERTIES:
+:COMMENT_ID: 50798029
+:END:
+I close about 20 PRs a week from drive-by agent slop. I'm thinking about using vouch, but I don't want to review a bunch of agent-generated vouch requests either.
+
+**** 10000truths
+:PROPERTIES:
+:COMMENT_ID: 50798051
+:END:
+Why does GitHub need to own this? Let projects make their block lists public, and anyone can crawl that data and build their own blocklist.
+
+**** matsemann
+:PROPERTIES:
+:COMMENT_ID: 50799496
+:END:
+Collective coding is dead. Turn everything off for people not already part of the project. No reason to allow PRs for the one gem among every thousand spammy LLM messages.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+GitHub 需要集体审核的基础功能
+***** TLDR
+zizmor 维护者 William Woodruff 表示，GitHub 正被大量低质量的 LLM 拉取请求淹没。这些 PR 往往并无恶意，但提交者只是在转述 LLM，和他们来回迭代毫无意义：维护者自己就能运行模型。GitHub 的审核以单个仓库和组织为范围，在一处封禁垃圾提交者在别处毫无作用，复制封禁名单也得手动操作。他的提议是：可选择订阅由独立方维护的屏蔽名单，以纯文本文件存放在 Git 仓库中，通过拉取请求审核，类似广告屏蔽列表。作者指出两个风险：名单逐渐变成“我们不喜欢的人”，以及固化后把新人拒之门外，作者认为后者最严重。
+***** Take
+广告屏蔽模式很合适，因为 GitHub 已有所需部件：带原因的封禁记录、屏蔽 API 和 PR 审核。缺的只是订阅。真正的代价落在新人身上：第一个粗糙的 PR 就可能让他们上了一份被上百个从未接触过的项目使用的名单。帖子里已有好几位维护者改为自动关闭所有未经邀请的 PR，如果什么都不建，事情就会走到这一步。
+***** Comments
+- 我每周要关掉大约 20 个随手丢来的智能体垃圾 PR。我在考虑用 vouch，但我也不想去审一堆智能体生成的 vouch 申请。
+- 为什么要由 GitHub 来做？让项目公开自己的屏蔽名单，任何人都能抓取这些数据，构建自己的屏蔽名单。
+- 协作编程已死。对非项目成员关闭一切。没理由为了一千条 LLM 垃圾消息中的那一颗珍珠而开放 PR。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+GitHubには集団モデレーションの基本機能が必要だ
+***** TLDR
+zizmorのメンテナーWilliam Woodruffによると、GitHubは低品質なLLM製プルリクエストであふれている。多くは悪意がないが、提出者はLLMを中継しているだけなので、やり取りを重ねる意味がない。メンテナーは自分でモデルを動かせる。GitHubのモデレーションはリポジトリ単位・組織単位で、ある場所でスパマーをBANしても他では効果がなく、BANのコピーも手作業だ。提案は、独立して運営されるブロックリストへのオプトイン購読。リストはGitリポジトリ内のプレーンテキストで、プルリクエストでレビューする。広告ブロックリストと同じ形だ。著者は二つのリスクを挙げる。リストが「嫌いな人」リストに変質すること、そして固定化して新参者を締め出すこと。後者が最も深刻だという。
+***** Take
+広告ブロック型が合うのは、GitHubに部品が揃っているからだ。理由付きのBAN記録、ブロックAPI、PRレビュー。足りないのは購読だけだ。本当のコストを払うのは新参者で、最初の雑なPRで、触れたこともない100のプロジェクトが使うリストに載りかねない。スレッドでは既に何人ものメンテナーが未依頼のPRをすべて自動クローズしている。何も作られなければ、行き着く先はそこだ。
+***** Comments
+- 通りすがりのエージェント製スロップPRを週に約20件閉じている。vouchの導入を考えているが、エージェントが生成したvouch申請の山をレビューするのも嫌だ。
+- なぜGitHubが持つ必要がある？プロジェクトがブロックリストを公開すれば、誰でもそのデータをクロールして独自のブロックリストを作れる。
+- 共同コーディングは死んだ。プロジェクト外の人にはすべてを閉じろ。千件のLLMスパムの中の一つの宝石のためにPRを許す理由はない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+GitHub에는 집단 모더레이션 기본 기능이 필요하다
+***** TLDR
+zizmor 메인테이너 William Woodruff는 GitHub가 저품질 LLM 풀 리퀘스트로 넘쳐난다고 말한다. 대부분 악의는 없지만 제출자가 LLM을 중계할 뿐이라 함께 반복 작업을 할 이유가 없다. 메인테이너가 직접 모델을 돌리면 된다. GitHub의 모더레이션은 저장소와 조직 단위라서 한 곳에서 스패머를 차단해도 다른 곳에서는 소용없고, 차단 목록 복사도 수작업이다. 제안은 독립적으로 운영되는 차단 목록을 선택적으로 구독하는 것이다. 목록은 Git 저장소의 일반 텍스트 파일로 두고 풀 리퀘스트로 검토한다. 광고 차단 목록과 같은 방식이다. 저자는 두 가지 위험을 꼽는다. 목록이 '우리가 싫어하는 사람' 목록으로 변질되는 것, 그리고 굳어져서 신규 기여자를 막는 것이다. 저자는 후자를 가장 심각하게 본다.
+***** Take
+광고 차단 모델이 맞는 이유는 GitHub에 이미 부품이 있기 때문이다. 사유가 기록된 차단 기록, 차단 API, PR 리뷰. 빠진 건 구독뿐이다. 진짜 비용은 신규 기여자가 치른다. 첫 엉성한 PR 하나로 한 번도 건드린 적 없는 프로젝트 백 곳이 쓰는 목록에 오를 수 있다. 스레드에서는 이미 여러 메인테이너가 요청하지 않은 PR을 모두 자동으로 닫고 있다. 아무것도 만들지 않으면 결국 그렇게 된다.
+***** Comments
+- 지나가던 에이전트가 던진 쓰레기 PR을 매주 20개쯤 닫는다. vouch 도입을 고민 중인데, 에이전트가 만든 vouch 요청 더미를 검토하고 싶지도 않다.
+- 왜 GitHub가 이걸 가져야 하나? 프로젝트들이 차단 목록을 공개하면 누구나 그 데이터를 수집해 자기 차단 목록을 만들 수 있다.
+- 협업 코딩은 죽었다. 프로젝트 구성원이 아닌 사람에게는 전부 닫아라. LLM 스팸 천 개 중 보석 하나를 위해 PR을 열어둘 이유가 없다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+GitHub necesita primitivas de moderación colectiva
+***** TLDR
+William Woodruff, mantenedor de zizmor, dice que GitHub está inundado de pull requests de LLM de poco esfuerzo. Muchas no son maliciosas, pero como quien las envía solo hace de intermediario de un LLM, iterar con esa persona no tiene sentido: el mantenedor puede usar su propio modelo. La moderación de GitHub funciona por repositorio y por organización, así que banear a un spammer en un sitio no sirve en otros y copiar los baneos es manual. La propuesta: suscripción opcional a listas de bloqueo mantenidas de forma independiente, guardadas como texto plano en repositorios Git y revisadas mediante pull requests, como las listas de los bloqueadores de anuncios. El autor señala dos riesgos: que las listas deriven en "gente que no nos cae bien" y que se osifiquen y dejen fuera a los recién llegados, que considera el peor.
+***** Take
+El modelo del bloqueador de anuncios encaja porque GitHub ya tiene las piezas: registros de baneo con motivo, API de bloqueo y revisión por pull request. Solo falta la suscripción. El coste real lo paga el recién llegado cuyo primer PR descuidado lo mete en una lista usada por cien proyectos que nunca tocó. Varios mantenedores del hilo ya cierran automáticamente cualquier PR no solicitado, y ahí es adonde se llega si no se construye nada.
+***** Comments
+- Cierro unos 20 PR a la semana de basura de agentes que pasan por ahí. Estoy pensando en usar vouch, pero tampoco quiero revisar un montón de solicitudes de vouch generadas por agentes.
+- ¿Por qué tiene que ser GitHub el dueño de esto? Que los proyectos publiquen sus listas de bloqueo y cualquiera podrá rastrear esos datos y crear la suya.
+- La programación colectiva ha muerto. Ciérralo todo a quien no forme parte del proyecto. No hay motivo para aceptar PR por la única joya entre mil mensajes basura de LLM.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+GitHub braucht Grundbausteine für gemeinsame Moderation
+***** TLDR
+William Woodruff, Maintainer von zizmor, schreibt, dass GitHub von LLM-Pull-Requests mit geringem Aufwand überflutet wird. Viele sind nicht böswillig, aber da der Einreicher nur ein LLM weiterreicht, lohnt sich keine Iteration mit ihm: Der Maintainer kann sein eigenes Modell laufen lassen. GitHubs Moderation gilt pro Repository und pro Organisation, eine Sperre an einer Stelle wirkt anderswo nicht, und Sperren zu kopieren ist Handarbeit. Der Vorschlag: optionales Abonnieren unabhängig gepflegter Sperrlisten, als Klartextdateien in Git-Repos abgelegt und per Pull Request geprüft, wie bei Adblock-Listen. Der Autor nennt zwei Risiken: Listen, die zu "Leuten, die wir nicht mögen" verkommen, und Verknöcherung, die Neulinge aussperrt. Letzteres hält der Autor für das schlimmste.
+***** Take
+Das Adblock-Modell passt, weil GitHub die Teile schon hat: Sperreinträge mit Begründung, Block-APIs und Pull-Request-Review. Es fehlt nur das Abonnement. Den eigentlichen Preis zahlt der Neuling, den sein erster schlampiger PR auf eine Liste bringt, die hundert Projekte nutzen, die er nie angefasst hat. Mehrere Maintainer im Thread schließen bereits jeden unaufgeforderten PR automatisch. Dorthin führt es, wenn nichts gebaut wird.
+***** Comments
+- Ich schließe etwa 20 PRs pro Woche von vorbeiziehendem Agenten-Müll. Ich überlege, vouch einzusetzen, will aber auch keinen Haufen agentengenerierter vouch-Anfragen prüfen.
+- Warum muss GitHub das besitzen? Projekte sollen ihre Sperrlisten öffentlich machen, dann kann jeder die Daten crawlen und eigene Sperrlisten bauen.
+- Gemeinsames Programmieren ist tot. Schaltet alles ab für Leute, die nicht schon zum Projekt gehören. Kein Grund, PRs zuzulassen für die eine Perle unter tausend LLM-Spamnachrichten.
+** Thank You HN: Six Years of Mathematics :mathematics:education:open-university:learning:
+:PROPERTIES:
+:ID:       50798828
+:URL:      https://susam.net/msc-maths.html
+:HN_URL:   https://news.ycombinator.com/item?id=50798828
+:POINTS:   617
+:COMMENTS: 77
+:BY:       susam
+:END:
+
+*** TLDR
+Susam Pal took one Open University module a year from 2020 while working full time, 15 years after an engineering degree, and this year finished a Master's in Mathematics with Distinction. The modules were analytic number theory I and II, calculus of variations, coding theory, Galois theory, and a dissertation on cubic s-arc transitive graphs that re-proves Tutte's 1947 bound, which scored 91. The workload was about 3,200 pages of notes and textbooks, roughly 350 assignment problems and about half of all evenings each month, with timed exams counting for 100% of each module grade. It started with a 2020 HN comment by EliRivers.
+
+*** Take
+Next to today's Ask HN about whether learning is a waste of time, this is the counter-example: six years of study with no career payoff, done because the subject is enjoyable, and it is the top story on the front page. The practical detail from the comments is that the Open University charges per module and you register for one at a time, so the first commitment is one eight-month course, not a degree.
+
+*** Comments
+
+**** susam
+:PROPERTIES:
+:COMMENT_ID: 50800432
+:END:
+It was just a hobby and had nothing to do with my line of work. It is much like playing the piano: I am far from skilled, but I try to improve through deliberate practice.
+
+**** EliRivers
+:PROPERTIES:
+:COMMENT_ID: 50799686
+:END:
+I took a language exam this weekend and thought, at least it's not like those brutal three-hour maths exams. Definitely a younger person's game.
+
+**** dexterlagan
+:PROPERTIES:
+:COMMENT_ID: 50799945
+:END:
+I'm reading the yearly fee is around £4,420 for the BSc. How did you sign up for just one module? I don't see the Master's on their site.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+感谢 HN：六年的数学之路
+***** TLDR
+Susam Pal 在本科工程学位毕业 15 年后，从 2020 年起一边全职工作一边每年修一门英国开放大学的课程，今年以优异成绩获得数学硕士学位。课程包括解析数论 I 和 II、变分法、编码理论、伽罗瓦理论，以及一篇关于三次 s-弧传递图的论文，论文重新证明了 Tutte 1947 年的上界，得分 91。学习量约为 3200 页讲义和教材、约 350 道作业题，每月大约一半的晚上都用来学习，每门课的成绩 100% 取决于限时考试。这一切始于 2020 年 EliRivers 在 HN 上的一条评论。
+***** Take
+与今天那篇“学习是否浪费时间”的 Ask HN 放在一起，这就是反例：六年的学习没有任何职业回报，只因为喜欢这门学科，而它是首页排名第一的帖子。评论里有个实用细节：开放大学按课程收费，一次报一门，所以第一步承诺只是一门八个月的课程，而不是一个学位。
+***** Comments
+- 这只是爱好，和我的工作毫无关系。就像弹钢琴：我远称不上熟练，但会通过刻意练习努力进步。
+- 这个周末我考了一场语言考试，心想至少不像那些残酷的三小时数学考试。那绝对是年轻人的游戏。
+- 我看到理学学士每年学费约 4420 英镑。你是怎么只报一门课的？我在他们网站上没找到硕士项目。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+ありがとうHN：数学の6年間
+***** TLDR
+Susam Palは工学の学士号から15年後、2020年からフルタイムで働きながらオープン大学の科目を年に1つずつ履修し、今年数学の修士号を優等で取得した。科目は解析的整数論IとII、変分法、符号理論、ガロア理論、そして三次s-弧推移グラフに関する修士論文。論文はTutteの1947年の上界を再証明し、91点を得た。分量はノートと教科書で約3,200ページ、課題問題が約350問、毎月の夜の約半分を費やし、各科目の成績は時間制限付き試験が100%を占めた。きっかけは2020年のEliRiversによるHNのコメントだった。
+***** Take
+今日の「学ぶことは時間の無駄か」というAsk HNと並べると、これが反例になる。キャリア上の見返りがない6年間の勉強を、科目が面白いからという理由で続け、それがトップページの1位になっている。コメントにある実用的な情報は、オープン大学は科目ごとの課金で1つずつ登録できること。最初のコミットメントは学位ではなく、8か月の講座1つだ。
+***** Comments
+- ただの趣味で、仕事とは関係ない。ピアノと同じで、上手とは程遠いが、意識的な練習で上達しようとしている。
+- この週末に語学の試験を受けて、少なくともあの過酷な3時間の数学の試験ほどではないと思った。あれは間違いなく若者向けだ。
+- 理学士の年間学費は約4,420ポンドとある。どうやって1科目だけ登録したの？サイトに修士課程が見当たらない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+고마워요 HN: 수학과 함께한 6년
+***** TLDR
+Susam Pal은 공학 학사 졸업 15년 후인 2020년부터 전업으로 일하면서 오픈 유니버시티 과목을 1년에 하나씩 들었고, 올해 수학 석사를 우등으로 마쳤다. 과목은 해석적 정수론 I·II, 변분법, 부호 이론, 갈루아 이론, 그리고 3차 s-호 추이 그래프에 관한 학위논문이다. 논문은 Tutte의 1947년 상한을 다시 증명했고 91점을 받았다. 분량은 강의 노트와 교재 약 3,200쪽, 과제 문제 약 350개였고, 매달 저녁의 절반가량을 들였으며, 각 과목 성적은 시간 제한 시험이 100%를 차지했다. 시작은 2020년 EliRivers의 HN 댓글이었다.
+***** Take
+오늘 올라온 '배우는 건 시간 낭비일까'라는 Ask HN 옆에 놓으면 이 글이 반례다. 커리어 보상이 전혀 없는 6년간의 공부를 과목이 재미있다는 이유로 해냈고, 이 글이 첫 페이지 1위다. 댓글에 나온 실용적인 정보: 오픈 유니버시티는 과목별로 수강료를 받고 한 과목씩 등록할 수 있다. 첫 약속은 학위가 아니라 8개월짜리 강좌 하나다.
+***** Comments
+- 그냥 취미였고 내 일과는 전혀 상관없다. 피아노 치는 것과 비슷하다. 실력은 한참 멀었지만 의식적인 연습으로 나아지려 한다.
+- 이번 주말에 어학 시험을 보면서 적어도 그 혹독한 3시간짜리 수학 시험 같지는 않다고 생각했다. 그건 확실히 젊은 사람의 게임이다.
+- 이학사 학비가 연 4,420파운드 정도라고 나와 있다. 어떻게 한 과목만 등록했나? 사이트에서 석사 과정이 안 보인다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Gracias, HN: seis años de matemáticas
+***** TLDR
+Susam Pal cursó un módulo al año de la Open University desde 2020 mientras trabajaba a tiempo completo, 15 años después de una ingeniería, y este año terminó un máster en Matemáticas con Distinción. Los módulos fueron teoría analítica de números I y II, cálculo de variaciones, teoría de códigos, teoría de Galois y una tesis sobre grafos cúbicos s-arco transitivos que vuelve a demostrar la cota de Tutte de 1947, con una nota de 91. La carga fue de unas 3.200 páginas de apuntes y libros, unos 350 problemas de evaluación y cerca de la mitad de las tardes de cada mes, con exámenes cronometrados que valían el 100% de cada módulo. Todo empezó con un comentario de EliRivers en HN en 2020.
+***** Take
+Junto al Ask HN de hoy sobre si aprender es una pérdida de tiempo, este es el contraejemplo: seis años de estudio sin beneficio profesional, hechos porque la materia gusta, y es la historia principal de la portada. El dato práctico de los comentarios es que la Open University cobra por módulo y te matriculas de uno en uno, así que el primer compromiso es un curso de ocho meses, no un título.
+***** Comments
+- Era solo una afición y no tenía nada que ver con mi trabajo. Es como tocar el piano: estoy lejos de ser hábil, pero intento mejorar con práctica deliberada.
+- Este fin de semana hice un examen de idiomas y pensé: al menos no es como esos brutales exámenes de matemáticas de tres horas. Definitivamente es cosa de gente joven.
+- Leo que la matrícula anual del grado ronda las 4.420 libras. ¿Cómo te apuntaste a un solo módulo? No encuentro el máster en su web.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Danke, HN: Sechs Jahre Mathematik
+***** TLDR
+Susam Pal belegte ab 2020 neben einem Vollzeitjob ein Modul pro Jahr an der Open University, 15 Jahre nach einem Ingenieurstudium, und schloss dieses Jahr einen Master in Mathematik mit Auszeichnung ab. Die Module: analytische Zahlentheorie I und II, Variationsrechnung, Codierungstheorie, Galoistheorie und eine Abschlussarbeit über kubische s-bogentransitive Graphen, die Tuttes Schranke von 1947 neu beweist und mit 91 Punkten bewertet wurde. Der Aufwand: rund 3.200 Seiten Skripte und Lehrbücher, etwa 350 Übungsaufgaben und ungefähr die Hälfte aller Abende im Monat, wobei zeitlich begrenzte Prüfungen 100% der Modulnote ausmachten. Angefangen hat alles mit einem HN-Kommentar von EliRivers im Jahr 2020.
+***** Take
+Neben dem heutigen Ask HN zur Frage, ob Lernen Zeitverschwendung ist, ist das das Gegenbeispiel: sechs Jahre Studium ohne beruflichen Nutzen, betrieben, weil das Fach Freude macht, und es ist die Top-Story der Startseite. Das praktische Detail aus den Kommentaren: Die Open University berechnet pro Modul und man meldet sich einzeln an. Die erste Verpflichtung ist also ein achtmonatiger Kurs, kein ganzer Abschluss.
+***** Comments
+- Es war nur ein Hobby und hatte nichts mit meinem Beruf zu tun. Ähnlich wie Klavierspielen: Ich bin weit davon entfernt, gut zu sein, versuche mich aber durch gezieltes Üben zu verbessern.
+- Ich hatte dieses Wochenende eine Sprachprüfung und dachte: Wenigstens ist es nicht wie diese brutalen dreistündigen Matheklausuren. Definitiv etwas für Jüngere.
+- Ich lese, dass die Jahresgebühr für den BSc etwa 4.420 Pfund beträgt. Wie hast du dich für nur ein Modul angemeldet? Ich finde den Master nicht auf ihrer Seite.
