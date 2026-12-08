@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-08 16:00 UTC
+#+DATE: 2026-12-08T16:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+HashiCorp's release signing keys may have leaked, Knuth suspends his error bounty, War Thunder's forum moves to Discord, and R2 storage costs 23% more
+
+* Highlights
+- HashiCorp: CI breach, signing credentials possibly exfiltrated, pin your Terraform providers
+- Knuth: AI-generated errata arrive in batches of 200, the $2.56 checks are suspended
+- War Thunder: forum deleted after Feb 8 with no archive, replaced by Discord
+- Cloudflare R2: Standard storage goes from $0.015 to $0.0185 per GB-month
+- Ten years ago I asked HN for help: from 250 job applications to staff engineer
+
+* Stories
+
+** Security Update Regarding HashiCorp CI Systems :security:supply-chain:hashicorp:terraform:ci:
+:PROPERTIES:
+:ID:       50807594
+:URL:      https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
+:HN_URL:   https://news.ycombinator.com/item?id=50807594
+:POINTS:   645
+:COMMENTS: 251
+:BY:       Arqu
+:END:
+
+*** TLDR
+HashiCorp bulletin HCSEC-2026-64: on Dec 5 the company detected malicious activity in its CI systems and is checking whether credentials used to build, sign and distribute releases were accessed. It says it has no evidence so far that published releases were tampered with, is rotating credentials and has paused new releases. Users are told to commit Terraform lock files, install providers only from the official registry, and turn off automatic upgrades of HashiCorp software. Aikido's write-up a day earlier goes further: two HashiCorp bot accounts pushed secret-dumping workflows to 12 repos, including Vault and Packer, and the exfiltrated set appears to include the production release signing key.
+
+*** Take
+If the release signing key leaked, a valid signature on the next Terraform provider proves nothing. Until HashiCorp confirms the key was rotated, the practical defence is to commit .terraform.lock.hcl and keep Renovate and Dependabot away from HashiCorp packages. The bulletin itself is clear and specific. It came two days after detection and a day after a third party published the details.
+
+*** Comments
+
+**** jph
+:PROPERTIES:
+:COMMENT_ID: 50807700
+:END:
+HashiCorp has earned my great respect for many years because of their security and even more their top-quality technical disclosures when things go sideways.
+
+**** AaronM
+:PROPERTIES:
+:COMMENT_ID: 50809985
+:END:
+It's unacceptable that a company with the resources and size of HC took 3 days to even notify the public of a breach (many people found out via other security companies).
+
+**** ksajadi
+:PROPERTIES:
+:COMMENT_ID: 50809833
+:END:
+While we're running around patching CVEs, hackers drive a truck through a support staff laptop into our CI.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+关于 HashiCorp CI 系统的安全更新
+***** TLDR
+HashiCorp 安全公告 HCSEC-2026-64：12 月 5 日公司在其 CI 系统中发现恶意活动，正在调查用于构建、签名和分发版本的凭据是否被访问。公司称目前没有证据表明已发布的版本被篡改，正在轮换凭据并暂停新版本发布。建议用户提交 Terraform 锁文件、只从官方 Registry 安装 provider，并关闭 HashiCorp 软件的自动升级。Aikido 前一天的报告更进一步：两个 HashiCorp 机器人账号向包括 Vault 和 Packer 在内的 12 个仓库推送了窃取密钥的工作流，被窃取的内容似乎包括生产环境的发布签名密钥。
+***** Take
+如果发布签名密钥泄露了，下一个 Terraform provider 上的有效签名就证明不了任何东西。在 HashiCorp 确认密钥已轮换之前，实际的防御办法是提交 .terraform.lock.hcl，并让 Renovate 和 Dependabot 远离 HashiCorp 的包。公告本身清晰具体，但它在发现入侵两天后、第三方公开细节一天后才发布。
+***** Comments
+- 多年来 HashiCorp 一直赢得我的尊重，因为他们的安全工作，更因为出问题时他们一流的技术披露。
+- HC 这种资源和规模的公司，用了 3 天才向公众通报入侵，这是不可接受的（很多人是从其他安全公司那里得知的）。
+- 我们忙着修补 CVE 的时候，黑客开着卡车穿过一台客服人员的笔记本电脑，直接进了我们的 CI。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+HashiCorp CIシステムに関するセキュリティアップデート
+***** TLDR
+HashiCorpのセキュリティ公告HCSEC-2026-64：12月5日、同社はCIシステムで悪意ある活動を検知し、リリースのビルド・署名・配布に使う認証情報にアクセスされたかを調査中。公開済みリリースが改ざんされた証拠は今のところないとし、認証情報をローテーションし、新規リリースを停止している。ユーザーにはTerraformのロックファイルをコミットし、プロバイダーは公式Registryからのみ入手し、HashiCorpソフトの自動アップグレードを止めるよう求めている。前日のAikidoのレポートはさらに踏み込み、HashiCorpのボットアカウント2つがVaultやPackerを含む12リポジトリにシークレット窃取用ワークフローをプッシュし、本番のリリース署名鍵も流出した可能性が高いとしている。
+***** Take
+リリース署名鍵が漏れたなら、次のTerraformプロバイダーの正しい署名は何も証明しない。HashiCorpが鍵のローテーションを確認するまで、現実的な防御は.terraform.lock.hclをコミットし、RenovateとDependabotをHashiCorpのパッケージから遠ざけることだ。公告自体は明確で具体的だが、出たのは検知の2日後、第三者が詳細を公開した1日後だった。
+***** Comments
+- HashiCorpは長年、セキュリティへの取り組み、そして何より問題発生時の一流の技術的開示によって私の深い尊敬を得てきた。
+- HCほどのリソースと規模がある会社が、侵害を公表するのに3日もかかったのは受け入れがたい（多くの人は他のセキュリティ企業経由で知った）。
+- 僕らがCVEのパッチに追われている間に、攻撃者はサポート担当のノートPCを突き破ってトラックごとCIに乗り込んでくる。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+HashiCorp CI 시스템 관련 보안 업데이트
+***** TLDR
+HashiCorp 보안 공지 HCSEC-2026-64: 12월 5일 회사는 CI 시스템에서 악성 활동을 탐지했고, 릴리스 빌드·서명·배포에 쓰이는 자격 증명이 접근되었는지 조사 중이다. 지금까지 배포된 릴리스가 변조된 증거는 없다고 하며, 자격 증명을 교체하고 신규 릴리스를 중단했다. 사용자에게는 Terraform 잠금 파일을 커밋하고, 프로바이더는 공식 Registry에서만 설치하며, HashiCorp 소프트웨어 자동 업그레이드를 끄라고 권고한다. 하루 앞서 나온 Aikido 보고서는 더 나아가, HashiCorp 봇 계정 두 개가 Vault와 Packer를 포함한 12개 저장소에 시크릿을 빼내는 워크플로를 푸시했고 유출된 정보에 운영 릴리스 서명 키가 포함된 것으로 보인다고 밝혔다.
+***** Take
+릴리스 서명 키가 유출됐다면 다음 Terraform 프로바이더의 유효한 서명은 아무것도 증명하지 못한다. HashiCorp가 키 교체를 확인할 때까지 실질적인 방어책은 .terraform.lock.hcl을 커밋하고 Renovate와 Dependabot이 HashiCorp 패키지를 건드리지 못하게 하는 것이다. 공지 자체는 명확하고 구체적이지만, 탐지 이틀 뒤, 제3자가 세부 내용을 공개한 하루 뒤에야 나왔다.
+***** Comments
+- HashiCorp는 보안, 그리고 무엇보다 일이 틀어졌을 때의 최고 수준 기술 공개 덕분에 오랫동안 내 깊은 존경을 받아 왔다.
+- HC 정도의 자원과 규모를 가진 회사가 침해 사실을 공개하는 데 3일이나 걸린 건 용납할 수 없다(많은 사람이 다른 보안 회사를 통해 알게 됐다).
+- 우리가 CVE 패치하느라 뛰어다니는 동안, 해커들은 지원팀 직원 노트북을 뚫고 트럭째로 우리 CI에 들어온다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Actualización de seguridad sobre los sistemas de CI de HashiCorp
+***** TLDR
+Boletín HCSEC-2026-64 de HashiCorp: el 5 de diciembre la empresa detectó actividad maliciosa en sus sistemas de CI y está investigando si se accedió a las credenciales usadas para compilar, firmar y distribuir versiones. Dice que por ahora no hay pruebas de que se hayan manipulado versiones publicadas, está rotando credenciales y ha pausado las nuevas versiones. Pide a los usuarios que hagan commit de los lock files de Terraform, instalen providers solo desde el registro oficial y desactiven las actualizaciones automáticas de software de HashiCorp. El informe de Aikido, publicado un día antes, va más allá: dos cuentas bot de HashiCorp subieron workflows que volcaban secretos a 12 repositorios, entre ellos Vault y Packer, y lo exfiltrado parece incluir la clave de firma de producción.
+***** Take
+Si se filtró la clave de firma de versiones, una firma válida en el próximo provider de Terraform no demuestra nada. Hasta que HashiCorp confirme que rotó la clave, la defensa práctica es hacer commit de .terraform.lock.hcl y mantener a Renovate y Dependabot lejos de los paquetes de HashiCorp. El boletín es claro y concreto, pero llegó dos días después de la detección y un día después de que un tercero publicara los detalles.
+***** Comments
+- HashiCorp se ha ganado mi respeto durante muchos años por su seguridad y, más aún, por sus divulgaciones técnicas de primer nivel cuando las cosas salen mal.
+- Es inaceptable que una empresa con los recursos y el tamaño de HC tardara 3 días en siquiera notificar al público de una brecha (mucha gente se enteró por otras empresas de seguridad).
+- Mientras corremos parcheando CVEs, los atacantes meten un camión por el portátil de alguien de soporte y llegan hasta nuestro CI.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Sicherheitsupdate zu den CI-Systemen von HashiCorp
+***** TLDR
+HashiCorp-Bulletin HCSEC-2026-64: Am 5. Dezember entdeckte das Unternehmen bösartige Aktivität in seinen CI-Systemen und prüft, ob auf Zugangsdaten für das Bauen, Signieren und Verteilen von Releases zugegriffen wurde. Bisher gebe es keine Hinweise auf manipulierte veröffentlichte Releases; Zugangsdaten werden rotiert, neue Releases sind pausiert. Nutzer sollen Terraform-Lockfiles committen, Provider nur aus der offiziellen Registry beziehen und automatische Upgrades von HashiCorp-Software abschalten. Aikidos Bericht vom Vortag geht weiter: Zwei HashiCorp-Bot-Accounts pushten Workflows zum Abgreifen von Secrets in 12 Repos, darunter Vault und Packer, und die abgeflossenen Daten scheinen den produktiven Release-Signaturschlüssel zu enthalten.
+***** Take
+Wenn der Release-Signaturschlüssel abgeflossen ist, beweist eine gültige Signatur auf dem nächsten Terraform-Provider gar nichts. Bis HashiCorp die Rotation bestätigt, heißt die praktische Abwehr: .terraform.lock.hcl committen und Renovate und Dependabot von HashiCorp-Paketen fernhalten. Das Bulletin selbst ist klar und konkret. Es kam aber zwei Tage nach der Entdeckung und einen Tag, nachdem ein Dritter die Details veröffentlicht hatte.
+***** Comments
+- HashiCorp hat sich über viele Jahre meinen Respekt verdient, wegen seiner Sicherheit und noch mehr wegen seiner erstklassigen technischen Offenlegungen, wenn etwas schiefgeht.
+- Es ist inakzeptabel, dass eine Firma mit den Ressourcen und der Größe von HC 3 Tage brauchte, um die Öffentlichkeit überhaupt über einen Einbruch zu informieren (viele erfuhren es über andere Sicherheitsfirmen).
+- Während wir CVEs patchen, fahren Angreifer mit einem Lkw durch den Laptop eines Support-Mitarbeiters direkt in unsere CI.
+** Donald Knuth, Near the End :ai:knuth:taocp:programming:
+:PROPERTIES:
+:ID:       50809071
+:URL:      https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end
+:HN_URL:   https://news.ycombinator.com/item?id=50809071
+:POINTS:   286
+:COMMENTS: 205
+:BY:       encyclopedism
+:END:
+
+*** TLDR
+A blog post (cross-posted to LessWrong from Oblomovka) about Knuth's annual Christmas lecture, titled 'Claude and The Art of Computer Programming'. Knuth pays $2.56 for each error found in his books. From about May 2026, reports went from a trickle to single submissions with 17, 91 and then over 200 AI-found errors, and he suspended the bounty. Reports also started including answers to the open research problems at the end of TAOCP chapters, which he now lists in a 'BREAKING NEWS' section on his site, and an AI agent found a deeper error in one of his proofs. The author reads the talk as both playful and rueful. Knuth is in his 89th year and not ill; the title refers to the unfinished series and the era of human-written programs, which many commenters found misleading.
+
+*** Take
+The concrete change is the bounty. The $2.56 check worked when a few careful readers per year found a typo; it stops working when one person with an agent can send 200 errata, most of them real, and Knuth still verifies each one by hand. Half the thread argued about the title instead of that.
+
+*** Comments
+
+**** halnine0001
+:PROPERTIES:
+:COMMENT_ID: 50810073
+:END:
+Why are people so gleeful and eager to celebrate the end of human computer programming? I seriously don't get it.
+
+**** logicchains
+:PROPERTIES:
+:COMMENT_ID: 50810259
+:END:
+Some of us actually like building things far more than spending countless hours slaving away to please a compiler.
+
+**** agentultra
+:PROPERTIES:
+:COMMENT_ID: 50809834
+:END:
+It does seem a bit rude to not do the work yourself and have the machine dump 17, 32... errors into the inbox of Donald Knuth who validates each one.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+唐纳德·克努特，接近尾声
+***** TLDR
+一篇博客文章（从 Oblomovka 转载到 LessWrong），讲述克努特一年一度的圣诞讲座，题为《Claude 与计算机程序设计艺术》。克努特为书中发现的每个错误支付 2.56 美元。从 2026 年 5 月左右开始，报告从零星几条变成单次提交 17 个、91 个，再到 200 多个由 AI 发现的错误，他因此暂停了奖金。报告还开始包含 TAOCP 各章末尾开放研究问题的答案，他现在把这些列在网站的“BREAKING NEWS”栏目里；一个 AI 智能体还在他的一个证明里发现了更深层的错误。作者认为讲座既幽默又带着懊恼。克努特今年 89 岁，并未生病；标题指的是尚未完成的系列和人类编写程序的时代，许多评论者认为标题有误导性。
+***** Take
+真正具体的变化是奖金。2.56 美元的支票适用于每年只有几位细心读者找到错字的时候；当一个人带着智能体就能寄来 200 条勘误、而且大多是真的，而克努特还要逐条亲自核实时，这套机制就不再运转了。讨论串里一半的人在争论标题，而不是这一点。
+***** Comments
+- 为什么人们这么兴高采烈、急着庆祝人类编程的终结？我真的不明白。
+- 我们有些人更喜欢真正去构建东西，而不是花无数小时埋头讨好编译器。
+- 不自己动手，而是让机器往克努特的收件箱里倒 17 个、32 个……错误，而他要逐一核实，这确实有点不礼貌。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+ドナルド・クヌース、終わりの近くで
+***** TLDR
+クヌースの毎年恒例のクリスマス講演「ClaudeとThe Art of Computer Programming」についてのブログ記事（OblomovkaからLessWrongに転載）。クヌースは自著の誤りを見つけた人に1件2.56ドルを払っている。2026年5月ごろから、報告はぽつぽつ届く程度から、1回で17件、91件、そして200件超のAIが見つけた誤りへと増え、彼は報奨金を停止した。報告にはTAOCP各章末の未解決研究課題への解答も含まれるようになり、彼はそれをサイトの「BREAKING NEWS」欄に載せている。AIエージェントは彼の証明の一つにより根本的な誤りも見つけた。筆者は講演を遊び心と悔しさが混じったものと読む。クヌースは89歳で病気ではない。タイトルは未完のシリーズと人間がプログラムを書く時代を指しており、多くのコメント欄の人は誤解を招くと受け取った。
+***** Take
+具体的な変化は報奨金だ。2.56ドルの小切手は、年に数人の注意深い読者が誤植を見つける前提なら機能した。エージェントを使う一人が200件の正誤表を送れて、その大半が本物で、クヌースが一件ずつ手で確認するなら機能しない。スレッドの半分はそこではなくタイトルについて議論していた。
+***** Comments
+- なぜ人は人間によるプログラミングの終わりをあんなに嬉々として祝いたがるのか。本当にわからない。
+- コンパイラのご機嫌取りに何時間も費やすより、何かを作るほうがずっと好きな人間もいる。
+- 自分で作業せず、機械に17件、32件……と誤りをクヌースの受信箱に流し込ませるのは少し失礼に思える。彼は一件ずつ検証するのだから。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+도널드 커누스, 끝 무렵에
+***** TLDR
+커누스의 연례 크리스마스 강연 'Claude와 컴퓨터 프로그래밍의 예술'에 관한 블로그 글(Oblomovka에서 LessWrong으로 재게시). 커누스는 자기 책에서 오류를 찾은 사람에게 건당 2.56달러를 지급한다. 2026년 5월경부터 제보가 드문드문 오던 수준에서 한 번에 17건, 91건, 그리고 200건이 넘는 AI가 찾은 오류로 늘었고, 그는 포상금을 중단했다. 제보에는 TAOCP 각 장 끝의 미해결 연구 문제에 대한 답도 포함되기 시작했고, 그는 이를 사이트의 'BREAKING NEWS' 섹션에 올리고 있다. AI 에이전트는 그의 증명 하나에서 더 근본적인 오류도 찾아냈다. 글쓴이는 강연을 장난기와 씁쓸함이 섞인 것으로 읽는다. 커누스는 89세이며 아프지 않다. 제목은 미완의 시리즈와 사람이 프로그램을 쓰던 시대를 가리키며, 많은 댓글 작성자는 오해를 부른다고 봤다.
+***** Take
+구체적인 변화는 포상금이다. 2.56달러 수표는 해마다 꼼꼼한 독자 몇 명이 오타를 찾던 시절에는 통했다. 에이전트를 쓰는 한 사람이 200건의 정오표를 보낼 수 있고 대부분이 진짜이며 커누스가 하나하나 손으로 검증해야 한다면 통하지 않는다. 스레드의 절반은 이 문제 대신 제목을 두고 싸웠다.
+***** Comments
+- 왜 사람들은 인간 프로그래밍의 종말을 그렇게 신나서 축하하려 하는가? 정말 이해가 안 된다.
+- 어떤 사람들은 컴파일러 비위를 맞추느라 수많은 시간을 쓰는 것보다 뭔가를 만드는 걸 훨씬 좋아한다.
+- 직접 일하지 않고 기계를 시켜 17건, 32건… 오류를 커누스의 받은편지함에 쏟아붓는 건 좀 무례해 보인다. 그는 하나하나 검증하니까.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Donald Knuth, cerca del final
+***** TLDR
+Una entrada de blog (republicada en LessWrong desde Oblomovka) sobre la conferencia navideña anual de Knuth, titulada 'Claude y The Art of Computer Programming'. Knuth paga 2,56 dólares por cada error encontrado en sus libros. Desde mayo de 2026, los reportes pasaron de unos pocos a envíos únicos con 17, 91 y luego más de 200 errores encontrados por IA, y suspendió la recompensa. Los reportes también empezaron a incluir respuestas a los problemas de investigación abiertos al final de los capítulos de TAOCP, que ahora publica en una sección 'BREAKING NEWS' de su web, y un agente de IA encontró un error más profundo en una de sus demostraciones. El autor lee la charla como juguetona y apesadumbrada a la vez. Knuth tiene 88 años, cumple 89 en enero, y no está enfermo; el título alude a la serie inacabada y a la era de los programas escritos por humanos, y muchos comentaristas lo consideraron engañoso.
+***** Take
+El cambio concreto es la recompensa. El cheque de 2,56 dólares funcionaba cuando unos pocos lectores atentos al año encontraban una errata; deja de funcionar cuando una persona con un agente puede enviar 200 erratas, casi todas reales, y Knuth sigue verificando cada una a mano. Medio hilo discutió el título en lugar de esto.
+***** Comments
+- ¿Por qué la gente está tan contenta y ansiosa por celebrar el fin de la programación humana? De verdad no lo entiendo.
+- A algunos nos gusta mucho más construir cosas que pasar incontables horas como esclavos complaciendo a un compilador.
+- Parece un poco grosero no hacer el trabajo uno mismo y que la máquina vuelque 17, 32... errores en la bandeja de entrada de Donald Knuth, que valida cada uno.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Donald Knuth, nahe dem Ende
+***** TLDR
+Ein Blogbeitrag (von Oblomovka auf LessWrong gespiegelt) über Knuths jährliche Weihnachtsvorlesung mit dem Titel 'Claude and The Art of Computer Programming'. Knuth zahlt 2,56 Dollar für jeden in seinen Büchern gefundenen Fehler. Ab etwa Mai 2026 wurden aus vereinzelten Meldungen einzelne Einsendungen mit 17, 91 und dann über 200 von KI gefundenen Fehlern, worauf er die Prämie aussetzte. Die Meldungen enthielten zudem Lösungen zu den offenen Forschungsfragen am Ende der TAOCP-Kapitel, die er jetzt in einem 'BREAKING NEWS'-Abschnitt seiner Website auflistet, und ein KI-Agent fand einen grundlegenderen Fehler in einem seiner Beweise. Der Autor liest den Vortrag als verspielt und zerknirscht zugleich. Knuth ist in seinem 89. Lebensjahr und nicht krank; der Titel bezieht sich auf die unvollendete Reihe und die Ära menschlich geschriebener Programme, was viele Kommentatoren irreführend fanden.
+***** Take
+Die konkrete Veränderung ist die Prämie. Der 2,56-Dollar-Scheck funktionierte, solange ein paar sorgfältige Leser pro Jahr einen Tippfehler fanden. Er funktioniert nicht mehr, wenn eine Person mit einem Agenten 200 Errata schicken kann, die meisten davon echt, und Knuth jede einzelne von Hand prüft. Der halbe Thread stritt über den Titel statt darüber.
+***** Comments
+- Warum feiern Leute so begeistert und eifrig das Ende des menschlichen Programmierens? Ich verstehe es wirklich nicht.
+- Manche von uns bauen einfach viel lieber Dinge, als unzählige Stunden damit zu verbringen, einem Compiler zu gefallen.
+- Es wirkt etwas unhöflich, die Arbeit nicht selbst zu machen und die Maschine 17, 32 ... Fehler in das Postfach von Donald Knuth kippen zu lassen, der jeden einzelnen prüft.
+** 'War Thunder' Forum, Famous for Leaking Government Secrets, Is Shutting Down :gaming:forums:discord:internet:
+:PROPERTIES:
+:ID:       50807349
+:URL:      https://warthunder.com/en/news/10366-the-war-thunder-forum-closure-en
+:HN_URL:   https://news.ycombinator.com/item?id=50807349
+:POINTS:   243
+:COMMENTS: 166
+:BY:       DeepLogin
+:END:
+
+*** TLDR
+Gaijin is closing the official War Thunder forum. It becomes read-only on December 28 and is removed after February 8, and all posts, comments and private messages will be deleted with no archive. Gaijin says communication has moved to 'faster methods' and will set up Discord forums with a similar structure, plus its existing social media accounts. Game accounts and progress are unaffected. The forum is known for players posting classified or export-controlled military documents, such as tank manuals, to win arguments about how vehicles are modelled in the game.
+
+*** Take
+The leaks were a running joke, and moderators deleted most of them anyway. What actually disappears is a decade of searchable bug reports, guides and vehicle research, moved to Discord where search engines can't index it. iFred, who runs a weather forum, gives the more likely reason forums close: scraper traffic has made hosting one a lot more work.
+
+*** Comments
+
+**** Zak
+:PROPERTIES:
+:COMMENT_ID: 50807989
+:END:
+A forum designed for asynchronous communication rewards taking the time to research a reply, add links to sources, and be thoughtful about what goes in the post.
+
+**** vova_hn2
+:PROPERTIES:
+:COMMENT_ID: 50809337
+:END:
+Operating a forum is probably very cheap, compared to the rest of expenses of a large game dev company.
+
+**** iFred
+:PROPERTIES:
+:COMMENT_ID: 50810934
+:END:
+In the past couple years, the amount of time that goes into keeping things updated, running in the face of a scraper onslaught... I keep doing this because I love it.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+以泄露政府机密闻名的《战争雷霆》论坛即将关闭
+***** TLDR
+Gaijin 将关闭《战争雷霆》官方论坛。论坛将于 12 月 28 日变为只读，2 月 8 日后删除，所有帖子、评论和私信都会被删除，不提供存档。Gaijin 称交流已转向“更快的方式”，将建立结构类似的 Discord 论坛，并继续使用现有社交媒体账号。游戏账号和进度不受影响。该论坛以玩家发布机密或出口管制的军事文件（如坦克手册）来争论游戏中载具建模而出名。
+***** Take
+泄密是个经久不衰的梗，而且大部分都被版主删了。真正消失的是十年来可搜索的错误报告、攻略和载具研究，它们被搬到了搜索引擎无法索引的 Discord。运营天气论坛的 iFred 给出了论坛关闭更可能的原因：爬虫流量让运营论坛的工作量大大增加。
+***** Comments
+- 为异步交流设计的论坛，会奖励那些花时间研究回复、附上来源链接、认真考虑帖子内容的人。
+- 跟大型游戏公司的其他开支相比，运营一个论坛大概非常便宜。
+- 过去几年里，保持更新、在爬虫的狂轰滥炸下维持运行所花的时间……我还在坚持，因为我热爱它。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+政府機密の流出で有名な『War Thunder』フォーラムが閉鎖へ
+***** TLDR
+Gaijinは『War Thunder』の公式フォーラムを閉鎖する。12月28日に読み取り専用になり、2月8日以降に削除され、投稿・コメント・個人メッセージはすべてアーカイブなしで消える。Gaijinはコミュニケーションが「より速い手段」に移ったとし、同様の構成のDiscordフォーラムを用意するほか、既存のSNSアカウントも使う。ゲームアカウントや進行状況には影響しない。このフォーラムは、ゲーム内の車両の再現度をめぐる議論に勝つため、プレイヤーが戦車のマニュアルなど機密や輸出規制対象の軍事文書を投稿することで知られている。
+***** Take
+流出は定番のネタだったが、大半はモデレーターが削除していた。実際に消えるのは10年分の検索可能なバグ報告、ガイド、車両研究で、それが検索エンジンにインデックスされないDiscordへ移る。気象フォーラムを運営するiFredは、フォーラムが閉じるより現実的な理由を挙げている。スクレイパーのトラフィックで運営の手間が大きく増えたことだ。
+***** Comments
+- 非同期のコミュニケーション向けに作られたフォーラムは、時間をかけて返信を調べ、出典のリンクを付け、投稿内容をよく考えることに報いる。
+- 大手ゲーム会社のほかの支出に比べれば、フォーラムの運営費はたぶんとても安い。
+- ここ数年、更新を続け、スクレイパーの猛攻の中で動かし続けるのにかかる時間が……それでも好きだから続けている。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+정부 기밀 유출로 유명한 'War Thunder' 포럼 폐쇄
+***** TLDR
+Gaijin이 War Thunder 공식 포럼을 닫는다. 12월 28일 읽기 전용으로 바뀌고 2월 8일 이후 삭제되며, 모든 게시물, 댓글, 개인 메시지가 아카이브 없이 지워진다. Gaijin은 소통이 '더 빠른 수단'으로 옮겨갔다며 비슷한 구조의 Discord 포럼을 만들고 기존 소셜 미디어 계정도 계속 운영하겠다고 밝혔다. 게임 계정과 진행 상황은 영향을 받지 않는다. 이 포럼은 게임 속 차량 구현을 두고 논쟁에서 이기려고 플레이어들이 전차 매뉴얼 같은 기밀 또는 수출 통제 군사 문서를 올리는 것으로 유명하다.
+***** Take
+유출은 단골 농담거리였고, 대부분은 어차피 운영자가 지웠다. 실제로 사라지는 것은 10년 치 검색 가능한 버그 리포트, 가이드, 차량 연구이고, 이것들은 검색 엔진이 색인하지 못하는 Discord로 옮겨간다. 날씨 포럼을 운영하는 iFred는 포럼이 문을 닫는 더 그럴듯한 이유를 든다. 스크레이퍼 트래픽 때문에 포럼 운영 부담이 크게 늘었다는 것이다.
+***** Comments
+- 비동기 소통을 위해 설계된 포럼은 시간을 들여 답글을 조사하고, 출처 링크를 달고, 게시물 내용을 신중하게 생각하는 것에 보상을 준다.
+- 대형 게임 회사의 다른 비용에 비하면 포럼 운영비는 아마 아주 저렴할 것이다.
+- 지난 몇 년간 업데이트를 유지하고 스크레이퍼 공세 속에서 운영하는 데 드는 시간이… 그래도 좋아서 계속한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Cierra el foro de 'War Thunder', famoso por filtrar secretos de gobiernos
+***** TLDR
+Gaijin cierra el foro oficial de War Thunder. Pasa a solo lectura el 28 de diciembre y se elimina después del 8 de febrero, y todos los posts, comentarios y mensajes privados se borrarán sin archivo. Gaijin dice que la comunicación se ha trasladado a 'métodos más rápidos' y montará foros en Discord con una estructura similar, además de sus redes sociales actuales. Las cuentas y el progreso del juego no se ven afectados. El foro es conocido porque jugadores publicaban documentos militares clasificados o sujetos a control de exportación, como manuales de tanques, para ganar discusiones sobre cómo se modelan los vehículos en el juego.
+***** Take
+Las filtraciones eran un chiste recurrente y los moderadores borraron casi todas. Lo que de verdad desaparece es una década de reportes de bugs, guías e investigación de vehículos que se podían buscar, ahora trasladados a Discord, que los buscadores no indexan. iFred, que gestiona un foro de meteorología, da la razón más probable de que cierren los foros: el tráfico de scrapers ha hecho que mantener uno cueste mucho más trabajo.
+***** Comments
+- Un foro diseñado para la comunicación asíncrona premia tomarse el tiempo de investigar una respuesta, añadir enlaces a fuentes y pensar bien lo que se publica.
+- Operar un foro probablemente sea muy barato comparado con el resto de gastos de una gran empresa de videojuegos.
+- En los últimos años, el tiempo que lleva mantener todo actualizado y funcionando ante una avalancha de scrapers... sigo haciéndolo porque me encanta.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Das 'War Thunder'-Forum, berühmt für geleakte Regierungsgeheimnisse, wird geschlossen
+***** TLDR
+Gaijin schließt das offizielle War-Thunder-Forum. Es wird am 28. Dezember schreibgeschützt und nach dem 8. Februar entfernt; alle Beiträge, Kommentare und privaten Nachrichten werden ohne Archiv gelöscht. Gaijin sagt, die Kommunikation sei zu 'schnelleren Methoden' gewandert, und richtet Discord-Foren mit ähnlicher Struktur ein, neben den bestehenden Social-Media-Kanälen. Spielkonten und Fortschritt bleiben unberührt. Bekannt ist das Forum dafür, dass Spieler geheime oder exportkontrollierte Militärdokumente wie Panzerhandbücher posteten, um Streitigkeiten über die Fahrzeugmodelle im Spiel zu gewinnen.
+***** Take
+Die Leaks waren ein Running Gag, und die Moderatoren haben die meisten ohnehin gelöscht. Was wirklich verschwindet, sind zehn Jahre durchsuchbarer Bugreports, Guides und Fahrzeugrecherche, jetzt verlagert auf Discord, das Suchmaschinen nicht indexieren. iFred, der ein Wetterforum betreibt, nennt den wahrscheinlicheren Grund für Forenschließungen: Scraper-Traffic hat den Betrieb eines Forums deutlich aufwendiger gemacht.
+***** Comments
+- Ein Forum für asynchrone Kommunikation belohnt es, sich Zeit für die Recherche einer Antwort zu nehmen, Quellen zu verlinken und genau zu überlegen, was man postet.
+- Ein Forum zu betreiben ist im Vergleich zu den übrigen Ausgaben eines großen Spieleentwicklers vermutlich sehr billig.
+- In den letzten Jahren ist der Aufwand gestiegen, alles aktuell und gegen den Ansturm der Scraper am Laufen zu halten... ich mache es weiter, weil ich es liebe.
+** Updates to R2 Pricing in 2027 :cloud:cloudflare:storage:pricing:
+:PROPERTIES:
+:ID:       50809372
+:URL:      https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/
+:HN_URL:   https://news.ycombinator.com/item?id=50809372
+:POINTS:   121
+:COMMENTS: 61
+:BY:       esnard
+:END:
+
+*** TLDR
+Cloudflare is raising R2 Standard storage from $0.015 to $0.0185 per GB-month, about 23%, citing higher hardware costs. New pay-as-you-go subscriptions pay the new rate from January 1, 2027; existing pay-as-you-go accounts keep $0.015 until March 15, 2027; contract customers keep their rate until renewal. Infrequent Access storage ($0.01/GB-month), Class A and B operation prices, and free egress do not change. Cloudflare also adds reserved bandwidth in 100 Gbps increments and higher shared limits through sales.
+
+*** Take
+At $18.50 per TB-month, R2 is still cheaper than S3's $23, and egress stays free, so few users will move because of this. The more telling fact comes from simonw: the last S3 storage price cut was in 2016. Cloud storage prices used to fall every few years, and now they are rising, apparently because AI buildouts are using up the disk supply.
+
+*** Comments
+
+**** dantillberg
+:PROPERTIES:
+:COMMENT_ID: 50809697
+:END:
+It's a 23% increase, but I don't think this really moves the needle for most use cases? If your workload was especially price-sensitive on storage costs, you'd use a provider in the $6-8/TB-mo range instead.
+
+**** simonw
+:PROPERTIES:
+:COMMENT_ID: 50811439
+:END:
+I miss the times when S3 pricing went down over time. The last price cut I can find for S3 was December 1, 2016.
+
+**** londons_explore
+:PROPERTIES:
+:COMMENT_ID: 50810889
+:END:
+This announcement is really a reflection of the fact cloudflare had thin margins and expects the shortage of disk to go on for a long time.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+R2 在 2027 年的价格调整
+***** TLDR
+Cloudflare 以硬件成本上涨为由，将 R2 标准存储价格从每 GB 每月 0.015 美元上调到 0.0185 美元，涨幅约 23%。新的按量付费订阅从 2027 年 1 月 1 日起按新价格计费；现有按量付费账户在 2027 年 3 月 15 日前保持 0.015 美元；合同客户在续约前保持原价。低频访问存储（每 GB 每月 0.01 美元）、A 类和 B 类操作价格以及免费出口流量都不变。Cloudflare 还通过销售渠道提供以 100 Gbps 为单位的预留带宽和更高的共享上限。
+***** Take
+每 TB 每月 18.50 美元的 R2 仍比 S3 的 23 美元便宜，出口流量依然免费，所以很少有人会因此迁移。更说明问题的是 simonw 提到的事实：S3 存储上一次降价是在 2016 年。云存储价格过去每隔几年就会下降，现在却在上涨，原因似乎是 AI 建设消耗了硬盘供应。
+***** Comments
+- 涨了 23%，但我觉得对大多数用例来说影响不大？如果你的工作负载对存储成本特别敏感，你本来就会用每 TB 每月 6 到 8 美元的服务商。
+- 怀念 S3 价格随时间下降的日子。我能找到的 S3 最后一次降价是 2016 年 12 月 1 日。
+- 这个公告实际上说明 Cloudflare 利润很薄，并且预计硬盘短缺会持续很长时间。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+2027年のR2料金改定
+***** TLDR
+Cloudflareはハードウェアコストの上昇を理由に、R2 Standardストレージを1GB/月あたり0.015ドルから0.0185ドルへ約23%値上げする。新規の従量課金契約は2027年1月1日から新料金、既存の従量課金アカウントは2027年3月15日まで0.015ドル、契約顧客は更新まで現行料金のまま。Infrequent Accessストレージ（1GB/月0.01ドル）、Class A・Bの操作料金、無料のエグレスは変わらない。営業経由で100Gbps単位の予約帯域と、より高い共有上限も提供する。
+***** Take
+1TB/月18.50ドルでもR2はS3の23ドルより安く、エグレスも無料のままなので、これを理由に移る人は少ないだろう。より示唆的なのはsimonwが挙げた事実で、S3のストレージ値下げは2016年が最後だ。クラウドストレージの価格はかつて数年ごとに下がっていたが、今は上がっている。AI向けの設備投資がディスクの供給を食っているためらしい。
+***** Comments
+- 23%の値上げだけど、ほとんどの用途ではたいした影響はないのでは？ストレージ費用に特に敏感なワークロードなら、そもそも1TB/月6〜8ドルのプロバイダーを使うはず。
+- S3の料金が時間とともに下がっていた頃が懐かしい。見つけられたS3の最後の値下げは2016年12月1日だ。
+- この発表は、Cloudflareの利益率が薄く、ディスク不足が長く続くと見込んでいることを示している。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+2027년 R2 요금 변경
+***** TLDR
+Cloudflare는 하드웨어 비용 상승을 이유로 R2 Standard 스토리지 요금을 GB당 월 0.015달러에서 0.0185달러로 약 23% 올린다. 신규 종량제 구독은 2027년 1월 1일부터 새 요금을 내고, 기존 종량제 계정은 2027년 3월 15일까지 0.015달러를 유지하며, 계약 고객은 갱신 때까지 현재 요금을 유지한다. Infrequent Access 스토리지(GB당 월 0.01달러), Class A·B 작업 요금, 무료 이그레스는 바뀌지 않는다. 영업팀을 통해 100Gbps 단위 예약 대역폭과 더 높은 공유 한도도 제공한다.
+***** Take
+TB당 월 18.50달러여도 R2는 S3의 23달러보다 싸고 이그레스도 계속 무료라서, 이 때문에 옮겨갈 사용자는 적을 것이다. 더 의미 있는 사실은 simonw가 짚었다. S3 스토리지 가격 인하는 2016년이 마지막이었다. 클라우드 스토리지 가격은 예전에는 몇 년마다 내려갔는데 이제는 오르고 있고, AI 인프라 구축이 디스크 공급을 소진하고 있기 때문으로 보인다.
+***** Comments
+- 23% 인상이지만 대부분의 용도에서는 별 차이가 없지 않을까? 스토리지 비용에 특히 민감한 워크로드라면 애초에 TB당 월 6~8달러 수준의 업체를 쓸 것이다.
+- S3 가격이 시간이 지나며 내려가던 시절이 그립다. 내가 찾을 수 있는 S3의 마지막 가격 인하는 2016년 12월 1일이다.
+- 이 발표는 Cloudflare의 마진이 얇았고, 디스크 부족이 오래 갈 것으로 본다는 걸 보여준다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Cambios en los precios de R2 en 2027
+***** TLDR
+Cloudflare sube el almacenamiento R2 Standard de 0,015 a 0,0185 dólares por GB al mes, cerca de un 23%, alegando mayores costes de hardware. Las nuevas suscripciones de pago por uso pagan la nueva tarifa desde el 1 de enero de 2027; las cuentas de pago por uso existentes mantienen 0,015 dólares hasta el 15 de marzo de 2027; los clientes con contrato conservan su tarifa hasta la renovación. El almacenamiento Infrequent Access (0,01 dólares/GB al mes), las operaciones Clase A y B y el egress gratuito no cambian. Cloudflare también ofrece, vía ventas, ancho de banda reservado en bloques de 100 Gbps y límites compartidos más altos.
+***** Take
+A 18,50 dólares por TB al mes, R2 sigue siendo más barato que los 23 dólares de S3 y el egress sigue siendo gratis, así que pocos usuarios se irán por esto. El dato más revelador lo aporta simonw: la última bajada de precio del almacenamiento de S3 fue en 2016. Los precios del almacenamiento en la nube solían bajar cada pocos años y ahora suben, al parecer porque la expansión de la IA está consumiendo el suministro de discos.
+***** Comments
+- Es un aumento del 23%, pero no creo que cambie mucho para la mayoría de casos. Si tu carga fuera especialmente sensible al coste de almacenamiento, ya usarías un proveedor de 6-8 dólares/TB al mes.
+- Echo de menos cuando el precio de S3 bajaba con el tiempo. La última rebaja de S3 que encuentro es del 1 de diciembre de 2016.
+- Este anuncio refleja que Cloudflare tenía márgenes estrechos y espera que la escasez de discos dure mucho tiempo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Änderungen der R2-Preise 2027
+***** TLDR
+Cloudflare erhöht den Preis für R2-Standard-Speicher von 0,015 auf 0,0185 Dollar pro GB und Monat, also um etwa 23 %, und begründet das mit gestiegenen Hardwarekosten. Neue Pay-as-you-go-Abos zahlen ab 1. Januar 2027 den neuen Preis; bestehende Pay-as-you-go-Konten behalten 0,015 Dollar bis 15. März 2027; Vertragskunden behalten ihren Tarif bis zur Verlängerung. Infrequent-Access-Speicher (0,01 Dollar/GB/Monat), die Preise für Class-A- und Class-B-Operationen und der kostenlose Egress bleiben gleich. Über den Vertrieb gibt es außerdem reservierte Bandbreite in 100-Gbps-Schritten und höhere geteilte Limits.
+***** Take
+Mit 18,50 Dollar pro TB und Monat ist R2 weiterhin günstiger als S3 mit 23 Dollar, und Egress bleibt kostenlos, also werden deswegen wenige wechseln. Aufschlussreicher ist simonws Hinweis: Die letzte Preissenkung für S3-Speicher gab es 2016. Cloud-Speicher wurde früher alle paar Jahre billiger, jetzt wird er teurer, offenbar weil der KI-Ausbau das Festplattenangebot aufbraucht.
+***** Comments
+- Es sind 23 % mehr, aber ich glaube nicht, dass das für die meisten Anwendungsfälle viel ändert. Wer besonders preisempfindlich beim Speicher ist, nutzt ohnehin einen Anbieter im Bereich 6-8 Dollar/TB im Monat.
+- Ich vermisse die Zeiten, als S3 mit der Zeit billiger wurde. Die letzte Preissenkung für S3, die ich finde, war am 1. Dezember 2016.
+- Diese Ankündigung zeigt eigentlich, dass Cloudflare dünne Margen hatte und erwartet, dass die Festplattenknappheit lange anhält.
+** Ten years ago I asked HN for help :career:ask-hn:hiring:mental-health:
+:PROPERTIES:
+:ID:       50805617
+:URL:      https://news.ycombinator.com/item?id=50805617
+:HN_URL:   https://news.ycombinator.com/item?id=50805617
+:POINTS:   1152
+:COMMENTS: 188
+:BY:       throwAwayXYZ69
+:END:
+
+*** TLDR
+In 2016 the author had a software engineering degree, was living with their parents, and had turned down Java and PHP maintenance jobs paying about 30k euros. HN commenters told them to take any job and see a doctor. They sent more than 250 applications, and by a 2018 update had a job, their own place and an exercise routine. Last year they were diagnosed with ADHD and mild depression and are now being treated; they say they delayed assessment because of how much they had read about ADHD overdiagnosis. They are now a staff engineer who spends much of their time hiring and mentoring juniors, and they argue that companies stopped hiring juniors before AI and now use AI as another reason not to.
+
+*** Take
+The career section is the part most readers can apply. The author dates the collapse in junior hiring to before AI tools, and several commenters, zeroq among them, point out that a company that hires no juniors now will have no one to promote to senior in ten years.
+
+*** Comments
+
+**** protocolture
+:PROPERTIES:
+:COMMENT_ID: 50806197
+:END:
+［The ADHD overdiagnosis view is a］ very popular opinion on HN which is honestly harmful to lots of people. Glad you got help.
+
+**** zeroq
+:PROPERTIES:
+:COMMENT_ID: 50806361
+:END:
+Let's assume AI can do all the grunt work and juniors are just unnecessary nuisance. What happens in 5-10-15 years when we run out of senior staff?
+
+**** stephenhumphrey
+:PROPERTIES:
+:COMMENT_ID: 50806331
+:END:
+My lifelong mild to moderate struggles with my mental health would have been so very much worse if I were mid-career or earlier.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+十年前我向 HN 求助
+***** TLDR
+2016 年，作者拿到软件工程学位，住在父母家，拒绝了年薪约 3 万欧元的 Java 和 PHP 维护工作。HN 的评论者建议他们接受任何工作并去看医生。他们投了 250 多份简历，到 2018 年更新时已经有了工作、自己的住处和锻炼习惯。去年他们被诊断出 ADHD 和轻度抑郁，目前正在接受治疗；他们说之所以拖延评估，是因为读了太多关于 ADHD 过度诊断的内容。他们现在是一名 staff 工程师，大量时间用于招聘和指导初级开发者，并认为公司在 AI 出现之前就已停止招聘初级人员，现在只是把 AI 当作又一个理由。
+***** Take
+职业部分是大多数读者可以直接借鉴的内容。作者认为初级岗位招聘的崩塌早于 AI 工具，包括 zeroq 在内的几位评论者指出，一家现在不招初级人员的公司，十年后将没有人可以晋升为高级。
+***** Comments
+- ［ADHD 过度诊断的看法］ 在 HN 上非常流行，老实说这对很多人有害。很高兴你得到了帮助。
+- 假设 AI 能做所有杂活，初级人员只是多余的麻烦。那 5 年、10 年、15 年后高级人员用完了怎么办？
+- 如果我当时处在职业中期或更早，我一生中轻度到中度的心理健康问题会严重得多。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+10年前、私はHNに助けを求めた
+***** TLDR
+2016年、筆者はソフトウェア工学の学位を取り、親元で暮らし、年収約3万ユーロのJavaとPHPの保守職を断っていた。HNのコメントでは、どんな仕事でもいいから就いて医者に行けと言われた。筆者は250件以上応募し、2018年の近況報告の時点では仕事と自分の住まい、運動習慣を得ていた。昨年ADHDと軽度のうつと診断され、現在治療を受けている。ADHDの過剰診断に関する話を多く読んでいたため、診断を受けるのが遅れたという。現在はスタッフエンジニアとして、多くの時間をジュニアの採用と指導に使っており、企業はAI以前からジュニアの採用をやめていて、今はAIをもう一つの口実にしていると主張する。
+***** Take
+多くの読者がすぐに活かせるのはキャリアの部分だ。筆者はジュニア採用の崩壊をAIツール以前のことだとし、zeroqをはじめ何人かのコメント投稿者は、今ジュニアを採らない会社には10年後シニアに昇進させる人がいないと指摘している。
+***** Comments
+- ［ADHD過剰診断という見方は］ HNでとても人気のある意見だが、正直多くの人にとって有害だ。助けを得られてよかった。
+- AIが雑務をすべてこなせて、ジュニアは不要なお荷物だと仮定しよう。5年、10年、15年後にシニアがいなくなったらどうなる？
+- キャリアの中盤かそれ以前だったら、生涯続いてきた軽度から中程度のメンタルヘルスの問題はずっと悪化していただろう。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+10년 전 나는 HN에 도움을 청했다
+***** TLDR
+2016년 글쓴이는 소프트웨어 공학 학위를 받고 부모님 집에 살면서 연봉 약 3만 유로의 Java·PHP 유지보수 일자리를 거절했다. HN 댓글들은 어떤 일이든 잡고 의사를 만나라고 조언했다. 글쓴이는 250곳 넘게 지원했고, 2018년 근황 글 무렵에는 직장과 자기 집, 운동 습관을 갖게 됐다. 작년에 ADHD와 경도 우울증 진단을 받아 치료 중이며, ADHD 과잉 진단에 관한 글을 너무 많이 읽어서 검사를 미뤘다고 말한다. 지금은 스태프 엔지니어로서 많은 시간을 주니어 채용과 멘토링에 쓰고 있고, 기업들이 AI 이전부터 주니어 채용을 멈췄으며 이제 AI를 또 하나의 핑계로 쓴다고 주장한다.
+***** Take
+대부분의 독자가 바로 적용할 수 있는 건 커리어 부분이다. 글쓴이는 주니어 채용 붕괴가 AI 도구 이전부터였다고 보고, zeroq를 비롯한 여러 댓글은 지금 주니어를 뽑지 않는 회사는 10년 뒤 시니어로 승진시킬 사람이 없을 것이라고 지적한다.
+***** Comments
+- ［ADHD 과잉 진단이라는 견해는］ HN에서 매우 인기 있는 의견인데, 솔직히 많은 사람에게 해롭다. 도움을 받았다니 다행이다.
+- AI가 모든 잡일을 할 수 있고 주니어는 불필요한 골칫거리라고 가정해 보자. 5년, 10년, 15년 뒤 시니어가 바닥나면 어떻게 되나?
+- 내가 커리어 중반이나 그 이전이었다면, 평생 겪어 온 경도에서 중등도의 정신 건강 문제는 훨씬 더 심각했을 것이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Hace diez años pedí ayuda en HN
+***** TLDR
+En 2016 el autor tenía un título de ingeniería de software, vivía con sus padres y había rechazado trabajos de mantenimiento en Java y PHP por unos 30.000 euros al año. Los comentaristas de HN le dijeron que aceptara cualquier trabajo y fuera al médico. Envió más de 250 solicitudes y, en una actualización de 2018, ya tenía trabajo, casa propia y rutina de ejercicio. El año pasado le diagnosticaron TDAH y depresión leve y ahora recibe tratamiento; dice que retrasó la evaluación por todo lo que había leído sobre el sobrediagnóstico del TDAH. Hoy es staff engineer, dedica gran parte de su tiempo a contratar y formar a juniors, y sostiene que las empresas dejaron de contratar juniors antes de la IA y ahora la usan como otra excusa.
+***** Take
+La parte profesional es la que más lectores pueden aplicar. El autor sitúa el desplome de la contratación de juniors antes de las herramientas de IA, y varios comentaristas, entre ellos zeroq, señalan que una empresa que hoy no contrata juniors no tendrá a quién ascender a senior dentro de diez años.
+***** Comments
+- ［La idea del sobrediagnóstico del TDAH es］ una opinión muy popular en HN que, sinceramente, hace daño a mucha gente. Me alegra que consiguieras ayuda.
+- Supongamos que la IA puede hacer todo el trabajo pesado y los juniors son una molestia innecesaria. ¿Qué pasa dentro de 5, 10, 15 años cuando nos quedemos sin seniors?
+- Mis problemas leves o moderados de salud mental de toda la vida habrían sido mucho peores si hubiera estado a mitad de carrera o antes.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Vor zehn Jahren habe ich HN um Hilfe gebeten
+***** TLDR
+2016 hatte der Autor einen Abschluss in Softwaretechnik, wohnte bei den Eltern und hatte Wartungsjobs in Java und PHP für etwa 30.000 Euro im Jahr abgelehnt. HN-Kommentatoren rieten, irgendeinen Job anzunehmen und zum Arzt zu gehen. Es folgten über 250 Bewerbungen, und beim Update 2018 gab es einen Job, eine eigene Wohnung und regelmäßigen Sport. Letztes Jahr wurden ADHS und eine leichte Depression diagnostiziert, beides wird nun behandelt; die Abklärung habe sich verzögert, weil so viel über ADHS-Überdiagnose zu lesen war. Heute ist der Autor Staff Engineer, verbringt viel Zeit mit der Einstellung und Betreuung von Juniors und argumentiert, dass Firmen schon vor KI aufgehört haben, Juniors einzustellen, und KI jetzt als weiteren Grund nutzen.
+***** Take
+Der Karriereteil ist der, den die meisten Leser anwenden können. Der Autor datiert den Einbruch bei Junior-Einstellungen vor die KI-Werkzeuge, und mehrere Kommentatoren, darunter zeroq, weisen darauf hin, dass eine Firma, die heute keine Juniors einstellt, in zehn Jahren niemanden zum Senior befördern kann.
+***** Comments
+- ［Die These von der ADHS-Überdiagnose ist］ eine sehr beliebte Meinung auf HN, die ehrlich gesagt vielen Menschen schadet. Schön, dass du Hilfe bekommen hast.
+- Nehmen wir an, KI kann die ganze Kleinarbeit erledigen und Juniors sind nur lästig. Was passiert in 5, 10, 15 Jahren, wenn uns die Senior-Leute ausgehen?
+- Meine lebenslangen leichten bis mittleren psychischen Probleme wären viel schlimmer gewesen, wenn ich mitten in der Karriere oder früher gewesen wäre.
