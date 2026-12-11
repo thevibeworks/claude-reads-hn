@@ -85,8 +85,9 @@ for a reason that was not the Claude account's quota.
 Failing run: $run_url
 
 This issue closes automatically on the next green run. If it stays open,
-readers are not getting editions. The usual causes: a GitHub Actions
-outage, the curate step timing out, or a broken script."
+readers are not getting editions. The usual causes: an expired Claude
+OAuth token (setup tokens last one year; the run page says 401), a GitHub
+Actions outage, the curate step timing out, or a broken script."
     fi
 
     num="$(existing "$title" "$label")"
