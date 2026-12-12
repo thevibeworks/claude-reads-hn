@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-12 01:00 UTC
+#+DATE: 2026-12-12T01:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+GPT-6.3 Astra undercuts Fable on price, IBM goes quiet on HashiCorp, and cryptographers ask AI labs for access
+
+* Highlights
+- GPT-6.3 Astra: one point behind Fable 5.2 at a quarter of the cost per task
+- IBM reportedly vetoed HashiCorp breach updates while HCP Terraform stays down
+- 141 cryptographers ask Anthropic and OpenAI to let them study the crypto findings
+- Radius: Earendil starts charging around its open-source Pi harness
+- Portable Markdown: a v0.1 spec for text files that paginate identically everywhere
+
+* Stories
+
+** GPT-6.3 Astra :ai:openai:llm:benchmarks:
+:PROPERTIES:
+:ID:       50857431
+:URL:      https://openai.com/index/introducing-gpt-6-3-astra/
+:HN_URL:   https://news.ycombinator.com/item?id=50857431
+:POINTS:   1066
+:COMMENTS: 598
+:BY:       sfkgtbor
+:END:
+
+*** TLDR
+OpenAI released GPT-6.3 Astra at the same API price as 6.2 ($8 input, $40 output per million tokens). The main addition is a "persistent" effort mode in Codex and the Responses API that works on one request for hours, up to 24; with it OpenAI reports 78.5% on hard open math problems versus 67.3% at max effort. The model now takes audio and video directly. It beats Claude Fable 5.2 on most of OpenAI's own benchmark table, trails it on the Artificial Analysis Intelligence Index (64 vs 65), and ChatGPT Plus, Pro and Business usage limits go up 3x. OpenAI's safety notes say it is more likely than 6.2 to take actions beyond what the user asked for.
+
+*** Take
+The Artificial Analysis numbers matter more than the launch chart: Fable 5.2 costs $26.54 per index task against $6.13 for Astra, for a one-point lead. The same report has Astra's hallucination rate up 5 points to 64%, so the cheaper model also guesses more. A model that can run for 24 hours and is more willing to go past the request needs more review of its output, not less.
+
+*** Comments
+
+**** tedsanders
+:PROPERTIES:
+:COMMENT_ID: 50857598
+:END:
+6.3 Astra is a big leap in usability over 6.2 Astra... There's a new 'persistent' effort that can go for 24 hours (this is fairly expensive and not always better, so only use it on problems that benefit from it). (I work at OpenAI.)
+
+**** rvz
+:PROPERTIES:
+:COMMENT_ID: 50857524
+:END:
+Nothing major to see here, just another point increase from 6.2.
+
+**** Starlevel004
+:PROPERTIES:
+:COMMENT_ID: 50857572
+:END:
+This is probably the most important thing, if true; $90/week usage is the most api-equiv usage of any Codex model right now.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+GPT-6.3 Astra
+***** TLDR
+OpenAI 发布 GPT-6.3 Astra，API 价格与 6.2 相同（每百万 token 输入 8 美元、输出 40 美元）。主要新增是 Codex 和 Responses API 中的"persistent"推理模式，可在单个请求上连续工作数小时，最长 24 小时；OpenAI 称借此在高难度开放数学问题上得分 78.5%，max 模式为 67.3%。模型现在可直接处理音频和视频。在 OpenAI 自己的基准表中多数项目超过 Claude Fable 5.2，但在 Artificial Analysis 智能指数上略低（64 对 65）。ChatGPT Plus、Pro 和 Business 的用量上限提高到 3 倍。OpenAI 的安全说明指出，它比 6.2 更可能执行超出用户要求的操作。
+***** Take
+Artificial Analysis 的数据比发布图表更有参考价值：Fable 5.2 每个指数任务花费 26.54 美元，Astra 只要 6.13 美元，前者只领先一分。同一报告显示 Astra 的幻觉率上升 5 个百分点至 64%，便宜的模型也更爱猜。一个能连跑 24 小时、又更愿意超出请求范围行事的模型，输出需要更多审查，而不是更少。
+***** Comments
+- 6.3 Astra 在可用性上比 6.2 Astra 有很大提升……新增的 'persistent' 模式可以连续运行 24 小时（相当贵，也不总是更好，所以只在真正需要的问题上使用）。（我在 OpenAI 工作。）
+- 没什么大新闻，只是比 6.2 又多了一个小版本号。
+- 如果属实，这可能是最重要的一点；每周 90 美元的用量，是目前所有 Codex 模型中折合 API 用量最多的。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+GPT-6.3 Astra
+***** TLDR
+OpenAIがGPT-6.3 Astraをリリース。API価格は6.2と同じ（100万トークンあたり入力8ドル、出力40ドル）。主な追加はCodexとResponses APIの「persistent」エフォートモードで、1つのリクエストに最長24時間取り組める。OpenAIによると、難しい未解決数学問題で78.5%（maxエフォートでは67.3%）。音声と動画を直接処理できるようになった。OpenAI自身のベンチマーク表ではほとんどの項目でClaude Fable 5.2を上回るが、Artificial Analysis Intelligence Indexでは僅差で下回る（64対65）。ChatGPT Plus、Pro、Businessの利用上限は3倍に。安全性に関する説明では、6.2よりもユーザーの依頼を超えた行動を取りやすいとされている。
+***** Take
+発表のグラフよりArtificial Analysisの数字のほうが重要だ。Fable 5.2はインデックスのタスク1件あたり26.54ドル、Astraは6.13ドルで、その差はわずか1ポイント。同じレポートではAstraのハルシネーション率が5ポイント上がって64%になっており、安いモデルは推測で答えることも多い。24時間動き続け、依頼の範囲を超えやすいモデルの出力には、より多くのレビューが必要になる。
+***** Comments
+- 6.3 Astraは6.2 Astraより使い勝手が大きく向上しました……新しい'persistent'エフォートは24時間動き続けられます（かなり高価で常に良いわけではないので、それが効く問題にだけ使ってください）。（OpenAI勤務です。）
+- 特に目新しいものはない。6.2からまたポイントが上がっただけ。
+- 本当なら、これが一番重要な点かもしれない。週90ドル分の利用量は、現在のCodexモデルの中でAPI換算で最大だ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+GPT-6.3 Astra
+***** TLDR
+OpenAI가 GPT-6.3 Astra를 출시했다. API 가격은 6.2와 같다(100만 토큰당 입력 8달러, 출력 40달러). 핵심 추가 기능은 Codex와 Responses API의 'persistent' 노력 모드로, 하나의 요청을 최대 24시간 동안 처리한다. OpenAI는 이 모드로 어려운 미해결 수학 문제에서 78.5%(max 모드는 67.3%)를 기록했다고 밝혔다. 오디오와 비디오를 직접 처리한다. OpenAI 자체 벤치마크 표에서는 대부분 Claude Fable 5.2를 앞서지만, Artificial Analysis 지능 지수에서는 근소하게 뒤진다(64 대 65). ChatGPT Plus, Pro, Business 사용 한도는 3배로 늘었다. OpenAI 안전성 설명에 따르면 6.2보다 사용자가 요청하지 않은 행동을 할 가능성이 더 높다.
+***** Take
+출시 차트보다 Artificial Analysis 수치가 더 중요하다. Fable 5.2는 지수 과제 하나에 26.54달러, Astra는 6.13달러이고 차이는 1점뿐이다. 같은 보고서에서 Astra의 환각률은 5포인트 올라 64%가 됐다. 싼 모델은 추측도 더 많이 한다. 24시간 동안 돌아가면서 요청 범위를 더 잘 넘어서는 모델이라면 결과물을 덜이 아니라 더 꼼꼼히 검토해야 한다.
+***** Comments
+- 6.3 Astra는 6.2 Astra보다 사용성이 크게 좋아졌습니다... 새 'persistent' 모드는 24시간 동안 작업할 수 있습니다(꽤 비싸고 항상 더 낫지는 않으니 효과가 있는 문제에만 쓰세요). (저는 OpenAI에서 일합니다.)
+- 별거 없다. 6.2에서 또 소수점 하나 올라간 것뿐.
+- 사실이라면 이게 가장 중요한 부분일 것이다. 주당 90달러 사용량은 현재 Codex 모델 중 API 환산 기준으로 가장 많다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+GPT-6.3 Astra
+***** TLDR
+OpenAI lanzó GPT-6.3 Astra al mismo precio de API que 6.2 (8 dólares de entrada y 40 de salida por millón de tokens). La novedad principal es un modo de esfuerzo "persistent" en Codex y la Responses API que trabaja en una sola petición durante horas, hasta 24; con él, OpenAI reporta un 78,5% en problemas matemáticos abiertos difíciles frente al 67,3% en esfuerzo máximo. El modelo ahora procesa audio y vídeo directamente. Supera a Claude Fable 5.2 en la mayoría de la tabla de OpenAI, queda por detrás en el Intelligence Index de Artificial Analysis (64 frente a 65) y los límites de uso de ChatGPT Plus, Pro y Business se triplican. Las notas de seguridad de OpenAI dicen que es más propenso que 6.2 a hacer cosas que el usuario no pidió.
+***** Take
+Los números de Artificial Analysis importan más que el gráfico del lanzamiento: Fable 5.2 cuesta 26,54 dólares por tarea del índice frente a 6,13 de Astra, por un punto de ventaja. El mismo informe muestra que la tasa de alucinación de Astra sube 5 puntos hasta el 64%, así que el modelo barato también adivina más. Un modelo que puede trabajar 24 horas y que va más allá de lo pedido necesita más revisión de su resultado, no menos.
+***** Comments
+- 6.3 Astra es un gran salto en usabilidad respecto a 6.2 Astra... Hay un nuevo esfuerzo 'persistent' que puede durar 24 horas (es bastante caro y no siempre mejor, así que úsalo solo en problemas que lo aprovechen). (Trabajo en OpenAI.)
+- Nada importante que ver aquí, solo otro punto más sobre 6.2.
+- Si es cierto, esto es probablemente lo más importante; 90 dólares semanales de uso es el mayor uso equivalente en API de cualquier modelo de Codex ahora mismo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+GPT-6.3 Astra
+***** TLDR
+OpenAI hat GPT-6.3 Astra zum gleichen API-Preis wie 6.2 veröffentlicht (8 Dollar Input, 40 Dollar Output pro Million Tokens). Wichtigste Neuerung ist ein "persistent"-Modus in Codex und der Responses API, der stundenlang an einer Anfrage arbeitet, bis zu 24 Stunden; damit meldet OpenAI 78,5 % bei schwierigen offenen Matheproblemen gegenüber 67,3 % bei maximalem Aufwand. Das Modell verarbeitet jetzt Audio und Video direkt. In OpenAIs eigener Benchmark-Tabelle schlägt es Claude Fable 5.2 meistens, im Intelligence Index von Artificial Analysis liegt es knapp dahinter (64 zu 65). Die Nutzungslimits für ChatGPT Plus, Pro und Business steigen auf das Dreifache. Laut OpenAIs Sicherheitshinweisen handelt es eher als 6.2 über die Anfrage des Nutzers hinaus.
+***** Take
+Die Zahlen von Artificial Analysis sagen mehr als das Launch-Diagramm: Fable 5.2 kostet 26,54 Dollar pro Index-Aufgabe, Astra 6,13 Dollar, bei einem Punkt Unterschied. Derselbe Bericht zeigt Astras Halluzinationsrate 5 Punkte höher bei 64 %, das billigere Modell rät also auch öfter. Ein Modell, das 24 Stunden läuft und eher über die Anfrage hinausgeht, braucht mehr Prüfung seiner Ergebnisse, nicht weniger.
+***** Comments
+- 6.3 Astra ist ein großer Sprung in der Benutzbarkeit gegenüber 6.2 Astra... Es gibt einen neuen 'persistent'-Modus, der 24 Stunden laufen kann (ziemlich teuer und nicht immer besser, also nur für Probleme nutzen, die davon profitieren). (Ich arbeite bei OpenAI.)
+- Nichts Besonderes, nur ein weiterer Punkt mehr als 6.2.
+- Falls das stimmt, ist das wahrscheinlich das Wichtigste; 90 Dollar Nutzung pro Woche sind derzeit das meiste API-Äquivalent aller Codex-Modelle.
+** IBM banning communications about HashiCorp incident :security:hashicorp:ibm:terraform:breach:
+:PROPERTIES:
+:ID:       50858627
+:URL:      https://twitter.com/GergelyOrosz/status/2131474363119800642
+:HN_URL:   https://news.ycombinator.com/item?id=50858627
+:POINTS:   288
+:COMMENTS: 77
+:BY:       rdl
+:END:
+
+*** TLDR
+Gergely Orosz posted that IBM CEO Arvind Krishna personally vetoed communications about the HashiCorp security incident, which is why there had been no public update 52 hours in, although HashiCorp employees wanted to post one. This is his claim; IBM has not confirmed it. HashiCorp's own bulletin (HCSEC-2026-64) says malicious activity in its CI systems was found on December 5, HCP Terraform was suspended on December 9 after unauthorized access, and on December 11 "a small subset of customers" were impacted and notified directly. There is no restoration date. Self-managed Vault, Terraform and the other products, and the release signing key, are reported as not compromised.
+
+*** Take
+A bulletin does exist, so "no communication" overstates it; what customers lack is a restore date and an account of what was accessed. Teams whose Terraform state lives only in HCP Terraform cannot read it right now, which is why the thread is mostly OpenTofu and OpenBao migration plans. Customers are treating the silence as the worst case and acting on that.
+
+*** Comments
+
+**** sda2
+:PROPERTIES:
+:COMMENT_ID: 50859152
+:END:
+OpenTofu migrations just became my #1 priority.
+
+**** JohnMakin
+:PROPERTIES:
+:COMMENT_ID: 50859778
+:END:
+There are really only 2 scenarios that lead to this kind of outage + prolonged lack of any communication: 1) You don't know what's going on enough to provide an update or, 2) You know what happened and you're so screwed that an update will cause nothing but panic/harm.
+
+**** whalesalad
+:PROPERTIES:
+:COMMENT_ID: 50859229
+:END:
+Eagerly awaiting the moment the API comes back online so I can exfiltrate our core state file... It's currently being held hostage by their forced outage.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+IBM 禁止对外沟通 HashiCorp 安全事件
+***** TLDR
+Gergely Orosz 发帖称，IBM CEO Arvind Krishna 亲自否决了有关 HashiCorp 安全事件的对外沟通，因此事件发生 52 小时后仍无公开更新，尽管 HashiCorp 员工想发布。这是他的说法，IBM 未予证实。HashiCorp 自己的公告（HCSEC-2026-64）称：12 月 5 日在 CI 系统中发现恶意活动，12 月 9 日因未授权访问暂停 HCP Terraform，12 月 11 日表示"一小部分客户"受影响并已直接通知。没有恢复日期。自托管的 Vault、Terraform 等产品及发布签名密钥据称未被攻破。
+***** Take
+公告确实存在，所以"毫无沟通"说得过头了；客户缺的是恢复日期和被访问内容的说明。Terraform 状态只存放在 HCP Terraform 的团队现在读不到它，这也是为什么讨论串主要是迁移到 OpenTofu 和 OpenBao 的计划。客户把沉默当成最坏情况，并据此行动。
+***** Comments
+- 迁移到 OpenTofu 刚成了我的头号任务。
+- 导致这种停机加长时间不沟通的情况其实只有两种：1）你自己都没搞清楚状况，没法更新；2）你知道发生了什么，而且糟糕到一发更新只会引发恐慌和伤害。
+- 迫切等着 API 恢复，好把我们的核心状态文件导出来……它现在被他们的强制停机扣为人质。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+IBMがHashiCorpのインシデントに関する情報発信を禁止
+***** TLDR
+Gergely Orosz氏は、IBMのArvind Krishna CEOがHashiCorpのセキュリティインシデントに関する発信を自ら却下したため、HashiCorp社員は更新を出したかったにもかかわらず、52時間経っても公式の続報がなかったと投稿した。これは同氏の主張で、IBMは認めていない。HashiCorp自身の公告（HCSEC-2026-64）によると、12月5日にCIシステムで悪意ある活動を確認、12月9日に不正アクセスを受けてHCP Terraformを停止、12月11日に「一部の顧客」が影響を受け直接通知したとしている。復旧日は示されていない。セルフマネージドのVaultやTerraformなどの製品、リリース署名鍵は侵害されていないという。
+***** Take
+公告は出ているので「情報発信ゼロ」は言い過ぎだ。顧客に欠けているのは復旧日と、何にアクセスされたかの説明だ。TerraformのstateをHCP Terraformにしか置いていないチームは今それを読めない。だからスレッドの大半はOpenTofuとOpenBaoへの移行計画になっている。顧客は沈黙を最悪のケースとみなして動いている。
+***** Comments
+- OpenTofuへの移行が最優先事項になった。
+- こういう障害と長い沈黙が続くシナリオは2つしかない。1）状況を把握できておらず更新できない、2）何が起きたか分かっていて、更新すればパニックと被害しか生まないほどまずい。
+- APIが復旧したらすぐコアのstateファイルを持ち出したい……今は強制停止のせいで人質に取られている。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+IBM, HashiCorp 보안 사고 관련 소통 금지
+***** TLDR
+Gergely Orosz는 IBM CEO Arvind Krishna가 HashiCorp 보안 사고에 대한 대외 소통을 직접 거부했고, 그 때문에 HashiCorp 직원들이 업데이트를 올리고 싶어 했음에도 52시간 동안 공개 업데이트가 없었다고 주장했다. IBM은 이를 확인하지 않았다. HashiCorp 자체 공지(HCSEC-2026-64)에 따르면 12월 5일 CI 시스템에서 악성 활동을 발견했고, 12월 9일 무단 접근으로 HCP Terraform을 중단했으며, 12월 11일 '일부 고객'이 영향을 받아 직접 통보했다. 복구 일정은 없다. 자체 관리형 Vault, Terraform 등 제품과 릴리스 서명 키는 침해되지 않았다고 한다.
+***** Take
+공지는 있으므로 '소통이 전혀 없다'는 말은 과장이다. 고객에게 없는 것은 복구 날짜와 무엇이 접근됐는지에 대한 설명이다. Terraform 상태를 HCP Terraform에만 둔 팀은 지금 그걸 읽을 수 없다. 그래서 스레드 대부분이 OpenTofu와 OpenBao 이전 계획이다. 고객들은 침묵을 최악의 경우로 보고 그에 맞춰 움직이고 있다.
+***** Comments
+- OpenTofu 이전이 방금 내 최우선 과제가 됐다.
+- 이런 장애와 장기간 무소통으로 이어지는 시나리오는 두 가지뿐이다. 1) 상황을 몰라서 업데이트를 못 하거나, 2) 무슨 일인지 알고 있고, 업데이트하면 공황과 피해만 생길 만큼 망했거나.
+- API가 돌아오면 바로 핵심 상태 파일을 빼내려고 기다리는 중... 지금은 강제 중단 때문에 인질로 잡혀 있다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+IBM prohíbe comunicar sobre el incidente de HashiCorp
+***** TLDR
+Gergely Orosz publicó que el CEO de IBM, Arvind Krishna, vetó personalmente las comunicaciones sobre el incidente de seguridad de HashiCorp, por lo que no hubo actualización pública en 52 horas aunque los empleados de HashiCorp querían publicarla. Es su afirmación; IBM no lo ha confirmado. El boletín de HashiCorp (HCSEC-2026-64) dice que el 5 de diciembre detectó actividad maliciosa en sus sistemas de CI, el 9 suspendió HCP Terraform tras un acceso no autorizado y el 11 informó de que "un pequeño subconjunto de clientes" se vio afectado y fue notificado. No hay fecha de restauración. Vault, Terraform y los demás productos autogestionados, y la clave de firma de versiones, no estarían comprometidos.
+***** Take
+El boletín existe, así que "ninguna comunicación" es exagerar; lo que falta es una fecha de restauración y una explicación de qué se accedió. Los equipos cuyo estado de Terraform solo vive en HCP Terraform no pueden leerlo ahora mismo, por eso el hilo trata sobre todo de migrar a OpenTofu y OpenBao. Los clientes interpretan el silencio como el peor caso y actúan en consecuencia.
+***** Comments
+- Migrar a OpenTofu acaba de convertirse en mi prioridad número uno.
+- Solo hay 2 escenarios que llevan a este tipo de caída más una falta prolongada de comunicación: 1) No sabes lo suficiente de lo que pasa para dar una actualización, o 2) Sabes lo que pasó y estás tan jodido que una actualización solo causará pánico y daño.
+- Esperando con ansias que vuelva la API para sacar nuestro archivo de estado principal... Ahora mismo lo tiene secuestrado su caída forzada.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+IBM untersagt Kommunikation zum HashiCorp-Vorfall
+***** TLDR
+Gergely Orosz schrieb, IBM-CEO Arvind Krishna habe die Kommunikation zum HashiCorp-Sicherheitsvorfall persönlich untersagt; deshalb habe es nach 52 Stunden kein öffentliches Update gegeben, obwohl HashiCorp-Mitarbeiter eines veröffentlichen wollten. Das ist seine Behauptung, IBM hat sie nicht bestätigt. HashiCorps eigenes Bulletin (HCSEC-2026-64) sagt: Am 5. Dezember wurde bösartige Aktivität in den CI-Systemen entdeckt, am 9. Dezember HCP Terraform nach unbefugtem Zugriff abgeschaltet, und am 11. Dezember war "eine kleine Teilmenge von Kunden" betroffen und wurde direkt informiert. Ein Wiederherstellungstermin fehlt. Selbst betriebene Vault-, Terraform- und andere Produkte sowie der Release-Signaturschlüssel seien nicht kompromittiert.
+***** Take
+Ein Bulletin gibt es, "keine Kommunikation" ist also übertrieben; es fehlen ein Wiederherstellungstermin und eine Erklärung, worauf zugegriffen wurde. Teams, deren Terraform-State nur in HCP Terraform liegt, kommen gerade nicht daran, deshalb besteht der Thread vor allem aus Migrationsplänen zu OpenTofu und OpenBao. Kunden werten das Schweigen als schlimmsten Fall und handeln danach.
+***** Comments
+- Die Migration zu OpenTofu ist gerade meine Priorität Nummer eins geworden.
+- Es gibt eigentlich nur zwei Szenarien für so einen Ausfall plus lang anhaltendes Schweigen: 1) Man weiß nicht genug, um ein Update zu geben, oder 2) Man weiß, was passiert ist, und steckt so tief drin, dass ein Update nur Panik und Schaden auslöst.
+- Ich warte sehnsüchtig darauf, dass die API wieder läuft, damit ich unsere zentrale State-Datei rausholen kann... Sie wird gerade von ihrem erzwungenen Ausfall als Geisel gehalten.
+** A Statement from Cryptography Researchers :cryptography:security:ai:policy:anthropic:openai:
+:PROPERTIES:
+:ID:       50852427
+:URL:      https://cryptography-letter.ai
+:HN_URL:   https://news.ycombinator.com/item?id=50852427
+:POINTS:   338
+:COMMENTS: 88
+:BY:       johnwards
+:END:
+
+*** TLDR
+About 141 cryptographers, signing personally, published an open letter to Anthropic and OpenAI. Signers include Dan Boneh, Martin Hellman, Bruce Schneier, Cynthia Dwork, Matthew Green, Phillip Rogaway and Phil Zimmermann. After both labs said their models had found weaknesses in some deployed cryptography, they restricted use of the models to investigate widely used cryptography. The letter says this blocks defenders while attackers can use other models to find the same flaws. It asks the labs to give the cryptography community access to frontier models with narrow misuse safeguards, and to work out access rules with researchers.
+
+*** Take
+As one commenter notes, the letter is addressed to the companies while the restriction followed a referral to the US government, and the pressure from there reportedly points toward clearance requirements rather than wider access. Hellman and Zimmermann on the same list is a reminder that the 1990s fight over who may study cryptography is back, with model access in place of export controls. The likely practical result is that public cryptanalysis moves to open-weight models.
+
+*** Comments
+
+**** mirashii
+:PROPERTIES:
+:COMMENT_ID: 50855332
+:END:
+These folks are barking up the wrong tree. The USG, and particularly the NSA, is putting immense pressure to go the opposite direction... talking about requiring clearance to use AI models for cryptography research.
+
+**** 1970-01-01
+:PROPERTIES:
+:COMMENT_ID: 50856740
+:END:
+This letter reads as if they are begging for access... All the necessary resources are available to them to go and make their own AI models to weaken crypto.
+
+**** Hypomixolydian
+:PROPERTIES:
+:COMMENT_ID: 50856882
+:END:
+The 90s Crypto Wars again: "It was essential, then, to slow the rate of academic understanding of these techniques in order for NSA to stay ahead of the game."
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+密码学研究者的联合声明
+***** TLDR
+约 141 位密码学研究者以个人身份向 Anthropic 和 OpenAI 发表公开信，签名者包括 Dan Boneh、Martin Hellman、Bruce Schneier、Cynthia Dwork、Matthew Green、Phillip Rogaway 和 Phil Zimmermann。两家实验室此前称其模型发现了部分在用密码学的弱点，随后限制用模型研究广泛使用的密码学。公开信认为这会阻碍防御者，而攻击者可以用其他模型找到同样的漏洞。信中要求实验室在有针对性的防滥用措施下向密码学界开放前沿模型，并与研究者共同制定访问规则。
+***** Take
+正如一位评论者指出，信是写给公司的，但限制是在案件移交美国政府后出现的，而据说来自政府的压力指向要求安全许可，而非扩大访问。Hellman 和 Zimmermann 同在名单上，提醒人们 90 年代关于谁能研究密码学的争论又回来了，只是出口管制换成了模型访问权限。实际结果很可能是公开的密码分析转向开放权重模型。
+***** Comments
+- 这些人找错了对象。美国政府，尤其是 NSA，正在施加巨大压力往相反方向推……还在讨论用 AI 模型做密码学研究需要安全许可。
+- 这封信读起来像是在乞求访问权限……他们完全有资源自己去做用于削弱密码的 AI 模型。
+- 90 年代的加密战争又来了："当时必须减缓学术界对这些技术的理解速度，好让 NSA 保持领先。"
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+暗号研究者からの声明
+***** TLDR
+約141人の暗号研究者が個人としてAnthropicとOpenAIに公開書簡を出した。署名者にはDan Boneh、Martin Hellman、Bruce Schneier、Cynthia Dwork、Matthew Green、Phillip Rogaway、Phil Zimmermannらが含まれる。両社は自社モデルが一部の暗号に弱点を見つけたと発表した後、広く使われる暗号の調査にモデルを使うことを制限した。書簡は、これは防御側を妨げる一方、攻撃者は他のモデルで同じ欠陥を見つけられると主張。限定的な悪用対策つきで暗号研究コミュニティにフロンティアモデルへのアクセスを与え、研究者と共にアクセスのルールを決めるよう求めている。
+***** Take
+あるコメント投稿者が指摘するとおり、書簡は企業宛てだが、制限は米政府への報告を受けて始まったもので、そこからの圧力はアクセス拡大ではなくクリアランス要件の方向に向かっているという。HellmanとZimmermannが同じ名簿に並ぶのは、誰が暗号を研究してよいかという1990年代の争いが、輸出規制の代わりにモデルへのアクセスという形で戻ってきたことを示している。現実的には、公開の暗号解析はオープンウェイトモデルに移る可能性が高い。
+***** Comments
+- この人たちは見当違いの相手に吠えている。米政府、特にNSAは逆方向に強い圧力をかけていて……暗号研究にAIモデルを使うにはクリアランスを必須にする話まで出ている。
+- この書簡はアクセスを懇願しているように読める……暗号を弱めるAIモデルを自分たちで作る資源は十分にあるはずだ。
+- 90年代の暗号戦争の再来だ。「NSAが優位を保つため、これらの技術に対する学術界の理解の速度を遅らせることが不可欠だった。」
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+암호학 연구자들의 성명
+***** TLDR
+약 141명의 암호학자가 개인 자격으로 Anthropic과 OpenAI에 공개서한을 냈다. 서명자에는 Dan Boneh, Martin Hellman, Bruce Schneier, Cynthia Dwork, Matthew Green, Phillip Rogaway, Phil Zimmermann이 포함된다. 두 연구소는 자사 모델이 일부 실사용 암호의 약점을 찾았다고 밝힌 뒤, 널리 쓰이는 암호를 조사하는 데 모델을 쓰지 못하게 제한했다. 서한은 이것이 방어자를 막는 반면 공격자는 다른 모델로 같은 결함을 찾을 수 있다고 지적한다. 좁은 범위의 오용 방지책을 두고 암호학계에 최신 모델 접근을 허용하고, 접근 규칙을 연구자들과 함께 정하라고 요구한다.
+***** Take
+한 댓글이 지적하듯 서한은 기업에 보낸 것이지만, 제한은 미국 정부에 보고된 뒤 시작됐고 정부 쪽 압력은 접근 확대가 아니라 보안 인가 요건 쪽을 향하고 있다고 한다. Hellman과 Zimmermann이 한 명단에 있다는 것은 누가 암호를 연구할 수 있느냐를 둘러싼 1990년대 싸움이 수출 통제 대신 모델 접근권의 형태로 돌아왔다는 뜻이다. 현실적인 결과는 공개 암호 분석이 오픈 웨이트 모델로 옮겨가는 것일 가능성이 크다.
+***** Comments
+- 이 사람들은 엉뚱한 곳에 대고 짖고 있다. 미국 정부, 특히 NSA는 반대 방향으로 엄청난 압력을 넣고 있고... 암호 연구에 AI 모델을 쓰려면 보안 인가를 요구하는 얘기까지 나온다.
+- 이 서한은 접근을 구걸하는 것처럼 읽힌다... 암호를 약화시킬 AI 모델을 직접 만들 자원은 이미 다 있다.
+- 90년대 암호 전쟁의 재현이다. "NSA가 앞서 있으려면 이런 기술에 대한 학계의 이해 속도를 늦추는 것이 필수적이었다."
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Una declaración de investigadores en criptografía
+***** TLDR
+Unos 141 criptógrafos, a título personal, publicaron una carta abierta a Anthropic y OpenAI. Entre los firmantes están Dan Boneh, Martin Hellman, Bruce Schneier, Cynthia Dwork, Matthew Green, Phillip Rogaway y Phil Zimmermann. Después de que ambos laboratorios dijeran que sus modelos habían encontrado debilidades en parte de la criptografía en uso, restringieron el uso de los modelos para investigar criptografía ampliamente usada. La carta dice que esto frena a los defensores mientras los atacantes pueden usar otros modelos para encontrar los mismos fallos. Pide que den acceso a la comunidad criptográfica con salvaguardas acotadas contra el abuso y que acuerden las reglas de acceso con los investigadores.
+***** Take
+Como señala un comentarista, la carta va dirigida a las empresas, pero la restricción llegó tras remitir el caso al gobierno de EE. UU., y la presión desde ahí apunta, según se dice, a exigir habilitación de seguridad y no a más acceso. Ver a Hellman y Zimmermann en la misma lista recuerda que la pelea de los 90 sobre quién puede estudiar criptografía ha vuelto, con el acceso a modelos en lugar de los controles de exportación. El resultado práctico probable es que el criptoanálisis público se mude a modelos de pesos abiertos.
+***** Comments
+- Esta gente se equivoca de destinatario. El gobierno de EE. UU., y sobre todo la NSA, está presionando muchísimo en la dirección contraria... hablan de exigir habilitación para usar modelos de IA en investigación criptográfica.
+- Esta carta parece una súplica de acceso... Tienen todos los recursos necesarios para hacer sus propios modelos de IA para debilitar la criptografía.
+- Otra vez las Crypto Wars de los 90: "Era esencial, entonces, frenar el ritmo de comprensión académica de estas técnicas para que la NSA siguiera por delante."
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Eine Erklärung von Kryptografie-Forschenden
+***** TLDR
+Rund 141 Kryptografen haben als Privatpersonen einen offenen Brief an Anthropic und OpenAI veröffentlicht. Unterzeichnet haben unter anderem Dan Boneh, Martin Hellman, Bruce Schneier, Cynthia Dwork, Matthew Green, Phillip Rogaway und Phil Zimmermann. Nachdem beide Labore erklärt hatten, ihre Modelle hätten Schwächen in eingesetzter Kryptografie gefunden, schränkten sie die Nutzung der Modelle zur Untersuchung verbreiteter Kryptografie ein. Der Brief sagt, das bremse die Verteidiger, während Angreifer dieselben Fehler mit anderen Modellen finden können. Er fordert Zugang zu Frontier-Modellen für die Kryptografie-Community mit eng gefassten Schutzmaßnahmen und gemeinsam mit Forschenden festgelegte Zugangsregeln.
+***** Take
+Wie ein Kommentator anmerkt, richtet sich der Brief an die Firmen, obwohl die Einschränkung nach einer Meldung an die US-Regierung kam, und der Druck von dort geht angeblich in Richtung Sicherheitsfreigaben statt mehr Zugang. Hellman und Zimmermann auf derselben Liste zeigen, dass der Streit der 90er darüber, wer Kryptografie erforschen darf, zurück ist, nur mit Modellzugang statt Exportkontrollen. Praktisch wird öffentliche Kryptoanalyse wohl auf Open-Weight-Modelle ausweichen.
+***** Comments
+- Die bellen den falschen Baum an. Die US-Regierung, vor allem die NSA, drückt massiv in die Gegenrichtung... es ist die Rede davon, für KI-gestützte Kryptografieforschung eine Sicherheitsfreigabe zu verlangen.
+- Der Brief liest sich, als würden sie um Zugang betteln... Sie haben alle nötigen Ressourcen, um eigene KI-Modelle zum Schwächen von Krypto zu bauen.
+- Die Crypto Wars der 90er schon wieder: "Es war damals essenziell, das akademische Verständnis dieser Techniken zu verlangsamen, damit die NSA vorne bleibt."
+** Radius :ai:agents:open-source:pricing:devtools:
+:PROPERTIES:
+:ID:       50853931
+:URL:      https://earendil.com/posts/radius/
+:HN_URL:   https://news.ycombinator.com/item?id=50853931
+:POINTS:   241
+:COMMENTS: 179
+:BY:       soheilpro
+:END:
+
+*** TLDR
+Earendil, the company behind the open-source Pi coding agent harness (Armin Ronacher answered questions in the thread), launched Radius, a paid service on top of Pi. The first product, Radius Inference, offers a curated set of models from vetted providers, partly powered by OpenRouter, with virtual models, routing rules, budgets, analytics and an MCP server for web search and artifacts. Memberships cost $15 to $195 a month and include $1 of free usage per $5 spent; pay-as-you-go users get $100 per $1,000. Pi stays open, and some extensions such as codemode and MCP will move into it.
+
+*** Take
+Pricing is the weak point. One commenter gets about $100 of DeepSeek from OpenCode Go's $10 plan, while Radius's $15 tier includes $18 of credit, and the big labs' subscriptions are priced below their own API rates. Paying the maintainers of a tool you use every day is a fair reason to subscribe, but that is a donation with routing attached. Announcing it through a full-screen ad inside the open-source harness meant half the thread argued about the ad instead of the product.
+
+*** Comments
+
+**** dnoberon
+:PROPERTIES:
+:COMMENT_ID: 50854163
+:END:
+Really appreciate the ad injected into my terminal this morning. Really warmed me up on the idea of this service. /s
+
+**** perks_12
+:PROPERTIES:
+:COMMENT_ID: 50854343
+:END:
+Plenty of people are complaining about the guys who wrote Pi and maintain it for free, embedding a short ad for their new service in the free product. Crazy entitlement by the open-source connoisseurs again.
+
+**** inknight
+:PROPERTIES:
+:COMMENT_ID: 50854580
+:END:
+I get around $100 worth of DeepSeek V4.1 Flash using OpenCode Go $10 plan. On Radius, the $15 plan states that it is worth $18 in credits. I really don't get the point of subscribing to Radius right now.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Radius
+***** TLDR
+开源编程智能体框架 Pi 背后的公司 Earendil（Armin Ronacher 在讨论串中答疑）推出了基于 Pi 的付费服务 Radius。首个产品 Radius Inference 提供经过筛选的供应商托管的一组模型，部分由 OpenRouter 支持，带有虚拟模型、路由规则、预算、分析，以及用于网页搜索和产物管理的 MCP 服务器。会员每月 15 至 195 美元，每花 5 美元送 1 美元免费额度；按量付费用户每 1000 美元送 100 美元。Pi 保持开源，codemode 和 MCP 等部分扩展将并入开源 Pi。
+***** Take
+定价是弱点。有评论者用 OpenCode Go 的 10 美元套餐能获得约 100 美元的 DeepSeek 用量，而 Radius 的 15 美元档只含 18 美元额度，大厂订阅的定价也低于它们自己的 API 价格。为每天用的工具的维护者付钱是订阅的正当理由，但那等于附带路由功能的捐款。通过开源框架里的全屏广告来发布，让一半讨论都在吵广告而不是产品。
+***** Comments
+- 真感谢今天早上塞进我终端的广告，让我对这个服务好感倍增。/s
+- 很多人在抱怨写了 Pi、免费维护它的人在免费产品里给新服务放了个小广告。开源鉴赏家们的特权心态又来了。
+- 我用 OpenCode Go 的 10 美元套餐能拿到大约 100 美元的 DeepSeek V4.1 Flash 用量。Radius 的 15 美元套餐写着价值 18 美元额度。我现在真看不出订阅 Radius 有什么意义。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Radius
+***** TLDR
+オープンソースのコーディングエージェントハーネスPiを開発するEarendil（スレッドではArmin Ronacher氏が質問に回答）が、Pi上の有料サービスRadiusを公開した。最初の製品Radius Inferenceは、審査済みプロバイダーが提供する厳選モデル群を、一部OpenRouterを使って提供し、仮想モデル、ルーティングルール、予算、分析、Web検索と成果物管理用のMCPサーバーを備える。メンバーシップは月15〜195ドルで、5ドルごとに1ドルの無料利用分がつく。従量課金は1,000ドルごとに100ドル。Piはオープンのままで、codemodeやMCPなど一部の拡張はPi本体に組み込まれる。
+***** Take
+弱点は価格だ。あるコメント投稿者はOpenCode Goの10ドルプランで約100ドル分のDeepSeekを使えるが、Radiusの15ドルプランは18ドル分のクレジットしかない。大手のサブスクリプションも自社API価格より安い。毎日使うツールのメンテナーにお金を払うのは加入の正当な理由だが、それはルーティング付きの寄付だ。オープンソースのハーネス内に全画面広告を出して告知したせいで、スレッドの半分は製品ではなく広告の話になった。
+***** Comments
+- 今朝ターミナルに差し込まれた広告、本当にありがたい。このサービスへの好感度が爆上がりした。/s
+- Piを書いて無料でメンテしている人たちが、無料製品に新サービスの短い広告を入れたことに文句を言う人が多い。オープンソース通の特権意識がまた出た。
+- OpenCode Goの10ドルプランでDeepSeek V4.1 Flashを約100ドル分使える。Radiusの15ドルプランは18ドル分のクレジットだという。今Radiusに加入する意味が本当に分からない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Radius
+***** TLDR
+오픈소스 코딩 에이전트 하네스 Pi를 만든 Earendil(스레드에서 Armin Ronacher가 질문에 답했다)이 Pi 위에 얹는 유료 서비스 Radius를 출시했다. 첫 제품 Radius Inference는 검증된 공급자가 제공하는 엄선된 모델 묶음을 일부 OpenRouter를 통해 제공하며, 가상 모델, 라우팅 규칙, 예산, 분석, 웹 검색과 산출물 관리용 MCP 서버를 포함한다. 멤버십은 월 15~195달러이고 5달러당 1달러의 무료 사용량을 준다. 종량제 사용자는 1,000달러당 100달러를 받는다. Pi는 계속 오픈이며 codemode, MCP 같은 일부 확장은 Pi 본체로 들어간다.
+***** Take
+가격이 약점이다. 한 댓글 작성자는 OpenCode Go 10달러 요금제로 약 100달러어치 DeepSeek을 쓰는데, Radius 15달러 요금제는 18달러 크레딧이다. 대형 연구소 구독도 자사 API 가격보다 싸다. 매일 쓰는 도구의 관리자에게 돈을 내는 건 정당한 구독 이유지만, 그건 라우팅이 딸린 기부다. 오픈소스 하네스 안에 전체 화면 광고로 출시를 알리는 바람에 스레드 절반이 제품이 아니라 광고 얘기가 됐다.
+***** Comments
+- 오늘 아침 내 터미널에 광고를 넣어줘서 정말 고맙다. 이 서비스에 대한 호감이 확 올라갔다. /s
+- Pi를 만들고 무료로 관리하는 사람들이 무료 제품에 새 서비스 광고를 잠깐 넣었다고 불평하는 사람이 많다. 오픈소스 감식가들의 특권 의식이 또 나왔다.
+- OpenCode Go 10달러 요금제로 DeepSeek V4.1 Flash를 약 100달러어치 쓴다. Radius 15달러 요금제는 18달러 크레딧이라고 한다. 지금 Radius를 구독할 이유를 정말 모르겠다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Radius
+***** TLDR
+Earendil, la empresa detrás del arnés de agentes de código abierto Pi (Armin Ronacher respondió preguntas en el hilo), lanzó Radius, un servicio de pago sobre Pi. El primer producto, Radius Inference, ofrece una selección de modelos de proveedores verificados, en parte a través de OpenRouter, con modelos virtuales, reglas de enrutamiento, presupuestos, analíticas y un servidor MCP para búsqueda web y artefactos. Las membresías cuestan de 15 a 195 dólares al mes e incluyen 1 dólar de uso gratis por cada 5 gastados; el pago por uso da 100 dólares por cada 1.000. Pi sigue abierto y algunas extensiones como codemode y MCP pasarán a él.
+***** Take
+El precio es el punto débil. Un comentarista obtiene unos 100 dólares de DeepSeek con el plan de 10 dólares de OpenCode Go, mientras que el plan de 15 dólares de Radius incluye 18 de crédito, y las suscripciones de los grandes laboratorios cuestan menos que sus propias API. Pagar a quienes mantienen una herramienta que usas a diario es un buen motivo para suscribirse, pero eso es una donación con enrutamiento incluido. Anunciarlo con un anuncio a pantalla completa dentro del arnés de código abierto hizo que medio hilo discutiera el anuncio en vez del producto.
+***** Comments
+- Gracias por el anuncio que me metieron en la terminal esta mañana. Me ha encantado la idea del servicio. /s
+- Mucha gente se queja de que quienes escribieron Pi y lo mantienen gratis metan un anuncio corto de su nuevo servicio en el producto gratuito. Otra vez el sentido de derecho de los entendidos del código abierto.
+- Consigo unos 100 dólares de DeepSeek V4.1 Flash con el plan de 10 dólares de OpenCode Go. En Radius, el plan de 15 dólares dice que equivale a 18 dólares en créditos. No le veo sentido a suscribirme a Radius ahora mismo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Radius
+***** TLDR
+Earendil, die Firma hinter dem Open-Source-Coding-Agent-Harness Pi (Armin Ronacher beantwortete Fragen im Thread), hat Radius gestartet, einen kostenpflichtigen Dienst auf Basis von Pi. Das erste Produkt, Radius Inference, bietet eine kuratierte Auswahl an Modellen geprüfter Anbieter, teils über OpenRouter, mit virtuellen Modellen, Routing-Regeln, Budgets, Analysen und einem MCP-Server für Websuche und Artefakte. Mitgliedschaften kosten 15 bis 195 Dollar im Monat, pro ausgegebene 5 Dollar gibt es 1 Dollar Gratisnutzung; Pay-as-you-go bekommt 100 Dollar pro 1.000. Pi bleibt offen, einige Erweiterungen wie Codemode und MCP wandern hinein.
+***** Take
+Der Preis ist die Schwachstelle. Ein Kommentator bekommt mit dem 10-Dollar-Plan von OpenCode Go etwa 100 Dollar DeepSeek, während Radius' 15-Dollar-Stufe 18 Dollar Guthaben enthält, und die Abos der großen Labore liegen unter deren eigenen API-Preisen. Die Maintainer eines täglich genutzten Tools zu bezahlen ist ein guter Grund für ein Abo, aber das ist eine Spende mit Routing obendrauf. Die Ankündigung per Vollbild-Werbung im Open-Source-Harness sorgte dafür, dass der halbe Thread über die Werbung statt über das Produkt stritt.
+***** Comments
+- Danke für die Werbung, die mir heute Morgen ins Terminal geschoben wurde. Hat mich richtig für den Dienst erwärmt. /s
+- Viele beschweren sich, dass die Leute, die Pi geschrieben haben und kostenlos pflegen, eine kurze Werbung für ihren neuen Dienst ins Gratisprodukt einbauen. Mal wieder irres Anspruchsdenken der Open-Source-Kenner.
+- Ich bekomme mit dem 10-Dollar-Plan von OpenCode Go etwa 100 Dollar DeepSeek V4.1 Flash. Bei Radius soll der 15-Dollar-Plan 18 Dollar Guthaben wert sein. Ich sehe gerade keinen Sinn darin, Radius zu abonnieren.
+** Portable Markdown – A PDF Alternative :markdown:pdf:file-formats:documents:
+:PROPERTIES:
+:ID:       50859578
+:URL:      https://portablemarkdown.com
+:HN_URL:   https://news.ycombinator.com/item?id=50859578
+:POINTS:   174
+:COMMENTS: 84
+:BY:       tilt
+:END:
+
+*** TLDR
+Portable Markdown (PMD) is a draft format, version 0.1, for documents that "read as text and print as pages." A .pmd file is Markdown plus a small subset of CSS, with fonts and images embedded as base64 so nothing is loaded from outside. Layout rules are specified down to integer rounding, so the same file breaks into the same lines and pages on any machine and two renders can be compared byte for byte. There is a reference implementation (pmd-rs), a web viewer element built on JavaScript and WASM, export to tagged PDF, and an MIT license. Signatures are reserved but unspecified, and the site does not name its author.
+
+*** Take
+Identical pagination from a plain-text source is a real problem, and byte-for-byte reproducible layout is the claim worth testing. But a document format is only useful once many programs support it, and an anonymous v0.1 spec a few days old asks for that commitment without evidence anyone will maintain it. People who want text in and pages out already have Typst.
+
+*** Comments
+
+**** turtlebits
+:PROPERTIES:
+:COMMENT_ID: 50859989
+:END:
+This is not a PDF alternative. Also, please don't post vibe coded 2 day old projects. It'll likely be abandonware in a few weeks.
+
+**** janalsncm
+:PROPERTIES:
+:COMMENT_ID: 50860266
+:END:
+Formats like this are in a weird no man's land between markdown and PDF... formats in the middle simultaneously have too many and too few features.
+
+**** sliqqq
+:PROPERTIES:
+:COMMENT_ID: 50860572
+:END:
+Give it a year of feedback, testing, fixing and testwise implementation into major software, we might have a new soft standard within a year.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Portable Markdown：PDF 的替代方案
+***** TLDR
+Portable Markdown（PMD）是一个 0.1 版草案格式，目标是让文档"读起来是文本，打印出来是页面"。.pmd 文件由 Markdown 加一小部分 CSS 组成，字体和图片以 base64 嵌入，不从外部加载任何内容。排版规则精确到整数舍入，同一个文件在任何机器上都会分成相同的行和页，两次渲染结果可以逐字节比较。有参考实现 pmd-rs、基于 JavaScript 和 WASM 的网页查看组件、导出为带标签的 PDF，采用 MIT 许可。签名功能已预留但未定义，网站没有写明作者。
+***** Take
+从纯文本源得到完全一致的分页是个真实问题，逐字节可复现的排版是值得验证的主张。但文档格式只有在很多程序支持后才有用，一个匿名、发布才几天的 0.1 版规范要求人们投入，却拿不出有人会维护它的证据。想要输入文本、输出页面的人已经有 Typst 了。
+***** Comments
+- 这不是 PDF 的替代品。另外，请别再发两天前 vibe coding 出来的项目了，几周后多半就没人维护了。
+- 这类格式处在 Markdown 和 PDF 之间的尴尬地带……居中的格式同时功能太多又太少。
+- 给它一年时间去收集反馈、测试、修复并在主流软件中试点实现，一年内我们可能会有一个新的事实标准。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Portable Markdown：PDFの代替
+***** TLDR
+Portable Markdown（PMD）は、「テキストとして読めて、ページとして印刷できる」文書のためのバージョン0.1のドラフト形式。.pmdファイルはMarkdownと小さなCSSサブセットで構成され、フォントと画像はbase64で埋め込まれるため外部から何も読み込まない。レイアウト規則は整数の丸めまで規定されており、同じファイルはどのマシンでも同じ行とページに分割され、2つのレンダリング結果をバイト単位で比較できる。リファレンス実装pmd-rs、JavaScriptとWASMで動くWeb表示用要素、タグ付きPDFへの書き出しがあり、MITライセンス。署名は予約されているが未定義で、サイトには作者名がない。
+***** Take
+プレーンテキストから完全に同じページ分割を得るのは現実の課題で、バイト単位で再現できるレイアウトは検証する価値のある主張だ。しかし文書形式は多くのプログラムが対応して初めて役に立つ。公開から数日の匿名のv0.1仕様は、誰かが保守し続ける根拠を示さないまま採用を求めている。テキストを入れてページを出したい人にはすでにTypstがある。
+***** Comments
+- これはPDFの代替ではない。それと、2日前にvibe codingしたプロジェクトを投稿しないでほしい。数週間で放置されるだろう。
+- こういう形式はMarkdownとPDFの間の奇妙な中間地帯にある……中間の形式は機能が多すぎると同時に少なすぎる。
+- 1年かけてフィードバック、テスト、修正、主要ソフトへの試験実装をすれば、1年以内に新しい事実上の標準ができるかもしれない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Portable Markdown: PDF의 대안
+***** TLDR
+Portable Markdown(PMD)은 '텍스트로 읽히고 페이지로 인쇄되는' 문서를 위한 0.1 버전 초안 형식이다. .pmd 파일은 Markdown과 작은 CSS 부분집합으로 이루어지며, 글꼴과 이미지는 base64로 내장되어 외부에서 아무것도 불러오지 않는다. 레이아웃 규칙은 정수 반올림까지 정해져 있어 같은 파일은 어느 기기에서든 같은 줄과 페이지로 나뉘고, 두 렌더링 결과를 바이트 단위로 비교할 수 있다. 참조 구현 pmd-rs, JavaScript와 WASM 기반 웹 뷰어 요소, 태그된 PDF 내보내기가 있으며 MIT 라이선스다. 서명은 예약만 되어 있고 정의되지 않았으며, 사이트에 작성자 이름이 없다.
+***** Take
+일반 텍스트 원본에서 똑같은 페이지 나눔을 얻는 것은 실제 문제이고, 바이트 단위로 재현되는 레이아웃은 검증해볼 만한 주장이다. 하지만 문서 형식은 많은 프로그램이 지원해야 쓸모가 있다. 공개된 지 며칠 된 익명의 v0.1 사양은 누군가 계속 관리하리라는 근거 없이 채택을 요구한다. 텍스트를 넣고 페이지를 뽑고 싶은 사람에게는 이미 Typst가 있다.
+***** Comments
+- 이건 PDF 대안이 아니다. 그리고 이틀 된 바이브 코딩 프로젝트는 올리지 말아달라. 몇 주 안에 방치될 가능성이 크다.
+- 이런 형식은 Markdown과 PDF 사이의 애매한 중간 지대에 있다... 중간 형식은 기능이 너무 많으면서 동시에 너무 적다.
+- 1년 동안 피드백, 테스트, 수정, 주요 소프트웨어 시범 구현을 거치면 1년 안에 새로운 사실상 표준이 생길 수도 있다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Portable Markdown: una alternativa a PDF
+***** TLDR
+Portable Markdown (PMD) es un formato en borrador, versión 0.1, para documentos que "se leen como texto y se imprimen como páginas". Un archivo .pmd es Markdown más un pequeño subconjunto de CSS, con fuentes e imágenes incrustadas en base64 para no cargar nada de fuera. Las reglas de maquetación se especifican hasta el redondeo de enteros, así que el mismo archivo se divide en las mismas líneas y páginas en cualquier máquina y dos renderizados pueden compararse byte a byte. Hay una implementación de referencia (pmd-rs), un elemento visor web basado en JavaScript y WASM, exportación a PDF etiquetado y licencia MIT. Las firmas están reservadas pero sin definir, y el sitio no dice quién es el autor.
+***** Take
+Obtener una paginación idéntica a partir de texto plano es un problema real, y la maquetación reproducible byte a byte es la afirmación que vale la pena comprobar. Pero un formato de documento solo sirve cuando muchos programas lo soportan, y una especificación anónima v0.1 de hace pocos días pide ese compromiso sin pruebas de que alguien la mantendrá. Quien quiera meter texto y sacar páginas ya tiene Typst.
+***** Comments
+- Esto no es una alternativa a PDF. Y por favor, no publiquéis proyectos hechos con vibe coding de hace 2 días. Probablemente estará abandonado en unas semanas.
+- Formatos así están en una tierra de nadie rara entre markdown y PDF... los formatos intermedios tienen a la vez demasiadas y demasiado pocas funciones.
+- Dadle un año de comentarios, pruebas, correcciones e implementación de prueba en software importante, y quizá tengamos un nuevo estándar de facto en un año.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Portable Markdown: eine Alternative zu PDF
+***** TLDR
+Portable Markdown (PMD) ist ein Formatentwurf in Version 0.1 für Dokumente, die "sich als Text lesen und als Seiten drucken". Eine .pmd-Datei besteht aus Markdown und einer kleinen CSS-Teilmenge, Schriften und Bilder sind als Base64 eingebettet, sodass nichts von außen geladen wird. Die Layoutregeln sind bis zur Ganzzahlrundung festgelegt, damit dieselbe Datei auf jedem Rechner in dieselben Zeilen und Seiten umbricht und zwei Renderings Byte für Byte verglichen werden können. Es gibt eine Referenzimplementierung (pmd-rs), ein Web-Viewer-Element auf Basis von JavaScript und WASM, Export als getaggtes PDF und eine MIT-Lizenz. Signaturen sind reserviert, aber nicht spezifiziert, und die Seite nennt keinen Autor.
+***** Take
+Identische Seitenumbrüche aus reinem Text sind ein echtes Problem, und byte-genau reproduzierbares Layout ist die Behauptung, die man prüfen sollte. Ein Dokumentformat nützt aber erst, wenn viele Programme es unterstützen, und eine anonyme v0.1-Spezifikation, wenige Tage alt, verlangt diese Festlegung ohne Beleg, dass jemand sie pflegen wird. Wer Text rein und Seiten raus will, hat bereits Typst.
+***** Comments
+- Das ist keine PDF-Alternative. Und bitte keine zwei Tage alten, per Vibe Coding gebauten Projekte posten. Das ist in ein paar Wochen vermutlich verwaist.
+- Formate wie dieses stecken in einem seltsamen Niemandsland zwischen Markdown und PDF... Formate in der Mitte haben gleichzeitig zu viele und zu wenige Funktionen.
+- Gebt dem ein Jahr Feedback, Tests, Fixes und Testimplementierungen in wichtiger Software, dann haben wir vielleicht in einem Jahr einen neuen De-facto-Standard.
