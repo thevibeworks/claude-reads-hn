@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-12 06:00 UTC
+#+DATE: 2026-12-12T06:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+Papers caught using seed 42 as data, jank becomes ClojureNative, and an AirTag beats the Dublin police
+
+* Highlights
+- RNG detector: about 400 papers whose 'data' matches a seeded random generator
+- Rich Hickey hands jank the Clojure name: it is now ClojureNative (cljn)
+- AirTag finds a stolen bike for sale in a Dublin shop a month later
+- Crush v1.0: Charm's terminal coding agent, still no sandbox and no --yolo
+- Dafny pitched as the practical verifier for agent-written code
+
+* Stories
+
+** Detecting unreported random number generation in scientific papers :science:research-integrity:fraud:statistics:
+:PROPERTIES:
+:ID:       50859662
+:URL:      https://moreisdifferent.blog/p/detecting-random-number-generator
+:HN_URL:   https://news.ycombinator.com/item?id=50859662
+:POINTS:   234
+:COMMENTS: 35
+:BY:       RachelF
+:END:
+
+*** TLDR
+A PubPeer commenter noticed that a Nature Biomedical Engineering scatterplot matched NumPy output after np.random.seed(42). Dan Elton (Metascience Observatory) and Derik Kauffman (Blacklight) then scanned millions of papers, regenerating sequences for common generators and seeds and matching them against vector graphics, tables and supplementary files. Elton's run over ~8 million Europe PMC papers produced 419 top-level hits (about 5 per 100,000). Examples include a Frontiers meta-analysis built on seed 42 that was quickly retracted and a nutrition trial whose Zenodo file calls itself a 'synthetic practice dataset'. Kauffman estimates over 1% of empirical papers present random numbers as data; Elton's conservative extrapolation is about 16,500 papers. Some hits have innocent explanations such as plot jitter, and the code is open source.
+
+*** Take
+The method only finds people who faked data with a default seed, so the 419 hits are a lower bound. Journals could run the same check on every submission before review for a few GPU-days per year.
+
+*** Comments
+
+**** jacquesm
+:PROPERTIES:
+:COMMENT_ID: 50862420
+:END:
+The scary thing is that this is medical science. If they're willing to falsify even one part of their data set the whole paper is, as far as I'm concerned, completely useless.
+
+**** SubiculumCode
+:PROPERTIES:
+:COMMENT_ID: 50862194
+:END:
+On the one hand this is bad, on the other, they searched millions of papers and found only these.
+
+**** bobmarleybiceps
+:PROPERTIES:
+:COMMENT_ID: 50860559
+:END:
+Journals / conferences should really start requiring all code + data used to make figures be open source. I've started treating things like this as 'if code isn't public, the paper doesn't exist'.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+检测科学论文中未披露的随机数生成
+***** TLDR
+一位 PubPeer 评论者发现，《Nature Biomedical Engineering》一篇论文的散点图与执行 np.random.seed(42) 后的 NumPy 输出完全一致。随后 Dan Elton（Metascience Observatory）和 Derik Kauffman（Blacklight）扫描了数百万篇论文，用常见生成器和种子重新生成序列，与矢量图、表格和补充文件比对。Elton 对约 800 万篇 Europe PMC 论文的扫描得到 419 条顶级命中（约每 10 万篇 5 篇）。案例包括一篇基于种子 42 的 Frontiers 荟萃分析（已迅速撤稿），以及一项营养学试验，其 Zenodo 文件自称是“合成练习数据集”。Kauffman 估计超过 1% 的实证论文把随机数当作数据；Elton 的保守外推约为 16,500 篇。部分命中有无害解释（如绘图抖动），代码已开源。
+***** Take
+这种方法只能抓到用默认种子造假的人，所以 419 条命中只是下限。期刊每年只需几个 GPU 日，就能在审稿前对所有投稿做同样的检查。
+***** Comments
+- 可怕的是这是医学研究。如果他们愿意伪造数据集的哪怕一部分，在我看来整篇论文都毫无价值。
+- 一方面这很糟糕，另一方面，他们搜索了数百万篇论文，只找到了这些。
+- 期刊和会议真应该开始要求公开所有用于生成图表的代码和数据。我已经开始把这类情况当作“代码不公开，论文就不存在”。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+科学論文における未報告の乱数生成を検出する
+***** TLDR
+PubPeerのコメント投稿者が、Nature Biomedical Engineeringの論文の散布図がnp.random.seed(42)設定後のNumPy出力と一致することに気づいた。その後Dan Elton（Metascience Observatory）とDerik Kauffman（Blacklight）が数百万本の論文をスキャンし、一般的な生成器とシードで数列を再生成してベクター画像、表、補足ファイルと照合した。Europe PMCの約800万本を対象にしたEltonの実行では419件の主要ヒット（10万本あたり約5本）。シード42に基づくFrontiersのメタ分析（すぐに撤回）や、Zenodoファイルが自ら「合成練習用データセット」と記す栄養学試験などの例がある。Kauffmanは実証論文の1%超が乱数をデータとして提示していると推定し、Eltonの保守的な外挿は約16,500本。プロットのジッターなど無害な説明がつくヒットもあり、コードはオープンソース。
+***** Take
+この手法で見つかるのはデフォルトのシードで捏造した人だけなので、419件は下限だ。ジャーナルは年に数GPU日で、査読前の全投稿に同じチェックをかけられる。
+***** Comments
+- 怖いのはこれが医学研究だということ。データセットの一部でも捏造する気があるなら、私に言わせれば論文全体がまったく役に立たない。
+- 一方では悪いことだが、他方では数百万本を調べて見つかったのはこれだけだ。
+- ジャーナルや学会は図の作成に使ったコードとデータをすべて公開するよう義務付けるべきだ。私は「コードが公開されていなければ論文は存在しない」と扱うようになった。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+과학 논문에서 보고되지 않은 난수 생성 탐지하기
+***** TLDR
+한 PubPeer 댓글 작성자가 Nature Biomedical Engineering 논문의 산점도가 np.random.seed(42) 설정 후 NumPy 출력과 일치한다는 것을 발견했다. 이후 Dan Elton(Metascience Observatory)과 Derik Kauffman(Blacklight)이 수백만 편의 논문을 스캔해 흔한 생성기와 시드로 수열을 재생성하고 벡터 그래픽, 표, 보충 파일과 대조했다. Europe PMC 논문 약 800만 편을 대상으로 한 Elton의 실행에서 419건의 주요 적중(10만 편당 약 5편)이 나왔다. 시드 42로 만든 Frontiers 메타분석(빠르게 철회됨), Zenodo 파일이 스스로 '합성 연습용 데이터셋'이라고 밝힌 영양학 임상시험 등의 사례가 있다. Kauffman은 실증 논문의 1% 이상이 난수를 데이터로 제시한다고 추정하며, Elton의 보수적 외삽치는 약 16,500편이다. 플롯 지터처럼 무해한 설명이 있는 경우도 있으며 코드는 오픈소스다.
+***** Take
+이 방법은 기본 시드로 데이터를 조작한 사람만 잡아내므로 419건은 하한선이다. 학술지는 연간 GPU 며칠이면 심사 전에 모든 투고에 같은 검사를 돌릴 수 있다.
+***** Comments
+- 무서운 건 이게 의학 연구라는 점이다. 데이터셋의 일부라도 조작할 의향이 있다면, 내가 보기에 논문 전체가 완전히 쓸모없다.
+- 한편으로는 나쁜 일이지만, 다른 한편으로는 수백만 편을 뒤져서 이것만 찾았다.
+- 학술지와 학회는 그림 생성에 쓰인 모든 코드와 데이터를 공개하도록 요구해야 한다. 나는 '코드가 공개되지 않으면 논문은 존재하지 않는다'고 취급하기 시작했다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Detectar la generación de números aleatorios no declarada en artículos científicos
+***** TLDR
+Un comentarista de PubPeer notó que un diagrama de dispersión de un artículo de Nature Biomedical Engineering coincidía con la salida de NumPy tras np.random.seed(42). Dan Elton (Metascience Observatory) y Derik Kauffman (Blacklight) escanearon después millones de artículos, regenerando secuencias con generadores y semillas comunes y comparándolas con gráficos vectoriales, tablas y archivos suplementarios. La ejecución de Elton sobre ~8 millones de artículos de Europe PMC dio 419 resultados principales (unos 5 por cada 100.000). Entre los ejemplos hay un metaanálisis de Frontiers basado en la semilla 42, retractado rápidamente, y un ensayo de nutrición cuyo archivo en Zenodo se describe como 'conjunto de datos sintético de práctica'. Kauffman estima que más del 1% de los artículos empíricos presentan números aleatorios como datos; la extrapolación conservadora de Elton es de unos 16.500 artículos. Algunos casos tienen explicaciones inocentes, como el jitter en gráficos, y el código es abierto.
+***** Take
+El método solo detecta a quien falsificó datos con una semilla por defecto, así que los 419 casos son un mínimo. Las revistas podrían aplicar la misma prueba a cada envío antes de la revisión por unos pocos días de GPU al año.
+***** Comments
+- Lo que asusta es que esto es ciencia médica. Si están dispuestos a falsificar aunque sea una parte de sus datos, el artículo entero es, para mí, completamente inútil.
+- Por un lado esto es malo; por otro, buscaron en millones de artículos y solo encontraron estos.
+- Las revistas y conferencias deberían exigir que todo el código y los datos usados para las figuras sean abiertos. Ya trato estos casos como 'si el código no es público, el artículo no existe'.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Unangegebene Zufallszahlengenerierung in wissenschaftlichen Arbeiten erkennen
+***** TLDR
+Ein PubPeer-Kommentator bemerkte, dass ein Streudiagramm in einem Paper in Nature Biomedical Engineering mit der NumPy-Ausgabe nach np.random.seed(42) übereinstimmte. Dan Elton (Metascience Observatory) und Derik Kauffman (Blacklight) durchsuchten daraufhin Millionen Paper, erzeugten Folgen gängiger Generatoren und Seeds neu und glichen sie mit Vektorgrafiken, Tabellen und Zusatzdateien ab. Eltons Lauf über ~8 Millionen Europe-PMC-Paper ergab 419 Haupttreffer (etwa 5 pro 100.000). Beispiele sind eine auf Seed 42 basierende Frontiers-Metaanalyse, die schnell zurückgezogen wurde, und eine Ernährungsstudie, deren Zenodo-Datei sich selbst als 'synthetischer Übungsdatensatz' bezeichnet. Kauffman schätzt, dass über 1 % der empirischen Paper Zufallszahlen als Daten ausgeben; Eltons konservative Hochrechnung liegt bei etwa 16.500 Papern. Manche Treffer haben harmlose Erklärungen wie Plot-Jitter, der Code ist Open Source.
+***** Take
+Die Methode findet nur Leute, die mit einem Standard-Seed gefälscht haben, die 419 Treffer sind also eine Untergrenze. Fachzeitschriften könnten denselben Test für ein paar GPU-Tage pro Jahr auf jede Einreichung vor dem Review anwenden.
+***** Comments
+- Das Beängstigende ist, dass es um medizinische Forschung geht. Wer auch nur einen Teil seines Datensatzes fälscht, dessen ganzes Paper ist für mich völlig wertlos.
+- Einerseits ist das schlimm, andererseits haben sie Millionen Paper durchsucht und nur diese gefunden.
+- Zeitschriften und Konferenzen sollten verlangen, dass aller Code und alle Daten für Abbildungen offen sind. Ich behandle das inzwischen so: 'Wenn der Code nicht öffentlich ist, existiert das Paper nicht.'
+** Jank is being renamed to ClojureNative :clojure:lisp:programming-languages:llvm:
+:PROPERTIES:
+:ID:       50857365
+:URL:      https://jank-lang.org/blog/2026-12-11-clojurenative/
+:HN_URL:   https://news.ycombinator.com/item?id=50857365
+:POINTS:   344
+:COMMENTS: 65
+:BY:       sourdecor
+:END:
+
+*** TLDR
+Jeaye Wilkerson announced that jank, the LLVM-based native Clojure dialect developed in the open since 2022, becomes ClojureNative. Rich Hickey offered the Clojure name at Clojure Conj 2026; after weighing ClojureC++ and looking at Scala Native and Kotlin Native, they settled on ClojureNative. The binary becomes cljn, the file extension .cljn and the reader conditional :cljn, joining CLJS, CLJR and CLJD. Packages on Ubuntu, Homebrew, Nix and AUR are renamed, related projects move to a clojurenative GitHub org, and the old jank names keep working for a transition period. The migration (tracked in issue #1032) finishes before the beta. No change to governance or funding was announced.
+
+*** Take
+The name matters more than it looks: 'jank' was a hard sell to anyone approving a dependency at work, and 'Clojure' with Hickey's blessing removes that objection. What the post leaves out is that the project still depends on one maintainer and GitHub Sponsors.
+
+*** Comments
+
+**** Jeaye
+:PROPERTIES:
+:COMMENT_ID: 50858393
+:END:
+I love the jank name, but being welcomed as the official native Clojure dialect is too much of an honor to pass up.
+
+**** kulahan
+:PROPERTIES:
+:COMMENT_ID: 50858259
+:END:
+Any nonsensical name becoming understandable is a win too
+
+**** HackerThemAll
+:PROPERTIES:
+:COMMENT_ID: 50859626
+:END:
+Never heard of jank, I suppose I will never use the other one :shrug:
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Jank 更名为 ClojureNative
+***** TLDR
+Jeaye Wilkerson 宣布，他自 2022 年起公开开发的基于 LLVM 的原生 Clojure 方言 jank 更名为 ClojureNative。Rich Hickey 在 Clojure Conj 2026 上主动提供了 Clojure 名称；在考虑过 ClojureC++ 并参考 Scala Native 和 Kotlin Native 之后，他们选定了 ClojureNative。二进制文件改为 cljn，文件扩展名改为 .cljn，读取条件改为 :cljn，与 CLJS、CLJR、CLJD 并列。Ubuntu、Homebrew、Nix 和 AUR 上的包将改名，相关项目迁移到 clojurenative GitHub 组织，旧的 jank 名称在过渡期内继续可用。迁移（见 issue #1032）将在 beta 前完成。未宣布治理或资金方面的变化。
+***** Take
+名字比看上去重要：在公司里审批依赖时，“jank”很难过关，而带着 Hickey 认可的“Clojure”消除了这个障碍。文章没提的是，项目仍然依赖一位维护者和 GitHub Sponsors。
+***** Comments
+- 我很喜欢 jank 这个名字，但被接纳为官方原生 Clojure 方言是无法拒绝的荣誉。
+- 任何无厘头的名字变得易懂也是一种胜利。
+- 没听说过 jank，我想我也不会用另一个名字的版本 :shrug:
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+JankがClojureNativeに改名
+***** TLDR
+Jeaye Wilkersonは、2022年からオープンに開発してきたLLVMベースのネイティブClojure方言jankをClojureNativeに改名すると発表した。Rich HickeyがClojure Conj 2026でClojureの名前を提供し、ClojureC++も検討したうえでScala NativeやKotlin Nativeを参考にClojureNativeに決めた。バイナリはcljn、拡張子は.cljn、リーダー条件は:cljnとなり、CLJS、CLJR、CLJDに並ぶ。Ubuntu、Homebrew、Nix、AURのパッケージは改名され、関連プロジェクトはclojurenative GitHub組織に移り、旧jankの名前は移行期間中も動作する。移行（issue #1032で追跡）はベータ前に完了する。ガバナンスや資金の変更は発表されていない。
+***** Take
+名前は見た目以上に重要だ。「jank」は社内で依存関係の承認を得るのが難しかったが、Hickeyのお墨付きがある「Clojure」ならその反対意見は消える。記事が触れていないのは、プロジェクトが依然として一人のメンテナーとGitHub Sponsorsに頼っている点だ。
+***** Comments
+- jankという名前は大好きだが、公式のネイティブClojure方言として迎えられるのは断れないほどの栄誉だ。
+- 意味不明な名前が分かりやすくなるのも勝利だ。
+- jankは聞いたことがないし、新しい名前の方も使わないだろう :shrug:
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Jank, ClojureNative로 이름 변경
+***** TLDR
+Jeaye Wilkerson은 2022년부터 공개적으로 개발해 온 LLVM 기반 네이티브 Clojure 방언 jank를 ClojureNative로 바꾼다고 발표했다. Rich Hickey가 Clojure Conj 2026에서 Clojure 이름을 제안했고, ClojureC++도 검토하고 Scala Native와 Kotlin Native를 참고한 끝에 ClojureNative로 정했다. 바이너리는 cljn, 파일 확장자는 .cljn, 리더 조건은 :cljn이 되어 CLJS, CLJR, CLJD와 나란히 선다. Ubuntu, Homebrew, Nix, AUR 패키지 이름이 바뀌고 관련 프로젝트는 clojurenative GitHub 조직으로 옮겨지며, 기존 jank 이름은 전환 기간 동안 계속 작동한다. 마이그레이션(issue #1032)은 베타 전에 끝난다. 거버넌스나 자금 변화는 발표되지 않았다.
+***** Take
+이름은 생각보다 중요하다. 'jank'는 회사에서 의존성 승인을 받기 어려웠는데, Hickey가 인정한 'Clojure'라는 이름이 그 반대를 없앤다. 글이 언급하지 않는 건 프로젝트가 여전히 한 명의 메인테이너와 GitHub Sponsors에 의존한다는 점이다.
+***** Comments
+- jank라는 이름을 좋아하지만, 공식 네이티브 Clojure 방언으로 인정받는 건 거절할 수 없는 영광이다.
+- 말도 안 되는 이름이 이해할 수 있게 바뀌는 것도 이득이다.
+- jank는 들어본 적 없으니 새 이름도 안 쓸 것 같다 :shrug:
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Jank pasa a llamarse ClojureNative
+***** TLDR
+Jeaye Wilkerson anunció que jank, el dialecto nativo de Clojure basado en LLVM que desarrolla en abierto desde 2022, pasa a llamarse ClojureNative. Rich Hickey ofreció el nombre Clojure en la Clojure Conj 2026; tras considerar ClojureC++ y mirar Scala Native y Kotlin Native, eligieron ClojureNative. El binario será cljn, la extensión .cljn y el reader conditional :cljn, junto a CLJS, CLJR y CLJD. Los paquetes de Ubuntu, Homebrew, Nix y AUR cambian de nombre, los proyectos relacionados pasan a una organización clojurenative en GitHub y los nombres antiguos seguirán funcionando durante una transición. La migración (issue #1032) termina antes de la beta. No se anunciaron cambios de gobernanza ni de financiación.
+***** Take
+El nombre importa más de lo que parece: 'jank' era difícil de aprobar como dependencia en una empresa, y 'Clojure' con el visto bueno de Hickey elimina esa objeción. Lo que el post no dice es que el proyecto sigue dependiendo de un solo mantenedor y de GitHub Sponsors.
+***** Comments
+- Me encanta el nombre jank, pero ser aceptado como el dialecto nativo oficial de Clojure es un honor demasiado grande para rechazarlo.
+- Que un nombre sin sentido se vuelva comprensible también es una ganancia.
+- Nunca oí hablar de jank, supongo que tampoco usaré el otro :shrug:
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Jank wird in ClojureNative umbenannt
+***** TLDR
+Jeaye Wilkerson kündigte an, dass jank, der LLVM-basierte native Clojure-Dialekt, den er seit 2022 öffentlich entwickelt, zu ClojureNative wird. Rich Hickey bot auf der Clojure Conj 2026 den Namen Clojure an; nach Überlegungen zu ClojureC++ und einem Blick auf Scala Native und Kotlin Native fiel die Wahl auf ClojureNative. Das Binary heißt künftig cljn, die Dateiendung .cljn und die Reader Conditional :cljn, neben CLJS, CLJR und CLJD. Pakete für Ubuntu, Homebrew, Nix und AUR werden umbenannt, verwandte Projekte ziehen in eine clojurenative-GitHub-Organisation, und die alten jank-Namen funktionieren übergangsweise weiter. Die Migration (Issue #1032) ist vor der Beta abgeschlossen. Änderungen an Governance oder Finanzierung wurden nicht angekündigt.
+***** Take
+Der Name zählt mehr, als es scheint: 'jank' ließ sich in Firmen schwer als Abhängigkeit genehmigen, 'Clojure' mit Hickeys Segen räumt diesen Einwand aus. Was der Post auslässt: Das Projekt hängt weiterhin an einem Maintainer und GitHub Sponsors.
+***** Comments
+- Ich liebe den Namen jank, aber als offizieller nativer Clojure-Dialekt aufgenommen zu werden, ist eine zu große Ehre, um sie abzulehnen.
+- Wenn ein unsinniger Name verständlich wird, ist das auch ein Gewinn.
+- Nie von jank gehört, ich werde wohl auch das andere nicht benutzen :shrug:
+** My bike was stolen. I tracked it down and got it back :crime:airtag:cycling:ireland:
+:PROPERTIES:
+:ID:       50788801
+:URL:      https://duggan.ie/posts/my-bike-was-stolen-i-tracked-it-down-and-got-it-back
+:HN_URL:   https://news.ycombinator.com/item?id=50788801
+:POINTS:   162
+:COMMENTS: 172
+:BY:       duggan
+:END:
+
+*** TLDR
+The author's bike was taken from underground storage at their Dublin apartment complex; the Abus Bordo Granit lock was probably cut with a battery angle grinder. An AirTag hidden in the bike since 2022 placed it in Kilmore and Mountjoy over about a month, with poor precision because of a low battery. The Gardaí took a statement, said they 'might' visit the address, and never followed up. When the location settled on a bike shop in north Dublin, the author found the bike outside with a price tag; the owner had bought it the day before from a man who showed a driver's licence and said he was leaving the country. Gardaí responded quickly once the author was at the shop, checked the registration and AirTag evidence, and the author left with the bike. The author feels bad that the shop owner is out of pocket.
+
+*** Take
+The police only acted once the owner had already found the bike and was standing next to it. A shop that buys used bikes for cash without checking serial numbers is where stolen bikes end up, and that is the place regulation could actually reach.
+
+*** Comments
+
+**** jonathanlydall
+:PROPERTIES:
+:COMMENT_ID: 50852540
+:END:
+As the perpetrators discover that no one will ever care to stop them, they just expand their operations. Over time the 'petty crime' has come to collectively steal billions each year.
+
+**** ivanjermakov
+:PROPERTIES:
+:COMMENT_ID: 50851767
+:END:
+Bike shop owner happily accepted stolen bike without any checks? All modern bikes have serial numbers. I also recommend registering it.
+
+**** lbriner
+:PROPERTIES:
+:COMMENT_ID: 50851849
+:END:
+It is sad but simple risk assessment. Likelihood of getting caught: 1 out of 5. Outcome if you do get caught: 1 out of 5. Might as well steal bikes.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+我的自行车被偷了，我追踪到它并拿了回来
+***** TLDR
+作者的自行车在都柏林公寓楼的地下车库被偷，Abus Bordo Granit 锁可能被电池角磨机切断。自 2022 年起藏在车里的 AirTag 在约一个月内显示它在 Kilmore 和 Mountjoy，因电量低精度较差。爱尔兰警方做了笔录，说“可能”会去那个地址看看，此后再无下文。当位置固定在都柏林北部的一家自行车店时，作者发现车停在店外并贴着价签；店主前一天从一名出示驾照、自称要出国的男子手中买下。作者到店后警方迅速赶到，核查了登记信息和 AirTag 证据，作者把车骑走了。作者对店主蒙受损失感到过意不去。
+***** Take
+警方只是在车主已经找到车、就站在车旁时才行动。现金收购二手车却不查序列号的店铺是赃车的去处，监管真正能管到的正是这里。
+***** Comments
+- 当犯罪者发现没人会管时，他们就扩大规模。久而久之，“小偷小摸”每年累计偷走数十亿。
+- 自行车店老板不做任何核查就收了赃车？所有现代自行车都有序列号。我也建议去登记一下。
+- 可悲但就是简单的风险评估：被抓概率五分之一，被抓后的后果五分之一。那还不如去偷自行车。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+自転車を盗まれた。追跡して取り戻した
+***** TLDR
+著者の自転車はダブリンのマンションの地下駐輪場から盗まれ、Abus Bordo Granitのロックはおそらくバッテリー式アングルグラインダーで切断された。2022年から自転車に隠していたAirTagは約1か月にわたりKilmoreとMountjoyを示したが、電池残量が少なく精度は低かった。警察（Garda）は供述を取り、その住所を訪れる「かもしれない」と言ったが、その後連絡はなかった。位置がダブリン北部の自転車店で止まると、著者は値札付きで店の外に置かれた自転車を見つけた。店主は前日、運転免許証を見せて国外に出ると言った男から買い取っていた。著者が店にいると警察はすぐに駆けつけ、登録情報とAirTagの証拠を確認し、著者は自転車を持ち帰った。著者は店主が損をしたことを気に病んでいる。
+***** Take
+警察が動いたのは、持ち主がすでに自転車を見つけてその横に立ってからだった。シリアル番号を確認せずに中古自転車を現金で買い取る店こそが盗難車の行き先であり、規制が実際に届く場所だ。
+***** Comments
+- 誰も止めないと犯人が気づけば、彼らは規模を広げる。やがて「軽犯罪」は毎年合計で数十億を盗むようになった。
+- 自転車店の店主が何の確認もせず盗難車を受け入れた？今の自転車にはすべてシリアル番号がある。登録もおすすめする。
+- 悲しいが単純なリスク評価だ。捕まる確率は5分の1、捕まった場合の結果も5分の1。なら自転車を盗むだろう。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+자전거를 도난당했다. 추적해서 되찾았다
+***** TLDR
+저자의 자전거는 더블린 아파트 단지 지하 보관소에서 도난당했고, Abus Bordo Granit 자물쇠는 아마 배터리식 앵글 그라인더로 잘렸다. 2022년부터 자전거에 숨겨 둔 AirTag가 약 한 달 동안 Kilmore와 Mountjoy를 가리켰지만 배터리가 부족해 정확도가 낮았다. 경찰(Garda)은 진술을 받고 그 주소를 방문할 '수도' 있다고 했지만 이후 연락이 없었다. 위치가 더블린 북부의 한 자전거 가게에 머물자 저자는 가격표가 붙은 채 가게 밖에 있는 자전거를 찾았다. 가게 주인은 전날 운전면허증을 보여주며 출국한다던 남성에게서 산 것이었다. 저자가 가게에 있을 때 경찰은 빠르게 출동해 등록 정보와 AirTag 증거를 확인했고, 저자는 자전거를 가져갔다. 저자는 가게 주인이 손해를 본 것을 미안해한다.
+***** Take
+경찰은 주인이 이미 자전거를 찾아 그 옆에 서 있을 때에야 움직였다. 일련번호를 확인하지 않고 중고 자전거를 현금으로 사들이는 가게가 도난 자전거의 종착지이며, 규제가 실제로 닿을 수 있는 곳이다.
+***** Comments
+- 아무도 막지 않는다는 걸 알게 되면 범죄자들은 규모를 키운다. 시간이 지나며 '경범죄'는 매년 합쳐서 수십억을 훔치게 됐다.
+- 자전거 가게 주인이 아무 확인 없이 도난 자전거를 받았다고? 요즘 자전거엔 모두 일련번호가 있다. 등록하는 것도 추천한다.
+- 슬프지만 단순한 위험 평가다. 잡힐 확률 5분의 1, 잡혔을 때 결과도 5분의 1. 그럼 자전거를 훔치는 게 낫다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Me robaron la bici. La rastreé y la recuperé
+***** TLDR
+La bici del autor fue robada del aparcamiento subterráneo de su edificio en Dublín; el candado Abus Bordo Granit probablemente se cortó con una amoladora a batería. Un AirTag escondido en la bici desde 2022 la situó en Kilmore y Mountjoy durante cerca de un mes, con poca precisión por la batería baja. La Garda tomó declaración, dijo que 'quizá' visitaría la dirección y nunca volvió a llamar. Cuando la ubicación se fijó en una tienda de bicis del norte de Dublín, el autor encontró la bici fuera con etiqueta de precio; el dueño la había comprado el día anterior a un hombre que mostró su carné de conducir y dijo que se iba del país. Con el autor ya en la tienda, la Garda acudió rápido, revisó el registro y la prueba del AirTag, y el autor se llevó la bici. Al autor le pesa que el dueño de la tienda haya perdido dinero.
+***** Take
+La policía solo actuó cuando el dueño ya había encontrado la bici y estaba a su lado. Una tienda que compra bicis usadas en efectivo sin comprobar números de serie es donde acaban las bicis robadas, y ahí es donde la regulación sí puede llegar.
+***** Comments
+- Cuando los delincuentes descubren que nadie va a detenerlos, amplían sus operaciones. Con el tiempo el 'delito menor' ha llegado a robar miles de millones al año en conjunto.
+- ¿El dueño de la tienda aceptó una bici robada sin ninguna comprobación? Todas las bicis modernas tienen número de serie. También recomiendo registrarla.
+- Es triste pero es una simple evaluación de riesgos. Probabilidad de que te pillen: 1 de 5. Consecuencia si te pillan: 1 de 5. Mejor robar bicis.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Mein Fahrrad wurde gestohlen. Ich habe es aufgespürt und zurückgeholt
+***** TLDR
+Das Fahrrad des Autors wurde aus der Tiefgarage seiner Wohnanlage in Dublin gestohlen; das Abus-Bordo-Granit-Schloss wurde vermutlich mit einem Akku-Winkelschleifer durchtrennt. Ein seit 2022 im Rad versteckter AirTag zeigte es etwa einen Monat lang in Kilmore und Mountjoy, wegen schwacher Batterie nur ungenau. Die Gardaí nahmen eine Aussage auf, sagten, sie würden die Adresse 'vielleicht' besuchen, und meldeten sich nie wieder. Als der Standort bei einem Fahrradladen im Norden Dublins blieb, fand der Autor das Rad mit Preisschild vor dem Laden; der Inhaber hatte es am Vortag von einem Mann gekauft, der einen Führerschein vorzeigte und sagte, er verlasse das Land. Als der Autor im Laden war, kamen die Gardaí schnell, prüften Registrierung und AirTag-Beweise, und der Autor nahm das Rad mit. Dem Autor tut es leid, dass der Ladenbesitzer auf dem Schaden sitzen bleibt.
+***** Take
+Die Polizei handelte erst, als der Besitzer das Rad schon gefunden hatte und daneben stand. Ein Laden, der gebrauchte Räder bar ankauft, ohne Seriennummern zu prüfen, ist der Ort, an dem gestohlene Räder landen, und genau dort könnte Regulierung tatsächlich greifen.
+***** Comments
+- Wenn Täter merken, dass sie niemand aufhält, weiten sie ihr Geschäft aus. Mit der Zeit stiehlt die 'Kleinkriminalität' zusammen Milliarden pro Jahr.
+- Der Ladenbesitzer hat ein gestohlenes Rad ohne jede Prüfung angenommen? Alle modernen Räder haben Seriennummern. Ich empfehle auch, es registrieren zu lassen.
+- Traurig, aber simple Risikoabwägung. Wahrscheinlichkeit, erwischt zu werden: 1 von 5. Folgen, wenn man erwischt wird: 1 von 5. Da kann man auch Fahrräder klauen.
+** Crush v1.0 :ai:coding-agents:cli:golang:
+:PROPERTIES:
+:ID:       50856699
+:URL:      https://github.com/charmbracelet/crush/releases/tag/v1.0.0
+:HN_URL:   https://news.ycombinator.com/item?id=50856699
+:POINTS:   208
+:COMMENTS: 129
+:BY:       andreynering
+:END:
+
+*** TLDR
+Charm released v1.0 of Crush, its terminal coding agent that works with most model providers and ships as one static binary for macOS, Linux, Windows and the BSDs. The release adds an embedded interactive terminal the agent and user can share (ctrl+t hands over the keyboard), configurable compaction that keeps recent turns verbatim and summarizes older ones, a mode picker, built-in cross-platform coreutils called Turtle, plans saved as Markdown in .crush/plans/, a docs site, and a 256 KiB cap on tool output. The release notes do not state the license or list providers.
+
+*** Take
+HN's top question was 'why not just use Claude Code', and the release notes do not answer it. The useful split in the thread is that one user wants a --yolo flag to skip confirmations while another complains Crush never mentions sandboxing; a harness that shipped a real sandbox would satisfy both.
+
+*** Comments
+
+**** tibbon
+:PROPERTIES:
+:COMMENT_ID: 50857304
+:END:
+So... what am I missing by just using Claude Code, and not using Crush, Pi, Earendil, etc... that are constantly coming up on HN? For some reason, few of these ever explain it.
+
+**** RomanPushkin
+:PROPERTIES:
+:COMMENT_ID: 50857775
+:END:
+How anyone can use Crush when there is just no --yolo parameter? They're considering it for months. You always have to confirm stuff like a monkey.
+
+**** Kinrany
+:PROPERTIES:
+:COMMENT_ID: 50858516
+:END:
+Charm is cute, but come on, it's almost 2027 and here's yet another harness that doesn't even mention sandboxing.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Crush v1.0
+***** TLDR
+Charm 发布了 Crush v1.0，这是一个终端编程智能体，支持大多数模型提供商，以单个静态二进制文件形式提供，覆盖 macOS、Linux、Windows 和各 BSD。新版本加入了智能体与用户可共享的嵌入式交互终端（ctrl+t 交出键盘）、可配置的上下文压缩（保留最近对话原文、总结较早内容）、模式选择器、名为 Turtle 的内置跨平台 coreutils、保存在 .crush/plans/ 的 Markdown 计划、文档站，以及 256 KiB 的工具输出上限。发布说明未写明许可证，也未列出提供商。
+***** Take
+HN 上最热门的问题是“为什么不直接用 Claude Code”，发布说明没有回答。讨论中有用的分歧是：一位用户想要跳过确认的 --yolo 参数，另一位抱怨 Crush 根本没提沙箱；一个真正带沙箱的工具能同时满足两人。
+***** Comments
+- 所以……只用 Claude Code、不用 HN 上不断冒出来的 Crush、Pi、Earendil 等，我错过了什么？不知为何很少有人解释。
+- 没有 --yolo 参数，怎么会有人用 Crush？他们考虑了好几个月。你总得像猴子一样一直点确认。
+- Charm 很可爱，但拜托，都快 2027 年了，又一个连沙箱都没提的工具。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Crush v1.0
+***** TLDR
+CharmはターミナルコーディングエージェントCrushのv1.0をリリースした。ほとんどのモデルプロバイダーに対応し、macOS、Linux、Windows、各BSD向けの単一静的バイナリで提供される。今回のリリースでは、エージェントとユーザーが共有できる組み込みインタラクティブターミナル（ctrl+tでキーボードを交代）、直近のやり取りを原文のまま残し古い部分を要約する設定可能なコンパクション、モード選択、Turtleという組み込みのクロスプラットフォームcoreutils、.crush/plans/にMarkdownで保存されるプラン、ドキュメントサイト、ツール出力の256 KiB上限が追加された。リリースノートにはライセンスもプロバイダー一覧も書かれていない。
+***** Take
+HNで一番の質問は「なぜClaude Codeでは駄目なのか」で、リリースノートは答えていない。スレッドで有益な対立は、確認を省く--yoloフラグを求めるユーザーと、Crushがサンドボックスに一切触れないと不満を言うユーザーだ。本物のサンドボックスを備えたツールなら両方を満たせる。
+***** Comments
+- で……HNに次々出てくるCrush、Pi、Earendilなどを使わずClaude Codeだけ使っていて何を逃しているの？なぜかほとんど説明がない。
+- --yoloパラメータがないのにどうやってCrushを使うんだ？何か月も検討中のまま。猿みたいにずっと確認を押し続けることになる。
+- Charmはかわいいけど、もうすぐ2027年なのにサンドボックスに触れもしないツールがまた一つ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Crush v1.0
+***** TLDR
+Charm이 터미널 코딩 에이전트 Crush v1.0을 출시했다. 대부분의 모델 제공자와 작동하며 macOS, Linux, Windows, BSD용 단일 정적 바이너리로 제공된다. 이번 릴리스에는 에이전트와 사용자가 함께 쓰는 내장 대화형 터미널(ctrl+t로 키보드 전환), 최근 대화는 그대로 두고 오래된 내용은 요약하는 설정 가능한 압축, 모드 선택기, Turtle이라는 내장 크로스플랫폼 coreutils, .crush/plans/에 Markdown으로 저장되는 계획, 문서 사이트, 256 KiB 도구 출력 상한이 추가됐다. 릴리스 노트에는 라이선스나 제공자 목록이 없다.
+***** Take
+HN의 최상위 질문은 '왜 그냥 Claude Code를 쓰면 안 되나'였고 릴리스 노트는 답하지 않는다. 스레드에서 유용한 대립은 확인을 건너뛰는 --yolo 플래그를 원하는 사용자와 Crush가 샌드박스를 전혀 언급하지 않는다고 불평하는 사용자다. 제대로 된 샌드박스를 갖춘 도구라면 둘 다 만족시킬 수 있다.
+***** Comments
+- 그래서… HN에 계속 올라오는 Crush, Pi, Earendil 같은 걸 안 쓰고 Claude Code만 쓰면 뭘 놓치는 거지? 왜인지 이걸 설명하는 곳이 거의 없다.
+- --yolo 옵션도 없는데 어떻게 Crush를 쓰나? 몇 달째 검토 중이다. 원숭이처럼 계속 확인을 눌러야 한다.
+- Charm은 귀엽지만, 곧 2027년인데 샌드박스 언급조차 없는 도구가 또 하나 나왔다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Crush v1.0
+***** TLDR
+Charm publicó la v1.0 de Crush, su agente de programación para terminal que funciona con la mayoría de proveedores de modelos y se distribuye como un único binario estático para macOS, Linux, Windows y los BSD. La versión añade un terminal interactivo integrado que agente y usuario pueden compartir (ctrl+t pasa el teclado), compactación configurable que conserva literalmente los turnos recientes y resume los antiguos, un selector de modos, coreutils multiplataforma integradas llamadas Turtle, planes guardados en Markdown en .crush/plans/, un sitio de documentación y un límite de 256 KiB para la salida de herramientas. Las notas no indican la licencia ni listan proveedores.
+***** Take
+La pregunta principal en HN fue 'por qué no usar simplemente Claude Code', y las notas de la versión no la responden. La división útil en el hilo es que un usuario quiere un flag --yolo para saltarse confirmaciones y otro se queja de que Crush ni menciona el sandboxing; una herramienta con un sandbox real satisfaría a ambos.
+***** Comments
+- Entonces... ¿qué me pierdo usando solo Claude Code y no Crush, Pi, Earendil, etc., que no paran de salir en HN? Por algún motivo casi ninguno lo explica.
+- ¿Cómo puede alguien usar Crush sin un parámetro --yolo? Llevan meses pensándolo. Tienes que confirmar todo como un mono.
+- Charm es mono, pero vamos, estamos casi en 2027 y aquí hay otra herramienta más que ni siquiera menciona el sandboxing.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Crush v1.0
+***** TLDR
+Charm hat Version 1.0 von Crush veröffentlicht, einem Coding-Agenten für das Terminal, der mit den meisten Modellanbietern funktioniert und als einzelnes statisches Binary für macOS, Linux, Windows und die BSDs ausgeliefert wird. Neu sind ein eingebettetes interaktives Terminal, das Agent und Nutzer teilen (ctrl+t übergibt die Tastatur), konfigurierbare Kompaktierung, die neue Turns wörtlich behält und ältere zusammenfasst, ein Modus-Wähler, eingebaute plattformübergreifende Coreutils namens Turtle, als Markdown in .crush/plans/ gespeicherte Pläne, eine Doku-Seite und eine Obergrenze von 256 KiB für Tool-Ausgaben. Die Release Notes nennen weder Lizenz noch Anbieterliste.
+***** Take
+Die meistgestellte Frage auf HN war 'warum nicht einfach Claude Code', und die Release Notes beantworten sie nicht. Der nützliche Gegensatz im Thread: Ein Nutzer will ein --yolo-Flag ohne Bestätigungen, ein anderer beklagt, dass Crush Sandboxing nicht einmal erwähnt; ein Werkzeug mit echter Sandbox würde beide zufriedenstellen.
+***** Comments
+- Also... was verpasse ich, wenn ich nur Claude Code nutze und nicht Crush, Pi, Earendil usw., die ständig auf HN auftauchen? Aus irgendeinem Grund erklärt das kaum jemand.
+- Wie kann man Crush ohne --yolo-Parameter benutzen? Sie überlegen das seit Monaten. Man muss alles bestätigen wie ein Affe.
+- Charm ist niedlich, aber komm schon, es ist fast 2027 und hier ist noch ein Werkzeug, das Sandboxing nicht einmal erwähnt.
+** Lean is cool, but have you heard of Dafny? :formal-methods:dafny:lean:ai:
+:PROPERTIES:
+:ID:       50856392
+:URL:      https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny
+:HN_URL:   https://news.ycombinator.com/item?id=50856392
+:POINTS:   198
+:COMMENTS: 59
+:BY:       gavinray
+:END:
+
+*** TLDR
+Gavin Ray argues that for checking code written by AI agents, Dafny fits ordinary software better than Lean. Dafny puts requires/ensures contracts, loop invariants and termination measures in a C#/Java-like syntax, proves them automatically with the Z3 SMT solver, reports the exact failing clause, and compiles to C#, Java, JavaScript, Go and Python. The post's binary search example takes about 25 lines in Dafny versus 52 in Lean and catches the midpoint overflow bug that sat in Java's binarySearch for years. It cites AWS rewriting its IAM authorization engine in Dafny (shipped 2024) and a benchmark where models succeeded 82% of the time in Dafny, 44% in Verus and 27% in Lean. It also covers the downsides: SMT brittleness, a larger trusted base, AWS moving Cedar's proofs to Lean, and agents weakening specs or using escape hatches like assume false, which dafny audit can flag.
+
+*** Take
+The article is honest about the main risk: an agent that can edit the ensures clause can make any proof pass. Dafny makes the specification short enough for a human to review, which is the part that actually needs a human. The Z3 timeouts the comments complain about are a real cost for CI.
+
+*** Comments
+
+**** kccqzy
+:PROPERTIES:
+:COMMENT_ID: 50858898
+:END:
+The big drawback of Dafny is that it relies on Z3. If Z3 can't prove it, you'd be scratching your head adding more conditions to help Z3. Z3 is much more of a black box than tactics in Lean.
+
+**** algorithmsRcool
+:PROPERTIES:
+:COMMENT_ID: 50858362
+:END:
+The very familiar syntax is a great boon, and combined with the interactive tooling in VSCode and counterexample generation it was the most approachable formal methods language I have encountered.
+
+**** rtpg
+:PROPERTIES:
+:COMMENT_ID: 50859669
+:END:
+I went to a formal methods conf. People would talk a lot about doing even patch bumps of Dafny and having their verifications start timing out.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Lean 很酷，但你听说过 Dafny 吗？
+***** TLDR
+Gavin Ray 认为，在检查 AI 智能体编写的代码方面，Dafny 比 Lean 更适合普通软件。Dafny 用类似 C#/Java 的语法表达 requires/ensures 契约、循环不变式和终止度量，借助 Z3 SMT 求解器自动证明，指出具体失败的子句，并可编译到 C#、Java、JavaScript、Go 和 Python。他的二分查找示例在 Dafny 中约 25 行，Lean 中 52 行，并能发现 Java binarySearch 中存在多年的中点溢出 bug。他引用了 AWS 用 Dafny 重写 IAM 授权引擎（2024 年上线），以及一项基准测试：模型在 Dafny 上成功率 82%，Verus 44%，Lean 27%。他也讲了缺点：SMT 脆弱性、更大的可信基、AWS 把 Cedar 的证明迁到 Lean，以及智能体削弱规约或使用 assume false 等逃生口（dafny audit 可以标记）。
+***** Take
+文章坦率指出了主要风险：能修改 ensures 子句的智能体可以让任何证明通过。Dafny 让规约短到人能审查，而这正是真正需要人的部分。评论里抱怨的 Z3 超时对 CI 来说是实打实的成本。
+***** Comments
+- Dafny 的大缺点是依赖 Z3。如果 Z3 证不出来，你只能挠头加更多条件去帮它。Z3 比 Lean 的 tactic 更像黑盒。
+- 非常熟悉的语法是一大优势，加上 VSCode 中的交互式工具和反例生成，它是我遇到过最容易上手的形式化方法语言。
+- 我参加过一个形式化方法会议。大家常说 Dafny 哪怕只是补丁版本升级，验证就开始超时。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Leanはクールだが、Dafnyを知っているか？
+***** TLDR
+Gavin Rayは、AIエージェントが書いたコードの検証には、一般的なソフトウェアではLeanよりDafnyが向いていると主張する。Dafnyはrequires/ensures契約、ループ不変条件、停止性の尺度をC#/Java風の構文で書け、Z3 SMTソルバーで自動証明し、失敗した節を正確に示し、C#、Java、JavaScript、Go、Pythonにコンパイルできる。二分探索の例はDafnyで約25行、Leanで52行で、JavaのbinarySearchに何年も残っていた中点オーバーフローのバグを検出する。AWSがIAM認可エンジンをDafnyで書き直した事例（2024年出荷）や、モデルの成功率がDafnyで82%、Verusで44%、Leanで27%だったベンチマークを引用。SMTの脆さ、より大きな信頼基盤、AWSがCedarの証明をLeanに移したこと、エージェントが仕様を弱めたりassume falseのような抜け道を使う問題（dafny auditで検出可能）といった欠点も扱っている。
+***** Take
+記事は主なリスクを正直に書いている。ensures節を編集できるエージェントはどんな証明も通せる。Dafnyは仕様を人間がレビューできるほど短くし、そこが本当に人間が必要な部分だ。コメントで不満が出ているZ3のタイムアウトはCIにとって現実のコストだ。
+***** Comments
+- Dafnyの大きな欠点はZ3に依存していること。Z3が証明できないと、頭を抱えながらZ3を助ける条件を足すことになる。Z3はLeanのタクティクよりずっとブラックボックスだ。
+- とても馴染みのある構文は大きな利点で、VSCodeの対話的ツールと反例生成を合わせると、これまでで最も取り組みやすい形式手法言語だった。
+- 形式手法の会議に行ったら、Dafnyをパッチバージョン上げただけで検証がタイムアウトし始めるという話をよく聞いた。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Lean도 멋지지만, Dafny는 들어봤나?
+***** TLDR
+Gavin Ray는 AI 에이전트가 작성한 코드를 검증하는 데에는 일반 소프트웨어 기준으로 Lean보다 Dafny가 더 적합하다고 주장한다. Dafny는 requires/ensures 계약, 루프 불변식, 종료 척도를 C#/Java 같은 문법으로 표현하고, Z3 SMT 솔버로 자동 증명하며, 실패한 절을 정확히 짚고, C#, Java, JavaScript, Go, Python으로 컴파일된다. 이진 탐색 예제는 Dafny로 약 25줄, Lean으로 52줄이며 Java의 binarySearch에 수년간 있었던 중간값 오버플로 버그를 잡아낸다. AWS가 IAM 인가 엔진을 Dafny로 다시 작성한 사례(2024년 출시)와 모델 성공률이 Dafny 82%, Verus 44%, Lean 27%였던 벤치마크를 인용한다. SMT의 불안정성, 더 큰 신뢰 기반, AWS가 Cedar 증명을 Lean으로 옮긴 일, 에이전트가 명세를 약화하거나 assume false 같은 우회로를 쓰는 문제(dafny audit로 탐지 가능) 같은 단점도 다룬다.
+***** Take
+글은 핵심 위험을 솔직하게 인정한다. ensures 절을 수정할 수 있는 에이전트는 어떤 증명이든 통과시킬 수 있다. Dafny는 명세를 사람이 검토할 수 있을 만큼 짧게 만들고, 그 부분이야말로 사람이 필요한 곳이다. 댓글에서 불평하는 Z3 타임아웃은 CI에 실제 비용이다.
+***** Comments
+- Dafny의 큰 단점은 Z3에 의존한다는 것이다. Z3가 증명하지 못하면 Z3를 돕는 조건을 추가하며 머리를 긁게 된다. Z3는 Lean의 택틱보다 훨씬 블랙박스다.
+- 매우 익숙한 문법이 큰 장점이고, VSCode의 대화형 도구와 반례 생성까지 더하면 내가 접한 형식 기법 언어 중 가장 접근하기 쉬웠다.
+- 형식 기법 학회에 갔더니 Dafny 패치 버전만 올려도 검증이 타임아웃되기 시작한다는 이야기를 많이 했다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Lean mola, pero ¿has oído hablar de Dafny?
+***** TLDR
+Gavin Ray sostiene que, para verificar código escrito por agentes de IA, Dafny encaja mejor que Lean en el software corriente. Dafny expresa contratos requires/ensures, invariantes de bucle y medidas de terminación con una sintaxis tipo C#/Java, los prueba automáticamente con el solucionador SMT Z3, señala la cláusula exacta que falla y compila a C#, Java, JavaScript, Go y Python. Su ejemplo de búsqueda binaria ocupa unas 25 líneas en Dafny frente a 52 en Lean y detecta el desbordamiento del punto medio que estuvo años en binarySearch de Java. Cita la reescritura en Dafny del motor de autorización IAM de AWS (en producción en 2024) y un benchmark donde los modelos acertaron el 82% en Dafny, 44% en Verus y 27% en Lean. También cubre las desventajas: fragilidad del SMT, mayor base de confianza, el paso de las pruebas de Cedar de AWS a Lean y agentes que debilitan especificaciones o usan atajos como assume false, que dafny audit puede detectar.
+***** Take
+El artículo es honesto sobre el riesgo principal: un agente que puede editar la cláusula ensures puede hacer pasar cualquier prueba. Dafny hace la especificación lo bastante corta para que una persona la revise, que es la parte que de verdad necesita a una persona. Los timeouts de Z3 de los que se quejan los comentarios son un coste real para la CI.
+***** Comments
+- La gran desventaja de Dafny es que depende de Z3. Si Z3 no puede probarlo, te rascas la cabeza añadiendo condiciones para ayudarlo. Z3 es mucho más caja negra que las tácticas de Lean.
+- La sintaxis tan familiar es una gran ventaja, y junto con las herramientas interactivas en VSCode y la generación de contraejemplos fue el lenguaje de métodos formales más accesible que he usado.
+- Fui a un congreso de métodos formales. Se hablaba mucho de que con solo subir una versión de parche de Dafny las verificaciones empezaban a agotar el tiempo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Lean ist cool, aber kennst du Dafny?
+***** TLDR
+Gavin Ray argumentiert, dass Dafny für die Prüfung von Code aus KI-Agenten bei gewöhnlicher Software besser passt als Lean. Dafny drückt requires/ensures-Verträge, Schleifeninvarianten und Terminierungsmaße in C#/Java-ähnlicher Syntax aus, beweist sie automatisch mit dem SMT-Solver Z3, nennt die genaue fehlschlagende Klausel und kompiliert nach C#, Java, JavaScript, Go und Python. Sein Binärsuche-Beispiel braucht in Dafny etwa 25 Zeilen, in Lean 52, und findet den Mittelpunkt-Überlauf, der jahrelang in Javas binarySearch steckte. Er nennt AWS, das seine IAM-Autorisierungs-Engine in Dafny neu schrieb (2024 ausgeliefert), und einen Benchmark mit Erfolgsquoten von 82 % in Dafny, 44 % in Verus und 27 % in Lean. Auch die Nachteile kommen vor: SMT-Fragilität, eine größere Trusted Base, AWS' Umzug der Cedar-Beweise nach Lean und Agenten, die Spezifikationen abschwächen oder Notausgänge wie assume false nutzen, was dafny audit erkennt.
+***** Take
+Der Artikel benennt das Hauptrisiko offen: Ein Agent, der die ensures-Klausel ändern kann, bringt jeden Beweis durch. Dafny macht die Spezifikation kurz genug, dass ein Mensch sie prüfen kann, und genau dort braucht es einen Menschen. Die Z3-Timeouts, über die sich Kommentatoren beschweren, sind ein echter Kostenfaktor für CI.
+***** Comments
+- Der große Nachteil von Dafny ist die Abhängigkeit von Z3. Wenn Z3 es nicht beweisen kann, kratzt man sich am Kopf und fügt Bedingungen hinzu, um Z3 zu helfen. Z3 ist viel mehr Blackbox als Taktiken in Lean.
+- Die sehr vertraute Syntax ist ein großer Vorteil, und mit den interaktiven Werkzeugen in VSCode und der Gegenbeispiel-Erzeugung war es die zugänglichste Sprache für formale Methoden, die ich kenne.
+- Ich war auf einer Konferenz zu formalen Methoden. Dort wurde viel darüber geredet, dass schon Patch-Updates von Dafny dazu führten, dass Verifikationen in Timeouts liefen.
