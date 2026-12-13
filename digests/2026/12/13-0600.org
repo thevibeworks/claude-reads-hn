@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-13 06:00 UTC
+#+DATE: 2026-12-13T06:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+OpenAI's Riemann proof passes every Lean kernel, the MediaTek Wi-Fi thread turns to disclosure, Chromium adds an install button, a cat that never bites, and Acorn co-founder Chris Curry dies at 80
+
+* Highlights
+- ERH in Lean: OpenAI's proof passes every kernel check; whether the statement matches the paper is still open
+- MediaTek mt_wifi (revisit): the thread moves on to disclosure and driver design
+- Web Install API: an <install> element ships in Edge and Chrome 158
+- Cat Petting Simulator: 14 coats, no bite mechanic
+- Chris Curry, co-founder of Acorn Computers, dies aged 80
+
+* Stories
+
+** OpenAI's proof of the Extended Riemann Hypothesis passes lean checks :math:ai:openai:lean:formal-verification:
+:PROPERTIES:
+:ID:       50870672
+:URL:      https://math.mit.edu/~drew/erh/
+:HN_URL:   https://news.ycombinator.com/item?id=50870672
+:POINTS:   291
+:COMMENTS: 151
+:BY:       pelican0
+:END:
+
+*** TLDR
+A verification report on MIT mathematician Andrew Sutherland's site checks OpenAI's Lean proof of the Extended Riemann Hypothesis for Dedekind zeta functions. That result implies the classical Riemann Hypothesis and GRH for Dirichlet characters, and the report also covers a Hecke and Artin L-function result. The proof is 1,081 modules and about 200,000 lines of Lean built on Mathlib. Built in a sandbox with no network access, against a Mathlib byte-identical to a pristine copy, it compiles with zero errors. The five theorems depend only on Lean's three standard axioms, and every module was replayed through several independent kernels, including leanchecker, lean4lean and nanoda, with all of them passing. The five 'sorry' warnings come from the challenge files, which state the theorems with stub proofs; a scan found none in the proof. The page says that whether the Lean statements match what the paper claims is a separate question these checks do not settle.
+
+*** Take
+This is the second machine-checked proof of the Riemann Hypothesis in about three weeks, after Levent Alpöge's GRH proof in November. The kernel checking is about as thorough as it gets. The open risk is the one markhahn names: does the formal statement say what the English paper says? For ERH the challenge had to quantify over any analytic continuation, because Mathlib defines the Dedekind zeta function only for Re s > 1. That statement is short enough for a few number theorists to audit in an afternoon. Until they do, 'passes Lean checks' means the proof is correct for the theorem as written in Lean. Most of the thread skips that and argues about whether a proof nobody worked through still produces understanding.
+
+*** Comments
+
+**** markhahn
+:PROPERTIES:
+:COMMENT_ID: 50871859
+:END:
+The main issue is whether the Lean code matches the English paper. This effort doesn't do that at all (and says so). So how does the more important part get validated?
+
+**** AlexCoventry
+:PROPERTIES:
+:COMMENT_ID: 50872129
+:END:
+You only have to verify that the theorem statement is accurately encoded in Lean, to use Lean to verify the proof. That's very concise and easy to audit.
+
+**** verandaguy
+:PROPERTIES:
+:COMMENT_ID: 50872496
+:END:
+I do wonder if these proofs of long-unproven theorems hold any value in the sense that previous math proofs did.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+OpenAI 的扩展黎曼猜想证明通过 Lean 检查
+***** TLDR
+MIT 数学家 Andrew Sutherland 网站上的一份验证报告检查了 OpenAI 对戴德金 zeta 函数扩展黎曼猜想（ERH）的 Lean 证明。该结果蕴含经典黎曼猜想和狄利克雷特征的 GRH，报告还涵盖一个 Hecke 与 Artin L 函数的结果。证明共 1,081 个模块、约 20 万行 Lean 代码，构建在 Mathlib 之上。它在无网络的沙箱中构建，所用 Mathlib 与原版逐字节一致，编译零错误。五个定理只依赖 Lean 的三条标准公理，每个模块都经过 leanchecker、lean4lean、nanoda 等多个独立内核重放，全部通过。五个“sorry”警告来自挑战文件，这些文件用占位证明陈述定理；扫描显示证明本身没有 sorry。页面明确表示，Lean 陈述是否与论文主张一致是另一个问题，这些检查无法解决。
+***** Take
+这是大约三周内第二个经机器检查的黎曼猜想证明，前一个是 Levent Alpöge 11 月的 GRH 证明。内核检查已经做到了几乎最彻底的程度。剩下的风险正是 markhahn 指出的：形式化陈述是否与英文论文一致？对 ERH 来说，由于 Mathlib 只在 Re s > 1 上定义戴德金 zeta 函数，挑战必须对任意解析延拓进行量化。这个陈述足够短，几位数论学家一个下午就能审完。在他们审完之前，“通过 Lean 检查”的意思是：对于 Lean 中写下的那个定理，证明是正确的。讨论串大多跳过了这一点，转而争论一个没人亲手推过的证明是否还能带来理解。
+***** Comments
+- 关键问题是 Lean 代码是否与英文论文一致。这项工作完全没有做这一点（而且自己也这么说）。那么更重要的部分要怎么验证？
+- 要用 Lean 验证证明，只需确认定理陈述被准确地编码进了 Lean。那部分非常简洁，容易审查。
+- 我确实怀疑，这些长期未证定理的证明，是否还具有以往数学证明那种意义上的价值。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+OpenAIの拡張リーマン予想の証明がLeanのチェックを通過
+***** TLDR
+MITの数学者Andrew Sutherlandのサイトに掲載された検証レポートが、デデキントゼータ関数に対する拡張リーマン予想（ERH）のOpenAIによるLean証明をチェックした。この結果は古典的リーマン予想とディリクレ指標のGRHを含意し、レポートはHeckeとArtinのL関数に関する結果も扱う。証明は1,081モジュール、約20万行のLeanで、Mathlibの上に構築されている。ネットワークなしのサンドボックスで、元の版とバイト単位で同一のMathlibに対してビルドし、エラーはゼロ。5つの定理はLeanの標準公理3つにのみ依存し、全モジュールがleanchecker、lean4lean、nanodaなど複数の独立したカーネルで再検証され、すべて通過した。5つの「sorry」警告は、定理をスタブ証明付きで述べたチャレンジファイル由来で、証明本体には見つからなかった。Leanの命題が論文の主張と一致するかは別の問題で、これらのチェックでは決着しないとページは明記している。
+***** Take
+約3週間で2つ目の機械検証済みリーマン予想の証明で、前回は11月のLevent AlpögeによるGRHの証明だった。カーネルによるチェックはほぼ考えうる限り徹底している。残るリスクはmarkhahnが指摘する点、つまり形式的な命題が英語の論文と同じことを言っているかだ。ERHについては、Mathlibがデデキントゼータ関数をRe s > 1でしか定義していないため、チャレンジは任意の解析接続について量化する必要があった。この命題は数論の専門家数人が午後のうちに監査できる長さだ。それが済むまで、「Leanのチェックを通過」とは、Leanで書かれた定理について証明が正しいという意味にとどまる。スレッドの大半はこの点を飛ばして、誰も自分で追っていない証明が理解をもたらすのかを議論している。
+***** Comments
+- 本当の問題はLeanのコードが英語の論文と一致するかどうか。この取り組みはそこを全く扱っていない（本人もそう言っている）。もっと重要な部分はどう検証するのか？
+- Leanで証明を検証するには、定理の命題が正確にLeanへ書き写されているかだけ確かめればいい。そこはとても簡潔で監査しやすい。
+- 長年未解決だった定理のこうした証明に、以前の数学の証明と同じ意味での価値があるのか疑問に思う。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+OpenAI의 확장 리만 가설 증명, Lean 검사 통과
+***** TLDR
+MIT 수학자 Andrew Sutherland의 사이트에 올라온 검증 보고서가 데데킨트 제타 함수에 대한 확장 리만 가설(ERH)의 OpenAI Lean 증명을 검사했다. 이 결과는 고전적 리만 가설과 디리클레 지표의 GRH를 함의하며, 보고서는 Hecke 및 Artin L-함수 결과도 다룬다. 증명은 1,081개 모듈, 약 20만 줄의 Lean 코드로 Mathlib 위에 구축됐다. 네트워크가 차단된 샌드박스에서 원본과 바이트 단위로 동일한 Mathlib으로 빌드했고 오류는 0개다. 다섯 개 정리는 Lean의 표준 공리 세 개에만 의존하며, 모든 모듈을 leanchecker, lean4lean, nanoda 등 여러 독립 커널로 재검증해 모두 통과했다. 다섯 개의 'sorry' 경고는 정리를 임시 증명으로 진술한 챌린지 파일에서 나온 것이며, 증명 본체에서는 발견되지 않았다. 페이지는 Lean 진술이 논문의 주장과 일치하는지는 별개의 문제이며 이번 검사로 결론 나지 않는다고 밝힌다.
+***** Take
+약 3주 사이 두 번째로 기계 검증된 리만 가설 증명이며, 앞선 것은 11월 Levent Alpöge의 GRH 증명이다. 커널 검사는 거의 할 수 있는 만큼 철저하다. 남은 위험은 markhahn이 짚은 것, 즉 형식 진술이 영어 논문과 같은 말을 하느냐다. ERH의 경우 Mathlib이 데데킨트 제타 함수를 Re s > 1에서만 정의하기 때문에 챌린지는 임의의 해석적 연속에 대해 양화해야 했다. 이 진술은 정수론 학자 몇 명이 오후 한나절에 검토할 수 있을 만큼 짧다. 그 검토가 끝나기 전까지 'Lean 검사 통과'는 Lean으로 쓰인 정리에 대해 증명이 옳다는 뜻일 뿐이다. 스레드 대부분은 이 점을 건너뛰고, 아무도 직접 따라가지 않은 증명이 여전히 이해를 낳는지를 두고 논쟁한다.
+***** Comments
+- 핵심 문제는 Lean 코드가 영어 논문과 일치하느냐다. 이 작업은 그 부분을 전혀 다루지 않는다(스스로도 그렇게 말한다). 그럼 더 중요한 부분은 어떻게 검증하나?
+- Lean으로 증명을 검증하려면 정리 진술이 Lean에 정확히 옮겨졌는지만 확인하면 된다. 그 부분은 매우 간결하고 검토하기 쉽다.
+- 오랫동안 증명되지 않던 정리의 이런 증명이 예전 수학 증명과 같은 의미의 가치를 갖는지 궁금하다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+La demostración de OpenAI de la hipótesis de Riemann extendida supera las comprobaciones de Lean
+***** TLDR
+Un informe de verificación en la web del matemático del MIT Andrew Sutherland revisa la demostración en Lean de OpenAI de la hipótesis de Riemann extendida (ERH) para funciones zeta de Dedekind. Ese resultado implica la hipótesis de Riemann clásica y la GRH para caracteres de Dirichlet, y el informe cubre además un resultado sobre funciones L de Hecke y Artin. La demostración ocupa 1.081 módulos y unas 200.000 líneas de Lean sobre Mathlib. Compilada en un entorno aislado sin red, contra un Mathlib idéntico byte a byte a una copia limpia, no da ningún error. Los cinco teoremas dependen solo de los tres axiomas estándar de Lean, y cada módulo se reprodujo en varios kernels independientes, entre ellos leanchecker, lean4lean y nanoda, y todos lo aceptaron. Los cinco avisos de 'sorry' vienen de los archivos del desafío, que enuncian los teoremas con demostraciones provisionales; no se encontró ninguno en la demostración. La página dice que si los enunciados en Lean coinciden con lo que afirma el artículo es otra cuestión que estas comprobaciones no resuelven.
+***** Take
+Es la segunda demostración verificada por máquina de la hipótesis de Riemann en unas tres semanas, tras la demostración de la GRH de Levent Alpöge en noviembre. La comprobación con kernels es casi todo lo exhaustiva que puede ser. El riesgo abierto es el que señala markhahn: ¿dice el enunciado formal lo mismo que el artículo en inglés? Para la ERH, el desafío tuvo que cuantificar sobre cualquier continuación analítica, porque Mathlib define la zeta de Dedekind solo para Re s > 1. Ese enunciado es lo bastante corto para que unos pocos especialistas en teoría de números lo auditen en una tarde. Hasta entonces, 'supera las comprobaciones de Lean' significa que la demostración es correcta para el teorema tal como está escrito en Lean. Casi todo el hilo se salta esto y discute si una demostración que nadie ha recorrido a mano sigue aportando comprensión.
+***** Comments
+- El problema principal es si el código Lean coincide con el artículo en inglés. Este trabajo no hace eso en absoluto (y lo dice). ¿Cómo se valida entonces la parte más importante?
+- Para usar Lean para verificar la demostración, solo hay que comprobar que el enunciado del teorema está codificado con precisión en Lean. Eso es muy conciso y fácil de auditar.
+- Me pregunto si estas demostraciones de teoremas abiertos durante tanto tiempo tienen algún valor en el sentido en que lo tenían las demostraciones matemáticas anteriores.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+OpenAIs Beweis der erweiterten Riemannschen Vermutung besteht die Lean-Prüfungen
+***** TLDR
+Ein Prüfbericht auf der Website des MIT-Mathematikers Andrew Sutherland untersucht OpenAIs Lean-Beweis der erweiterten Riemannschen Vermutung (ERH) für Dedekindsche Zetafunktionen. Das Ergebnis impliziert die klassische Riemannsche Vermutung und die GRH für Dirichlet-Charaktere; der Bericht deckt außerdem ein Resultat zu Hecke- und Artin-L-Funktionen ab. Der Beweis umfasst 1.081 Module und rund 200.000 Zeilen Lean auf Basis von Mathlib. In einer Sandbox ohne Netzwerkzugang gegen ein Mathlib gebaut, das Byte für Byte einer unveränderten Kopie entspricht, kompiliert er ohne Fehler. Die fünf Theoreme stützen sich nur auf die drei Standardaxiome von Lean, und jedes Modul wurde in mehreren unabhängigen Kernels nachgeprüft, darunter leanchecker, lean4lean und nanoda, alle mit Erfolg. Die fünf 'sorry'-Warnungen stammen aus den Challenge-Dateien, die die Theoreme mit Platzhalterbeweisen formulieren; im Beweis selbst fand sich keines. Die Seite stellt klar, dass die Frage, ob die Lean-Aussagen dem Anspruch des Papers entsprechen, eine andere ist, die diese Prüfungen nicht klären.
+***** Take
+Das ist der zweite maschinell geprüfte Beweis der Riemannschen Vermutung in etwa drei Wochen, nach Levent Alpöges GRH-Beweis im November. Die Kernel-Prüfung ist so gründlich, wie es geht. Offen bleibt das Risiko, das markhahn benennt: Sagt die formale Aussage dasselbe wie das englische Paper? Bei der ERH musste die Challenge über jede analytische Fortsetzung quantifizieren, weil Mathlib die Dedekindsche Zetafunktion nur für Re s > 1 definiert. Diese Aussage ist kurz genug, dass ein paar Zahlentheoretiker sie an einem Nachmittag prüfen können. Bis das passiert ist, heißt 'besteht die Lean-Prüfungen': Der Beweis ist korrekt für das Theorem, wie es in Lean steht. Der Großteil des Threads übergeht das und streitet darüber, ob ein Beweis, den niemand selbst durchgearbeitet hat, noch Verständnis erzeugt.
+***** Comments
+- Die eigentliche Frage ist, ob der Lean-Code zum englischen Paper passt. Diese Arbeit prüft das überhaupt nicht (und sagt das auch). Wie wird also der wichtigere Teil validiert?
+- Um den Beweis mit Lean zu verifizieren, muss man nur prüfen, ob die Aussage des Theorems korrekt in Lean kodiert ist. Das ist sehr knapp und leicht zu prüfen.
+- Ich frage mich, ob diese Beweise lange offener Theoreme noch einen Wert in dem Sinn haben, den frühere mathematische Beweise hatten.
+** MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more :security:wifi:mediatek:disclosure:revisit:
+:PROPERTIES:
+:ID:       50867581
+:URL:      https://www.openwall.com/lists/oss-security/2026/12/12/5
+:HN_URL:   https://news.ycombinator.com/item?id=50867581
+:POINTS:   315
+:COMMENTS: 91
+:BY:       throwaway887228
+:END:
+
+*** TLDR
+［REVISIT: thread went from 17 to 91 comments since the 2026-12-12 16:00 edition］ Mohammed al-Ramadany's oss-security post and longer write-up ('SAEnguine') describe bugs in mt_wifi, MediaTek's closed-source access-point driver shipped by GL.iNet, ASUS, Xiaomi, TP-Link, Cudy and others. On a GL.iNet GL-MT6000 running the latest stable firmware, an attacker in radio range can join a WPA2 or WPA3 network without the password by sending a WPS element, even with WPS disabled. A passive listener can recover WPA3 session keys in about 10 seconds because SAE randomness comes from a 32-bit LFSR seeded from jiffies, and two or three malformed frames crash the router. He lists 47 more issues, 17 of them memory-safety bugs, and published working proof-of-concept code. He skipped coordinated disclosure, arguing that some fixes already in MediaTek's own source never reached vendor firmware. The Wi-Fi 7 routers he checked hand logins to hostapd and avoid the worst bugs.
+
+*** Take
+The new comments split into two arguments. The first is disclosure. KennyBlanken calls publishing without notice irresponsible; replies point out that MediaTek already fixed CVE-2025-20674 in its source and router vendors never shipped it, so an embargo would have protected a patch nobody installs. The second is design: why a chip vendor writes its own WPA stack inside the kernel when hostapd has had 20 years of outside review. One reply notes that regulatory approval pushes radio control into firmware, which explains closed radio code but not a closed login stack. The practical advice is the same as yesterday. If your router is MediaTek-based and OpenWrt supports it, switch to the mt76 driver. If it is a device like nly's powerline bridge with no firmware update since 2023, treat its Wi-Fi as an untrusted network.
+
+*** Comments
+
+**** KennyBlanken
+:PROPERTIES:
+:COMMENT_ID: 50871643
+:END:
+This trend of thumbing your nose at responsible disclosure has got to stop. It's not perfect, but it's better than telling the world that millions upon millions of devices are vulnerable.
+
+**** JJJollyjim
+:PROPERTIES:
+:COMMENT_ID: 50872336
+:END:
+The vendor in this case has proven itself unable to get fixes out.
+
+**** Gigachad
+:PROPERTIES:
+:COMMENT_ID: 50870686
+:END:
+Best practice has always been a zero trust assumption. The local network should be as trusted as the public internet.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+联发科 AP 驱动：WPA2/WPA3 认证绕过、SAE 密钥恢复、认证前拒绝服务等
+***** TLDR
+［重访：自 2026-12-12 16:00 期以来，讨论从 17 条增至 91 条］Mohammed al-Ramadany 在 oss-security 的帖子和更长的文章（“SAEnguine”）描述了 mt_wifi 中的漏洞。mt_wifi 是联发科的闭源接入点驱动，GL.iNet、华硕、小米、TP-Link、Cudy 等厂商都在使用。在运行最新稳定固件的 GL.iNet GL-MT6000 上，无线范围内的攻击者发送一个 WPS 元素，即使 WPS 已关闭，也能在不知道密码的情况下加入 WPA2 或 WPA3 网络。由于 SAE 的随机数来自以 jiffies 为种子的 32 位 LFSR，被动监听者约 10 秒即可恢复 WPA3 会话密钥；两三个畸形帧就能让路由器崩溃。他还列出另外 47 个问题，其中 17 个是内存安全漏洞，并公开了可用的概念验证代码。他跳过了协调披露，理由是联发科自家源码中已有的一些修复从未进入厂商固件。他检查过的 Wi-Fi 7 路由器把登录交给 hostapd，避开了最严重的漏洞。
+***** Take
+新评论分成两场争论。第一场关于披露。KennyBlanken 认为不打招呼就公开是不负责任；回复指出联发科早已在源码中修复了 CVE-2025-20674，但路由器厂商从未发布，所以禁运期保护的只是一个没人安装的补丁。第二场关于设计：既然 hostapd 已经接受了 20 年的外部审查，为什么芯片厂商还要在内核里自己写 WPA 协议栈。有回复指出监管认证迫使无线电控制放在固件里，这能解释闭源的射频代码，却解释不了闭源的登录栈。实际建议和昨天一样：如果你的路由器基于联发科且 OpenWrt 支持，换成 mt76 驱动；如果是像 nly 那台自 2023 年起就没有固件更新的电力线网桥，就把它的 Wi-Fi 当作不可信网络。
+***** Comments
+- 这种无视负责任披露的风气必须停止。它不完美，但总比向全世界宣布数以百万计的设备存在漏洞要好。
+- 这次的厂商已经证明自己没能力把修复发出去。
+- 最佳做法一直是零信任假设。本地网络应当和公共互联网一样被对待。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+MediaTek APドライバ：WPA2/WPA3認証バイパス、SAE鍵復元、認証前DoSなど
+***** TLDR
+［再訪：2026-12-12 16:00版以降、コメントが17件から91件に増加］Mohammed al-Ramadanyのoss-securityへの投稿と長い解説記事（「SAEnguine」）は、MediaTekのクローズドソースのアクセスポイントドライバmt_wifiの脆弱性を説明している。GL.iNet、ASUS、Xiaomi、TP-Link、Cudyなどが出荷している。最新の安定版ファームウェアを載せたGL.iNet GL-MT6000では、電波の届く範囲の攻撃者がWPS要素を送るだけで、WPSが無効でもパスワードなしでWPA2やWPA3のネットワークに参加できる。SAEの乱数がjiffiesをシードにした32ビットLFSRから作られるため、受動的な盗聴者はWPA3のセッション鍵を約10秒で復元でき、2〜3個の不正なフレームでルーターがクラッシュする。さらに47件の問題（うち17件はメモリ安全性のバグ）を挙げ、動作するPoCコードも公開した。MediaTek自身のソースにある修正の一部がベンダーのファームウェアに届いていないとして、協調的開示は行わなかった。彼が確認したWi-Fi 7ルーターはログイン処理をhostapdに任せており、最も深刻なバグは回避している。
+***** Take
+新しいコメントは2つの議論に分かれた。1つは開示の問題。KennyBlankenは予告なしの公開を無責任だと批判し、返信は、MediaTekがCVE-2025-20674をソース上ではすでに修正していたのにルーターベンダーが出荷しなかったと指摘する。つまり公開猶予期間は誰もインストールしないパッチを守るだけだった。もう1つは設計の問題で、hostapdが20年も外部のレビューを受けてきたのに、なぜチップベンダーがカーネル内に独自のWPAスタックを書くのか。規制上の認証が無線制御をファームウェアに押し込むという返信もあるが、それで説明できるのは無線部分のクローズドなコードで、ログイン処理まで閉じる理由にはならない。実用的な助言は昨日と同じ。ルーターがMediaTekベースでOpenWrtが対応しているならmt76ドライバに切り替える。nlyの電力線ブリッジのように2023年からファームウェア更新のない機器なら、そのWi-Fiは信頼できないネットワークとして扱う。
+***** Comments
+- 責任ある開示を軽んじるこの風潮はやめるべきだ。完璧ではないが、何百万台もの機器が脆弱だと世界に告げるよりはましだ。
+- 今回のベンダーは修正を届けられないことをすでに証明している。
+- ベストプラクティスは昔からゼロトラストだ。ローカルネットワークも公共のインターネットと同じ程度にしか信頼すべきでない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+MediaTek AP 드라이버: WPA2/WPA3 인증 우회, SAE 키 복구, 인증 전 DoS 등
+***** TLDR
+［재방문: 2026-12-12 16:00호 이후 댓글이 17개에서 91개로 증가］ Mohammed al-Ramadany의 oss-security 게시물과 긴 분석글('SAEnguine')은 GL.iNet, ASUS, Xiaomi, TP-Link, Cudy 등이 탑재하는 MediaTek의 비공개 액세스 포인트 드라이버 mt_wifi의 버그를 설명한다. 최신 안정 펌웨어를 쓰는 GL.iNet GL-MT6000에서, 전파 범위 안의 공격자는 WPS 요소를 보내기만 하면 WPS가 꺼져 있어도 비밀번호 없이 WPA2나 WPA3 네트워크에 접속할 수 있다. SAE 난수가 jiffies를 시드로 한 32비트 LFSR에서 나오기 때문에 수동 도청자는 약 10초 만에 WPA3 세션 키를 복구할 수 있고, 잘못된 프레임 두세 개로 라우터가 다운된다. 그는 47개의 추가 문제(그중 17개는 메모리 안전 버그)를 나열하고 작동하는 PoC 코드를 공개했다. MediaTek 자체 소스에 이미 있는 일부 수정이 제조사 펌웨어에 반영되지 않았다는 이유로 조율된 공개 절차는 건너뛰었다. 그가 확인한 Wi-Fi 7 라우터는 로그인을 hostapd에 맡겨 가장 심각한 버그는 피한다.
+***** Take
+새 댓글은 두 논쟁으로 갈렸다. 첫째는 공개 방식이다. KennyBlanken은 사전 통보 없는 공개를 무책임하다고 했고, 답글들은 MediaTek이 CVE-2025-20674를 소스에서 이미 고쳤지만 라우터 제조사가 출시하지 않았다고 지적한다. 즉 공개 유예는 아무도 설치하지 않는 패치를 보호했을 뿐이다. 둘째는 설계다. hostapd가 20년간 외부 검토를 받아 왔는데 왜 칩 제조사가 커널 안에 자체 WPA 스택을 짜는가. 규제 인증 때문에 무선 제어가 펌웨어에 들어간다는 답글도 있지만, 그건 무선 코드가 비공개인 이유일 뿐 로그인 스택까지 닫는 이유는 아니다. 실용적인 조언은 어제와 같다. 라우터가 MediaTek 기반이고 OpenWrt가 지원하면 mt76 드라이버로 바꾸라. nly의 전력선 브리지처럼 2023년 이후 펌웨어 업데이트가 없는 기기라면 그 Wi-Fi는 신뢰할 수 없는 네트워크로 취급하라.
+***** Comments
+- 책임 있는 공개를 무시하는 이런 풍조는 멈춰야 한다. 완벽하진 않지만, 수백만 대의 기기가 취약하다고 전 세계에 알리는 것보다는 낫다.
+- 이번 경우 제조사는 수정을 배포할 능력이 없다는 걸 이미 증명했다.
+- 모범 사례는 언제나 제로 트러스트 가정이었다. 로컬 네트워크도 공용 인터넷만큼만 신뢰해야 한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Driver AP de MediaTek: omisión de autenticación WPA2/WPA3, recuperación de claves SAE, DoS previo a la autenticación y más
+***** TLDR
+［REVISITA: el hilo pasó de 17 a 91 comentarios desde la edición del 2026-12-12 16:00］ El mensaje de Mohammed al-Ramadany en oss-security y su artículo más largo ('SAEnguine') describen fallos en mt_wifi, el driver de punto de acceso de código cerrado de MediaTek que usan GL.iNet, ASUS, Xiaomi, TP-Link, Cudy y otros. En un GL.iNet GL-MT6000 con el firmware estable más reciente, un atacante dentro del alcance de radio puede unirse a una red WPA2 o WPA3 sin la contraseña enviando un elemento WPS, aunque WPS esté desactivado. Un oyente pasivo puede recuperar claves de sesión WPA3 en unos 10 segundos porque la aleatoriedad de SAE sale de un LFSR de 32 bits sembrado con jiffies, y dos o tres tramas malformadas tumban el router. Enumera otros 47 problemas, 17 de ellos de seguridad de memoria, y publicó código de prueba de concepto funcional. Se saltó la divulgación coordinada, con el argumento de que algunas correcciones ya presentes en el código de MediaTek nunca llegaron al firmware de los fabricantes. Los routers Wi-Fi 7 que revisó delegan el inicio de sesión en hostapd y evitan los peores fallos.
+***** Take
+Los comentarios nuevos se dividen en dos discusiones. La primera es la divulgación. KennyBlanken considera irresponsable publicar sin aviso; las respuestas señalan que MediaTek ya corrigió CVE-2025-20674 en su código y los fabricantes de routers nunca lo distribuyeron, así que un embargo habría protegido un parche que nadie instala. La segunda es el diseño: por qué un fabricante de chips escribe su propia pila WPA dentro del kernel cuando hostapd lleva 20 años de revisión externa. Una respuesta apunta a que la homologación obliga a controlar la radio desde el firmware, lo que explica el código de radio cerrado pero no una pila de inicio de sesión cerrada. El consejo práctico es el de ayer. Si tu router usa MediaTek y OpenWrt lo soporta, cambia al driver mt76. Si es algo como el puente PLC de nly, sin actualizaciones de firmware desde 2023, trata su Wi-Fi como una red no fiable.
+***** Comments
+- Esta moda de despreciar la divulgación responsable tiene que acabar. No es perfecta, pero es mejor que decirle al mundo que millones y millones de dispositivos son vulnerables.
+- En este caso el fabricante ya ha demostrado que es incapaz de sacar correcciones.
+- La buena práctica siempre ha sido suponer confianza cero. La red local debería merecer tanta confianza como el internet público.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+MediaTek-AP-Treiber: WPA2/WPA3-Authentifizierungsumgehung, SAE-Schlüsselrückgewinnung, DoS vor der Anmeldung und mehr
+***** TLDR
+［REVISIT: Der Thread wuchs seit der Ausgabe vom 2026-12-12 16:00 von 17 auf 91 Kommentare］ Mohammed al-Ramadanys Beitrag auf oss-security und sein längerer Bericht ('SAEnguine') beschreiben Fehler in mt_wifi, MediaTeks proprietärem Access-Point-Treiber, den GL.iNet, ASUS, Xiaomi, TP-Link, Cudy und andere ausliefern. Auf einem GL.iNet GL-MT6000 mit der neuesten stabilen Firmware kann ein Angreifer in Funkreichweite einem WPA2- oder WPA3-Netz ohne Passwort beitreten, indem er ein WPS-Element sendet, selbst wenn WPS deaktiviert ist. Ein passiver Mithörer kann WPA3-Sitzungsschlüssel in etwa 10 Sekunden zurückgewinnen, weil die SAE-Zufallszahlen aus einem 32-Bit-LFSR mit jiffies als Seed stammen, und zwei oder drei fehlerhafte Frames bringen den Router zum Absturz. Er listet 47 weitere Probleme auf, 17 davon Speichersicherheitsfehler, und veröffentlichte funktionierenden Proof-of-Concept-Code. Auf eine koordinierte Offenlegung verzichtete er mit der Begründung, dass manche Korrekturen in MediaTeks eigenem Quellcode nie in der Hersteller-Firmware ankamen. Die von ihm geprüften Wi-Fi-7-Router überlassen die Anmeldung hostapd und entgehen den schlimmsten Fehlern.
+***** Take
+Die neuen Kommentare teilen sich in zwei Streitfragen. Die erste ist die Offenlegung. KennyBlanken nennt die Veröffentlichung ohne Vorwarnung unverantwortlich; Antworten weisen darauf hin, dass MediaTek CVE-2025-20674 im Quellcode längst behoben hat und die Routerhersteller den Fix nie ausgeliefert haben, ein Embargo hätte also einen Patch geschützt, den niemand installiert. Die zweite ist das Design: Warum schreibt ein Chiphersteller seinen eigenen WPA-Stack im Kernel, wenn hostapd seit 20 Jahren von außen geprüft wird? Eine Antwort verweist darauf, dass die Funkzulassung die Funksteuerung in die Firmware drängt; das erklärt geschlossenen Funkcode, aber keinen geschlossenen Anmelde-Stack. Der praktische Rat ist derselbe wie gestern. Wenn dein Router auf MediaTek basiert und OpenWrt ihn unterstützt, wechsle zum mt76-Treiber. Bei einem Gerät wie nlys Powerline-Bridge ohne Firmware-Update seit 2023 sollte man das WLAN als nicht vertrauenswürdiges Netz behandeln.
+***** Comments
+- Dieser Trend, verantwortungsvolle Offenlegung zu verhöhnen, muss aufhören. Sie ist nicht perfekt, aber besser, als der Welt zu verkünden, dass Millionen und Abermillionen Geräte verwundbar sind.
+- Der Hersteller hat in diesem Fall bewiesen, dass er Korrekturen nicht ausliefern kann.
+- Best Practice war schon immer Zero Trust. Dem lokalen Netz sollte man nur so viel vertrauen wie dem öffentlichen Internet.
+** Installing PWA just became way easier :web:pwa:microsoft:chromium:browsers:
+:PROPERTIES:
+:ID:       50871407
+:URL:      https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/
+:HN_URL:   https://news.ycombinator.com/item?id=50871407
+:POINTS:   126
+:COMMENTS: 40
+:BY:       sandromaglione
+:END:
+
+*** TLDR
+Microsoft's Edge team announced the Web Install API, built with Google in Chromium and on by default in Edge and Chrome 158 and later on Windows, macOS, Linux and ChromeOS. It adds an HTML <install> element, a browser-rendered button that can install the current site or another site's app from its manifest URL, and navigator.install(), which lets sites build their own install UI behind a permission prompt. The browser still runs the install dialog, so sites cannot install anything silently, and admins can turn it off with the WebAppInstallByUserEnabled policy. The pitch is that web 'store' pages can install other web apps without sending users elsewhere. The HN title is the submitter's; the post is titled 'Making the web a better place to discover and install apps'.
+
+*** Take
+The useful part is cross-origin install: a catalog site can install someone else's PWA, which is the first working mechanism for a web app store that no single company controls. The risk is the one every browser permission prompt has had. Shopping sites will fire it on page load to chase engagement, as they did with notification prompts. It ships only in Chromium browsers, so on iPhone, where an alternative to the App Store would matter most, it changes nothing yet. kstrauser also found that the open-source demo app Microsoft links to does not use the feature; its HTML contains only a commented-out origin trial token that expired in October.
+
+*** Comments
+
+**** codazoda
+:PROPERTIES:
+:COMMENT_ID: 50872285
+:END:
+I'm torn. As a PWA author, I'm excited for any improvements but letting the site decide seems like a great way to scam people.
+
+**** jitl
+:PROPERTIES:
+:COMMENT_ID: 50873158
+:END:
+I don't see why we need to do web apps for everything since AI makes writing native app even easier than writing web app.
+
+**** Grombobulous
+:PROPERTIES:
+:COMMENT_ID: 50873231
+:END:
+The barrier isn't writing a native app, the barrier is the red tape that comes along with going through monopoly app stores that are gatekeepers.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+安装 PWA 变得容易多了
+***** TLDR
+微软 Edge 团队发布了 Web Install API。它与谷歌在 Chromium 中共同实现，在 Windows、macOS、Linux 和 ChromeOS 上的 Edge 与 Chrome 158 及以后版本中默认开启。它新增 HTML <install> 元素，这是一个由浏览器渲染的按钮，可以安装当前网站或通过 manifest URL 安装其他网站的应用；还新增 navigator.install()，让网站在权限提示之后使用自己的安装界面。安装对话框仍由浏览器控制，网站无法静默安装，管理员可以用 WebAppInstallByUserEnabled 策略关闭该功能。宣传重点是网页“商店”可以直接安装其他 Web 应用，无需把用户带去别处。HN 标题是提交者自拟的，原文标题为“Making the web a better place to discover and install apps”。
+***** Take
+真正有用的是跨源安装：一个目录网站可以安装别人的 PWA，这是第一个能运作的、不受单一公司控制的 Web 应用商店机制。风险和以往所有浏览器权限提示一样：购物网站会在页面加载时就弹出它来刷参与度，就像当年的通知提示。它只在 Chromium 浏览器中提供，所以在最需要 App Store 替代品的 iPhone 上，目前什么都没改变。kstrauser 还发现，微软链接的开源示例应用并没有使用这个功能，其 HTML 里只有一个被注释掉、已于 10 月过期的 origin trial 令牌。
+***** Comments
+- 我很矛盾。作为 PWA 作者，任何改进我都欢迎，但让网站来决定似乎是骗人的好办法。
+- 我不明白为什么什么都要做成 Web 应用，AI 让写原生应用比写 Web 应用还容易。
+- 障碍不在于写原生应用，而在于通过垄断的、充当守门人的应用商店所带来的繁文缛节。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+PWAのインストールがずっと簡単に
+***** TLDR
+MicrosoftのEdgeチームがWeb Install APIを発表した。GoogleとともにChromiumで実装され、Windows、macOS、Linux、ChromeOSのEdgeとChrome 158以降でデフォルト有効になる。HTMLの<install>要素は、ブラウザが描画するボタンで、現在のサイトや、manifest URLを指定した他サイトのアプリをインストールできる。navigator.install()を使えば、権限プロンプトを経たうえでサイト独自のインストールUIを作れる。インストールのダイアログはブラウザが制御するので、サイトが黙ってインストールすることはできず、管理者はWebAppInstallByUserEnabledポリシーで無効にできる。売りは、Web上の「ストア」ページが利用者を他へ移動させずに他のWebアプリをインストールできる点だ。HNのタイトルは投稿者によるもので、記事のタイトルは「Making the web a better place to discover and install apps」。
+***** Take
+役に立つのはクロスオリジンのインストールだ。カタログサイトが他者のPWAをインストールできるので、特定の企業に支配されないWebアプリストアの仕組みとして初めて実際に機能する。リスクはこれまでのブラウザ権限プロンプトと同じで、通知プロンプトのときのように、ショッピングサイトはエンゲージメント目当てでページ読み込み時にこれを出すだろう。Chromium系ブラウザでしか動かないため、App Storeの代替が最も意味を持つiPhoneでは今のところ何も変わらない。またkstrauserによると、Microsoftがリンクしたオープンソースのデモアプリはこの機能を使っておらず、HTMLには10月に期限切れになったorigin trialトークンがコメントアウトされて残っているだけだった。
+***** Comments
+- 複雑な気分だ。PWAの作者としては改善は何でも嬉しいが、サイトに決めさせるのは人を騙す格好の手段に思える。
+- AIのおかげでネイティブアプリはWebアプリより書きやすくなったのに、なぜ何でもWebアプリにする必要があるのか分からない。
+- 障壁はネイティブアプリを書くことではなく、門番である独占的なアプリストアを通すときの面倒な手続きだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+PWA 설치가 훨씬 쉬워졌다
+***** TLDR
+Microsoft Edge 팀이 Web Install API를 발표했다. Google과 함께 Chromium에 구현했으며, Windows, macOS, Linux, ChromeOS의 Edge와 Chrome 158 이상에서 기본으로 켜져 있다. HTML <install> 요소는 브라우저가 그리는 버튼으로, 현재 사이트나 manifest URL로 다른 사이트의 앱을 설치할 수 있다. navigator.install()을 쓰면 권한 요청을 거친 뒤 사이트가 직접 설치 UI를 만들 수 있다. 설치 대화상자는 여전히 브라우저가 제어하므로 사이트가 몰래 설치할 수 없고, 관리자는 WebAppInstallByUserEnabled 정책으로 끌 수 있다. 핵심 홍보 포인트는 웹 '스토어' 페이지가 사용자를 다른 곳으로 보내지 않고 다른 웹 앱을 설치할 수 있다는 점이다. HN 제목은 제출자가 붙인 것이고, 원문 제목은 'Making the web a better place to discover and install apps'다.
+***** Take
+쓸모 있는 부분은 교차 출처 설치다. 카탈로그 사이트가 다른 사람의 PWA를 설치할 수 있으니, 어느 한 회사가 통제하지 않는 웹 앱 스토어를 위한 최초의 실제 작동 메커니즘이다. 위험은 지금까지의 모든 브라우저 권한 요청과 같다. 알림 요청 때처럼 쇼핑 사이트들은 참여도를 노리고 페이지 로드 시점에 이걸 띄울 것이다. Chromium 브라우저에서만 동작하므로, App Store 대안이 가장 절실한 iPhone에서는 아직 아무것도 바뀌지 않는다. kstrauser는 또 Microsoft가 링크한 오픈소스 데모 앱이 이 기능을 쓰지 않는다는 점을 발견했다. HTML에는 10월에 만료된 origin trial 토큰이 주석 처리된 채 남아 있을 뿐이다.
+***** Comments
+- 마음이 복잡하다. PWA 개발자로서 개선은 뭐든 반갑지만, 사이트가 결정하게 하는 건 사람을 속이기 좋은 방법 같다.
+- AI 덕분에 네이티브 앱 작성이 웹 앱보다 쉬워졌는데 왜 모든 걸 웹 앱으로 해야 하는지 모르겠다.
+- 장벽은 네이티브 앱을 작성하는 게 아니라, 문지기 역할을 하는 독점 앱 스토어를 거칠 때의 번거로운 절차다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Instalar PWA acaba de volverse mucho más fácil
+***** TLDR
+El equipo de Edge de Microsoft anunció la Web Install API, desarrollada con Google en Chromium y activada por defecto en Edge y Chrome 158 o posteriores en Windows, macOS, Linux y ChromeOS. Añade el elemento HTML <install>, un botón dibujado por el navegador que puede instalar el sitio actual o la app de otro sitio a partir de su URL de manifiesto, y navigator.install(), que permite a los sitios crear su propia interfaz de instalación tras una solicitud de permiso. El navegador sigue controlando el diálogo de instalación, así que los sitios no pueden instalar nada en silencio, y los administradores pueden desactivarlo con la directiva WebAppInstallByUserEnabled. La idea es que las páginas de 'tienda' web puedan instalar otras apps web sin mandar al usuario a otro sitio. El título en HN es del remitente; el artículo se titula 'Making the web a better place to discover and install apps'.
+***** Take
+Lo útil es la instalación entre orígenes: un sitio de catálogo puede instalar la PWA de otro, el primer mecanismo funcional para una tienda de apps web que no controla una sola empresa. El riesgo es el de todas las solicitudes de permiso del navegador. Las tiendas online la lanzarán al cargar la página para ganar interacción, como hicieron con las notificaciones. Solo funciona en navegadores Chromium, así que en el iPhone, donde una alternativa a la App Store importaría más, de momento no cambia nada. kstrauser descubrió además que la app de demostración de código abierto que enlaza Microsoft no usa la función; su HTML solo contiene un token de origin trial comentado que caducó en octubre.
+***** Comments
+- Tengo sentimientos encontrados. Como autor de PWA me alegra cualquier mejora, pero dejar que decida el sitio parece una forma estupenda de estafar a la gente.
+- No veo por qué hay que hacer apps web para todo cuando la IA hace que escribir una app nativa sea aún más fácil que una web.
+- La barrera no es escribir una app nativa, es el papeleo que supone pasar por tiendas de apps monopolísticas que hacen de guardianes.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+PWAs zu installieren ist gerade viel einfacher geworden
+***** TLDR
+Das Edge-Team von Microsoft hat die Web Install API vorgestellt, gemeinsam mit Google in Chromium umgesetzt und in Edge und Chrome ab Version 158 unter Windows, macOS, Linux und ChromeOS standardmäßig aktiv. Sie bringt das HTML-Element <install>, eine vom Browser gezeichnete Schaltfläche, die die aktuelle Website oder über deren Manifest-URL die App einer anderen Website installieren kann, und navigator.install(), mit dem Websites nach einer Berechtigungsabfrage eine eigene Installationsoberfläche bauen können. Den Installationsdialog steuert weiterhin der Browser, Websites können also nichts still installieren, und Administratoren können die Funktion mit der Richtlinie WebAppInstallByUserEnabled abschalten. Das Versprechen: Web-'Store'-Seiten können andere Web-Apps installieren, ohne Nutzer woandershin zu schicken. Der HN-Titel stammt vom Einreicher; der Beitrag heißt 'Making the web a better place to discover and install apps'.
+***** Take
+Nützlich ist die Installation über Origins hinweg: Eine Katalogseite kann die PWA eines anderen installieren. Das ist der erste funktionierende Mechanismus für einen Web-App-Store, den nicht eine einzelne Firma kontrolliert. Das Risiko ist dasselbe wie bei jeder Browser-Berechtigungsabfrage. Shopping-Seiten werden sie beim Laden der Seite auslösen, um Engagement zu erzeugen, wie schon bei Benachrichtigungen. Die Funktion gibt es nur in Chromium-Browsern, auf dem iPhone, wo eine Alternative zum App Store am meisten bringen würde, ändert sich also vorerst nichts. kstrauser fand außerdem heraus, dass die von Microsoft verlinkte Open-Source-Demo-App die Funktion gar nicht nutzt; ihr HTML enthält nur ein auskommentiertes Origin-Trial-Token, das im Oktober abgelaufen ist.
+***** Comments
+- Ich bin hin- und hergerissen. Als PWA-Autor freue ich mich über jede Verbesserung, aber die Website entscheiden zu lassen, scheint ein großartiger Weg zu sein, Leute zu betrügen.
+- Ich sehe nicht, warum alles eine Web-App sein muss, wo KI das Schreiben nativer Apps noch einfacher macht als das von Web-Apps.
+- Die Hürde ist nicht, eine native App zu schreiben, sondern der Papierkram, der mit monopolistischen App-Stores als Torwächtern einhergeht.
+** Cat Petting Simulator :games:web:canvas:cats:
+:PROPERTIES:
+:ID:       50869171
+:URL:      https://pet-the-cat.pages.dev/
+:HN_URL:   https://news.ycombinator.com/item?id=50869171
+:POINTS:   218
+:COMMENTS: 77
+:BY:       cainxinth
+:END:
+
+*** TLDR
+A Japanese-language browser toy by X user @zubububu. Drag over the cat's head or back to stroke it, drag outward from the tail to stretch it, or use the space bar for the back and T for the tail. There are 14 coats to pick from, including black, calico, Siamese, sphynx and Norwegian Forest, plus sliders for size and body thickness, an optional purring and stroking sound, and a 'moonlight' dark mode. It is a single 1.1 MB HTML page drawn on a 2D canvas. The same author has also made horse petting and horse riding versions.
+
+*** Take
+Most of the 77 comments are bug reports that the cat never bites, which says the commenters have spent real time with real cats. The small reactions are well observed: bluebarbet logged that ear strokes produce a delayed twitch and that bothering the tail draws a protest about 30% of the time. What is missing is the one state every owner asked for, where too much petting ends badly. Add that and dude250711's estimate of a $5 Steam hit sounds right.
+
+*** Comments
+
+**** Waterluvian
+:PROPERTIES:
+:COMMENT_ID: 50870106
+:END:
+I couldn't make it bite me by petting too fast or too slow or the wrong spot or the wrong direction or the wrong time of day or in the wrong hemisphere.
+
+**** bluebarbet
+:PROPERTIES:
+:COMMENT_ID: 50870866
+:END:
+Pretty accurate. Stroking the ears will reliably produce a twitch a second or two later. Tail-bothering provokes caudal protest in about 30% of cases.
+
+**** loloquwowndueo
+:PROPERTIES:
+:COMMENT_ID: 50870728
+:END:
+Cats wag their tail when they're angry. I'd get the hell away from that one.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+撸猫模拟器
+***** TLDR
+X 用户 @zubububu 制作的一款日语网页小玩具。在猫的头部或背部拖动即可抚摸，从尾巴向外拖动可以拉长尾巴，也可以用空格键摸背、T 键摸尾巴。共有 14 种毛色可选，包括黑猫、三花、暹罗、斯芬克斯和挪威森林猫，还有调节体型和身体粗细的滑块、可选的呼噜声和抚摸音效，以及“月光”深色模式。整个页面是一个 1.1 MB 的 HTML 文件，用 2D canvas 绘制。同一作者还做了撸马和骑马版本。
+***** Take
+77 条评论大多是“猫从来不咬人”的 bug 报告，说明评论者确实和真猫相处过不少时间。细节反应观察得很准：bluebarbet 记录到摸耳朵会在稍后引起一次抽动，招惹尾巴大约有 30% 的概率引来抗议。缺的是每个猫主人都提到的那个状态：摸太多就会出事。加上这一点，dude250711 估计的 5 美元 Steam 爆款就说得通了。
+***** Comments
+- 不管摸得太快、太慢、摸错地方、摸错方向、在一天中错误的时间，还是在错误的半球，我都没能让它咬我。
+- 相当准确。摸耳朵一两秒后必定会抽动一下。招惹尾巴大约 30% 的情况会引来尾部抗议。
+- 猫生气时才摇尾巴。换我早就离那只远远的了。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+猫撫でシミュレーター
+***** TLDR
+Xユーザー@zubububuによる日本語のブラウザ玩具。猫の頭や背中をなぞると撫で、尻尾から外へなぞると尻尾が伸びる。キーボードではスペースキーで背中、Tキーで尻尾を撫でる。黒猫、三毛猫、シャム猫、スフィンクス、ノルウェージャン・フォレスト・キャットなど14種類の毛柄を選べ、大きさや胴の太さのスライダー、ゴロゴロ音と撫でる音のオプション、「月明かり」のダークモードもある。全体は2D canvasで描かれた1.1 MBの単一HTMLページ。同じ作者は馬を撫でる版と馬に乗る版も作っている。
+***** Take
+77件のコメントの大半は「猫が噛まない」というバグ報告で、コメント欄の人たちが本物の猫と相当な時間を過ごしてきたことが分かる。細かな反応はよく観察されている。bluebarbetの記録では、耳を撫でると少し遅れてピクッと動き、尻尾にちょっかいを出すと約30%の確率で抗議される。欠けているのは飼い主全員が求めた状態、つまり撫ですぎると痛い目に遭う仕組みだ。それを加えれば、dude250711の言う5ドルのSteamヒット作という見積もりも妥当だろう。
+***** Comments
+- 速すぎても遅すぎても、場所や向きや時間帯が違っても、住んでいる半球が違っても、噛ませることはできなかった。
+- かなり正確。耳を撫でると1〜2秒後に必ずピクッとする。尻尾にちょっかいを出すと約30%の確率で尻尾から抗議が来る。
+- 猫は怒っているときに尻尾を振る。自分ならその猫からはさっさと離れる。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+고양이 쓰다듬기 시뮬레이터
+***** TLDR
+X 사용자 @zubububu가 만든 일본어 브라우저 장난감이다. 고양이의 머리나 등을 드래그하면 쓰다듬고, 꼬리에서 바깥쪽으로 드래그하면 꼬리가 늘어난다. 키보드로는 스페이스바로 등을, T 키로 꼬리를 쓰다듬는다. 검은 고양이, 삼색이, 샴, 스핑크스, 노르웨이 숲 등 14가지 털색을 고를 수 있고, 크기와 몸통 굵기 슬라이더, 골골송과 쓰다듬는 소리 옵션, '달빛' 다크 모드도 있다. 2D canvas로 그린 1.1MB짜리 단일 HTML 페이지다. 같은 작가가 말 쓰다듬기와 말 타기 버전도 만들었다.
+***** Take
+77개 댓글 대부분은 고양이가 절대 물지 않는다는 버그 리포트인데, 댓글 쓴 사람들이 진짜 고양이와 꽤 오래 지내 왔다는 뜻이다. 작은 반응들은 잘 관찰돼 있다. bluebarbet에 따르면 귀를 쓰다듬으면 조금 뒤에 움찔하고, 꼬리를 건드리면 약 30% 확률로 항의가 돌아온다. 빠진 것은 모든 집사가 요구한 상태, 즉 너무 많이 쓰다듬으면 험한 꼴을 보는 상황이다. 그걸 넣으면 dude250711이 말한 5달러짜리 Steam 히트작이라는 예상도 맞을 것이다.
+***** Comments
+- 너무 빠르게, 너무 느리게, 엉뚱한 곳, 엉뚱한 방향, 엉뚱한 시간대, 엉뚱한 반구에서 쓰다듬어 봐도 물게 만들 수가 없었다.
+- 꽤 정확하다. 귀를 쓰다듬으면 1~2초 뒤 어김없이 움찔한다. 꼬리를 건드리면 약 30% 확률로 꼬리의 항의를 받는다.
+- 고양이는 화났을 때 꼬리를 흔든다. 나라면 그 녀석한테서 얼른 떨어지겠다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Simulador de acariciar gatos
+***** TLDR
+Un juguete de navegador en japonés creado por el usuario de X @zubububu. Arrastra sobre la cabeza o el lomo del gato para acariciarlo, arrastra hacia fuera desde la cola para estirarla, o usa la barra espaciadora para el lomo y la T para la cola. Hay 14 pelajes para elegir, entre ellos negro, tricolor, siamés, esfinge y bosque de Noruega, además de controles de tamaño y grosor del cuerpo, un sonido opcional de ronroneo y caricias, y un modo oscuro 'luz de luna'. Es una sola página HTML de 1,1 MB dibujada en un canvas 2D. El mismo autor ha hecho versiones para acariciar y montar a caballo.
+***** Take
+La mayoría de los 77 comentarios son informes de error porque el gato nunca muerde, lo que indica que quienes comentan han pasado mucho tiempo con gatos de verdad. Las reacciones pequeñas están bien observadas: bluebarbet anotó que acariciar las orejas provoca un respingo con retraso y que molestar la cola trae una protesta un 30% de las veces. Falta el estado que pidió todo dueño de gato, en el que acariciar demasiado acaba mal. Con eso, la estimación de dude250711 de un éxito de 5 dólares en Steam suena acertada.
+***** Comments
+- No conseguí que me mordiera acariciándolo demasiado rápido o demasiado lento, en el sitio equivocado, en la dirección equivocada, a la hora equivocada o en el hemisferio equivocado.
+- Bastante preciso. Acariciar las orejas produce sin falta un respingo uno o dos segundos después. Molestar la cola provoca una protesta caudal en un 30% de los casos.
+- Los gatos mueven la cola cuando están enfadados. Yo me alejaría de ese cuanto antes.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Katzen-Streichel-Simulator
+***** TLDR
+Ein japanischsprachiges Browser-Spielzeug von X-Nutzer @zubububu. Man streicht über Kopf oder Rücken der Katze, um sie zu streicheln, zieht vom Schwanz nach außen, um ihn zu strecken, oder nutzt die Leertaste für den Rücken und T für den Schwanz. Es gibt 14 Fellvarianten zur Auswahl, darunter schwarz, dreifarbig, Siam, Sphynx und Norwegische Waldkatze, dazu Regler für Größe und Körperumfang, optionales Schnurr- und Streichelgeräusch und einen 'Mondlicht'-Dunkelmodus. Das Ganze ist eine einzige 1,1 MB große HTML-Seite, gezeichnet auf einem 2D-Canvas. Derselbe Autor hat auch Versionen zum Pferdestreicheln und Pferdereiten gebaut.
+***** Take
+Die meisten der 77 Kommentare sind Fehlerberichte, dass die Katze nie beißt, was zeigt, dass die Kommentierenden viel Zeit mit echten Katzen verbracht haben. Die kleinen Reaktionen sind gut beobachtet: bluebarbet notierte, dass Streicheln der Ohren ein verzögertes Zucken auslöst und Ärgern des Schwanzes in etwa 30% der Fälle Protest erzeugt. Es fehlt der Zustand, den jeder Katzenhalter gefordert hat: zu viel Streicheln endet schlecht. Mit dem wäre dude250711s Schätzung eines 5-Dollar-Steam-Hits realistisch.
+***** Comments
+- Ich konnte sie nicht dazu bringen, mich zu beißen, egal ob ich zu schnell, zu langsam, an der falschen Stelle, in die falsche Richtung, zur falschen Tageszeit oder auf der falschen Erdhalbkugel streichelte.
+- Ziemlich genau. Streicheln der Ohren löst zuverlässig ein bis zwei Sekunden später ein Zucken aus. Ärgern des Schwanzes führt in etwa 30% der Fälle zu kaudalem Protest.
+- Katzen wedeln mit dem Schwanz, wenn sie wütend sind. Von der würde ich mich schleunigst entfernen.
+** Acorn Computers co-founder Chris Curry dies aged 80 :obituary:computing-history:acorn:arm:uk:
+:PROPERTIES:
+:ID:       50861722
+:URL:      https://www.bbc.co.uk/news/articles/cw62p1pevy79o
+:HN_URL:   https://news.ycombinator.com/item?id=50861722
+:POINTS:   192
+:COMMENTS: 42
+:BY:       ninjascotsman
+:END:
+
+*** TLDR
+Chris Curry, who co-founded Acorn Computers in Cambridge in December 1978 with Hermann Hauser and Andy Hopper, has died aged 80, the BBC reports. Before Acorn he worked at Sinclair Radionics with Sir Clive Sinclair. Acorn made the BBC Micro, used in British classrooms through the 1980s and 1990s, and the Archimedes, and developed the original Arm processor. Arm said in a statement that Curry 'helped build the company and engineering culture that gave rise to the first Arm processor.' He was played by Martin Freeman in the 2009 BBC drama Micro Men. The article does not give a cause of death.
+
+*** Take
+Most of the 42 comments are accounts of first computers: BBC Model B machines loading games from cassette, Elite and Repton, school network rooms, and several readers who still own an Atom or a BBC Micro. BuildTheRobots noted that the news was first posted two days earlier as a Facebook link and drew little attention. Several commenters recommended Micro Men for the history of Acorn and Sinclair.
+
+*** Comments
+
+**** BuildTheRobots
+:PROPERTIES:
+:COMMENT_ID: 50865045
+:END:
+Even discounting the BBC Micro and then Acorns being how generations of British kids first discovered computing, Acorn were instrumental in creating the OG ARM chips.
+
+**** ochrist
+:PROPERTIES:
+:COMMENT_ID: 50866177
+:END:
+My first 'real' computer was an Acorn Atom, later replaced by a BBC model B (it's still with me and actually sitting on my desk right now).
+
+**** hermitcrab
+:PROPERTIES:
+:COMMENT_ID: 50870326
+:END:
+I had a BBC B and it contributed to me becoming a programmer. I got to thank Chris Curry for his work at a Business of Software event in Cambridge some years back.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Acorn Computers 联合创始人 Chris Curry 去世，享年 80 岁
+***** TLDR
+据 BBC 报道，1978 年 12 月与 Hermann Hauser 和 Andy Hopper 在剑桥共同创立 Acorn Computers 的 Chris Curry 去世，享年 80 岁。创立 Acorn 之前，他在 Sinclair Radionics 与 Clive Sinclair 爵士共事。Acorn 生产了 1980 至 1990 年代英国课堂广泛使用的 BBC Micro 以及 Archimedes，并开发了最初的 Arm 处理器。Arm 在声明中说，Curry“帮助建立了孕育第一款 Arm 处理器的公司和工程文化”。在 2009 年的 BBC 剧集《Micro Men》中，他由 Martin Freeman 饰演。文章未说明死因。
+***** Take
+42 条评论大多是关于第一台电脑的回忆：从磁带加载游戏的 BBC Model B、Elite 和 Repton、学校的联网机房，还有几位读者至今仍保留着 Atom 或 BBC Micro。BuildTheRobots 提到，这条消息两天前曾以 Facebook 链接的形式提交过，几乎没有引起关注。多位评论者推荐用《Micro Men》了解 Acorn 和 Sinclair 的历史。
+***** Comments
+- 即使不算 BBC Micro 和后来的 Acorn 电脑是几代英国孩子接触计算机的起点，Acorn 在打造最初的 ARM 芯片中也起了关键作用。
+- 我的第一台“真正的”电脑是 Acorn Atom，后来换成了 BBC Model B（它还在我身边，此刻就放在我的桌上）。
+- 我有一台 BBC B，它是我成为程序员的原因之一。几年前在剑桥的一次 Business of Software 活动上，我当面感谢了 Chris Curry 的工作。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Acorn Computers共同創業者Chris Curry氏が80歳で死去
+***** TLDR
+BBCによると、1978年12月にHermann Hauser、Andy Hopperとともにケンブリッジでコンピュータ会社Acorn Computersを共同創業したChris Curry氏が80歳で亡くなった。Acorn以前はSinclair RadionicsでClive Sinclair卿とともに働いていた。Acornは1980〜90年代の英国の教室で使われたBBC MicroやArchimedesを製造し、最初のArmプロセッサを開発した。Armは声明で、Curry氏は「最初のArmプロセッサを生んだ会社とエンジニアリング文化を築くのに貢献した」と述べた。2009年のBBCドラマ『Micro Men』ではMartin Freemanが同氏を演じた。記事は死因に触れていない。
+***** Take
+42件のコメントの大半は最初のコンピュータの思い出だ。カセットからゲームを読み込むBBC Model B、EliteやRepton、学校のネットワーク教室、そして今もAtomやBBC Microを持っている読者が何人もいる。BuildTheRobotsによると、このニュースは2日前にFacebookのリンクとして投稿されたが、ほとんど注目されなかった。AcornとSinclairの歴史を知るには『Micro Men』を、と勧めるコメントが複数あった。
+***** Comments
+- BBC Microとその後のAcornが何世代もの英国の子どもたちにとってコンピュータとの出会いだったことを差し引いても、Acornは初代ARMチップの誕生に大きな役割を果たした。
+- 最初の「本物の」コンピュータはAcorn Atomで、後にBBC Model Bに買い替えた（今も手元にあって、実はこの机の上に置いてある）。
+- BBC Bを持っていて、それがプログラマーになるきっかけの一つになった。数年前ケンブリッジのBusiness of SoftwareのイベントでChris Curry氏に直接お礼を言うことができた。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Acorn Computers 공동 창업자 Chris Curry, 80세로 별세
+***** TLDR
+BBC에 따르면 1978년 12월 케임브리지에서 Hermann Hauser, Andy Hopper와 함께 Acorn Computers를 공동 창업한 Chris Curry가 80세로 세상을 떠났다. Acorn 이전에는 Sinclair Radionics에서 Clive Sinclair 경과 함께 일했다. Acorn은 1980~90년대 영국 교실에서 쓰인 BBC Micro와 Archimedes를 만들었고, 최초의 Arm 프로세서를 개발했다. Arm은 성명에서 Curry가 '최초의 Arm 프로세서를 낳은 회사와 엔지니어링 문화를 세우는 데 기여했다'고 밝혔다. 2009년 BBC 드라마 'Micro Men'에서는 Martin Freeman이 그를 연기했다. 기사에는 사인이 나와 있지 않다.
+***** Take
+42개 댓글 대부분은 첫 컴퓨터에 관한 이야기다. 카세트로 게임을 불러오던 BBC Model B, Elite와 Repton, 학교 네트워크 교실, 그리고 지금도 Atom이나 BBC Micro를 갖고 있다는 독자들이 여럿 있다. BuildTheRobots는 이 소식이 이틀 전 Facebook 링크로 올라왔지만 거의 주목받지 못했다고 전했다. 여러 댓글이 Acorn과 Sinclair의 역사를 알려면 'Micro Men'을 보라고 추천했다.
+***** Comments
+- BBC Micro와 이후의 Acorn이 여러 세대의 영국 아이들이 컴퓨터를 처음 접한 계기였다는 점을 빼더라도, Acorn은 초창기 ARM 칩을 만드는 데 핵심적인 역할을 했다.
+- 내 첫 '진짜' 컴퓨터는 Acorn Atom이었고, 나중에 BBC Model B로 바꿨다(아직 갖고 있고, 지금 바로 내 책상 위에 있다).
+- BBC B가 있었고, 그게 내가 프로그래머가 된 이유 중 하나다. 몇 년 전 케임브리지의 Business of Software 행사에서 Chris Curry에게 직접 감사 인사를 전할 수 있었다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Muere a los 80 años Chris Curry, cofundador de Acorn Computers
+***** TLDR
+Chris Curry, que cofundó Acorn Computers en Cambridge en diciembre de 1978 con Hermann Hauser y Andy Hopper, ha muerto a los 80 años, informa la BBC. Antes de Acorn trabajó en Sinclair Radionics con Sir Clive Sinclair. Acorn fabricó el BBC Micro, usado en las aulas británicas durante los años 80 y 90, y el Archimedes, y desarrolló el procesador Arm original. Arm dijo en un comunicado que Curry 'ayudó a construir la empresa y la cultura de ingeniería que dieron origen al primer procesador Arm'. Martin Freeman lo interpretó en el drama de la BBC de 2009 Micro Men. El artículo no indica la causa de la muerte.
+***** Take
+La mayoría de los 42 comentarios son recuerdos de primeros ordenadores: BBC Model B cargando juegos desde casete, Elite y Repton, aulas escolares en red y varios lectores que aún conservan un Atom o un BBC Micro. BuildTheRobots señaló que la noticia se publicó dos días antes como enlace de Facebook y apenas tuvo atención. Varios comentaristas recomendaron Micro Men para conocer la historia de Acorn y Sinclair.
+***** Comments
+- Incluso sin contar que el BBC Micro y luego los Acorn fueron la forma en que generaciones de niños británicos descubrieron la informática, Acorn fue clave en la creación de los primeros chips ARM.
+- Mi primer ordenador 'de verdad' fue un Acorn Atom, luego sustituido por un BBC Model B (sigue conmigo y ahora mismo está sobre mi escritorio).
+- Tuve un BBC B y contribuyó a que me hiciera programador. Pude agradecerle su trabajo a Chris Curry en un evento de Business of Software en Cambridge hace unos años.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Acorn-Computers-Mitgründer Chris Curry im Alter von 80 Jahren gestorben
+***** TLDR
+Chris Curry, der im Dezember 1978 in Cambridge zusammen mit Hermann Hauser und Andy Hopper Acorn Computers gründete, ist im Alter von 80 Jahren gestorben, berichtet die BBC. Vor Acorn arbeitete er bei Sinclair Radionics mit Sir Clive Sinclair. Acorn baute den BBC Micro, der in den 1980er- und 1990er-Jahren in britischen Klassenzimmern stand, sowie den Archimedes, und entwickelte den ursprünglichen Arm-Prozessor. Arm erklärte, Curry habe 'geholfen, das Unternehmen und die Ingenieurskultur aufzubauen, aus denen der erste Arm-Prozessor hervorging'. Im BBC-Fernsehfilm Micro Men von 2009 spielte ihn Martin Freeman. Eine Todesursache nennt der Artikel nicht.
+***** Take
+Die meisten der 42 Kommentare sind Erinnerungen an erste Computer: BBC Model B, die Spiele von Kassette laden, Elite und Repton, vernetzte Schulcomputerräume und mehrere Leser, die noch heute einen Atom oder BBC Micro besitzen. BuildTheRobots wies darauf hin, dass die Nachricht zwei Tage zuvor als Facebook-Link eingereicht worden war und kaum Beachtung fand. Mehrere Kommentatoren empfahlen Micro Men für die Geschichte von Acorn und Sinclair.
+***** Comments
+- Selbst wenn man außer Acht lässt, dass Generationen britischer Kinder über den BBC Micro und dann die Acorns zum Computer kamen, war Acorn maßgeblich an der Entwicklung der ersten ARM-Chips beteiligt.
+- Mein erster 'richtiger' Computer war ein Acorn Atom, später ersetzt durch einen BBC Model B (den habe ich noch, er steht gerade auf meinem Schreibtisch).
+- Ich hatte einen BBC B, und er hat dazu beigetragen, dass ich Programmierer wurde. Vor einigen Jahren konnte ich Chris Curry bei einer Business-of-Software-Veranstaltung in Cambridge für seine Arbeit danken.
