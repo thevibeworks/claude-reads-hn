@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-13 01:00 UTC
+#+DATE: 2026-12-13T01:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+$100 of tokens audits Alzheimer's research, an orjson maintainer goes silent, and Sony's camera bootrom opens to anyone with a serial cable
+
+* Highlights
+- Alzheimer's papers: reused images found in 17 of the 200 most-cited groups for under $100
+- Home Assistant 2026.12.2: orjson swapped for a Trail of Bits fork after the maintainer stopped replying
+- TableTop-Beamer: a ceiling projector that lights up Nemesis boards from your phone
+- Sony A7 IV: an unpatchable serial boot mode in mask ROM, and what it means for C2PA
+- Ask HN: 160+ niche book picks, heavy on the history of how things were measured
+
+* Stories
+
+** I found re-used images in Alzheimer's papers :science:research-integrity:alzheimers:ai:fraud:
+:PROPERTIES:
+:ID:       50870018
+:URL:      https://science.caseyhandmer.com/alzheimers/
+:HN_URL:   https://news.ycombinator.com/item?id=50870018
+:POINTS:   256
+:COMMENTS: 118
+:BY:       momentmaker
+:END:
+
+*** TLDR
+Casey Handmer pointed his AI-assisted error-finding pipeline at the 200 most-cited Alzheimer's research groups: about 28,000 PubMed Central papers and 86,000 figure images. A GPU matched image regions across each researcher's papers, allowing for crops, rotation, mirroring and recolouring, and he checked candidates by hand. For under $100 of tokens he reports image recycling in 17 of the 200 groups (a later section says nine with the crudest search). He names the authors and papers and lists replies: Isidro Ferrer is seeking corrections or retractions, Wirths confirmed a shared control, Hawkes disputes one match. He does not allege intent, notes that retracted papers lose their figure files, and extrapolates that 80-95% of image problems in the field are undiscovered.
+
+*** Take
+The cost is the news. A check journals could have run on every submission for years took a few days on one desktop GPU. The top comment, from an Alzheimer's researcher, says the amyloid hypothesis rests on thousands of replicated findings, not a few doctored blots; another commenter from industry says the opposite. Neither changes the practical point: editors and funders can now screen their back catalogues cheaply, so there is no longer a cost excuse for not doing it. The 17-versus-nine inconsistency in the write-up is the kind of error this sort of audit exists to catch.
+
+*** Comments
+
+**** nswizzle31
+:PROPERTIES:
+:COMMENT_ID: 50870483
+:END:
+The most common misconception I see on sites like HN is that one or two or however many falsified papers led to the field mistakenly going down the 'amyloid path' which led nowhere. That's incorrect. The evidence of amyloid's role as the driver and, ultimately, as the cause of Alzheimer's is one of the most replicated findings in all of medicine.
+
+**** octaane
+:PROPERTIES:
+:COMMENT_ID: 50870940
+:END:
+As someone who works in the field, who's company did a very intensive analysis of the big amyloid plaque scandal including Lesné et al... I refute the top comment here entirely. There is weak evidence linking amyloid to Alzheimers, which is why most of the approved therapies, including lecanemab, barely do anything.
+
+**** fc417fc802
+:PROPERTIES:
+:COMMENT_ID: 50870890
+:END:
+> retracted papers lose their figure files, and many NIH author manuscripts never had them. That is a travesty. The scientific literature absolutely needs to be immutable and that includes all figures and supplementary data.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+我在阿尔茨海默病论文中发现了重复使用的图片
+***** TLDR
+Casey Handmer 用他的 AI 辅助查错流程检查了引用最多的 200 个阿尔茨海默病研究组：约 28,000 篇 PubMed Central 论文、86,000 张图。GPU 在同一研究者的不同论文之间比对图像区域，允许裁剪、旋转、镜像和改色，候选结果再人工核对。花了不到 100 美元的 token，他报告 200 个组中有 17 个存在图片重复使用（后文又说最粗略的搜索发现 9 个）。他点名了作者和论文，并列出回复：Isidro Ferrer 正在申请更正或撤稿，Wirths 确认共用了对照组，Hawkes 对其中一处匹配提出异议。他不指控主观故意，指出被撤稿论文的图片文件会消失，并推算该领域 80-95% 的图片问题尚未被发现。
+***** Take
+成本才是新闻。期刊多年来本可以对每篇投稿做的检查，在一台桌面 GPU 上跑几天就完成了。最高赞评论来自一位阿尔茨海默病研究者，称淀粉样蛋白假说建立在数千项可重复的发现之上，而不是几张造假的印迹图；另一位业内评论者持相反观点。这都不影响实际结论：编辑和资助方现在可以低成本筛查过往论文，成本已不再是借口。文中 17 和 9 前后不一致，恰好是这类审计要抓的错误。
+***** Comments
+- 我在 HN 这类网站上看到最常见的误解是：一篇或几篇造假论文让整个领域错误地走上了一条毫无结果的'淀粉样蛋白路线'。这是错的。淀粉样蛋白作为阿尔茨海默病的驱动因素乃至病因，是整个医学中被重复验证最多的发现之一。
+- 我在这个领域工作，我们公司对包括 Lesné 等人在内的淀粉样斑块大丑闻做过非常深入的分析……我完全反对最高赞评论。淀粉样蛋白与阿尔茨海默病之间的证据很弱，这就是为什么大多数获批疗法，包括 lecanemab，几乎没什么效果。
+- > 被撤稿的论文会丢失图片文件，许多 NIH 作者手稿根本就没有图片文件。这太糟糕了。科学文献绝对需要不可篡改，包括所有图片和补充数据。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+アルツハイマー病の論文で使い回された画像を見つけた
+***** TLDR
+Casey HandmerはAI支援の誤り検出パイプラインを、最も引用されているアルツハイマー病研究グループ上位200に向けた。対象は約28,000本のPubMed Central論文と86,000枚の図。GPUが同じ研究者の論文間で画像領域を照合し、トリミング、回転、反転、色変更も許容した上で、候補を手作業で確認した。100ドル未満のトークンで、200グループ中17グループに画像の使い回しを報告している（後の節では最も粗い検索で9グループとしている）。著者名と論文を挙げ、返答も記載：Isidro Ferrerは訂正か撤回を求めており、Wirthsは対照群の共有を認め、Hawkesは一件の一致に異議を唱えている。意図は主張せず、撤回論文は図のファイルが失われると指摘し、この分野の画像問題の80-95%が未発見だと推計している。
+***** Take
+ニュースはコストだ。ジャーナルが何年も前から全投稿に対して実施できたはずのチェックが、デスクトップGPU1台で数日で終わった。トップコメントはアルツハイマー病研究者によるもので、アミロイド仮説は数本の改ざんブロットではなく何千もの再現された知見に基づくと主張し、業界の別のコメンターは逆を主張する。どちらでも実務的な結論は変わらない。編集者と資金提供者は過去の論文を安価にスクリーニングできるようになり、コストを理由にやらない言い訳は消えた。記事内の17と9の食い違いは、まさにこの種の監査が見つけるべき誤りだ。
+***** Comments
+- HNのようなサイトで最もよく見る誤解は、1本か数本の捏造論文のせいで分野全体が行き止まりの「アミロイド路線」に誤って進んだというものだ。それは間違い。アミロイドがアルツハイマー病の駆動因子、ひいては原因であるという証拠は、医学全体で最も再現された知見の一つだ。
+- この分野で働いていて、Lesnéらを含むアミロイド斑の大スキャンダルを会社で徹底的に分析した者として……トップコメントには全面的に反論する。アミロイドとアルツハイマー病を結びつける証拠は弱く、だからこそlecanemabを含む承認済み治療法のほとんどがほとんど効かない。
+- > 撤回された論文は図のファイルを失い、多くのNIH著者原稿には最初からない。これはひどい。科学文献は図や補足データも含めて絶対に不変であるべきだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+알츠하이머 논문에서 재사용된 이미지를 찾았다
+***** TLDR
+Casey Handmer는 AI 기반 오류 탐지 파이프라인을 가장 많이 인용된 알츠하이머 연구 그룹 200곳에 적용했다. 약 28,000편의 PubMed Central 논문과 86,000장의 그림이 대상이다. GPU가 같은 연구자의 논문들 사이에서 이미지 영역을 대조했고, 자르기, 회전, 좌우 반전, 색 변경도 허용했으며, 후보는 직접 확인했다. 100달러도 안 되는 토큰으로 200개 그룹 중 17곳에서 이미지 재사용을 보고했다(뒤 섹션에서는 가장 단순한 검색으로 9곳이라고 한다). 저자와 논문을 실명으로 밝히고 답변도 실었다: Isidro Ferrer는 정정 또는 철회를 추진 중이고, Wirths는 대조군 공유를 인정했으며, Hawkes는 한 건의 일치에 이의를 제기했다. 고의성은 주장하지 않으며, 철회된 논문은 그림 파일이 사라진다고 지적하고, 이 분야 이미지 문제의 80-95%가 아직 발견되지 않았다고 추정한다.
+***** Take
+핵심은 비용이다. 저널들이 수년간 모든 투고에 할 수 있었던 검사가 데스크톱 GPU 한 대로 며칠 만에 끝났다. 최상위 댓글은 알츠하이머 연구자가 쓴 것으로, 아밀로이드 가설은 조작된 블롯 몇 장이 아니라 수천 건의 재현된 결과에 기반한다고 말한다. 업계의 다른 댓글은 정반대를 주장한다. 어느 쪽이든 실질적 결론은 같다. 편집자와 연구비 지원 기관은 이제 과거 논문을 저렴하게 검사할 수 있으니, 비용을 핑계로 하지 않을 이유가 없다. 글 속 17과 9의 불일치가 바로 이런 감사가 잡아내야 할 종류의 오류다.
+***** Comments
+- HN 같은 사이트에서 가장 흔히 보는 오해는 한두 편, 혹은 몇 편의 조작 논문 때문에 분야 전체가 아무 성과 없는 '아밀로이드 경로'로 잘못 들어섰다는 것이다. 틀렸다. 아밀로이드가 알츠하이머의 동인이자 궁극적 원인이라는 증거는 의학 전체에서 가장 많이 재현된 결과 중 하나다.
+- 이 분야에서 일하고, 우리 회사가 Lesné 등을 포함한 아밀로이드 플라크 대형 스캔들을 아주 깊이 분석한 사람으로서… 최상위 댓글에 전적으로 반박한다. 아밀로이드와 알츠하이머를 잇는 증거는 약하고, 그래서 lecanemab을 포함한 대부분의 승인 치료제가 효과가 거의 없다.
+- > 철회된 논문은 그림 파일을 잃고, 많은 NIH 저자 원고는 애초에 없었다. 이건 참사다. 과학 문헌은 모든 그림과 보충 데이터를 포함해 반드시 변경 불가능해야 한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Encontré imágenes reutilizadas en artículos sobre alzhéimer
+***** TLDR
+Casey Handmer aplicó su sistema de detección de errores asistido por IA a los 200 grupos de investigación sobre alzhéimer más citados: unos 28.000 artículos de PubMed Central y 86.000 figuras. Una GPU comparó regiones de imagen entre los artículos de cada investigador, tolerando recortes, rotaciones, espejado y cambios de color, y él revisó los candidatos a mano. Con menos de 100 dólares en tokens reporta reutilización de imágenes en 17 de los 200 grupos (una sección posterior dice nueve con la búsqueda más simple). Nombra autores y artículos y recoge respuestas: Isidro Ferrer está pidiendo correcciones o retractaciones, Wirths confirmó un control compartido y Hawkes disputa una coincidencia. No alega intención, señala que los artículos retractados pierden sus figuras y extrapola que el 80-95% de los problemas de imagen del campo siguen sin descubrirse.
+***** Take
+La noticia es el coste. Una comprobación que las revistas podrían haber hecho con cada envío durante años tardó unos días en una GPU de escritorio. El comentario principal, de un investigador de alzhéimer, sostiene que la hipótesis amiloide se apoya en miles de hallazgos replicados y no en unas pocas imágenes manipuladas; otro comentarista de la industria dice lo contrario. Ninguno cambia la conclusión práctica: editores y financiadores ya pueden revisar sus archivos a bajo coste, así que el coste dejó de ser excusa. La incoherencia entre 17 y nueve en el propio texto es justo el tipo de error que esta auditoría pretende detectar.
+***** Comments
+- El error más común que veo en sitios como HN es creer que uno, dos o los artículos falsificados que sean llevaron al campo por el 'camino amiloide' que no llevó a ninguna parte. Es incorrecto. La evidencia de que el amiloide es el impulsor y, en última instancia, la causa del alzhéimer es uno de los hallazgos más replicados de toda la medicina.
+- Como alguien que trabaja en el campo, cuya empresa hizo un análisis muy intensivo del gran escándalo de las placas amiloides, incluido Lesné et al... refuto por completo el comentario principal. La evidencia que vincula el amiloide con el alzhéimer es débil, y por eso la mayoría de las terapias aprobadas, incluida lecanemab, apenas hacen nada.
+- > los artículos retractados pierden sus figuras, y muchos manuscritos de autores del NIH nunca las tuvieron. Es una barbaridad. La literatura científica tiene que ser inmutable, incluidas todas las figuras y los datos suplementarios.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Ich habe wiederverwendete Bilder in Alzheimer-Studien gefunden
+***** TLDR
+Casey Handmer setzte seine KI-gestützte Fehlersuche auf die 200 meistzitierten Alzheimer-Forschungsgruppen an: rund 28.000 Artikel aus PubMed Central und 86.000 Abbildungen. Eine GPU verglich Bildbereiche zwischen den Artikeln jedes Forschers, auch bei Zuschnitt, Drehung, Spiegelung und Umfärbung, die Kandidaten prüfte er von Hand. Für unter 100 Dollar an Tokens meldet er wiederverwendete Bilder bei 17 der 200 Gruppen (ein späterer Abschnitt nennt neun bei der gröbsten Suche). Er nennt Autoren und Artikel und dokumentiert Antworten: Isidro Ferrer strebt Korrekturen oder Rücknahmen an, Wirths bestätigte eine geteilte Kontrollgruppe, Hawkes bestreitet einen Treffer. Absicht unterstellt er nicht, er weist darauf hin, dass zurückgezogene Artikel ihre Abbildungen verlieren, und schätzt, dass 80-95 % der Bildprobleme im Feld unentdeckt sind.
+***** Take
+Die eigentliche Nachricht sind die Kosten. Eine Prüfung, die Fachzeitschriften seit Jahren bei jeder Einreichung hätten machen können, lief in ein paar Tagen auf einer Desktop-GPU. Der Top-Kommentar eines Alzheimer-Forschers sagt, die Amyloid-Hypothese stütze sich auf Tausende replizierte Befunde und nicht auf ein paar manipulierte Blots; ein anderer Kommentator aus der Industrie sagt das Gegenteil. Am praktischen Punkt ändert das nichts: Herausgeber und Geldgeber können ihre Archive jetzt billig prüfen, die Kosten sind keine Ausrede mehr. Die Unstimmigkeit zwischen 17 und neun im Text selbst ist genau die Art Fehler, die so ein Audit finden soll.
+***** Comments
+- Das häufigste Missverständnis auf Seiten wie HN ist, dass ein oder zwei oder wie viele gefälschte Artikel auch immer das Feld fälschlich auf den 'Amyloid-Pfad' geführt hätten, der nirgendwohin führte. Das stimmt nicht. Die Belege für Amyloid als Treiber und letztlich als Ursache von Alzheimer gehören zu den am häufigsten replizierten Befunden der gesamten Medizin.
+- Als jemand, der im Feld arbeitet und dessen Firma den großen Amyloid-Plaque-Skandal einschließlich Lesné et al. sehr intensiv analysiert hat... ich widerspreche dem Top-Kommentar vollständig. Die Belege für einen Zusammenhang zwischen Amyloid und Alzheimer sind schwach, deshalb bewirken die meisten zugelassenen Therapien, auch Lecanemab, kaum etwas.
+- > zurückgezogene Artikel verlieren ihre Abbildungen, und viele NIH-Autorenmanuskripte hatten nie welche. Das ist ein Skandal. Die wissenschaftliche Literatur muss unveränderlich sein, einschließlich aller Abbildungen und Zusatzdaten.
+** Critical security update in Home Assistant 2026.12.2 :security:python:home-assistant:open-source:supply-chain:
+:PROPERTIES:
+:ID:       50867211
+:URL:      https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/
+:HN_URL:   https://news.ycombinator.com/item?id=50867211
+:POINTS:   149
+:COMMENTS: 124
+:BY:       coryalthoff
+:END:
+
+*** TLDR
+Home Assistant 2026.12.2 replaces orjson, the fast Python JSON library it depends on, with meteorjson, a temporary fork by Trail of Bits. Trail of Bits and OpenAI separately found orjson bugs that allow arbitrary code execution when serializing untrusted data, plus a weak-hash key cache that lets an attacker rewrite parsed values (their example flips a JWT's admin: False to True) with effects that persist across requests. The orjson maintainer did not act on months of outreach from Trail of Bits, OpenAI, CERT and the PSF's Seth Larson, so the bugs went public on 10 December with no upstream fix. Nabu Casa disabled remote access for instances on 2026.12.1 and older; Music Assistant and ESPHome also shipped updates. No exploitation has been seen.
+
+*** Take
+The headline says Home Assistant, but the problem is orjson: about 8 million downloads a day, roughly 17,000 dependent packages, and one maintainer who stopped answering. Home Assistant handled it well: it swapped the library, shipped a one-click update, and Nabu Casa switched off its own paid remote-access service to protect users on old versions. Most of the other 17,000 packages will not move that fast. Run `uv tree --invert --package orjson` before assuming you are unaffected, and note that Trail of Bits only commits to maintaining the fork until May 2027.
+
+*** Comments
+
+**** calpaterson
+:PROPERTIES:
+:COMMENT_ID: 50867413
+:END:
+Have to say, Home Assistant is perhaps the easiest software I know of to upgrade. I click a button in settings, it takes a backup, and then it upgrades. Never had a problem so far.
+
+**** oynqr
+:PROPERTIES:
+:COMMENT_ID: 50867419
+:END:
+Home Assistant is one of the jankiest pieces of software I have ever encountered. From the terrible plugin architecture to demanding its own operating system, I really wish it wouldn't suck all of the air out of the smart home space.
+
+**** eddythompson80
+:PROPERTIES:
+:COMMENT_ID: 50870222
+:END:
+Just because a project uses a vulnerable library, doesn't mean the project is vulnerable. It depends on how the library is used... Obviously Home Assistant would be using this to parse untrusted content, so it's a problem because of how Home Assistant is using the library.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Home Assistant 2026.12.2 关键安全更新
+***** TLDR
+Home Assistant 2026.12.2 将其依赖的高速 Python JSON 库 orjson 换成了 Trail of Bits 的临时分支 meteorjson。Trail of Bits 和 OpenAI 分别发现 orjson 的漏洞：序列化不可信数据时可执行任意代码；另有一个弱哈希的键缓存，攻击者可借此改写解析结果（他们的例子是把 JWT 中的 admin: False 变成 True），且影响会跨请求持续。orjson 维护者对 Trail of Bits、OpenAI、CERT 和 PSF 的 Seth Larson 数月的联系没有采取行动，因此漏洞于 12 月 10 日在上游无修复的情况下公开。Nabu Casa 为 2026.12.1 及更早版本关闭了远程访问；Music Assistant 和 ESPHome 也发布了更新。目前未发现被利用。
+***** Take
+标题写的是 Home Assistant，问题出在 orjson：每天约 800 万次下载，约 17,000 个依赖包，以及一个不再回应的维护者。Home Assistant 处理得很好：换掉库、推送一键更新，Nabu Casa 甚至关闭了自家的付费远程访问服务来保护旧版本用户。其余 17,000 个包大多不会这么快。在认定自己不受影响之前，先运行 `uv tree --invert --package orjson`，并注意 Trail of Bits 只承诺维护该分支到 2027 年 5 月。
+***** Comments
+- 不得不说，Home Assistant 可能是我知道的最容易升级的软件。在设置里点一下按钮，它先备份，然后升级。到目前为止从没出过问题。
+- Home Assistant 是我遇到过的最粗糙的软件之一。从糟糕的插件架构到要求自带操作系统，我真希望它别把智能家居领域的空间全部占掉。
+- 一个项目用了有漏洞的库，并不代表这个项目就有漏洞，要看怎么用这个库……显然 Home Assistant 会用它解析不可信内容，所以问题在于 Home Assistant 使用这个库的方式。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Home Assistant 2026.12.2の重大なセキュリティアップデート
+***** TLDR
+Home Assistant 2026.12.2は、依存していた高速なPython JSONライブラリorjsonを、Trail of Bitsによる一時的なフォークmeteorjsonに置き換えた。Trail of BitsとOpenAIはそれぞれ、信頼できないデータのシリアライズ時に任意コード実行を許すorjsonのバグと、弱いハッシュを使うキーキャッシュを発見した。後者では攻撃者が解析結果を書き換えられ（例ではJWTのadmin: FalseがTrueになる）、影響はリクエストをまたいで残る。orjsonのメンテナーはTrail of Bits、OpenAI、CERT、PSFのSeth Larsonからの数カ月にわたる連絡に対応せず、12月10日に上流の修正なしで公開された。Nabu Casaは2026.12.1以前のインスタンスのリモートアクセスを停止し、Music AssistantとESPHomeも更新を出した。悪用は確認されていない。
+***** Take
+見出しはHome Assistantだが、問題はorjsonだ。1日約800万ダウンロード、依存パッケージ約17,000、そして返信しなくなった一人のメンテナー。Home Assistantの対応は良かった。ライブラリを差し替え、ワンクリック更新を出し、Nabu Casaは旧バージョンのユーザーを守るため自社の有料リモートアクセスまで止めた。残り17,000のパッケージの多くはここまで速く動かない。影響がないと決めつける前に`uv tree --invert --package orjson`を実行しよう。Trail of Bitsがフォークの保守を約束しているのは2027年5月までだ。
+***** Comments
+- 正直、Home Assistantは自分が知る中で一番アップグレードが簡単なソフトかもしれない。設定でボタンを押すとバックアップを取ってからアップグレードする。今まで問題が起きたことはない。
+- Home Assistantは今まで出会った中で最も雑なソフトの一つだ。ひどいプラグイン構造から専用OSを要求するところまで。スマートホーム分野の空気を全部吸い取らないでほしい。
+- プロジェクトが脆弱なライブラリを使っているからといって、そのプロジェクトが脆弱とは限らない。ライブラリの使い方次第だ……Home Assistantは明らかに信頼できない内容の解析に使っているので、Home Assistantの使い方ゆえに問題になる。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Home Assistant 2026.12.2 긴급 보안 업데이트
+***** TLDR
+Home Assistant 2026.12.2는 의존하던 고속 Python JSON 라이브러리 orjson을 Trail of Bits의 임시 포크 meteorjson으로 교체했다. Trail of Bits와 OpenAI는 각각 신뢰할 수 없는 데이터를 직렬화할 때 임의 코드 실행이 가능한 orjson 버그와, 약한 해시를 쓰는 키 캐시를 발견했다. 후자로 공격자가 파싱 결과를 바꿀 수 있고(예시에서는 JWT의 admin: False가 True로 바뀐다), 영향이 요청 간에 지속된다. orjson 메인테이너는 Trail of Bits, OpenAI, CERT, PSF의 Seth Larson이 수개월간 연락했지만 조치하지 않았고, 버그는 12월 10일 업스트림 수정 없이 공개됐다. Nabu Casa는 2026.12.1 이하 인스턴스의 원격 접속을 막았고, Music Assistant와 ESPHome도 업데이트를 냈다. 악용 사례는 확인되지 않았다.
+***** Take
+제목은 Home Assistant지만 문제는 orjson이다. 하루 약 800만 다운로드, 약 17,000개의 의존 패키지, 그리고 응답을 멈춘 메인테이너 한 명. Home Assistant의 대응은 좋았다. 라이브러리를 교체하고 원클릭 업데이트를 배포했으며, Nabu Casa는 구버전 사용자를 보호하려고 자사 유료 원격 접속 서비스까지 껐다. 나머지 17,000개 패키지 대부분은 이렇게 빠르지 않을 것이다. 영향이 없다고 단정하기 전에 `uv tree --invert --package orjson`을 돌려 보고, Trail of Bits가 포크 유지를 약속한 기간은 2027년 5월까지라는 점도 기억하자.
+***** Comments
+- 솔직히 Home Assistant는 내가 아는 소프트웨어 중 업그레이드가 가장 쉬운 것 같다. 설정에서 버튼을 누르면 백업을 하고 업그레이드한다. 지금까지 문제가 없었다.
+- Home Assistant는 내가 본 소프트웨어 중 가장 엉성한 것 중 하나다. 형편없는 플러그인 구조부터 전용 OS 요구까지. 스마트홈 분야의 숨통을 다 막지 않았으면 좋겠다.
+- 프로젝트가 취약한 라이브러리를 쓴다고 그 프로젝트가 취약한 건 아니다. 라이브러리를 어떻게 쓰느냐에 달렸다… Home Assistant는 분명 신뢰할 수 없는 콘텐츠를 파싱하는 데 쓰니까, Home Assistant의 사용 방식 때문에 문제가 되는 것이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Actualización de seguridad crítica en Home Assistant 2026.12.2
+***** TLDR
+Home Assistant 2026.12.2 sustituye orjson, la rápida librería JSON de Python de la que depende, por meteorjson, un fork temporal de Trail of Bits. Trail of Bits y OpenAI encontraron por separado fallos en orjson que permiten ejecutar código arbitrario al serializar datos no confiables, además de una caché de claves con un hash débil que deja a un atacante reescribir valores parseados (su ejemplo convierte admin: False en True dentro de un JWT), con efectos que persisten entre peticiones. El mantenedor de orjson no actuó tras meses de contactos de Trail of Bits, OpenAI, CERT y Seth Larson de la PSF, así que los fallos se publicaron el 10 de diciembre sin arreglo upstream. Nabu Casa desactivó el acceso remoto para las versiones 2026.12.1 y anteriores; Music Assistant y ESPHome también publicaron actualizaciones. No se ha visto explotación.
+***** Take
+El titular dice Home Assistant, pero el problema es orjson: unos 8 millones de descargas al día, unos 17.000 paquetes dependientes y un mantenedor que dejó de responder. Home Assistant lo gestionó bien: cambió la librería, publicó una actualización de un clic y Nabu Casa apagó su propio servicio de acceso remoto de pago para proteger a quien siguiera en versiones viejas. La mayoría de los otros 17.000 paquetes no se moverán tan rápido. Ejecuta `uv tree --invert --package orjson` antes de dar por hecho que no te afecta, y ten en cuenta que Trail of Bits solo se compromete a mantener el fork hasta mayo de 2027.
+***** Comments
+- Tengo que decir que Home Assistant es quizá el software más fácil de actualizar que conozco. Pulso un botón en ajustes, hace una copia de seguridad y luego actualiza. Nunca he tenido un problema.
+- Home Assistant es uno de los programas más chapuceros que he visto. Desde la pésima arquitectura de plugins hasta exigir su propio sistema operativo, ojalá no acaparara todo el espacio del hogar inteligente.
+- Que un proyecto use una librería vulnerable no significa que el proyecto sea vulnerable. Depende de cómo se use la librería... Obviamente Home Assistant la usa para parsear contenido no confiable, así que el problema viene de cómo Home Assistant usa la librería.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Kritisches Sicherheitsupdate in Home Assistant 2026.12.2
+***** TLDR
+Home Assistant 2026.12.2 ersetzt orjson, die schnelle Python-JSON-Bibliothek, von der es abhängt, durch meteorjson, einen vorübergehenden Fork von Trail of Bits. Trail of Bits und OpenAI fanden unabhängig voneinander orjson-Fehler, die beim Serialisieren nicht vertrauenswürdiger Daten beliebige Codeausführung erlauben, dazu einen Schlüssel-Cache mit schwachem Hash, über den Angreifer geparste Werte umschreiben können (ihr Beispiel macht aus admin: False in einem JWT True), und das über Anfragen hinweg. Der orjson-Maintainer reagierte monatelang nicht auf Trail of Bits, OpenAI, CERT und Seth Larson von der PSF, also wurden die Fehler am 10. Dezember ohne Upstream-Fix veröffentlicht. Nabu Casa schaltete den Fernzugriff für Versionen bis 2026.12.1 ab; Music Assistant und ESPHome lieferten ebenfalls Updates. Ausnutzung wurde nicht beobachtet.
+***** Take
+Die Überschrift nennt Home Assistant, das Problem ist aber orjson: rund 8 Millionen Downloads pro Tag, etwa 17.000 abhängige Pakete und ein Maintainer, der nicht mehr antwortet. Home Assistant hat es gut gelöst: Bibliothek getauscht, Ein-Klick-Update ausgeliefert, und Nabu Casa hat sogar den eigenen kostenpflichtigen Fernzugriff abgeschaltet, um Nutzer alter Versionen zu schützen. Die meisten der übrigen 17.000 Pakete werden nicht so schnell sein. Vor der Annahme, nicht betroffen zu sein, `uv tree --invert --package orjson` ausführen, und beachten, dass Trail of Bits den Fork nur bis Mai 2027 pflegen will.
+***** Comments
+- Muss sagen, Home Assistant ist vielleicht die am einfachsten zu aktualisierende Software, die ich kenne. Ich klicke einen Knopf in den Einstellungen, es macht ein Backup und aktualisiert dann. Bisher nie ein Problem.
+- Home Assistant ist eine der zusammengeschustertsten Software, die mir je begegnet ist. Von der furchtbaren Plugin-Architektur bis zum eigenen Betriebssystem, das es verlangt: Ich wünschte, es würde dem Smart-Home-Bereich nicht die ganze Luft nehmen.
+- Nur weil ein Projekt eine verwundbare Bibliothek nutzt, ist das Projekt nicht automatisch verwundbar. Es kommt darauf an, wie die Bibliothek genutzt wird... Home Assistant nutzt sie offensichtlich, um nicht vertrauenswürdige Inhalte zu parsen, also ist es ein Problem wegen der Art, wie Home Assistant die Bibliothek nutzt.
+** TableTop-Beamer: Atmospheric projection mapping for tabletop board games :boardgames:projection-mapping:raspberry-pi:open-source:showhn:
+:PROPERTIES:
+:ID:       50867196
+:URL:      https://github.com/McFredward/TableTop-Beamer
+:HN_URL:   https://news.ycombinator.com/item?id=50867196
+:POINTS:   264
+:COMMENTS: 57
+:BY:       coconutrandom
+:END:
+
+*** TLDR
+A GPL-3.0 hobby project that turns a ceiling-mounted short-throw projector into a lighting and effects layer for physical board games. You draw room polygons over the board, assign animations (snow, heat, alarms, scanners, or uploaded GIF/MP4 with sound), and trigger them by tapping rooms on a phone. A Raspberry Pi drives the projector and a Node.js server on the LAN keeps clients in sync. An optional 4K USB camera auto-calibrates the projection and, for Nemesis and Nemesis: Lockdown, detects miniatures and tokens so the game state can fire effects. An off-by-default AI opponent can play Nemesis' Xeno Player variant through Claude Code, Codex or Gemini. Frostpunk ships as a ready board; Twilight Imperium IV and This War of Mine are planned. The README says AI was used heavily and bugs exist.
+
+*** Take
+Half the thread asks why not lay a TV flat on the table, which misses the point: this lights the cardboard board and painted miniatures you already own. The stronger objection is prep time, since someone has to map rooms and source assets for every game. Shipping ready-made boards for specific games answers that. The camera that reads tokens off the board is the part worth watching, because the same detection could drive a rules helper for a first playthrough, which is what one commenter asked for.
+
+*** Comments
+
+**** SubiculumCode
+:PROPERTIES:
+:COMMENT_ID: 50867841
+:END:
+All this just detracts from the theatre of the mind, and places a huge burden onto gamemasters to buy or make assets, design scenes and special effects, which can take hours and hours of prep.
+
+**** PeterStuer
+:PROPERTIES:
+:COMMENT_ID: 50867932
+:END:
+Every D&D enthousiast I asked said the same thing. "I'd just get a cheap TV and make or lay it on a table for it instead".
+
+**** Aboutplants
+:PROPERTIES:
+:COMMENT_ID: 50870251
+:END:
+I like board games but find the larger more complex games a bit of a hurdle... I would love something like this to augment that first round learning play to help people like me learn the game faster. Help guide, show potential moves, etc.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+TableTop-Beamer：为桌面棋盘游戏打造氛围的投影映射
+***** TLDR
+一个 GPL-3.0 的业余项目，把吸顶安装的短焦投影仪变成实体桌游的灯光和特效层。你在棋盘上画出房间多边形，分配动画（雪、高温、警报、扫描，或上传带声音的 GIF/MP4），在手机上点房间触发。树莓派驱动投影仪，局域网内的 Node.js 服务器同步各客户端。可选的 4K USB 摄像头用于自动校准投影，并在 Nemesis 和 Nemesis: Lockdown 中识别棋子和标记，让游戏状态触发特效。默认关闭的 AI 对手可通过 Claude Code、Codex 或 Gemini 玩 Nemesis 的 Xeno Player 变体。Frostpunk 已附带现成棋盘；计划支持 Twilight Imperium IV 和 This War of Mine。README 说开发中大量使用了 AI，且存在 bug。
+***** Take
+帖子里一半人在问为什么不把电视平放在桌上，这没抓住重点：它照亮的是你已有的纸板棋盘和涂装好的模型。更有力的反对意见是准备时间，每个游戏都得有人画房间、找素材。为特定游戏提供现成棋盘就是对此的回应。从棋盘上识别标记的摄像头才是值得关注的部分，同样的识别能力可以驱动首局游戏的规则助手，这正是一位评论者想要的。
+***** Comments
+- 这些都会削弱想象力剧场，并给主持人带来巨大负担：购买或制作素材、设计场景和特效，可能要准备好几个小时。
+- 我问过的每个 D&D 爱好者都说同样的话：'我宁可买个便宜电视平放在桌上。'
+- 我喜欢桌游，但觉得规模大、规则复杂的游戏门槛有点高……我很希望有这样的东西来辅助第一局的学习，帮我这样的人更快学会。引导、显示可能的走法等等。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+TableTop-Beamer：ボードゲーム向けの雰囲気演出プロジェクションマッピング
+***** TLDR
+天井に取り付けた短焦点プロジェクターを、実物のボードゲームの照明・エフェクト層に変えるGPL-3.0の趣味プロジェクト。盤面に部屋のポリゴンを描き、アニメーション（雪、熱、警報、スキャナー、音付きGIF/MP4のアップロード）を割り当て、スマホで部屋をタップして発動する。Raspberry Piがプロジェクターを動かし、LAN上のNode.jsサーバーがクライアントを同期する。オプションの4K USBカメラは投影を自動キャリブレーションし、NemesisとNemesis: Lockdownではミニチュアやトークンを検出してゲーム状態からエフェクトを発動できる。デフォルト無効のAI対戦相手は、Claude Code、Codex、Gemini経由でNemesisのXeno Playerバリアントをプレイできる。Frostpunkは盤面が同梱済みで、Twilight Imperium IVとThis War of Mineは予定。READMEにはAIを多用して開発し、バグがあると書かれている。
+***** Take
+スレッドの半分は「テレビを平置きすればいいのでは」と言うが、要点を外している。これは手持ちの紙の盤面と塗装済みミニチュアを照らすものだ。より強い反論は準備時間で、ゲームごとに誰かが部屋をマッピングし素材を用意しなければならない。特定のゲーム向けに既製の盤面を同梱するのがその答えだ。注目すべきは盤面からトークンを読むカメラで、同じ検出機能で初回プレイ用のルール補助を動かせる。あるコメンターが求めていたのはまさにそれだ。
+***** Comments
+- こういうのは全部、想像力の劇場を損なうし、ゲームマスターに素材の購入や制作、シーンやエフェクトの設計という大きな負担をかける。何時間もの準備が必要になる。
+- 聞いたD&D好きは全員同じことを言った。「安いテレビを買ってテーブルに置くか埋め込むよ」
+- ボードゲームは好きだけど、大きくて複雑なゲームは少しハードルが高い……最初の練習プレイを補助して、自分のような人が早く覚えられるようなものがあると嬉しい。ガイドしたり、可能な手を示したり。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+TableTop-Beamer: 보드게임을 위한 분위기 연출 프로젝션 매핑
+***** TLDR
+천장에 단 단초점 프로젝터를 실물 보드게임의 조명·효과 레이어로 바꾸는 GPL-3.0 취미 프로젝트다. 보드 위에 방 폴리곤을 그리고 애니메이션(눈, 열기, 경보, 스캐너, 소리가 있는 GIF/MP4 업로드)을 지정한 뒤 휴대폰에서 방을 탭해 실행한다. 라즈베리 파이가 프로젝터를 구동하고 LAN의 Node.js 서버가 클라이언트를 동기화한다. 선택 사항인 4K USB 카메라는 투사를 자동 보정하고, Nemesis와 Nemesis: Lockdown에서는 미니어처와 토큰을 인식해 게임 상태로 효과를 실행한다. 기본 비활성인 AI 상대는 Claude Code, Codex, Gemini를 통해 Nemesis의 Xeno Player 변형을 플레이할 수 있다. Frostpunk는 완성된 보드가 포함돼 있고 Twilight Imperium IV와 This War of Mine은 계획 중이다. README에는 AI를 많이 사용해 개발했고 버그가 있다고 적혀 있다.
+***** Take
+스레드의 절반은 TV를 테이블에 눕히면 되지 않느냐고 묻는데, 요점을 놓쳤다. 이건 이미 가진 종이 보드와 칠한 미니어처를 비추는 것이다. 더 강한 반론은 준비 시간이다. 게임마다 누군가 방을 매핑하고 소재를 구해야 한다. 특정 게임용 기성 보드를 함께 배포하는 게 그 답이다. 주목할 부분은 보드에서 토큰을 읽는 카메라다. 같은 인식 기능으로 첫 플레이용 규칙 도우미를 만들 수 있고, 한 댓글이 원한 게 바로 그것이다.
+***** Comments
+- 이런 건 상상력의 극장을 해치고, 게임 마스터에게 소재를 사거나 만들고 장면과 특수효과를 설계하는 큰 부담을 준다. 준비에 몇 시간씩 걸릴 수 있다.
+- 내가 물어본 D&D 애호가들은 모두 같은 말을 했다. '그냥 싼 TV를 사서 테이블에 눕히거나 끼워 넣겠다.'
+- 보드게임은 좋아하지만 크고 복잡한 게임은 진입 장벽이 좀 있다… 첫 판 학습 플레이를 보조해서 나 같은 사람이 게임을 더 빨리 배우게 해 주는 게 있으면 좋겠다. 가이드, 가능한 수 표시 같은 것.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+TableTop-Beamer: mapeo de proyección atmosférico para juegos de mesa
+***** TLDR
+Un proyecto aficionado con licencia GPL-3.0 que convierte un proyector de tiro corto montado en el techo en una capa de luces y efectos para juegos de mesa físicos. Dibujas polígonos de habitaciones sobre el tablero, asignas animaciones (nieve, calor, alarmas, escáneres o GIF/MP4 subidos con sonido) y las disparas tocando la habitación en el móvil. Una Raspberry Pi maneja el proyector y un servidor Node.js en la red local sincroniza los clientes. Una cámara USB 4K opcional calibra la proyección y, en Nemesis y Nemesis: Lockdown, detecta miniaturas y fichas para que el estado de la partida dispare efectos. Un oponente de IA, desactivado por defecto, puede jugar la variante Xeno Player de Nemesis vía Claude Code, Codex o Gemini. Frostpunk viene con tablero listo; Twilight Imperium IV y This War of Mine están previstos. El README dice que se usó mucha IA y que hay bugs.
+***** Take
+Medio hilo pregunta por qué no poner una tele plana sobre la mesa, y eso no entiende la idea: esto ilumina el tablero de cartón y las miniaturas pintadas que ya tienes. La objeción más seria es la preparación, porque alguien tiene que mapear habitaciones y conseguir recursos para cada juego. Distribuir tableros ya preparados para juegos concretos responde a eso. Lo que merece seguirse es la cámara que lee las fichas del tablero, porque la misma detección podría alimentar un asistente de reglas para la primera partida, que es justo lo que pidió un comentarista.
+***** Comments
+- Todo esto le quita al teatro de la mente y carga a los directores de juego con comprar o hacer recursos, diseñar escenas y efectos especiales, lo que puede llevar horas y horas de preparación.
+- Todos los aficionados a D&D a los que pregunté dijeron lo mismo: "Yo me compraría una tele barata y la pondría o la encajaría en una mesa".
+- Me gustan los juegos de mesa, pero los más grandes y complejos se me hacen cuesta arriba... Me encantaría algo así para apoyar esa primera partida de aprendizaje y ayudar a gente como yo a aprender más rápido. Guiar, mostrar jugadas posibles, etc.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+TableTop-Beamer: Atmosphärisches Projection Mapping für Brettspiele
+***** TLDR
+Ein GPL-3.0-Hobbyprojekt, das einen an der Decke montierten Kurzdistanzbeamer zu einer Licht- und Effektebene für echte Brettspiele macht. Man zeichnet Raumpolygone über das Spielbrett, weist Animationen zu (Schnee, Hitze, Alarm, Scanner oder hochgeladene GIF/MP4 mit Ton) und löst sie per Tipp auf dem Handy aus. Ein Raspberry Pi steuert den Beamer, ein Node.js-Server im LAN synchronisiert die Clients. Eine optionale 4K-USB-Kamera kalibriert die Projektion automatisch und erkennt bei Nemesis und Nemesis: Lockdown Miniaturen und Marker, sodass der Spielzustand Effekte auslösen kann. Ein standardmäßig deaktivierter KI-Gegner kann die Xeno-Player-Variante von Nemesis über Claude Code, Codex oder Gemini spielen. Frostpunk ist als fertiges Brett dabei; Twilight Imperium IV und This War of Mine sind geplant. Laut README wurde stark mit KI entwickelt und es gibt Bugs.
+***** Take
+Der halbe Thread fragt, warum man nicht einfach einen Fernseher flach auf den Tisch legt, und verfehlt damit den Punkt: Das hier beleuchtet das Pappbrett und die bemalten Miniaturen, die man schon besitzt. Der stärkere Einwand ist die Vorbereitung, weil jemand für jedes Spiel Räume kartieren und Material beschaffen muss. Fertige Bretter für bestimmte Spiele mitzuliefern beantwortet das. Interessant ist die Kamera, die Marker vom Brett liest, denn dieselbe Erkennung könnte eine Regelhilfe für die erste Partie antreiben, und genau das hat sich ein Kommentator gewünscht.
+***** Comments
+- All das schmälert das Theater im Kopf und bürdet Spielleitern eine riesige Last auf: Material kaufen oder erstellen, Szenen und Spezialeffekte entwerfen, was stundenlange Vorbereitung bedeuten kann.
+- Jeder D&D-Fan, den ich gefragt habe, sagte dasselbe: "Ich würde einfach einen billigen Fernseher nehmen und ihn auf oder in einen Tisch legen."
+- Ich mag Brettspiele, finde die größeren, komplexeren aber eine Hürde... Ich hätte gern so etwas, um die erste Lernrunde zu unterstützen und Leuten wie mir das Spiel schneller beizubringen. Anleitung, mögliche Züge anzeigen usw.
+** Sony's Camera BootROM Backdoor :security:reverse-engineering:sony:cameras:c2pa:
+:PROPERTIES:
+:ID:       50855927
+:URL:      https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html
+:HN_URL:   https://news.ycombinator.com/item?id=50855927
+:POINTS:   63
+:COMMENTS: 43
+:BY:       wondersky
+:END:
+
+*** TLDR
+David Buchanan found that the bootrom of the main CPU in Sony's Alpha 7 IV (ILCE-7M4) has a serial boot mode reachable through pin 7 of the camera's external multi-connector, so no case opening is needed. The host signals with audio tones and sends commands at 48000 baud; the 32-bit auth code sits in plaintext on eMMC, is shared by every camera of that model, and can also be bypassed. The result is code execution at EL3, the highest privilege level. He used it to run an LLM-written fastboot-style payload that backs up and restores eMMC, which allows full firmware modification and recovery from a bricked body. Because it is in mask ROM, Sony cannot patch it. He reports it appears, with changes, on the newer BIONZ XR2 chip in the A7 V, untested. Sony's HackerOne policy excludes issues that need physical access.
+
+*** Take
+For owners this is good news: a permanent, unpatchable way to back up, unbrick and modify an expensive camera they bought. The thread found the real casualty, which is C2PA. If anyone with the accessory port can run code at EL3, signing keys on these bodies can be pulled out, and 'this photo is authentic because the camera signed it' stops meaning much for this model. Sony's bug bounty rule of ignoring physical-access attacks makes sense for a phone; it fits badly on a camera line Sony markets for image provenance.
+
+*** Comments
+
+**** ndriscoll
+:PROPERTIES:
+:COMMENT_ID: 50865947
+:END:
+Good for Sony for not considering it to be a vulnerability if an "issue" requires physical access. A camera this expensive should just let you install whatever firmware you want by default. It isn't a security issue for the owner to be able to do that.
+
+**** Niksko
+:PROPERTIES:
+:COMMENT_ID: 50867763
+:END:
+I agree with that line of reasoning, but the issue they should care about is that you can extract C2PA keys and basically forge images that are supposed to have some secure provenance chain.
+
+**** Retr0id
+:PROPERTIES:
+:COMMENT_ID: 50870153
+:END:
+> "This photo is not AI as shown by the camera using the same authentication system the police and news use." C2PA cannot prove this, but clearly, the marketing has convinced some people it can. I believe this is extremely dangerous.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+索尼相机 BootROM 后门
+***** TLDR
+David Buchanan 发现索尼 Alpha 7 IV（ILCE-7M4）主 CPU 的 bootrom 有一个串口启动模式，可通过相机外部多功能接口的第 7 针进入，无需拆机。主机用音频音调发信号，以 48000 波特率发送命令；32 位认证码以明文存放在 eMMC 上，同型号所有相机共用，而且还能被绕过。结果是在最高权限级别 EL3 执行代码。他借此运行了一个由 LLM 编写的类 fastboot 载荷，可备份和恢复 eMMC，从而实现完整的固件修改和变砖恢复。由于位于掩膜 ROM 中，索尼无法修补。他称在 A7 V 所用的新 BIONZ XR2 芯片上也存在（有所改动），但未测试。索尼的 HackerOne 政策不受理需要物理接触的问题。
+***** Take
+对用户来说这是好消息：一种永久、无法修补的方式，可以备份、救砖、修改自己买的昂贵相机。帖子指出了真正的受害者：C2PA。如果任何能接触配件接口的人都能在 EL3 运行代码，这些机身上的签名密钥就能被提取，'相机签了名所以照片是真的'这套说法对这个型号就没多大意义了。索尼漏洞赏金不受理物理接触攻击的规则对手机说得通，但放在一条主打图像来源认证的相机产品线上就不合适。
+***** Comments
+- 索尼不把需要物理接触的'问题'当作漏洞，这很好。这么贵的相机本来就应该默认允许你装任何想装的固件。机主能做到这一点并不是安全问题。
+- 我同意这个思路，但他们应该在意的是，你可以提取 C2PA 密钥，基本上就能伪造本应具有安全来源链的图像。
+- > '这张照片不是 AI 生成的，相机用的是警察和新闻机构用的同一套认证系统。' C2PA 证明不了这一点，但显然营销已经让一些人相信它能。我认为这极其危险。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+ソニーのカメラBootROMバックドア
+***** TLDR
+David Buchananは、ソニーAlpha 7 IV（ILCE-7M4）のメインCPUのbootromに、カメラ外部のマルチ端子の7番ピンから入れるシリアルブートモードがあることを発見した。分解は不要。ホストは音のトーンで合図し、48000ボーでコマンドを送る。32ビットの認証コードはeMMCに平文で保存され、同じ機種の全カメラで共通で、さらに回避も可能。結果として最上位の特権レベルEL3でコードを実行できる。彼はこれでLLMが書いたfastboot風のペイロードを動かし、eMMCのバックアップと復元を行った。これによりファームウェアの完全な改造と文鎮化からの復旧が可能になる。マスクROMにあるためソニーは修正できない。A7 Vの新しいBIONZ XR2チップにも変更を加えた形で存在すると報告しているが、未検証。ソニーのHackerOneポリシーは物理アクセスが必要な問題を対象外としている。
+***** Take
+持ち主にとっては朗報だ。買った高価なカメラをバックアップし、文鎮から復旧し、改造できる、永久に修正不能な手段だ。スレッドは本当の被害者を見つけた。C2PAだ。アクセサリ端子に触れられる人なら誰でもEL3でコードを実行できるなら、この機体の署名鍵は抜き出せ、「カメラが署名したから本物の写真」という話はこの機種ではあまり意味をなさなくなる。物理アクセス攻撃を無視するソニーのバグバウンティ規則はスマホなら妥当だが、画像の来歴証明を売りにするカメラには合わない。
+***** Comments
+- 物理アクセスが必要な「問題」を脆弱性と見なさないソニーはえらい。これほど高価なカメラなら、デフォルトで好きなファームウェアを入れさせるべきだ。所有者がそれをできるのはセキュリティ問題ではない。
+- その理屈には同意するが、彼らが気にすべき問題は、C2PAの鍵を抽出して、安全な来歴チェーンを持つはずの画像を事実上偽造できることだ。
+- > 「この写真はAIではない。警察や報道と同じ認証システムを使うカメラがそう示している」C2PAはそれを証明できないが、マーケティングのせいでできると信じている人がいるのは明らかだ。これは極めて危険だと思う。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+소니 카메라 BootROM 백도어
+***** TLDR
+David Buchanan은 소니 Alpha 7 IV(ILCE-7M4) 메인 CPU의 bootrom에 카메라 외부 멀티 단자 7번 핀으로 진입하는 시리얼 부트 모드가 있다는 것을 발견했다. 분해할 필요가 없다. 호스트는 오디오 톤으로 신호를 보내고 48000 baud로 명령을 전송한다. 32비트 인증 코드는 eMMC에 평문으로 저장돼 같은 모델의 모든 카메라가 공유하며, 우회도 가능하다. 결과적으로 최고 권한 레벨인 EL3에서 코드를 실행할 수 있다. 그는 이를 이용해 LLM이 작성한 fastboot 방식 페이로드로 eMMC를 백업·복원했고, 이로써 펌웨어 전면 수정과 벽돌 복구가 가능해진다. 마스크 ROM에 있어 소니는 패치할 수 없다. A7 V의 새 BIONZ XR2 칩에도 일부 변경된 형태로 존재한다고 하지만 테스트하지는 않았다. 소니의 HackerOne 정책은 물리적 접근이 필요한 문제를 받지 않는다.
+***** Take
+소유자에게는 좋은 소식이다. 비싸게 산 카메라를 백업하고, 벽돌에서 살리고, 수정할 수 있는 영구적이고 패치 불가능한 방법이다. 스레드는 진짜 피해자를 찾았다. C2PA다. 액세서리 단자에 접근할 수 있는 누구나 EL3에서 코드를 실행할 수 있다면 이 기종의 서명 키를 빼낼 수 있고, '카메라가 서명했으니 진짜 사진'이라는 논리는 이 모델에서 별 의미가 없어진다. 물리적 접근 공격을 무시하는 소니의 버그 바운티 규칙은 휴대폰에는 맞지만, 이미지 출처 인증을 내세우는 카메라 라인에는 맞지 않는다.
+***** Comments
+- 물리적 접근이 필요한 '문제'를 취약점으로 보지 않는 소니, 잘했다. 이렇게 비싼 카메라라면 기본적으로 원하는 펌웨어를 설치하게 해 줘야 한다. 소유자가 그렇게 할 수 있는 건 보안 문제가 아니다.
+- 그 논리에는 동의하지만, 그들이 신경 써야 할 문제는 C2PA 키를 추출해서 안전한 출처 체인을 가져야 할 이미지를 사실상 위조할 수 있다는 점이다.
+- > '이 사진은 AI가 아니다. 경찰과 언론이 쓰는 것과 같은 인증 시스템을 쓰는 카메라가 그렇게 보여 준다.' C2PA는 이걸 증명할 수 없는데, 분명 마케팅이 일부 사람들에게 그럴 수 있다고 믿게 만들었다. 매우 위험하다고 생각한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+La puerta trasera en la BootROM de las cámaras de Sony
+***** TLDR
+David Buchanan descubrió que la bootrom de la CPU principal de la Sony Alpha 7 IV (ILCE-7M4) tiene un modo de arranque por serie accesible por el pin 7 del multiconector externo de la cámara, sin abrirla. El host avisa con tonos de audio y envía comandos a 48000 baudios; el código de autenticación de 32 bits está en texto plano en la eMMC, es el mismo en todas las cámaras del modelo y además puede saltarse. El resultado es ejecución de código en EL3, el nivel de privilegio más alto. Lo usó para correr un payload tipo fastboot escrito con un LLM que hace copia y restauración de la eMMC, lo que permite modificar el firmware por completo y recuperar una cámara brickeada. Al estar en ROM de máscara, Sony no puede parchearlo. Dice que aparece, con cambios, en el chip BIONZ XR2 de la A7 V, sin probarlo. La política de Sony en HackerOne excluye fallos que requieren acceso físico.
+***** Take
+Para los dueños es una buena noticia: una forma permanente e imparcheable de hacer copias, desbrickear y modificar una cámara cara que compraron. El hilo encontró a la verdadera víctima, C2PA. Si cualquiera con acceso al puerto de accesorios puede ejecutar código en EL3, las claves de firma de estos cuerpos se pueden extraer, y 'esta foto es auténtica porque la firmó la cámara' deja de significar mucho en este modelo. La regla del bug bounty de Sony de ignorar ataques con acceso físico tiene sentido para un móvil; encaja mal en una línea de cámaras que Sony vende con autenticación de origen de imagen.
+***** Comments
+- Bien por Sony por no considerar vulnerabilidad un "problema" que requiere acceso físico. Una cámara tan cara debería dejarte instalar el firmware que quieras por defecto. Que el dueño pueda hacerlo no es un problema de seguridad.
+- Estoy de acuerdo con ese razonamiento, pero lo que debería preocuparles es que se pueden extraer las claves C2PA y básicamente falsificar imágenes que supuestamente tienen una cadena de procedencia segura.
+- > "Esta foto no es IA, como demuestra la cámara usando el mismo sistema de autenticación que usan la policía y los medios." C2PA no puede demostrar eso, pero está claro que el marketing ha convencido a algunos de que sí. Creo que es extremadamente peligroso.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Sonys BootROM-Hintertür in Kameras
+***** TLDR
+David Buchanan fand heraus, dass die Bootrom der Haupt-CPU der Sony Alpha 7 IV (ILCE-7M4) einen seriellen Bootmodus hat, der über Pin 7 des externen Multi-Anschlusses erreichbar ist, ohne die Kamera zu öffnen. Der Host signalisiert mit Audiotönen und sendet Befehle mit 48000 Baud; der 32-Bit-Authentifizierungscode liegt im Klartext auf dem eMMC, ist für alle Kameras eines Modells gleich und lässt sich zudem umgehen. Ergebnis ist Codeausführung auf EL3, der höchsten Privilegstufe. Damit ließ er eine von einem LLM geschriebene fastboot-artige Payload laufen, die den eMMC sichert und wiederherstellt, was vollständige Firmware-Änderungen und die Rettung gebrickter Geräte erlaubt. Da es im Masken-ROM liegt, kann Sony es nicht patchen. Laut ihm steckt es mit Änderungen auch im neueren BIONZ-XR2-Chip der A7 V, ungetestet. Sonys HackerOne-Richtlinie schließt Probleme mit physischem Zugriff aus.
+***** Take
+Für Besitzer ist das eine gute Nachricht: ein dauerhafter, nicht patchbarer Weg, eine teure gekaufte Kamera zu sichern, zu entbricken und zu verändern. Der Thread hat das eigentliche Opfer gefunden: C2PA. Wenn jeder mit Zugang zum Zubehöranschluss Code auf EL3 ausführen kann, lassen sich die Signaturschlüssel dieser Gehäuse auslesen, und 'dieses Foto ist echt, weil die Kamera es signiert hat' bedeutet bei diesem Modell nicht mehr viel. Sonys Bug-Bounty-Regel, physische Angriffe zu ignorieren, passt zu einem Handy, aber schlecht zu einer Kameraserie, die Sony mit Bildherkunftsnachweis bewirbt.
+***** Comments
+- Gut von Sony, ein "Problem", das physischen Zugriff erfordert, nicht als Schwachstelle zu sehen. Eine so teure Kamera sollte einen standardmäßig jede gewünschte Firmware installieren lassen. Dass der Besitzer das kann, ist kein Sicherheitsproblem.
+- Der Argumentation stimme ich zu, aber worum sie sich kümmern sollten: Man kann C2PA-Schlüssel extrahieren und im Grunde Bilder fälschen, die eine sichere Herkunftskette haben sollen.
+- > "Dieses Foto ist keine KI, wie die Kamera mit demselben Authentifizierungssystem zeigt, das Polizei und Presse nutzen." Das kann C2PA nicht beweisen, aber das Marketing hat offensichtlich manche überzeugt, dass es das kann. Ich halte das für extrem gefährlich.
+** Ask HN: What are your favorite niche books? :books:askhn:science-history:reading:
+:PROPERTIES:
+:ID:       50865757
+:URL:      https://news.ycombinator.com/item?id=50865757
+:HN_URL:   https://news.ycombinator.com/item?id=50865757
+:POINTS:   221
+:COMMENTS: 292
+:BY:       Rocka24
+:END:
+
+*** TLDR
+Rocka24 asked for overlooked but interesting books in any domain, seeding the list with Asimov's A Short History of Chemistry, Lessing's Ernst and Falk, Hamsun's Pan and the play Emilia Galotti. The thread has 160+ top-level replies. Many picks are about how something was measured or worked out: Hasok Chang's Inventing Temperature (calibrating thermometers before there was a reference), Harold McGee's On Food and Cooking, Philip Ball's Beautiful Experiments, Ralph Bagnold's The Physics of Blown Sand and Desert Dunes, John Chadwick's The Decipherment of Linear B, and Irene Emery's taxonomy of woven fabrics. Others: Addiction by Design on Las Vegas slot machines, a 1970s Executive Secretarial Procedures textbook, and fiction such as Piranesi, Unsong and Gene Wolfe's Book of the New Sun.
+
+*** Take
+The list is useful because most people say why a book mattered to them: a chef fixed flat soufflés after reading McGee on egg-white proteins, and Bagnold wrote about sand physics before founding one of Britain's first desert special forces units. As a list of niche books it is weaker, since Gödel, Escher, Bach and Skunk Works made it in. If you want to read only a few, take the history-of-method picks (Chang, Chadwick, Bagnold, Ball); they are the ones a bookstore table will not show you.
+
+*** Comments
+
+**** dataviz1000
+:PROPERTIES:
+:COMMENT_ID: 50869343
+:END:
+"On Food and Cooking" by Harold McGee. My mousses and soufflés were always a little flat and a source of friction. After reading the science of beating egg white to soft peaks one night, I went into the kitchen and could imagine the protein denaturation as the little strands loosened.
+
+**** WhyComboNadir
+:PROPERTIES:
+:COMMENT_ID: 50866468
+:END:
+Although I usually enjoy reading fiction when I rarely do, my brain tells me that I'm wasting my time. There are so many fascinating things that actually happened in the world that I could be reading about, why am I reading about something that didn't happen?
+
+**** m-hodges
+:PROPERTIES:
+:COMMENT_ID: 50869865
+:END:
+GEB is incredible, but definitely not niche. It won the Pulitzer and the National Book Award!
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Ask HN：你最喜欢的小众书是什么？
+***** TLDR
+Rocka24 征集任何领域里被忽视但有趣的书，自己先列了阿西莫夫的《化学简史》、莱辛的《恩斯特与法尔克》、汉姆生的《牧神》和剧本《爱米丽雅·迦洛蒂》。帖子有 160 多条顶层回复。许多推荐是关于某样东西如何被测量或被解开的：Hasok Chang 的《发明温度》（在没有参照标准时如何校准温度计）、Harold McGee 的《食物与厨艺》、Philip Ball 的《美丽的实验》、Ralph Bagnold 的《风沙与沙丘物理学》、John Chadwick 的《线形文字 B 的破译》，以及 Irene Emery 的织物结构分类。其他还有讲拉斯维加斯老虎机的《设计成瘾》、一本 1970 年代的《高级秘书工作程序》教科书，以及小说《皮拉内西》、Unsong 和 Gene Wolfe 的《新日之书》。
+***** Take
+这份书单有用，因为大多数人说明了书为什么对自己重要：一位厨师读了 McGee 对蛋白质的解释后，舒芙蕾不再塌陷；Bagnold 写沙粒物理学之后创建了英国最早的沙漠特种部队之一。作为'小众'书单它就弱一些，《哥德尔、艾舍尔、巴赫》和《臭鼬工厂》都上榜了。如果只读几本，选方法史类的（Chang、Chadwick、Bagnold、Ball），这些是书店展台上看不到的。
+***** Comments
+- Harold McGee 的《食物与厨艺》。我的慕斯和舒芙蕾总是有点塌，是个让人头疼的问题。一天晚上读了把蛋白打到湿性发泡的科学原理后，我走进厨房，能想象到蛋白质变性、小链条松开的过程。
+- 虽然我难得读小说时通常也很享受，但大脑总告诉我在浪费时间。世界上有那么多真实发生过的迷人事情可以读，我为什么要读没发生过的事？
+- GEB 很棒，但绝对不小众。它拿过普利策奖和美国国家图书奖！
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Ask HN：お気に入りのニッチな本は？
+***** TLDR
+Rocka24はあらゆる分野で見過ごされているが面白い本を募り、アシモフの『化学の歴史』、レッシングの『エルンストとファルク』、ハムスンの『牧神』、戯曲『エミーリア・ガロッティ』を例に挙げた。スレッドにはトップレベルの返信が160件以上ある。多くは何かがどう測定され、解明されたかについての本だ。Hasok Changの『Inventing Temperature』（基準がない時代に温度計をどう較正したか）、Harold McGeeの『マギー キッチンサイエンス』、Philip Ballの『Beautiful Experiments』、Ralph Bagnoldの『The Physics of Blown Sand and Desert Dunes』、John Chadwickの『線文字Bの解読』、Irene Emeryの織物構造の分類など。ほかにラスベガスのスロットマシンを扱う『Addiction by Design』、1970年代の秘書業務の教科書、小説では『ピラネージ』、Unsong、ジーン・ウルフの『新しい太陽の書』。
+***** Take
+このリストが役立つのは、多くの人が本がなぜ自分にとって重要だったかを書いているからだ。あるシェフはMcGeeの卵白タンパク質の解説を読んでしぼむスフレを直し、Bagnoldは砂の物理学を書いた後、英国初期の砂漠特殊部隊の一つを創設した。ニッチな本のリストとしては弱く、『ゲーデル、エッシャー、バッハ』や『Skunk Works』まで入っている。数冊だけ読むなら、方法の歴史の本（Chang、Chadwick、Bagnold、Ball）を選ぼう。書店の平台には並ばない本だ。
+***** Comments
+- Harold McGeeの『On Food and Cooking』。自分のムースやスフレはいつも少しぺたんこで、悩みの種だった。ある晩、卵白をソフトピークまで泡立てる科学を読んでからキッチンに行くと、小さな鎖がほどけていくタンパク質の変性を思い描けた。
+- たまに小説を読むと楽しいのだけど、脳が時間の無駄だと言ってくる。実際に起きた魅力的なことがこれだけあるのに、なぜ起きていないことを読んでいるのかと。
+- GEBは素晴らしいが、間違いなくニッチではない。ピューリッツァー賞と全米図書賞を取っている！
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Ask HN: 가장 좋아하는 틈새 책은?
+***** TLDR
+Rocka24는 분야를 가리지 않고 간과됐지만 흥미로운 책을 물었고, 아시모프의 『화학의 역사』, 레싱의 『에른스트와 팔크』, 함순의 『목신』, 희곡 『에밀리아 갈로티』를 예로 들었다. 스레드에는 160개 이상의 최상위 답글이 달렸다. 상당수는 무언가가 어떻게 측정되고 밝혀졌는지에 관한 책이다: Hasok Chang의 『Inventing Temperature』(기준이 없던 시절 온도계를 어떻게 보정했는가), Harold McGee의 『음식과 요리』, Philip Ball의 『Beautiful Experiments』, Ralph Bagnold의 『The Physics of Blown Sand and Desert Dunes』, John Chadwick의 『선형문자 B의 해독』, Irene Emery의 직물 구조 분류. 그 밖에 라스베이거스 슬롯머신을 다룬 『Addiction by Design』, 1970년대 비서 업무 교과서, 소설로는 『피라네시』, Unsong, 진 울프의 『새 태양의 서』가 있다.
+***** Take
+이 목록이 유용한 건 대부분이 책이 왜 중요했는지 설명하기 때문이다. 한 셰프는 McGee의 달걀흰자 단백질 설명을 읽고 꺼지던 수플레를 고쳤고, Bagnold는 모래 물리학 책을 쓴 뒤 영국 최초의 사막 특수부대 중 하나를 창설했다. 틈새 책 목록으로서는 약하다. 『괴델, 에셔, 바흐』와 『Skunk Works』까지 들어 있다. 몇 권만 읽겠다면 방법의 역사를 다룬 책(Chang, Chadwick, Bagnold, Ball)을 고르자. 서점 매대에서는 볼 수 없는 책들이다.
+***** Comments
+- Harold McGee의 『On Food and Cooking』. 내 무스와 수플레는 늘 조금 꺼져서 골칫거리였다. 어느 밤 달걀흰자를 소프트 피크까지 휘핑하는 과학을 읽고 주방에 들어가니, 작은 사슬들이 풀리는 단백질 변성을 상상할 수 있었다.
+- 가끔 소설을 읽으면 대개 즐겁지만, 뇌가 시간 낭비라고 말한다. 실제로 일어난 흥미로운 일이 이렇게 많은데, 왜 일어나지도 않은 일을 읽고 있느냐고.
+- GEB는 훌륭하지만 절대 틈새 책은 아니다. 퓰리처상과 전미도서상을 받았다!
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Ask HN: ¿Cuáles son vuestros libros de nicho favoritos?
+***** TLDR
+Rocka24 pidió libros pasados por alto pero interesantes de cualquier campo, empezando con Breve historia de la química de Asimov, Ernst y Falk de Lessing, Pan de Hamsun y la obra Emilia Galotti. El hilo tiene más de 160 respuestas de primer nivel. Muchas son sobre cómo se midió o se descifró algo: Inventing Temperature de Hasok Chang (calibrar termómetros sin una referencia), La cocina y los alimentos de Harold McGee, Beautiful Experiments de Philip Ball, The Physics of Blown Sand and Desert Dunes de Ralph Bagnold, El desciframiento del lineal B de John Chadwick y la taxonomía de tejidos de Irene Emery. Otras: Addiction by Design sobre las tragaperras de Las Vegas, un manual de secretariado ejecutivo de los años setenta, y ficción como Piranesi, Unsong y El libro del sol nuevo de Gene Wolfe.
+***** Take
+La lista sirve porque casi todos explican por qué el libro les importó: un chef arregló sus suflés hundidos tras leer a McGee sobre las proteínas de la clara, y Bagnold escribió sobre la física de la arena antes de fundar una de las primeras unidades de fuerzas especiales del desierto británicas. Como lista de libros de nicho flojea, porque se colaron Gödel, Escher, Bach y Skunk Works. Si solo vas a leer unos pocos, quédate con los de historia del método (Chang, Chadwick, Bagnold, Ball); son los que no verás en la mesa de novedades.
+***** Comments
+- "On Food and Cooking" de Harold McGee. Mis mousses y suflés siempre quedaban algo planos y eran fuente de roces. Tras leer una noche la ciencia de montar claras a punto suave, entré en la cocina y podía imaginar la desnaturalización de las proteínas mientras las hebras se soltaban.
+- Aunque cuando leo ficción, que es poco, suelo disfrutarla, mi cerebro me dice que estoy perdiendo el tiempo. Con tantas cosas fascinantes que pasaron de verdad, ¿por qué leo sobre algo que no pasó?
+- GEB es increíble, pero desde luego no es de nicho. ¡Ganó el Pulitzer y el National Book Award!
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Ask HN: Was sind eure liebsten Nischenbücher?
+***** TLDR
+Rocka24 fragte nach übersehenen, aber interessanten Büchern aus jedem Bereich und nannte selbst Asimovs Kurze Geschichte der Chemie, Lessings Ernst und Falk, Hamsuns Pan und Emilia Galotti. Der Thread hat über 160 Antworten auf oberster Ebene. Viele Tipps handeln davon, wie etwas gemessen oder entschlüsselt wurde: Hasok Changs Inventing Temperature (Thermometer kalibrieren, bevor es eine Referenz gab), Harold McGees On Food and Cooking, Philip Balls Beautiful Experiments, Ralph Bagnolds The Physics of Blown Sand and Desert Dunes, John Chadwicks Die Entzifferung der Linear B und Irene Emerys Systematik gewebter Stoffe. Außerdem: Addiction by Design über Spielautomaten in Las Vegas, ein Sekretariats-Lehrbuch aus den 1970ern und Romane wie Piranesi, Unsong und Gene Wolfes Das Buch der neuen Sonne.
+***** Take
+Die Liste taugt, weil die meisten sagen, warum ein Buch für sie wichtig war: Ein Koch bekam seine eingefallenen Soufflés in den Griff, nachdem er McGee über Eiweißproteine gelesen hatte, und Bagnold schrieb über Sandphysik, bevor er eine der ersten britischen Wüsten-Spezialeinheiten gründete. Als Liste von Nischenbüchern ist sie schwächer, denn Gödel, Escher, Bach und Skunk Works sind dabei. Wer nur wenige lesen will, nimmt die Bücher zur Geschichte der Methode (Chang, Chadwick, Bagnold, Ball); die liegen in keiner Buchhandlung vorne auf dem Tisch.
+***** Comments
+- "On Food and Cooking" von Harold McGee. Meine Mousses und Soufflés waren immer etwas flach und ein Reibungspunkt. Nachdem ich eines Abends die Wissenschaft hinter dem Aufschlagen von Eiweiß gelesen hatte, ging ich in die Küche und konnte mir die Denaturierung der Proteine vorstellen, wie sich die kleinen Stränge lockern.
+- Obwohl ich Romane, wenn ich selten welche lese, meist genieße, sagt mir mein Gehirn, dass ich Zeit verschwende. Es gibt so viel Faszinierendes, das tatsächlich passiert ist, warum lese ich über etwas, das nicht passiert ist?
+- GEB ist großartig, aber definitiv keine Nische. Es hat den Pulitzer-Preis und den National Book Award gewonnen!
