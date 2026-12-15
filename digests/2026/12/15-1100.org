@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-15 11:00 UTC
+#+DATE: 2026-12-15T11:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+OpenAI claims Beal's conjecture, the Skydive thread quadruples, Paul Graham picks a fight with the humanities, a Microsoft bug opens France's Treasury, and Qualcomm moves RAM off its chip
+
+* Highlights
+- Beal's conjecture: OpenAI preprint reduces the hard case to a search below 2^57
+- Skydive (revisit): 1,226 comments, still split on voice versus mouse
+- Paul Graham vs humanities papers: fraud detection is real, literary judgment has no checker
+- French Treasury breach: a Microsoft bug, a one-day patch window, no word on data
+- Snapdragon SM8A75: RAM moves beside the die, phones lose battery room
+
+* Stories
+
+** Beal's Conjecture Solved ［pdf］ :math:number-theory:ai:openai:
+:PROPERTIES:
+:ID:       50902382
+:URL:      https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf
+:HN_URL:   https://news.ycombinator.com/item?id=50902382
+:POINTS:   71
+:COMMENTS: 49
+:BY:       bananaflag
+:END:
+
+*** TLDR
+A 44-page preprint credited only to "OpenAI" and dated December 14, 2026 claims a proof of Beal's conjecture: if x^i + y^j = z^k in positive integers with every exponent at least 3, then x, y and z share a prime factor. The equal-exponent case gives a new proof of Fermat's Last Theorem, and the paper also claims the Nagell-Ljunggren equation and the signed Catalan equation over the rationals. The key step bounds the size of any primitive sum of 4-full integers below 2^57, which makes an exhaustive search possible: 271,433,350 candidate pairs, all in 64-bit arithmetic, with no hits. The leftover case of two cubes is handled by factoring over the Eisenstein integers. It is a preprint with no peer review yet.
+
+*** Take
+The "a third the length of Wiles" line in the thread does not hold up once you count dependencies; steinwinde points out the paper leans on other OpenAI preprints from the past few days that are longer than Wiles. The part anyone can check today is the finite search below 2^57, and that is cheap to rerun. The analytic bound that gets you there is the part that needs number theorists, and until they referee it this is a strong claim, not a settled theorem.
+
+*** Comments
+
+**** JoshTriplett
+:PROPERTIES:
+:COMMENT_ID: 50902575
+:END:
+People have said for years that surely there must be a simpler proof of Fermat's Last Theorem than the one we have. We now appear to have one. It's a third the length, and proves a more general conjecture of which Fermat's Last Theorem is a special case.
+
+**** steinwinde
+:PROPERTIES:
+:COMMENT_ID: 50902781
+:END:
+I very much doubt you can compare the simplicity of a proof that simply. The 129 pages of the original (corrected) proof (Wiles/Taylor) are not self contained... And this new proof references several proofs by OpenAI from the last few days that are much longer than Wiles'.
+
+**** tristanj
+:PROPERTIES:
+:COMMENT_ID: 50902655
+:END:
+It's somewhat amusing that this proof partially relies on brute force. In Theorem 1.2, they prove that any counterexample must occur below 2^57. Then in Lemma 2.1, they enumerate all 271,433,350 candidates below 2^57 and brute force verify a counterexample doesn't exist.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Beal 猜想已被证明 ［pdf］
+***** TLDR
+一篇 44 页、署名仅为“OpenAI”、日期为 2026 年 12 月 14 日的预印本声称证明了 Beal 猜想：若正整数满足 x^i + y^j = z^k 且所有指数都至少为 3，则 x、y、z 有公共素因子。指数相等的情形给出了费马大定理的新证明，论文还声称解决了 Nagell-Ljunggren 方程和有理数上的带符号 Catalan 方程。关键一步是证明任何由 4-full 整数构成的本原和都小于 2^57，从而可以穷举搜索：271,433,350 个候选对，全部用 64 位整数运算完成，没有找到反例。剩下的两个立方数情形通过在 Eisenstein 整数上分解来处理。目前只是预印本，尚未经过同行评审。
+***** Take
+讨论中“长度只有 Wiles 的三分之一”的说法，一旦算上依赖就站不住；steinwinde 指出这篇论文依赖 OpenAI 最近几天发布的其他预印本，而那些比 Wiles 的证明还长。现在任何人都能核查的是 2^57 以下的有限搜索，重跑成本很低。真正需要数论学家审查的是推出这个上界的解析部分，在审稿完成之前，这是一个有力的声明，还不是定论。
+***** Comments
+- 多年来人们一直说，费马大定理肯定有比现有证明更简单的证明。现在我们似乎有了一个。长度只有三分之一，而且证明的是一个更一般的猜想，费马大定理只是它的特例。
+- 我非常怀疑能这样简单地比较证明的简洁程度。原始（修正后）的 Wiles/Taylor 证明 129 页并不是自包含的……而这个新证明引用了 OpenAI 最近几天发布的几个证明，它们比 Wiles 的长得多。
+- 有点好笑的是这个证明部分依赖暴力穷举。在定理 1.2 中他们证明任何反例都必须小于 2^57，然后在引理 2.1 中枚举了 2^57 以下全部 271,433,350 个候选，暴力验证不存在反例。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Bealの予想が解決 ［pdf］
+***** TLDR
+著者表記が「OpenAI」のみで2026年12月14日付の44ページのプレプリントが、Bealの予想の証明を主張している。正の整数でx^i + y^j = z^kが成り立ち、指数がすべて3以上なら、x、y、zは共通の素因数を持つというものだ。指数が等しい場合はフェルマーの最終定理の新しい証明になり、Nagell-Ljunggren方程式と有理数上の符号付きCatalan方程式も解いたとしている。要となるのは、4-full整数からなる原始的な和はすべて2^57未満だという上界で、これにより全数探索が可能になる。候補ペアは271,433,350組で、すべて64ビット整数演算で処理され、該当はなかった。残る2つの立方数のケースはEisenstein整数上の因数分解で扱う。査読前のプレプリントである。
+***** Take
+スレッドの「Wilesの3分の1の長さ」という主張は、依存関係を数えると成り立たない。steinwindeが指摘するように、この論文はここ数日のOpenAIの別のプレプリントに依存しており、それらはWilesの証明より長い。今すぐ誰でも確認できるのは2^57未満の有限探索で、再実行は安い。そこに至る解析的な上界こそ数論の専門家の確認が必要な部分で、査読が済むまでは強い主張であって確定した定理ではない。
+***** Comments
+- フェルマーの最終定理には今の証明より簡単な証明があるはずだと何年も言われてきた。どうやらそれが出てきたようだ。長さは3分の1で、フェルマーの最終定理を特殊ケースとして含むより一般的な予想を証明している。
+- 証明の簡潔さをそんなに単純に比較できるとは到底思えない。修正後のWiles/Taylorの元の証明129ページは自己完結していない……そしてこの新しい証明は、ここ数日のOpenAIの証明をいくつも参照しており、それらはWilesのものよりずっと長い。
+- この証明が部分的に力技に頼っているのは少し面白い。定理1.2で反例は2^57未満でなければならないことを示し、補題2.1で2^57未満の271,433,350個の候補をすべて列挙して反例がないことを力技で確認している。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Beal 추측 증명 ［pdf］
+***** TLDR
+저자가 "OpenAI"로만 표기되고 2026년 12월 14일자로 된 44쪽짜리 프리프린트가 Beal 추측의 증명을 주장한다. 양의 정수에서 x^i + y^j = z^k이고 모든 지수가 3 이상이면 x, y, z는 공통 소인수를 가진다는 내용이다. 지수가 같은 경우는 페르마의 마지막 정리의 새 증명이 되며, Nagell-Ljunggren 방정식과 유리수 위의 부호 있는 Catalan 방정식도 풀었다고 주장한다. 핵심 단계는 4-full 정수로 이루어진 원시 합이 모두 2^57 미만이라는 상한으로, 이 덕분에 전수 탐색이 가능해진다. 후보 쌍 271,433,350개를 모두 64비트 정수 연산으로 확인했고 해당하는 것은 없었다. 남은 두 세제곱수의 경우는 Eisenstein 정수에서 인수분해해 처리한다. 아직 동료 심사를 거치지 않은 프리프린트다.
+***** Take
+스레드의 "Wiles 증명의 3분의 1 길이"라는 말은 의존 관계를 따지면 성립하지 않는다. steinwinde가 지적하듯 이 논문은 최근 며칠간 나온 다른 OpenAI 프리프린트에 기대고 있고, 그것들은 Wiles의 증명보다 길다. 지금 누구나 확인할 수 있는 부분은 2^57 미만의 유한 탐색이고, 다시 돌리는 비용도 싸다. 그 상한을 끌어내는 해석적 부분은 정수론 전문가가 검토해야 하며, 심사가 끝나기 전까지는 강한 주장일 뿐 확정된 정리가 아니다.
+***** Comments
+- 페르마의 마지막 정리에는 지금 증명보다 더 간단한 증명이 분명 있을 거라고 사람들이 수년간 말해 왔다. 이제 그런 증명이 나온 것 같다. 길이는 3분의 1이고, 페르마의 마지막 정리를 특수한 경우로 포함하는 더 일반적인 추측을 증명한다.
+- 증명의 단순함을 그렇게 간단히 비교할 수 있을지 매우 의심스럽다. 원래의 (수정된) Wiles/Taylor 증명 129쪽은 자기완결적이지 않다... 그리고 이 새 증명은 최근 며칠간 OpenAI가 낸 여러 증명을 인용하는데, 그것들은 Wiles의 것보다 훨씬 길다.
+- 이 증명이 부분적으로 무차별 대입에 의존한다는 게 좀 재미있다. 정리 1.2에서 반례는 2^57 미만이어야 함을 보이고, 보조정리 2.1에서 2^57 미만의 후보 271,433,350개를 모두 나열해 반례가 없음을 무차별로 확인한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Resuelta la conjetura de Beal ［pdf］
+***** TLDR
+Un preprint de 44 páginas firmado solo por "OpenAI" y fechado el 14 de diciembre de 2026 afirma demostrar la conjetura de Beal: si x^i + y^j = z^k en enteros positivos con todos los exponentes al menos 3, entonces x, y y z comparten un factor primo. El caso de exponentes iguales da una nueva demostración del último teorema de Fermat, y el artículo también afirma resolver la ecuación de Nagell-Ljunggren y la ecuación de Catalan con signo sobre los racionales. El paso clave acota cualquier suma primitiva de enteros 4-full por debajo de 2^57, lo que permite una búsqueda exhaustiva: 271.433.350 pares candidatos, todo en aritmética de 64 bits, sin coincidencias. El caso restante de dos cubos se trata factorizando sobre los enteros de Eisenstein. Es un preprint sin revisión por pares todavía.
+***** Take
+La frase del hilo de que ocupa "un tercio de lo que ocupa Wiles" no se sostiene si se cuentan las dependencias; steinwinde señala que el artículo se apoya en otros preprints de OpenAI de los últimos días, más largos que la prueba de Wiles. Lo que cualquiera puede comprobar hoy es la búsqueda finita por debajo de 2^57, y repetirla es barato. La cota analítica que lleva hasta ahí es la parte que necesita a especialistas en teoría de números, y hasta que la revisen es una afirmación fuerte, no un teorema establecido.
+***** Comments
+- Durante años se ha dicho que seguramente existe una demostración del último teorema de Fermat más sencilla que la que tenemos. Ahora parece que la tenemos. Ocupa un tercio y demuestra una conjetura más general de la que el último teorema de Fermat es un caso particular.
+- Dudo mucho que se pueda comparar la sencillez de una demostración de forma tan simple. Las 129 páginas de la demostración original (corregida) de Wiles/Taylor no son autocontenidas... Y esta nueva demostración cita varias pruebas de OpenAI de los últimos días que son mucho más largas que la de Wiles.
+- Tiene algo de gracia que esta demostración dependa en parte de la fuerza bruta. En el teorema 1.2 prueban que cualquier contraejemplo debe estar por debajo de 2^57. Luego, en el lema 2.1, enumeran los 271.433.350 candidatos por debajo de 2^57 y verifican por fuerza bruta que no existe contraejemplo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Beal-Vermutung gelöst ［pdf］
+***** TLDR
+Ein 44-seitiges Preprint, das nur "OpenAI" als Autor nennt und auf den 14. Dezember 2026 datiert ist, beansprucht einen Beweis der Beal-Vermutung: Gilt x^i + y^j = z^k in positiven ganzen Zahlen mit allen Exponenten mindestens 3, dann haben x, y und z einen gemeinsamen Primfaktor. Der Fall gleicher Exponenten liefert einen neuen Beweis von Fermats letztem Satz, außerdem beansprucht das Paper die Nagell-Ljunggren-Gleichung und die vorzeichenbehaftete Catalan-Gleichung über den rationalen Zahlen. Der Kernschritt beschränkt jede primitive Summe 4-voller Zahlen auf unter 2^57, was eine vollständige Suche ermöglicht: 271.433.350 Kandidatenpaare, alles in 64-Bit-Arithmetik, ohne Treffer. Der verbleibende Fall zweier Kuben wird über Faktorisierung in den Eisenstein-Zahlen behandelt. Es ist ein Preprint ohne Peer Review.
+***** Take
+Die Aussage im Thread, der Beweis sei "ein Drittel so lang wie Wiles", hält nicht, sobald man die Abhängigkeiten mitzählt; steinwinde weist darauf hin, dass das Paper auf andere OpenAI-Preprints der letzten Tage baut, die länger sind als Wiles. Was heute jeder prüfen kann, ist die endliche Suche unter 2^57, und die ist billig zu wiederholen. Die analytische Schranke, die dorthin führt, müssen Zahlentheoretiker prüfen, und bis dahin ist das eine starke Behauptung, kein gesicherter Satz.
+***** Comments
+- Seit Jahren heißt es, es müsse doch einen einfacheren Beweis von Fermats letztem Satz geben als den, den wir haben. Jetzt scheinen wir einen zu haben. Er ist ein Drittel so lang und beweist eine allgemeinere Vermutung, von der Fermats letzter Satz ein Spezialfall ist.
+- Ich bezweifle sehr, dass man die Einfachheit eines Beweises so einfach vergleichen kann. Die 129 Seiten des ursprünglichen (korrigierten) Beweises von Wiles/Taylor sind nicht in sich abgeschlossen... Und dieser neue Beweis verweist auf mehrere Beweise von OpenAI aus den letzten Tagen, die viel länger sind als der von Wiles.
+- Es ist etwas amüsant, dass dieser Beweis teilweise auf Brute Force beruht. In Satz 1.2 zeigen sie, dass jedes Gegenbeispiel unter 2^57 liegen muss. Dann zählen sie in Lemma 2.1 alle 271.433.350 Kandidaten unter 2^57 auf und prüfen per Brute Force, dass es kein Gegenbeispiel gibt.
+** Skydive :ai:openai:agents:computer-use:macos:revisit:
+:PROPERTIES:
+:ID:       50895017
+:URL:      https://openai.com/index/meet-skydive/
+:HN_URL:   https://news.ycombinator.com/item?id=50895017
+:POINTS:   1444
+:COMMENTS: 1226
+:BY:       amima
+:END:
+
+*** TLDR
+［REVISIT: thread went from 255 to 1,226 comments since the 2026-12-14 16:00 edition］ OpenAI's Skydive lets the ChatGPT macOS app operate your desktop by voice or text: it clicks, types, switches apps and draws on screen while you watch. It streams live desktop video to the model instead of taking repeated screenshots, and OpenAI says it is over 10x faster than its earlier computer use. It is available to Pro and Business Premium users outside the EEA, UK and Switzerland, capped at 5 to 25 hours a week depending on plan, or 2.7 hours on the Pro 500 Fastest tier. Moving the mouse takes control back, and it pauses before sending messages or permanently deleting files.
+
+*** Take
+Four times the comments, and the positions barely moved. The largest subthread, about 300 replies, is the comparison to the film Her. The strongest new argument for Skydive is skdotdan's: the real change is that the model reads a live video stream instead of screenshots, which matters whether or not anyone wants to talk to their Mac. The strongest argument against is jesse_dot_id's: they can do everything in the demo just as fast and are less likely than the agent to misunderstand what they want. Accessibility is the one use both sides agree on. Privacy is the reason most skeptics give for staying out, since the product needs your whole desktop on video.
+
+*** Comments
+
+**** skdotdan
+:PROPERTIES:
+:COMMENT_ID: 50899646
+:END:
+Even if you don't want to interact with a computer this way (some people want to, what about people with accessibility needs?), the key breakthrough is that the input is a video stream rather than a screenshot, and GPT acts much faster than before. With a bit of imagination, what happens when you apply this to robotics?
+
+**** jesse_dot_id
+:PROPERTIES:
+:COMMENT_ID: 50895460
+:END:
+I can do everything in the video at the same speed he's doing it, so it's impressive technically, but I don't know why I'd ever use it. The chances I'd confuse what I want are much lower than the chances the AI would be confused by what I want.
+
+**** bearinmind
+:PROPERTIES:
+:COMMENT_ID: 50897495
+:END:
+Even if Skydive cost $0, the limiting factors for such deep OS integration for many users and domains are privacy and security. The feature is sort of a glorified spyware.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Skydive
+***** TLDR
+［重访：自 2026-12-14 16:00 那一期以来，讨论从 255 条增至 1,226 条评论］OpenAI 的 Skydive 让 ChatGPT macOS 应用通过语音或文字操作你的桌面：点击、输入、切换应用、在屏幕上画注释，你在旁边看着。它把桌面实时视频流式传给模型，而不是反复截图，OpenAI 称比之前的电脑操作功能快 10 倍以上。面向欧洲经济区、英国和瑞士以外的 Pro 和 Business Premium 用户，按套餐每周限 5 到 25 小时，Pro 500 最快档只有 2.7 小时。移动鼠标即可收回控制，发送消息或永久删除文件前会暂停。
+***** Take
+评论数翻了四倍，立场几乎没变。最大的子讨论约 300 条回复，是和电影《她》的对比。支持 Skydive 最有力的新论点来自 skdotdan：真正的变化是模型读取实时视频流而不是截图，不管有没有人想对着 Mac 说话，这一点都重要。最有力的反对来自 jesse_dot_id：演示里的每件事他们自己都能一样快地做完，而且比智能体更不容易误解自己想要什么。无障碍是双方都认同的用途。大多数怀疑者不用它的理由是隐私，因为这个产品需要把你的整个桌面录成视频。
+***** Comments
+- 就算你不想这样和电脑交互（有人想，那些有无障碍需求的人呢？），关键突破在于输入是视频流而不是截图，而且 GPT 的动作比以前快得多。稍微想象一下，把这个用到机器人上会怎样？
+- 视频里的每件事我都能以和他一样的速度完成，所以技术上很厉害，但我不知道自己为什么会用它。我搞错自己想要什么的概率，远低于 AI 误解我想要什么的概率。
+- 就算 Skydive 免费，对很多用户和领域来说，如此深度的系统集成的限制因素是隐私和安全。这个功能有点像美化过的间谍软件。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Skydive
+***** TLDR
+［再訪：2026-12-14 16:00の号以降、スレッドのコメントは255件から1,226件に増えた］OpenAIのSkydiveは、ChatGPTのmacOSアプリが音声やテキストでデスクトップを操作する機能だ。クリック、入力、アプリの切り替え、画面への書き込みを行い、ユーザーはそれを見ている。スクリーンショットを繰り返す代わりにデスクトップのライブ映像をモデルに送り、OpenAIによれば以前のコンピュータ操作より10倍以上速い。EEA、英国、スイス以外のProとBusiness Premiumのユーザーが対象で、プランに応じて週5〜25時間、Pro 500のFastest階層では2.7時間までだ。マウスを動かせば操作を取り戻せ、メッセージ送信やファイルの完全削除の前には一時停止する。
+***** Take
+コメントは4倍になったが、立場はほとんど動いていない。最大のサブスレッドは約300件の返信がある映画『her』との比較だ。Skydive擁護の新しい論点で最も強いのはskdotdanのもので、本当の変化はモデルがスクリーンショットではなくライブ映像を読むことであり、Macに話しかけたい人がいるかどうかに関係なく重要だという。反対側で最も強いのはjesse_dot_idで、デモの作業はすべて自分で同じ速さでこなせるし、エージェントより自分のほうが意図を取り違えにくいという。アクセシビリティは双方が認める用途だ。懐疑派の多くが使わない理由に挙げるのはプライバシーで、この製品はデスクトップ全体を映像で送る必要がある。
+***** Comments
+- こういう形でコンピュータを使いたくないとしても（使いたい人もいるし、アクセシビリティが必要な人はどうなる？）、重要な突破口は入力がスクリーンショットではなく映像ストリームになり、GPTの動作が以前よりずっと速くなったことだ。少し想像してみてほしい、これをロボットに応用したらどうなる？
+- 動画の作業はすべて彼と同じ速さで自分でもできる。技術的にはすごいが、なぜ使うのかわからない。自分が何をしたいか取り違える確率は、AIが私の意図を取り違える確率よりずっと低い。
+- Skydiveが無料だったとしても、多くのユーザーと分野にとって、これほど深いOS統合の制約はプライバシーとセキュリティだ。この機能は美化されたスパイウェアのようなものだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Skydive
+***** TLDR
+［재방문: 2026-12-14 16:00 호 이후 스레드 댓글이 255개에서 1,226개로 늘었다］ OpenAI의 Skydive는 ChatGPT macOS 앱이 음성이나 텍스트로 데스크톱을 조작하게 해 준다. 클릭하고, 입력하고, 앱을 전환하고, 화면에 그림을 그리며 사용자는 이를 지켜본다. 스크린샷을 반복해 찍는 대신 데스크톱 실시간 영상을 모델에 스트리밍하며, OpenAI는 이전 컴퓨터 사용 기능보다 10배 이상 빠르다고 말한다. EEA, 영국, 스위스 외 지역의 Pro와 Business Premium 사용자가 대상이고, 요금제에 따라 주 5~25시간, Pro 500 Fastest 등급은 2.7시간으로 제한된다. 마우스를 움직이면 제어권을 되찾고, 메시지를 보내거나 파일을 영구 삭제하기 전에는 잠시 멈춘다.
+***** Take
+댓글은 네 배가 됐지만 입장은 거의 그대로다. 가장 큰 하위 스레드는 약 300개 답글이 달린 영화 'Her'와의 비교다. Skydive를 지지하는 새 논거 중 가장 강한 것은 skdotdan의 것으로, 진짜 변화는 모델이 스크린샷 대신 실시간 영상 스트림을 읽는다는 점이며 Mac에 말을 걸고 싶은 사람이 있든 없든 중요하다는 것이다. 반대 쪽에서 가장 강한 것은 jesse_dot_id로, 데모의 모든 작업을 똑같이 빠르게 직접 할 수 있고 원하는 것을 에이전트보다 덜 오해한다는 것이다. 접근성은 양쪽이 모두 인정하는 용도다. 회의론자 대부분이 쓰지 않는 이유는 프라이버시인데, 이 제품은 데스크톱 전체를 영상으로 보내야 하기 때문이다.
+***** Comments
+- 이런 방식으로 컴퓨터를 쓰고 싶지 않더라도(원하는 사람도 있고, 접근성이 필요한 사람은 어떤가?), 핵심 돌파구는 입력이 스크린샷이 아니라 영상 스트림이고 GPT가 전보다 훨씬 빠르게 움직인다는 점이다. 조금만 상상해 보라, 이걸 로봇에 적용하면 어떻게 될까?
+- 영상 속 모든 작업을 그 사람과 같은 속도로 할 수 있다. 기술적으로는 인상적이지만 내가 왜 이걸 쓸지 모르겠다. 내가 원하는 걸 내가 헷갈릴 확률은 AI가 헷갈릴 확률보다 훨씬 낮다.
+- Skydive가 무료라 해도, 많은 사용자와 분야에서 이렇게 깊은 OS 통합의 제약은 프라이버시와 보안이다. 이 기능은 일종의 미화된 스파이웨어다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Skydive
+***** TLDR
+［REVISITA: el hilo pasó de 255 a 1.226 comentarios desde la edición del 2026-12-14 16:00］ Skydive de OpenAI permite que la app de ChatGPT para macOS maneje tu escritorio por voz o texto: hace clic, escribe, cambia de app y dibuja en pantalla mientras miras. Envía al modelo vídeo en directo del escritorio en lugar de capturas repetidas, y OpenAI dice que es más de 10 veces más rápido que su uso de ordenador anterior. Está disponible para usuarios Pro y Business Premium fuera del EEE, Reino Unido y Suiza, con un límite de 5 a 25 horas semanales según el plan, o 2,7 horas en el nivel Pro 500 Fastest. Mover el ratón devuelve el control, y se detiene antes de enviar mensajes o borrar archivos de forma permanente.
+***** Take
+Cuatro veces más comentarios y las posturas apenas se movieron. El subhilo más grande, unas 300 respuestas, es la comparación con la película Her. El mejor argumento nuevo a favor es el de skdotdan: el cambio real es que el modelo lee vídeo en directo en vez de capturas, y eso importa aunque nadie quiera hablarle a su Mac. El mejor argumento en contra es el de jesse_dot_id: puede hacer todo lo de la demo igual de rápido y tiene menos probabilidades que el agente de malinterpretar lo que quiere. La accesibilidad es el único uso en el que ambos bandos coinciden. La privacidad es el motivo que dan la mayoría de escépticos para no usarlo, porque el producto necesita tu escritorio entero en vídeo.
+***** Comments
+- Aunque no quieras interactuar así con un ordenador (hay gente que sí, ¿y las personas con necesidades de accesibilidad?), el avance clave es que la entrada es un flujo de vídeo en lugar de una captura, y GPT actúa mucho más rápido que antes. Con un poco de imaginación, ¿qué pasa cuando aplicas esto a la robótica?
+- Puedo hacer todo lo del vídeo a la misma velocidad que él, así que es técnicamente impresionante, pero no sé por qué lo usaría. Las probabilidades de que yo confunda lo que quiero son mucho menores que las de que la IA lo confunda.
+- Aunque Skydive costara 0 $, los factores limitantes de una integración tan profunda con el sistema para muchos usuarios y ámbitos son la privacidad y la seguridad. La función es una especie de software espía glorificado.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Skydive
+***** TLDR
+［REVISIT: Der Thread wuchs seit der Ausgabe vom 2026-12-14 16:00 von 255 auf 1.226 Kommentare］ Mit OpenAIs Skydive bedient die ChatGPT-App für macOS den Desktop per Sprache oder Text: Sie klickt, tippt, wechselt Apps und zeichnet auf den Bildschirm, während man zusieht. Statt wiederholter Screenshots streamt sie Live-Video des Desktops ans Modell, laut OpenAI mehr als 10-mal schneller als die bisherige Computersteuerung. Verfügbar für Pro- und Business-Premium-Nutzer außerhalb von EWR, Großbritannien und der Schweiz, begrenzt auf 5 bis 25 Stunden pro Woche je nach Tarif, oder 2,7 Stunden in der Stufe Pro 500 Fastest. Mausbewegung holt die Kontrolle zurück, vor dem Senden von Nachrichten oder dem endgültigen Löschen von Dateien pausiert es.
+***** Take
+Viermal so viele Kommentare, und die Positionen haben sich kaum bewegt. Der größte Unterthread mit etwa 300 Antworten ist der Vergleich mit dem Film Her. Das stärkste neue Argument dafür kommt von skdotdan: Die eigentliche Neuerung ist, dass das Modell einen Live-Videostream statt Screenshots liest, und das zählt unabhängig davon, ob jemand mit seinem Mac reden will. Das stärkste Argument dagegen kommt von jesse_dot_id: Alles aus der Demo schafft die Person selbst genauso schnell und missversteht dabei seltener als der Agent, was sie will. Barrierefreiheit ist der eine Einsatzzweck, auf den sich beide Seiten einigen. Datenschutz ist der Grund, den die meisten Skeptiker nennen, denn das Produkt braucht den ganzen Desktop als Video.
+***** Comments
+- Auch wenn man so nicht mit einem Computer arbeiten will (manche wollen es, und was ist mit Menschen mit Barrierefreiheitsbedarf?), ist der entscheidende Durchbruch, dass die Eingabe ein Videostream statt eines Screenshots ist und GPT viel schneller handelt als zuvor. Mit etwas Fantasie: Was passiert, wenn man das auf Robotik anwendet?
+- Ich kann alles im Video genauso schnell wie er erledigen, technisch ist es also beeindruckend, aber ich weiß nicht, warum ich es je nutzen sollte. Die Wahrscheinlichkeit, dass ich verwechsle, was ich will, ist viel geringer als die, dass die KI es verwechselt.
+- Selbst wenn Skydive 0 $ kosten würde, sind die begrenzenden Faktoren für eine so tiefe Systemintegration bei vielen Nutzern und Bereichen Datenschutz und Sicherheit. Die Funktion ist eine Art verherrlichte Spyware.
+** Wait till AI turns its attention to papers in the humanities and social sciences :ai:academia:research:paul-graham:
+:PROPERTIES:
+:ID:       50894420
+:URL:      https://twitter.com/paulg/status/2132515722815316160
+:HN_URL:   https://news.ycombinator.com/item?id=50894420
+:POINTS:   200
+:COMMENTS: 267
+:BY:       ilamont
+:END:
+
+*** TLDR
+［from title + comments, tweet unreachable］ Paul Graham posted that once AI starts reading papers in the humanities and social sciences, their flaws will come out; one commenter quotes him as saying "The only thing that has protected them so far is that no one reads them." The thread splits between people citing the replication crisis (the 2015 Open Science Collaboration psychology project, where 36% of replications were significant versus 97% of originals) and the Gino and Ariely data-fraud cases, and people arguing that much humanities work has no objective criterion an AI could check. Several point out Graham has a BA in philosophy. A retired linguistics professor, tkgally, shared research projects run end to end by Claude; another commenter cloned the repo and found the experiments did not support the claims.
+
+*** Take
+Two separate claims are being treated as one. Catching faked data, broken statistics and buggy analysis code is a job agents can plausibly do, and it applies to every empirical field, including the ones Graham did not name. Deciding whether a reading of Hamlet is right has no checker, so "AI will expose them" does not follow for that half. The thread's most concrete evidence cuts the other way: when someone had Claude produce full linguistics papers, a reader who checked the code found results that did not hold up. AI is good at generating weak papers and only useful for auditing them when there is data to audit.
+
+*** Comments
+
+**** slg
+:PROPERTIES:
+:COMMENT_ID: 50895184
+:END:
+"The only thing that has protected them so far is that no one reads them." Can other people not see the arrogance and glee in those words?
+
+**** janice1999
+:PROPERTIES:
+:COMMENT_ID: 50894959
+:END:
+Reality check - there are plenty of very public scandals in the soft sciences, e.g. Francesca Gino being fired for faking data in ethics studies, and there is widespread acknowledgement of reproducibility issues... These problems exist throughout science.
+
+**** svnt
+:PROPERTIES:
+:COMMENT_ID: 50902342
+:END:
+I immediately felt that sinking feeling. The ungroundedness where if I pushed on the experiments they and their links to the paper's claims would collapse. So I cloned the repo and pushed on them.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+等着看 AI 把注意力转向人文和社会科学论文吧
+***** TLDR
+［根据标题和评论整理，推文无法访问］Paul Graham 发帖称，一旦 AI 开始阅读人文和社会科学论文，它们的缺陷就会暴露；一位评论者引用他的话：“到目前为止，保护它们的唯一原因是没人读。”讨论分成两派：一派引用可重复性危机（2015 年 Open Science Collaboration 心理学项目中，原研究 97% 显著，复现只有 36%）以及 Gino 和 Ariely 的数据造假案；另一派认为很多人文研究没有 AI 可以检验的客观标准。好几人指出 Graham 拥有哲学学士学位。退休语言学教授 tkgally 分享了由 Claude 从头到尾完成的研究项目；另一位评论者克隆了代码库，发现实验并不支持其结论。
+***** Take
+两个不同的主张被当成了一个。发现伪造数据、错误统计和有缺陷的分析代码，是智能体可能胜任的工作，而且适用于所有实证领域，包括 Graham 没点名的那些。判断一种对《哈姆雷特》的解读是否正确没有检验器，所以“AI 会揭穿它们”对这一半不成立。讨论中最具体的证据恰恰指向反方向：有人让 Claude 写出完整的语言学论文，一位读者检查代码后发现结果站不住。AI 擅长生成薄弱的论文，只有在有数据可查时才对审查论文有用。
+***** Comments
+- “到目前为止，保护它们的唯一原因是没人读。”别人难道看不出这句话里的傲慢和幸灾乐祸吗？
+- 现实一点：软科学里有很多公开的丑闻，比如 Francesca Gino 因在伦理学研究中伪造数据被解雇，可重复性问题也是公认的……这些问题在整个科学界都存在。
+- 我立刻有种心往下沉的感觉。那种缺乏根基的感觉，好像只要我对实验较真，实验本身以及它们和论文结论之间的联系就会崩塌。于是我克隆了代码库去较真。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+AIが人文・社会科学の論文に目を向けるまで待ってろ
+***** TLDR
+［タイトルとコメントから作成、ツイートにはアクセスできず］Paul Grahamは、AIが人文・社会科学の論文を読み始めればその欠陥が明らかになると投稿した。あるコメントは彼の言葉として「これまでそれらを守ってきた唯一のものは、誰も読まないことだ」を引用している。スレッドは、再現性の危機（2015年のOpen Science Collaborationの心理学プロジェクトでは元の研究の97%が有意だったのに対し再現では36%）やGinoとArielyのデータ捏造事件を挙げる側と、人文学の多くにはAIが検証できる客観的基準がないとする側に分かれた。Grahamが哲学の学士号を持つと指摘する人も複数いた。退職した言語学教授のtkgallyはClaudeが最初から最後まで行った研究プロジェクトを共有し、別のコメント者がリポジトリをクローンして調べたところ、実験は主張を裏付けていなかった。
+***** Take
+別々の2つの主張が1つとして扱われている。捏造データ、誤った統計、バグのある分析コードを見つけるのはエージェントにできそうな仕事で、Grahamが名指ししなかった分野も含め、あらゆる実証分野に当てはまる。『ハムレット』の解釈が正しいかどうかを判定する仕組みはないので、その半分については「AIが暴く」は成り立たない。スレッドで最も具体的な証拠は逆方向を示している。Claudeに言語学の論文を丸ごと書かせた例では、コードを確認した読者が結果は持ちこたえないと判断した。AIは弱い論文を生み出すのが得意で、監査に役立つのは調べるべきデータがある場合だけだ。
+***** Comments
+- 「これまでそれらを守ってきた唯一のものは、誰も読まないことだ」。この言葉にある傲慢さと喜びが他の人には見えないのか？
+- 現実を見よう。ソフトサイエンスには公になったスキャンダルがたくさんある。たとえばFrancesca Ginoは倫理学研究でデータを捏造して解雇されたし、再現性の問題も広く認められている……こうした問題は科学全体にある。
+- すぐに嫌な予感がした。地に足がついていない感じで、実験を突けば実験そのものも論文の主張とのつながりも崩れそうだった。だからリポジトリをクローンして突いてみた。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+AI가 인문학과 사회과학 논문으로 눈을 돌릴 때까지 기다려 보라
+***** TLDR
+［제목과 댓글을 바탕으로 작성, 트윗에 접근 불가］ Paul Graham은 AI가 인문학과 사회과학 논문을 읽기 시작하면 그 결함이 드러날 것이라고 게시했다. 한 댓글은 그의 말을 "지금까지 그것들을 보호해 온 유일한 것은 아무도 읽지 않는다는 점이다"라고 인용한다. 스레드는 재현성 위기(2015년 Open Science Collaboration 심리학 프로젝트에서 원 연구의 97%가 유의했지만 재현은 36%)와 Gino, Ariely의 데이터 조작 사건을 드는 쪽과, 많은 인문학 연구에는 AI가 검증할 객관적 기준이 없다는 쪽으로 나뉜다. 여러 명이 Graham이 철학 학사 학위를 가졌다고 지적한다. 은퇴한 언어학 교수 tkgally는 Claude가 처음부터 끝까지 수행한 연구 프로젝트를 공유했고, 다른 댓글 작성자가 저장소를 복제해 보니 실험이 주장을 뒷받침하지 않았다.
+***** Take
+서로 다른 두 주장이 하나로 취급되고 있다. 조작된 데이터, 잘못된 통계, 버그 있는 분석 코드를 잡아내는 일은 에이전트가 해낼 만한 일이고, Graham이 언급하지 않은 분야를 포함해 모든 실증 분야에 해당한다. 햄릿 해석이 옳은지 판정할 검사기는 없으니, 그 절반에 대해서는 "AI가 드러낼 것"이라는 말이 성립하지 않는다. 스레드에서 가장 구체적인 증거는 반대 방향을 가리킨다. Claude에게 언어학 논문 전체를 쓰게 한 사례에서 코드를 확인한 독자는 결과가 버티지 못한다고 봤다. AI는 약한 논문을 만들어 내는 데 능하고, 논문 감사에는 확인할 데이터가 있을 때만 쓸모가 있다.
+***** Comments
+- "지금까지 그것들을 보호해 온 유일한 것은 아무도 읽지 않는다는 점이다." 다른 사람들은 이 말에 담긴 오만함과 고소해하는 마음이 안 보이나?
+- 현실을 보자. 소프트 사이언스에는 공개된 스캔들이 많다. 예를 들어 Francesca Gino는 윤리학 연구에서 데이터를 조작해 해고됐고, 재현성 문제도 널리 인정된다... 이런 문제는 과학 전반에 존재한다.
+- 곧바로 가라앉는 느낌이 들었다. 근거 없는 느낌, 실험을 파고들면 실험 자체도, 논문 주장과의 연결도 무너질 것 같았다. 그래서 저장소를 복제해 파고들어 봤다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Esperad a que la IA se fije en los artículos de humanidades y ciencias sociales
+***** TLDR
+［a partir del título y los comentarios, tuit inaccesible］ Paul Graham publicó que, cuando la IA empiece a leer artículos de humanidades y ciencias sociales, sus defectos saldrán a la luz; un comentarista lo cita diciendo "Lo único que los ha protegido hasta ahora es que nadie los lee". El hilo se divide entre quienes citan la crisis de replicación (el proyecto de psicología de Open Science Collaboration de 2015, con un 36% de réplicas significativas frente al 97% de los originales) y los casos de fraude de datos de Gino y Ariely, y quienes sostienen que buena parte de las humanidades no tiene un criterio objetivo que una IA pueda comprobar. Varios señalan que Graham es licenciado en filosofía. Un profesor jubilado de lingüística, tkgally, compartió proyectos de investigación hechos de principio a fin por Claude; otro comentarista clonó el repositorio y vio que los experimentos no respaldaban las conclusiones.
+***** Take
+Se están tratando dos afirmaciones distintas como si fueran una. Detectar datos falsificados, estadística mal hecha y código de análisis con errores es un trabajo que los agentes pueden hacer, y vale para todos los campos empíricos, incluidos los que Graham no nombró. Decidir si una lectura de Hamlet es correcta no tiene verificador, así que "la IA los dejará en evidencia" no se sigue para esa mitad. La prueba más concreta del hilo apunta al revés: cuando alguien hizo que Claude produjera artículos completos de lingüística, un lector que revisó el código encontró resultados que no se sostenían. La IA es buena generando artículos flojos y solo sirve para auditarlos cuando hay datos que auditar.
+***** Comments
+- "Lo único que los ha protegido hasta ahora es que nadie los lee." ¿De verdad nadie más ve la arrogancia y el regodeo en esas palabras?
+- Baño de realidad: hay muchos escándalos públicos en las ciencias blandas, como el despido de Francesca Gino por falsificar datos en estudios de ética, y los problemas de reproducibilidad están ampliamente reconocidos... Estos problemas existen en toda la ciencia.
+- Enseguida tuve esa sensación de hundimiento. La falta de base, como si al presionar los experimentos, ellos y su vínculo con las afirmaciones del artículo se vinieran abajo. Así que cloné el repositorio y los presioné.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Wartet ab, bis sich KI den Papers in Geistes- und Sozialwissenschaften zuwendet
+***** TLDR
+［aus Titel und Kommentaren, Tweet nicht erreichbar］ Paul Graham schrieb, sobald KI anfange, geistes- und sozialwissenschaftliche Papers zu lesen, würden deren Schwächen ans Licht kommen; ein Kommentar zitiert ihn mit "Das Einzige, was sie bisher geschützt hat, ist, dass niemand sie liest." Der Thread teilt sich in Leute, die die Replikationskrise (das Psychologieprojekt der Open Science Collaboration von 2015, bei dem 36 % der Replikationen signifikant waren gegenüber 97 % der Originale) und die Datenfälschungsfälle Gino und Ariely anführen, und Leute, die sagen, dass viele geisteswissenschaftliche Arbeiten kein objektives Kriterium haben, das eine KI prüfen könnte. Mehrere weisen darauf hin, dass Graham einen BA in Philosophie hat. Der emeritierte Linguistikprofessor tkgally teilte Forschungsprojekte, die Claude von Anfang bis Ende durchgeführt hat; ein anderer Kommentator klonte das Repo und fand, dass die Experimente die Behauptungen nicht stützen.
+***** Take
+Zwei verschiedene Behauptungen werden als eine behandelt. Gefälschte Daten, kaputte Statistik und fehlerhaften Analysecode zu finden, ist eine Aufgabe, die Agenten plausibel erledigen können, und sie betrifft jedes empirische Fach, auch die, die Graham nicht genannt hat. Ob eine Hamlet-Deutung stimmt, kann kein Prüfer entscheiden, also folgt "KI wird sie entlarven" für diese Hälfte nicht. Der konkreteste Beleg im Thread zeigt in die andere Richtung: Als jemand Claude komplette Linguistik-Papers schreiben ließ, fand ein Leser beim Prüfen des Codes Ergebnisse, die nicht hielten. KI ist gut darin, schwache Papers zu erzeugen, und nur dann nützlich für deren Prüfung, wenn es Daten zu prüfen gibt.
+***** Comments
+- "Das Einzige, was sie bisher geschützt hat, ist, dass niemand sie liest." Sehen andere nicht die Arroganz und Schadenfreude in diesen Worten?
+- Realitätscheck: Es gibt viele öffentliche Skandale in den weichen Wissenschaften, etwa die Entlassung von Francesca Gino wegen gefälschter Daten in Ethikstudien, und Reproduzierbarkeitsprobleme sind weithin anerkannt... Diese Probleme gibt es in der gesamten Wissenschaft.
+- Ich hatte sofort dieses mulmige Gefühl. Diese Haltlosigkeit, bei der die Experimente und ihre Verbindung zu den Behauptungen des Papers zusammenbrechen würden, wenn ich nachbohre. Also habe ich das Repo geklont und nachgebohrt.
+** Unauthorized access to the information system of France's Ministry of Finance :security:breach:france:government:microsoft:
+:PROPERTIES:
+:ID:       50897197
+:URL:      https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/
+:HN_URL:   https://news.ycombinator.com/item?id=50897197
+:POINTS:   238
+:COMMENTS: 58
+:BY:       LelouBil
+:END:
+
+*** TLDR
+France's economy ministry says an attacker got into the information system of the Direction générale du Trésor during the night of December 9 to 10, 2026, by exploiting a recently disclosed critical vulnerability in a Microsoft application. IT teams are diagnosing the incident and restoring services, some services were taken offline as a precaution, and the response is coordinated with ministerial and interministerial security services. The release does not say what data, if any, was accessed, when the intrusion was detected, or who is suspected. Commenters note that the Trésor is a policy and debt-management office, not the tax authority, and connect the timing to ASP.NET/IIS fixes Microsoft shipped around December 8 to 10.
+
+*** Take
+The press release names a vendor and a date and nothing else: no data scope, no attacker, no detection time. Much of the thread assumed tax records and crypto kidnappers until two French commenters explained that the Trésor does not collect taxes. The useful detail is the timing. If the IIS link is right, the gap between Microsoft's patch and the break-in was about a day, which no large government IT department reliably closes. The Microsoft jokes are easy; dralley's point that a lowest-bid custom system would not fare better is the harder one to answer.
+
+*** Comments
+
+**** cpa
+:PROPERTIES:
+:COMMENT_ID: 50901849
+:END:
+The agency that was hacked is the French Treasury, which advises the government on economic policy and doesn't collect taxes. So the theories in other comments about targeting people to stealing their Bitcoin seem fairly unlikely.
+
+**** baxtr
+:PROPERTIES:
+:COMMENT_ID: 50897983
+:END:
+If I had to bet: these people are after crypto bag holders. France has some history of gangs targeting wealthy crypto investors around Paris in violent robberies and kidnappings.
+
+**** dralley
+:PROPERTIES:
+:COMMENT_ID: 50898499
+:END:
+As memeworthy as Microsoft is these days, a roll your own solution from lowest-bid government contractors isn't very likely to be more secure in the face of attackers with LLMs and any minimal level of targeted persistence.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+法国财政部信息系统遭未授权访问
+***** TLDR
+法国经济部称，2026 年 12 月 9 日至 10 日夜间，攻击者利用一个 Microsoft 应用中近期披露的严重漏洞，进入了国库总局（Direction générale du Trésor）的信息系统。IT 团队正在诊断事件并恢复服务，部分服务已预防性下线，应对工作与部级和跨部门安全部门协调进行。公告没有说明是否有数据被访问、何时发现入侵，也没有说明怀疑对象。评论者指出国库总局是政策和债务管理机构，不是税务部门，并把时间点与 Microsoft 在 12 月 8 日至 10 日前后发布的 ASP.NET/IIS 修复联系起来。
+***** Take
+公告只给出了厂商和日期，别的都没有：没有数据范围、没有攻击者、没有发现时间。讨论中很多人先入为主地认定涉及税务记录和加密货币绑架者，直到两位法国评论者解释国库总局并不征税。有用的细节是时间点。如果与 IIS 漏洞的关联成立，Microsoft 发布补丁到被入侵只隔了大约一天，没有哪个大型政府 IT 部门能稳定做到这么快。嘲笑 Microsoft 很容易；dralley 指出最低价中标的定制系统也不会更好，这一点更难反驳。
+***** Comments
+- 被入侵的机构是法国国库总局，它为政府提供经济政策建议，不负责征税。所以其他评论里说瞄准人们去偷比特币的猜测似乎不太可能。
+- 如果要我赌：这些人是冲着加密货币持有者去的。法国有黑帮在巴黎周边以暴力抢劫和绑架针对富有加密投资者的先例。
+- 尽管 Microsoft 如今成了笑柄，但面对使用 LLM 且有最起码针对性和耐心的攻击者，由最低价中标的政府承包商自己搭建的方案也不太可能更安全。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+フランス財務省の情報システムへの不正アクセス
+***** TLDR
+フランス経済省によると、2026年12月9日から10日の夜に、攻撃者がMicrosoftのアプリケーションで最近公表された重大な脆弱性を突いて、国庫総局（Direction générale du Trésor）の情報システムに侵入した。IT部門が事案を調べサービスを復旧中で、一部のサービスは予防的に停止され、対応は省内および省庁横断のセキュリティ部門と連携して行われている。発表は、どのデータにアクセスされたか、侵入がいつ検知されたか、誰が疑われているかを明らかにしていない。コメント欄では、国庫総局は政策と債務管理の部署で税務当局ではないと指摘され、時期が12月8日から10日ごろにMicrosoftが出したASP.NET/IISの修正と重なると指摘されている。
+***** Take
+発表が示しているのはベンダー名と日付だけで、データの範囲も攻撃者も検知時刻もない。スレッドの多くは税務記録や暗号資産を狙う誘拐犯を想定していたが、フランス人のコメント者2人が国庫総局は税を徴収しないと説明した。役に立つのはタイミングの情報だ。IISとの関連が正しければ、Microsoftのパッチから侵入までは約1日で、大規模な政府IT部門がこれを確実に間に合わせることはできない。Microsoftをからかうのは簡単だが、最低価格で落札した独自システムでも良くはならないというdralleyの指摘のほうが反論しにくい。
+***** Comments
+- 侵入されたのはフランス国庫総局で、政府に経済政策を助言する機関であり、税は徴収していない。だから他のコメントにあるビットコインを盗むために人を狙ったという説はかなり考えにくい。
+- 賭けるなら、こいつらは暗号資産の保有者を狙っている。フランスではパリ周辺で裕福な暗号資産投資家を狙った暴力的な強盗や誘拐をするギャングの前例がある。
+- 最近のMicrosoftがいくらネタにされていても、LLMを使い最低限の執念を持って標的を狙う攻撃者に対して、最低価格で落札した政府請負業者の自前システムのほうが安全だとは考えにくい。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+프랑스 재무부 정보 시스템 무단 접근
+***** TLDR
+프랑스 경제부는 2026년 12월 9일에서 10일 사이 밤에 공격자가 Microsoft 애플리케이션에서 최근 공개된 치명적 취약점을 이용해 국고총국(Direction générale du Trésor)의 정보 시스템에 침입했다고 밝혔다. IT 팀이 사고를 진단하고 서비스를 복구하고 있으며, 일부 서비스는 예방 차원에서 중단됐고, 대응은 부처 및 범부처 보안 부서와 협력해 진행 중이다. 발표는 어떤 데이터에 접근했는지, 침입을 언제 탐지했는지, 누구를 의심하는지 밝히지 않는다. 댓글에서는 국고총국이 세무 당국이 아니라 정책·부채 관리 기관이라고 지적하고, 시점을 Microsoft가 12월 8~10일경 배포한 ASP.NET/IIS 수정과 연결한다.
+***** Take
+보도자료에는 공급업체와 날짜만 있고 나머지는 없다. 데이터 범위도, 공격자도, 탐지 시각도 없다. 스레드의 상당수는 세금 기록과 암호화폐 납치범을 가정했다가 프랑스인 댓글 작성자 두 명이 국고총국은 세금을 걷지 않는다고 설명하고 나서야 정리됐다. 유용한 정보는 시점이다. IIS와의 연관이 맞다면 Microsoft 패치부터 침입까지 약 하루였고, 대형 정부 IT 부서가 이 간격을 안정적으로 메울 수는 없다. Microsoft를 조롱하기는 쉽지만, 최저가 낙찰 맞춤형 시스템도 나을 게 없다는 dralley의 지적은 반박하기 더 어렵다.
+***** Comments
+- 해킹당한 기관은 프랑스 국고총국으로, 정부에 경제 정책을 조언하는 곳이며 세금을 걷지 않는다. 그러니 다른 댓글에 나온, 비트코인을 훔치려고 사람을 노렸다는 이론은 가능성이 꽤 낮아 보인다.
+- 내기를 하자면, 이들은 암호화폐 보유자를 노린다. 프랑스에는 파리 주변에서 부유한 암호화폐 투자자를 노린 폭력 강도와 납치를 저지른 갱단의 전례가 있다.
+- 요즘 Microsoft가 아무리 조롱거리라 해도, LLM을 쓰고 최소한의 집요함으로 표적을 노리는 공격자 앞에서 최저가 정부 계약업체가 직접 만든 시스템이 더 안전할 가능성은 낮다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Acceso no autorizado al sistema de información del Ministerio de Finanzas de Francia
+***** TLDR
+El ministerio de Economía francés dice que un atacante entró en el sistema de información de la Direction générale du Trésor durante la noche del 9 al 10 de diciembre de 2026, aprovechando una vulnerabilidad crítica publicada recientemente en una aplicación de Microsoft. Los equipos de TI están diagnosticando el incidente y restaurando los servicios, algunos se desconectaron por precaución y la respuesta se coordina con los servicios de seguridad ministeriales e interministeriales. El comunicado no dice qué datos se vieron afectados, si alguno, cuándo se detectó la intrusión ni de quién se sospecha. Los comentaristas señalan que el Trésor es una oficina de política económica y gestión de deuda, no la autoridad fiscal, y relacionan la fecha con los parches de ASP.NET/IIS que Microsoft publicó hacia el 8 a 10 de diciembre.
+***** Take
+El comunicado nombra un proveedor y una fecha y nada más: ni alcance de los datos, ni atacante, ni hora de detección. Buena parte del hilo dio por hecho que se trataba de datos fiscales y secuestradores de criptomonedas hasta que dos comentaristas franceses explicaron que el Trésor no recauda impuestos. El dato útil es el momento. Si la relación con IIS es correcta, entre el parche de Microsoft y la intrusión pasó un día, y ningún gran departamento de TI público cierra ese hueco de forma fiable. Las bromas sobre Microsoft son fáciles; el argumento de dralley de que un sistema a medida del contratista más barato no saldría mejor parado es más difícil de rebatir.
+***** Comments
+- La agencia atacada es el Tesoro francés, que asesora al gobierno en política económica y no recauda impuestos. Así que las teorías de otros comentarios sobre ir a por gente para robarle sus Bitcoin parecen bastante improbables.
+- Si tuviera que apostar: esta gente va a por los que tienen criptomonedas. Francia tiene antecedentes de bandas que atacan a inversores cripto adinerados en los alrededores de París con robos violentos y secuestros.
+- Por mucho que Microsoft sea objeto de memes hoy en día, una solución casera hecha por contratistas del gobierno que pujaron más barato difícilmente será más segura frente a atacantes con LLM y un mínimo de persistencia dirigida.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Unbefugter Zugriff auf das Informationssystem des französischen Finanzministeriums
+***** TLDR
+Das französische Wirtschaftsministerium teilt mit, dass ein Angreifer in der Nacht vom 9. auf den 10. Dezember 2026 über eine kürzlich veröffentlichte kritische Schwachstelle in einer Microsoft-Anwendung in das Informationssystem der Direction générale du Trésor eingedrungen ist. IT-Teams analysieren den Vorfall und stellen Dienste wieder her, einige Dienste wurden vorsorglich vom Netz genommen, und die Reaktion wird mit den ministeriellen und interministeriellen Sicherheitsdiensten abgestimmt. Die Mitteilung sagt nicht, auf welche Daten zugegriffen wurde, wann der Einbruch entdeckt wurde oder wer verdächtigt wird. Kommentatoren weisen darauf hin, dass der Trésor eine Politik- und Schuldenverwaltungsbehörde ist, keine Steuerbehörde, und bringen den Zeitpunkt mit ASP.NET/IIS-Patches in Verbindung, die Microsoft um den 8. bis 10. Dezember veröffentlicht hat.
+***** Take
+Die Pressemitteilung nennt einen Hersteller und ein Datum und sonst nichts: keinen Datenumfang, keinen Angreifer, keinen Entdeckungszeitpunkt. Ein Großteil des Threads ging von Steuerdaten und Krypto-Entführern aus, bis zwei französische Kommentatoren erklärten, dass der Trésor keine Steuern erhebt. Das nützliche Detail ist der Zeitpunkt. Stimmt der Bezug zu IIS, lag zwischen Microsofts Patch und dem Einbruch etwa ein Tag, und diese Lücke schließt keine große Behörden-IT zuverlässig. Witze über Microsoft sind leicht; dralleys Einwand, dass ein Eigenbau vom billigsten Auftragnehmer nicht besser abschneiden würde, ist schwerer zu widerlegen.
+***** Comments
+- Die gehackte Behörde ist das französische Schatzamt, das die Regierung in Wirtschaftspolitik berät und keine Steuern erhebt. Die Theorien in anderen Kommentaren, es gehe darum, Leute ins Visier zu nehmen, um ihre Bitcoin zu stehlen, wirken daher ziemlich unwahrscheinlich.
+- Wenn ich wetten müsste: Diese Leute sind hinter Krypto-Besitzern her. In Frankreich gab es schon Banden, die wohlhabende Krypto-Anleger rund um Paris mit gewaltsamen Raubüberfällen und Entführungen ins Visier genommen haben.
+- So sehr Microsoft heute ein Meme ist: Eine Eigenlösung von den billigsten Regierungsauftragnehmern dürfte gegenüber Angreifern mit LLMs und einem Minimum an gezielter Ausdauer kaum sicherer sein.
+** Qualcomm builds its next flagship phone chip like a laptop processor :hardware:qualcomm:smartphones:semiconductors:
+:PROPERTIES:
+:ID:       50872804
+:URL:      https://www.notebookcheck.net/Exclusive-Qualcomm-builds-its-next-flagship-phone-chip-like-a-laptop-processor-and-that-is-concerning.1475714.0.html
+:HN_URL:   https://news.ycombinator.com/item?id=50872804
+:POINTS:   71
+:COMMENTS: 48
+:BY:       thunderbong
+:END:
+
+*** TLDR
+Notebookcheck, working from ES1 and ES2 engineering samples, reports that Qualcomm's SM8A75 (expected as the Snapdragon 8 Elite Extreme Gen 7) no longer stacks RAM on top of the chip. The bare die sits on a 14.1 x 17.5 mm package and the RAM goes beside it on the phone's main board, the same layout as Qualcomm's Snapdragon X laptop chips. The article links this to an earlier report that the chip drops LPDDR6, whose 96-bit bus would mean routing about 1,295 signal pins through the board. Chip plus a typical LPDDR5X package take about 433 mm², nearly double the Gen 6 footprint, which the author puts at roughly 250 mAh of lost battery. The suspected reason is heat: with no RAM on top, the die can touch the vapor chamber directly. Apple's A20 Pro and Samsung's Exynos 2700 instead put RAM beside the chip inside the same package.
+
+*** Take
+The trade is plain. Qualcomm gets a die it can cool like a laptop part, and phone makers lose board space and battery and take on buying and routing RAM in a year when memory prices are unpredictable. That suits thick gaming phones and hurts everyone trying to ship a normal-sized flagship. Note the source is engineering samples and the cooling motive is the author's guess. The thread mostly skipped all of this to argue about Apple and Qualcomm's driver support.
+
+*** Comments
+
+**** nine_k
+:PROPERTIES:
+:COMMENT_ID: 50901474
+:END:
+In short: the new CPU is so large and hot that Qualcomm cannot mount DRAM on top of it, as usual. Since LPDDR6 has a very wide data path, it's not going to be used, because 96 lanes is infeasible to route in the minuscule available space.
+
+**** hirako2000
+:PROPERTIES:
+:COMMENT_ID: 50902102
+:END:
+It could also be that the unpredictable memory cost led Qualcomm to outsource that problem to manufacturers.
+
+**** bigfatkitten
+:PROPERTIES:
+:COMMENT_ID: 50901725
+:END:
+Unlike a laptop processor, in true Qualcomm style, this CPU will come with approximately 12 seconds of driver support before it is abandoned.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+高通像做笔记本处理器一样打造下一代旗舰手机芯片
+***** TLDR
+Notebookcheck 根据 ES1 和 ES2 工程样片报道，高通的 SM8A75（预计命名为骁龙 8 Elite Extreme Gen 7）不再把内存叠在芯片上方。裸露的晶粒位于 14.1 x 17.5 毫米的封装上，内存放在手机主板上芯片旁边，和高通骁龙 X 笔记本芯片的布局一样。文章把这与此前芯片放弃 LPDDR6 的报道联系起来：LPDDR6 的 96 位总线意味着要在主板上走约 1,295 个信号引脚。芯片加一颗常见的 LPDDR5X 封装约占 433 平方毫米，接近 Gen 6 面积的两倍，作者估算相当于损失约 250 mAh 电池容量。推测原因是散热：上面没有内存，晶粒可以直接接触均热板。苹果 A20 Pro 和三星 Exynos 2700 则是把内存放在同一封装内的芯片旁边。
+***** Take
+这笔交换很直白。高通得到一颗能像笔记本芯片那样散热的晶粒，手机厂商则失去主板空间和电池容量，还要在内存价格难以预测的一年里自己采购内存并布线。这适合厚重的游戏手机，对想做正常尺寸旗舰的厂商不利。注意消息来源是工程样片，散热动机是作者的推测。讨论基本跳过了这些，转去争论苹果和高通的驱动支持。
+***** Comments
+- 简而言之：新 CPU 又大又热，高通没法像往常那样把 DRAM 装在它上面。LPDDR6 的数据通路很宽，所以不会被采用，因为在极小的可用空间里走 96 条通道不可行。
+- 也可能是内存成本难以预测，导致高通把这个问题外包给了手机厂商。
+- 和笔记本处理器不同，按高通一贯的风格，这颗 CPU 大约会有 12 秒的驱动支持，然后就被抛弃。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Qualcomm、次期フラッグシップスマホ向けチップをノートPC用プロセッサのように設計
+***** TLDR
+NotebookcheckはES1とES2のエンジニアリングサンプルをもとに、QualcommのSM8A75（Snapdragon 8 Elite Extreme Gen 7として登場予定）がチップの上にRAMを積まなくなったと報じた。むき出しのダイは14.1 x 17.5 mmのパッケージに載り、RAMはスマホのメイン基板上でその横に置かれる。QualcommのSnapdragon XノートPC用チップと同じ配置だ。記事は、このチップがLPDDR6を採用しないという以前の報道と結びつけている。LPDDR6の96ビットバスでは約1,295本の信号ピンを基板に配線する必要がある。チップと一般的なLPDDR5Xパッケージを合わせると約433 mm²で、Gen 6のほぼ2倍の面積となり、筆者はバッテリー約250 mAh分の損失と見積もる。理由は熱だと推測されている。上にRAMがなければダイがベイパーチャンバーに直接触れられる。AppleのA20 ProとSamsungのExynos 2700は、同じパッケージ内でチップの横にRAMを置いている。
+***** Take
+取引の中身は明快だ。QualcommはノートPC用部品のように冷やせるダイを得て、スマホメーカーは基板スペースとバッテリーを失い、メモリ価格が読めない年にRAMの調達と配線を背負う。分厚いゲーミングスマホには向くが、普通のサイズのフラッグシップを出したいメーカーには不利だ。情報源はエンジニアリングサンプルで、冷却が動機というのは筆者の推測である点に注意。スレッドはこの点をほぼ飛ばして、AppleとQualcommのドライバサポートの話に流れた。
+***** Comments
+- 要するに、新しいCPUは大きくて熱いので、Qualcommはいつものようにその上にDRAMを載せられない。LPDDR6はデータパスがとても広いので採用されない。わずかな空きスペースに96レーンを配線するのは無理だからだ。
+- メモリコストが読めないので、Qualcommがその問題をメーカーに押し付けたということもありうる。
+- ノートPC用プロセッサとは違い、いかにもQualcommらしく、このCPUには見捨てられるまで約12秒のドライバサポートが付いてくる。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+퀄컴, 차세대 플래그십 스마트폰 칩을 노트북 프로세서처럼 설계
+***** TLDR
+Notebookcheck는 ES1과 ES2 엔지니어링 샘플을 근거로, 퀄컴 SM8A75(스냅드래곤 8 Elite Extreme Gen 7로 출시 예상)가 더 이상 칩 위에 RAM을 쌓지 않는다고 보도했다. 노출된 다이는 14.1 x 17.5 mm 패키지에 올라가고 RAM은 휴대폰 메인보드 위 칩 옆에 놓이는데, 퀄컴 스냅드래곤 X 노트북 칩과 같은 배치다. 기사는 이를 이 칩이 LPDDR6를 지원하지 않는다는 이전 보도와 연결한다. LPDDR6의 96비트 버스라면 보드에 약 1,295개의 신호 핀을 배선해야 한다. 칩과 일반적인 LPDDR5X 패키지를 합치면 약 433 mm²로 Gen 6 면적의 거의 두 배이며, 필자는 이를 배터리 약 250 mAh 손실로 본다. 추정되는 이유는 발열로, 위에 RAM이 없으면 다이가 베이퍼 챔버에 직접 닿을 수 있다. 애플 A20 Pro와 삼성 엑시노스 2700은 대신 같은 패키지 안에서 칩 옆에 RAM을 둔다.
+***** Take
+거래 내용은 단순하다. 퀄컴은 노트북 부품처럼 식힐 수 있는 다이를 얻고, 휴대폰 제조사는 보드 공간과 배터리를 잃으며, 메모리 가격을 예측하기 어려운 해에 RAM 조달과 배선까지 떠안는다. 두꺼운 게이밍폰에는 맞지만 평범한 크기의 플래그십을 내려는 제조사에는 손해다. 출처가 엔지니어링 샘플이고 냉각이 동기라는 것은 필자의 추측이라는 점은 감안해야 한다. 스레드는 이 부분을 대부분 건너뛰고 애플과 퀄컴의 드라이버 지원을 두고 다퉜다.
+***** Comments
+- 요약하면: 새 CPU가 너무 크고 뜨거워서 퀄컴이 평소처럼 그 위에 DRAM을 올릴 수 없다. LPDDR6는 데이터 경로가 매우 넓어서 쓰이지 않을 것이다. 아주 작은 가용 공간에 96개 레인을 배선하는 건 불가능하기 때문이다.
+- 예측할 수 없는 메모리 비용 때문에 퀄컴이 그 문제를 제조사에 떠넘긴 것일 수도 있다.
+- 노트북 프로세서와 달리, 진정한 퀄컴 스타일로 이 CPU는 버려지기 전까지 약 12초의 드라이버 지원을 받을 것이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Qualcomm diseña su próximo chip insignia para móviles como un procesador de portátil
+***** TLDR
+Notebookcheck, a partir de muestras de ingeniería ES1 y ES2, informa de que el SM8A75 de Qualcomm (previsto como Snapdragon 8 Elite Extreme Gen 7) ya no apila la RAM encima del chip. El die desnudo va sobre un encapsulado de 14,1 x 17,5 mm y la RAM se coloca a su lado en la placa base del teléfono, la misma disposición que los chips Snapdragon X para portátiles de Qualcomm. El artículo lo relaciona con un informe anterior según el cual el chip abandona LPDDR6, cuyo bus de 96 bits obligaría a enrutar unos 1.295 pines de señal por la placa. El chip más un encapsulado LPDDR5X típico ocupan unos 433 mm², casi el doble que el Gen 6, lo que el autor calcula en unos 250 mAh de batería perdidos. La razón que se sospecha es el calor: sin RAM encima, el die puede tocar directamente la cámara de vapor. El A20 Pro de Apple y el Exynos 2700 de Samsung colocan en cambio la RAM junto al chip dentro del mismo encapsulado.
+***** Take
+El intercambio es claro. Qualcomm consigue un die que puede refrigerar como una pieza de portátil, y los fabricantes de móviles pierden espacio en placa y batería y cargan con comprar y enrutar la RAM en un año en que los precios de la memoria son impredecibles. Encaja en móviles gaming gruesos y perjudica a quien quiera lanzar un buque insignia de tamaño normal. La fuente son muestras de ingeniería y el motivo térmico es una suposición del autor. El hilo se saltó casi todo esto para discutir sobre Apple y el soporte de drivers de Qualcomm.
+***** Comments
+- En resumen: la nueva CPU es tan grande y caliente que Qualcomm no puede montar la DRAM encima, como de costumbre. Como LPDDR6 tiene una ruta de datos muy ancha, no se va a usar, porque es inviable enrutar 96 líneas en el minúsculo espacio disponible.
+- También podría ser que el coste impredecible de la memoria llevara a Qualcomm a trasladar ese problema a los fabricantes.
+- A diferencia de un procesador de portátil, y fiel al estilo Qualcomm, esta CPU vendrá con unos 12 segundos de soporte de drivers antes de quedar abandonada.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Qualcomm baut seinen nächsten Flaggschiff-Smartphone-Chip wie einen Laptop-Prozessor
+***** TLDR
+Notebookcheck berichtet auf Basis von ES1- und ES2-Engineering-Samples, dass Qualcomms SM8A75 (erwartet als Snapdragon 8 Elite Extreme Gen 7) den RAM nicht mehr auf dem Chip stapelt. Der freiliegende Die sitzt auf einem 14,1 x 17,5 mm großen Package, der RAM liegt daneben auf der Hauptplatine des Telefons, wie bei Qualcomms Snapdragon-X-Laptopchips. Der Artikel verbindet das mit einem früheren Bericht, wonach der Chip LPDDR6 aufgibt, dessen 96-Bit-Bus etwa 1.295 Signalpins durch die Platine erfordern würde. Chip plus ein übliches LPDDR5X-Package belegen rund 433 mm², fast doppelt so viel wie beim Gen 6, was der Autor auf etwa 250 mAh verlorene Akkukapazität schätzt. Vermuteter Grund ist die Wärme: Ohne RAM darüber kann der Die direkt die Vapor Chamber berühren. Apples A20 Pro und Samsungs Exynos 2700 setzen den RAM stattdessen neben den Chip im selben Package.
+***** Take
+Der Tausch ist klar. Qualcomm bekommt einen Die, den es wie ein Laptop-Bauteil kühlen kann, und Smartphone-Hersteller verlieren Platinenfläche und Akku und müssen RAM selbst einkaufen und routen, in einem Jahr mit unberechenbaren Speicherpreisen. Das passt zu dicken Gaming-Phones und schadet allen, die ein normal großes Flaggschiff bauen wollen. Quelle sind Engineering-Samples, und das Kühlungsmotiv ist eine Vermutung des Autors. Der Thread hat das meiste davon übersprungen und über Apple und Qualcomms Treibersupport gestritten.
+***** Comments
+- Kurz gesagt: Die neue CPU ist so groß und heiß, dass Qualcomm den DRAM nicht wie üblich obendrauf setzen kann. Da LPDDR6 einen sehr breiten Datenpfad hat, wird er nicht verwendet, weil sich 96 Leitungen auf dem winzigen verfügbaren Platz nicht routen lassen.
+- Es könnte auch sein, dass die unberechenbaren Speicherkosten Qualcomm dazu gebracht haben, dieses Problem an die Hersteller auszulagern.
+- Anders als ein Laptop-Prozessor kommt diese CPU, ganz im Qualcomm-Stil, mit etwa 12 Sekunden Treibersupport, bevor sie aufgegeben wird.
