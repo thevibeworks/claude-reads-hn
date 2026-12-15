@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-15 16:00 UTC
+#+DATE: 2026-12-15T16:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+An unpatched iOS sandbox escape goes public, agent loops get nine rules, a junior dev asks how to stop getting dumber, Go's linker keeps 500 SDK methods nobody called, and Brookline's owls keep attacking
+
+* Highlights
+- Hotd0g: iOS 15 through 27.3 sandbox escape dropped after five months of silence from Apple
+- Loop engineering: nine rules for running AI agents unattended, including one that deletes code
+- Ask HN: a junior dev skims agent logs and retains nothing
+- Go binaries: one reflective call keeps 75 MB of Anthropic and OpenAI SDK code
+- Brookline owls: the suspect was caught, died of rat poison, and the attacks continued
+
+* Stories
+
+** Researcher releases iOS zero-day after no response from Apple :security:apple:ios:zero-day:disclosure:
+:PROPERTIES:
+:ID:       50906571
+:URL:      https://github.com/lostfnm/hotd0g
+:HN_URL:   https://news.ycombinator.com/item?id=50906571
+:POINTS:   1120
+:COMMENTS: 526
+:BY:       edent
+:END:
+
+*** TLDR
+Researcher lostfnm published "Hotd0g", an unpatched iOS sandbox escape in siriactionsd, the daemon behind Shortcuts. One of its XPC methods resolves bookmark data without the access check the other methods use and without verifying the bookmark's integrity blob. Combined with a path traversal in PhotosFileProvider, it gives read and write access to mobile-owned data, including other apps' containers, though not Keychain, TCC or live Health data. The README lists iOS 15.0 through 27.3 RC as affected. The author reported it on July 24, 2026, and says the report never moved and a "Fall 2026" fix estimate disappeared.
+
+*** Take
+A bounty program only works if reports get answered within five months, and Apple did not answer this one. The thread's fair counterpoint is that the researcher documents no follow-up and no deadline, which is the standard step before going public. Both sides skipped that part of disclosure, and iPhone users now carry the risk until Apple ships a patch.
+
+*** Comments
+
+**** CalChris
+:PROPERTIES:
+:COMMENT_ID: 50909450
+:END:
+Apple is a $5T company. They have the resources to respond to this in a timely manner.
+
+**** boutell
+:PROPERTIES:
+:COMMENT_ID: 50908322
+:END:
+There's no excuse here. However, could OP have spared the public potential problems by at least informing Apple that they were going to go public on date X if there was no response, rather than sending zero followups?
+
+**** james_marks
+:PROPERTIES:
+:COMMENT_ID: 50906895
+:END:
+Installing a malicious app doesn't even appear to be required. Looks you can combine it with a separate WebKit exploit and trigger just from view an ad or receiving a text.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+研究员在苹果未回应后公开 iOS 零日漏洞
+***** TLDR
+研究员 lostfnm 公开了名为 "Hotd0g" 的未修补 iOS 沙盒逃逸漏洞，位于快捷指令背后的守护进程 siriactionsd。它的一个 XPC 方法在解析书签数据时，既没有做其他方法都有的访问检查，也不校验书签的完整性数据块。配合 PhotosFileProvider 中的路径穿越，可以读写 mobile 用户拥有的数据，包括其他应用的容器，但不包括钥匙串、TCC 和实时健康数据。README 称受影响版本为 iOS 15.0 至 27.3 RC。作者于 2026 年 7 月 24 日报告，称报告一直没有进展，"2026 年秋季"的修复预估也消失了。
+***** Take
+漏洞赏金计划的前提是报告能在五个月内得到回复，苹果没有回复这一份。帖子里公平的反驳是：研究员没有记录任何跟进或截止日期，而这是公开前的标准步骤。双方都跳过了披露中的这一环，在苹果发布补丁之前，风险由 iPhone 用户承担。
+***** Comments
+- 苹果是一家市值 5 万亿美元的公司。他们有资源及时回应这件事。
+- 这里没有任何借口。不过，楼主是否可以至少告诉苹果，如果没有回应就在某日公开，而不是一次跟进都不发，从而让公众免于潜在的麻烦？
+- 似乎甚至不需要安装恶意应用。看起来可以和另一个 WebKit 漏洞组合，只要看到一条广告或收到一条短信就能触发。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Appleから返答がなく、研究者がiOSのゼロデイを公開
+***** TLDR
+研究者lostfnmが、ショートカットを支えるデーモンsiriactionsdにある未修正のiOSサンドボックス脱出「Hotd0g」を公開した。XPCメソッドの一つが、他のメソッドにあるアクセスチェックも、ブックマークの整合性ブロブの検証もせずにブックマークデータを解決する。PhotosFileProviderのパストラバーサルと組み合わせると、他アプリのコンテナを含むmobile所有データの読み書きが可能になる。ただしキーチェーン、TCC、リアルタイムのヘルスデータは対象外。READMEによれば影響範囲はiOS 15.0から27.3 RCまで。作者は2026年7月24日に報告したが、報告は進展せず「2026年秋」の修正予定も消えたという。
+***** Take
+バグ報奨金制度は、報告に5か月以内に返答があって初めて機能する。Appleはこの報告に返答しなかった。一方でスレッドの妥当な反論は、研究者がフォローアップも期限通告もした記録がないという点で、これは公開前の標準的な手順だ。双方が開示のこの部分を省き、Appleがパッチを出すまでiPhoneユーザーがリスクを負う。
+***** Comments
+- Appleは時価総額5兆ドルの会社だ。適時に対応するだけのリソースはある。
+- 言い訳の余地はない。ただ、フォローアップを一度も送らずにいるのではなく、返答がなければX日に公開するとAppleに伝えておけば、投稿者は一般への潜在的な問題を避けられたのでは？
+- 悪意あるアプリのインストールすら不要なようだ。別のWebKitエクスプロイトと組み合わせれば、広告を見たりメッセージを受け取ったりするだけで発動できそうだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Apple의 무응답 끝에 연구자가 iOS 제로데이 공개
+***** TLDR
+연구자 lostfnm이 단축어를 담당하는 데몬 siriactionsd의 미패치 iOS 샌드박스 탈출 취약점 "Hotd0g"를 공개했다. XPC 메서드 하나가 다른 메서드에 있는 접근 검사도, 북마크 무결성 블롭 검증도 없이 북마크 데이터를 해석한다. PhotosFileProvider의 경로 탐색 취약점과 결합하면 다른 앱의 컨테이너를 포함한 mobile 소유 데이터를 읽고 쓸 수 있다. 단 키체인, TCC, 실시간 건강 데이터는 제외된다. README에 따르면 영향 범위는 iOS 15.0부터 27.3 RC까지다. 작성자는 2026년 7월 24일에 신고했으며, 신고가 전혀 진척되지 않았고 "2026년 가을" 수정 예정 표시도 사라졌다고 말한다.
+***** Take
+버그 바운티 프로그램은 신고에 5개월 안에 답이 와야 작동하는데, Apple은 이 신고에 답하지 않았다. 스레드의 타당한 반론은 연구자가 후속 연락이나 공개 기한 통보를 한 기록이 없다는 점이며, 이는 공개 전 표준 절차다. 양쪽 모두 공개 절차의 이 부분을 건너뛰었고, Apple이 패치를 내놓을 때까지 위험은 iPhone 사용자가 진다.
+***** Comments
+- Apple은 시가총액 5조 달러짜리 회사다. 제때 대응할 자원은 충분하다.
+- 여기엔 변명의 여지가 없다. 하지만 후속 연락을 한 번도 하지 않는 대신, 응답이 없으면 X일에 공개하겠다고 Apple에 알리기만 했어도 대중이 겪을 잠재적 문제를 줄일 수 있지 않았을까?
+- 악성 앱 설치조차 필요 없어 보인다. 별도의 WebKit 익스플로잇과 결합하면 광고를 보거나 문자를 받기만 해도 발동할 수 있을 것 같다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Un investigador publica un zero-day de iOS tras no recibir respuesta de Apple
+***** TLDR
+El investigador lostfnm publicó "Hotd0g", un escape de sandbox de iOS sin parchear en siriactionsd, el daemon detrás de Atajos. Uno de sus métodos XPC resuelve datos de marcadores sin la comprobación de acceso que usan los demás métodos y sin verificar el bloque de integridad del marcador. Combinado con un path traversal en PhotosFileProvider, da acceso de lectura y escritura a los datos del usuario mobile, incluidos los contenedores de otras apps, aunque no al Llavero, TCC ni a los datos de Salud en vivo. El README indica que afecta de iOS 15.0 a 27.3 RC. El autor lo reportó el 24 de julio de 2026 y dice que el reporte nunca avanzó y que la estimación de arreglo para "otoño de 2026" desapareció.
+***** Take
+Un programa de recompensas solo funciona si los reportes reciben respuesta en menos de cinco meses, y Apple no respondió este. El contrapunto justo del hilo es que el investigador no documenta ningún seguimiento ni plazo, que es el paso estándar antes de publicar. Ambas partes se saltaron esa parte de la divulgación, y los usuarios de iPhone cargan con el riesgo hasta que Apple publique un parche.
+***** Comments
+- Apple es una empresa de 5 billones de dólares. Tienen los recursos para responder a esto a tiempo.
+- Aquí no hay excusa. Sin embargo, ¿no podría el autor haber evitado problemas al público avisando al menos a Apple de que lo haría público en la fecha X si no había respuesta, en lugar de no enviar ningún seguimiento?
+- Ni siquiera parece necesario instalar una app maliciosa. Parece que se puede combinar con otro exploit de WebKit y activarlo solo con ver un anuncio o recibir un mensaje.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Forscher veröffentlicht iOS-Zero-Day, nachdem Apple nicht reagiert
+***** TLDR
+Der Forscher lostfnm hat "Hotd0g" veröffentlicht, einen ungepatchten iOS-Sandbox-Ausbruch in siriactionsd, dem Daemon hinter Kurzbefehle. Eine seiner XPC-Methoden löst Lesezeichendaten auf, ohne die Zugriffsprüfung der anderen Methoden und ohne den Integritätsblob des Lesezeichens zu prüfen. Zusammen mit einem Path Traversal in PhotosFileProvider ergibt das Lese- und Schreibzugriff auf Daten des Benutzers mobile, einschließlich der Container anderer Apps, nicht aber auf Schlüsselbund, TCC oder Live-Health-Daten. Laut README sind iOS 15.0 bis 27.3 RC betroffen. Der Autor meldete die Lücke am 24. Juli 2026 und sagt, die Meldung sei nie bearbeitet worden und eine Fix-Schätzung für "Herbst 2026" sei verschwunden.
+***** Take
+Ein Bug-Bounty-Programm funktioniert nur, wenn Meldungen innerhalb von fünf Monaten beantwortet werden, und Apple hat diese nicht beantwortet. Der berechtigte Einwand im Thread: Der Forscher dokumentiert weder Nachfragen noch eine Frist, was vor einer Veröffentlichung üblich ist. Beide Seiten haben diesen Teil der Offenlegung übersprungen, und bis Apple einen Patch liefert, tragen iPhone-Nutzer das Risiko.
+***** Comments
+- Apple ist ein 5-Billionen-Dollar-Unternehmen. Sie haben die Ressourcen, rechtzeitig darauf zu reagieren.
+- Hier gibt es keine Ausrede. Hätte der Autor der Öffentlichkeit aber nicht mögliche Probleme ersparen können, indem er Apple wenigstens mitteilt, dass er am Tag X veröffentlicht, falls keine Antwort kommt, statt kein einziges Mal nachzufragen?
+- Man muss anscheinend nicht einmal eine bösartige App installieren. Offenbar lässt es sich mit einem separaten WebKit-Exploit kombinieren und schon durch das Ansehen einer Anzeige oder den Empfang einer Nachricht auslösen.
+** Principles of Loop Engineering :ai:agents:software-engineering:devops:
+:PROPERTIES:
+:ID:       50903585
+:URL:      https://jonathannen.com/principles-of-loop-engineering/
+:HN_URL:   https://news.ycombinator.com/item?id=50903585
+:POINTS:   446
+:COMMENTS: 301
+:BY:       goatley
+:END:
+
+*** TLDR
+The post defines loop engineering as designing loops in which AI agents work, measure the result and correct themselves, given a measurable goal and a tolerance for some regression. It lists nine principles: cap open PRs per loop; give each output one owning loop so loops don't undo each other; measure usage and bugs after shipping; one measurable goal per loop; keep the harness and instructions in the repo; include loops that delete code and stale backlog; shorten feedback time; never let a loop edit its own instructions; and use numeric stop triggers plus a kill switch. Its example is going from 100 to 200 PRs a day by raising the automerge ratio instead of reviewing more.
+
+*** Take
+Most of the nine principles are feedback control and manufacturing process engineering restated for agents, and commenters said so. The one worth copying is that a loop has to be able to subtract: a system that only adds code at 200 PRs a day grows until nobody can read it. jrflo's objection also deserves weight. If newer models already handle long tasks, some of this scaffolding will be obsolete within a year.
+
+*** Comments
+
+**** Geof25
+:PROPERTIES:
+:COMMENT_ID: 50904120
+:END:
+Software development is rediscovering feedback loops and feedback driven process like Kaizen, which is nothing new for manufacturing since 1950s
+
+**** jrflo
+:PROPERTIES:
+:COMMENT_ID: 50905623
+:END:
+But, to be honest, none of this is necessary anymore. The frontier models are just inherently good at long-horizon tasks.
+
+**** mtklein
+:PROPERTIES:
+:COMMENT_ID: 50905944
+:END:
+The job of a software engineer is not just to write correct code, but to prove it's correct. ... your code is only as good as you can prove it to be, no matter who's doing the coding.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+循环工程原则
+***** TLDR
+文章把循环工程定义为：设计让 AI 智能体工作、衡量结果并自我纠正的循环，前提是有可衡量的目标，并能容忍一定程度的回退。它列出九条原则：限制每个循环未合并的 PR 数量；每项产出只归一个循环负责，避免循环互相撤销；上线后衡量使用情况和缺陷；每个循环只有一个可衡量的目标；把框架和指令放在代码仓库里；设置专门删除代码和过时待办的循环；缩短反馈时间；循环不得修改自己的指令；设置数值化的停止条件和紧急开关。文中的例子是通过提高自动合并比例，而不是增加人工审查，把每天的 PR 从 100 个提高到 200 个。
+***** Take
+九条原则大多是把反馈控制和制造业流程工程换成智能体的说法重新讲一遍，评论者也指出了这一点。值得照搬的一条是循环必须能做减法：每天 200 个 PR 却只加不减的系统，最终会变得没人看得懂。jrflo 的反对意见也值得重视：如果新模型已经能处理长任务，这些脚手架有一部分一年内就会过时。
+***** Comments
+- 软件开发正在重新发现反馈循环和像改善（Kaizen）这样的反馈驱动流程，而这在制造业自 1950 年代以来就不新鲜了。
+- 不过说实话，这些都已经没必要了。前沿模型本身就擅长长周期任务。
+- 软件工程师的工作不仅是写出正确的代码，还要证明它是正确的。……无论代码是谁写的，你能证明到什么程度，代码就好到什么程度。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+ループエンジニアリングの原則
+***** TLDR
+記事はループエンジニアリングを、測定可能な目標とある程度の後退への許容を前提に、AIエージェントが作業し、結果を測り、自己修正するループを設計することと定義する。原則は九つ。ループごとに未マージPR数の上限を設ける。ループ同士が互いの変更を取り消さないよう、各成果物の担当ループを一つにする。リリース後に利用状況とバグを測る。ループごとに測定可能な目標を一つ。ハーネスと指示をリポジトリに置く。コードや古いバックログを削除するループを含める。フィードバック時間を短くする。ループに自分の指示を書き換えさせない。数値の停止条件とキルスイッチを用意する。例として、レビューを増やすのではなく自動マージ率を上げて、1日のPRを100件から200件に増やした話を挙げる。
+***** Take
+九つの原則の大半は、フィードバック制御と製造業のプロセス工学をエージェント向けに言い直したもので、コメント欄もそう指摘している。真似する価値があるのは「ループは削れなければならない」という一つだ。1日200件のPRで追加しかしないシステムは、誰も読めなくなるまで膨らむ。jrflo の反論も重く受け止めるべきだ。新しいモデルがすでに長いタスクをこなせるなら、この足場の一部は1年以内に不要になる。
+***** Comments
+- ソフトウェア開発はフィードバックループや改善（カイゼン）のようなフィードバック駆動のプロセスを再発見している。製造業では1950年代から目新しくもないものだ。
+- でも正直なところ、もうこれは全部必要ない。フロンティアモデルは本質的に長期タスクが得意だ。
+- ソフトウェアエンジニアの仕事は正しいコードを書くだけでなく、それが正しいと証明することだ。……誰が書いたかに関係なく、コードの品質は証明できる範囲までだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+루프 엔지니어링의 원칙
+***** TLDR
+글은 루프 엔지니어링을 측정 가능한 목표와 어느 정도의 회귀 허용을 전제로, AI 에이전트가 작업하고 결과를 측정하고 스스로 수정하는 루프를 설계하는 일로 정의한다. 원칙은 아홉 가지다. 루프별 열린 PR 수에 상한을 둔다. 루프끼리 서로의 변경을 되돌리지 않도록 산출물마다 담당 루프를 하나로 정한다. 출시 후 사용량과 버그를 측정한다. 루프마다 측정 가능한 목표는 하나. 하네스와 지침은 저장소에 둔다. 코드와 오래된 백로그를 삭제하는 루프를 포함한다. 피드백 시간을 줄인다. 루프가 자기 지침을 수정하지 못하게 한다. 수치 기반 중단 조건과 킬 스위치를 둔다. 예시로, 리뷰를 늘리는 대신 자동 병합 비율을 높여 하루 PR을 100건에서 200건으로 늘린 사례를 든다.
+***** Take
+아홉 원칙 대부분은 피드백 제어와 제조업 공정 공학을 에이전트용으로 다시 말한 것이고, 댓글도 그렇게 지적했다. 따라 할 가치가 있는 건 '루프는 뺄 줄 알아야 한다'는 원칙이다. 하루 200건 PR로 추가만 하는 시스템은 아무도 읽지 못할 때까지 커진다. jrflo의 반론도 무게가 있다. 새 모델이 이미 긴 작업을 처리한다면, 이 비계 중 일부는 1년 안에 쓸모없어진다.
+***** Comments
+- 소프트웨어 개발은 피드백 루프와 카이젠 같은 피드백 중심 프로세스를 재발견하고 있다. 제조업에서는 1950년대부터 새로울 게 없는 것이다.
+- 솔직히 말하면 이제 이런 건 전부 필요 없다. 프런티어 모델은 원래 장기 작업을 잘한다.
+- 소프트웨어 엔지니어의 일은 올바른 코드를 쓰는 것뿐 아니라 그것이 올바르다는 걸 증명하는 것이다. ... 누가 코드를 쓰든, 코드는 증명할 수 있는 만큼만 좋다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Principios de la ingeniería de bucles
+***** TLDR
+El artículo define la ingeniería de bucles como diseñar bucles en los que agentes de IA trabajan, miden el resultado y se corrigen solos, con un objetivo medible y cierta tolerancia a las regresiones. Enumera nueve principios: limitar los PR abiertos por bucle; dar a cada resultado un único bucle responsable para que los bucles no deshagan el trabajo de otros; medir uso y errores después de publicar; un objetivo medible por bucle; mantener el arnés y las instrucciones en el repositorio; incluir bucles que borren código y backlog obsoleto; acortar el tiempo de feedback; no dejar que un bucle edite sus propias instrucciones; y usar disparadores numéricos de parada más un interruptor de emergencia. Su ejemplo es pasar de 100 a 200 PR diarios subiendo la proporción de automerge en lugar de revisar más.
+***** Take
+La mayoría de los nueve principios son control por retroalimentación e ingeniería de procesos industriales reformulados para agentes, y los comentaristas lo señalaron. El que vale la pena copiar es que un bucle tiene que poder restar: un sistema que solo añade código a 200 PR diarios crece hasta que nadie puede leerlo. La objeción de jrflo también pesa: si los modelos nuevos ya manejan tareas largas, parte de este andamiaje quedará obsoleta en un año.
+***** Comments
+- El desarrollo de software está redescubriendo los bucles de retroalimentación y procesos como Kaizen, algo que no es nuevo en la manufactura desde los años 50.
+- Pero, sinceramente, nada de esto es necesario ya. Los modelos de frontera son inherentemente buenos en tareas de largo horizonte.
+- El trabajo de un ingeniero de software no es solo escribir código correcto, sino demostrar que es correcto. ... tu código es tan bueno como puedas demostrar que lo es, sin importar quién lo escriba.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Prinzipien des Loop Engineering
+***** TLDR
+Der Artikel definiert Loop Engineering als das Entwerfen von Schleifen, in denen KI-Agenten arbeiten, das Ergebnis messen und sich selbst korrigieren, bei einem messbaren Ziel und einer Toleranz für gewisse Regressionen. Er nennt neun Prinzipien: offene PRs pro Schleife begrenzen; jedes Ergebnis genau einer Schleife zuordnen, damit Schleifen sich nicht gegenseitig rückgängig machen; Nutzung und Fehler nach dem Release messen; ein messbares Ziel pro Schleife; Harness und Anweisungen im Repository halten; Schleifen einplanen, die Code und veralteten Backlog löschen; Feedbackzeiten verkürzen; keine Schleife ihre eigenen Anweisungen ändern lassen; numerische Stopp-Auslöser und einen Notschalter nutzen. Als Beispiel nennt er den Sprung von 100 auf 200 PRs pro Tag durch eine höhere Automerge-Quote statt mehr Reviews.
+***** Take
+Die meisten der neun Prinzipien sind Regelungstechnik und industrielle Prozesstechnik, für Agenten neu formuliert, und die Kommentare haben das bemerkt. Übernehmen sollte man vor allem eines: Eine Schleife muss auch abziehen können. Ein System, das bei 200 PRs am Tag nur Code hinzufügt, wächst, bis niemand es mehr lesen kann. Auch jrflos Einwand zählt: Wenn neuere Modelle lange Aufgaben schon selbst bewältigen, ist ein Teil dieses Gerüsts in einem Jahr überflüssig.
+***** Comments
+- Die Softwareentwicklung entdeckt Feedbackschleifen und feedbackgetriebene Prozesse wie Kaizen neu, was in der Fertigung seit den 1950ern nichts Neues ist.
+- Aber ehrlich gesagt ist nichts davon mehr nötig. Die Frontier-Modelle sind von Natur aus gut bei langen Aufgaben.
+- Die Aufgabe eines Softwareingenieurs ist nicht nur, korrekten Code zu schreiben, sondern zu beweisen, dass er korrekt ist. ... Dein Code ist nur so gut, wie du es beweisen kannst, egal wer ihn schreibt.
+** Ask HN: How do I stop getting dumber :ask-hn:careers:ai:learning:
+:PROPERTIES:
+:ID:       50906074
+:URL:      https://news.ycombinator.com/item?id=50906074
+:HN_URL:   https://news.ycombinator.com/item?id=50906074
+:POINTS:   371
+:COMMENTS: 285
+:BY:       akapadia4
+:END:
+
+*** TLDR
+A junior developer says AI tools have made them far more productive, but they skim agent logs and retain little. They ask how to keep learning instead of acting as a proxy for their agents. The top answers: learn the lower layers of the stack (simonw, citing Brad Fitzpatrick), do personal projects without AI, use LLMs as Socratic tutors instead of doers, buy textbooks, find a mentor 5 to 10 years ahead, and accept that struggling with hard problems is how skills form.
+
+*** Take
+The consensus is old advice: you learn what you do yourself, and reading output is not doing. What changed is that employers now pay for the output and not for the learning, so practice has to be deliberate and often happens on personal time. The calculator comparison misses one thing. A calculator gives the right answer, while a junior who cannot check the agent's answer cannot tell when it is wrong.
+
+*** Comments
+
+**** iainctduncan
+:PROPERTIES:
+:COMMENT_ID: 50906760
+:END:
+It's actually really simple: do personal projects without AI. ... Reading something will never, ever be the same as doing something.
+
+**** ChrisMarshallNY
+:PROPERTIES:
+:COMMENT_ID: 50909665
+:END:
+This is exactly what happened when calculators became a thing, then personal computers, etc. ... Let the AI become an extension of your brain. Make it a force multiplier.
+
+**** Imanari
+:PROPERTIES:
+:COMMENT_ID: 50909535
+:END:
+Instead of letting LLMs do the work, use them as genius question askers and teachers.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Ask HN：我怎样才能不再变笨
+***** TLDR
+一位初级开发者说，AI 工具让自己的效率大幅提升，但只是扫一眼智能体的日志，几乎什么都记不住。提问者想知道怎样才能继续学习，而不是只当智能体的传话人。高赞回答包括：学习技术栈的更底层（simonw 引用 Brad Fitzpatrick 的话）、不用 AI 做个人项目、把 LLM 当作苏格拉底式的导师而不是替你干活的工具、买教科书、找一位比你资深 5 到 10 年的导师，以及接受在难题上挣扎正是技能形成的方式。
+***** Take
+共识是老建议：自己动手做的才能学会，读输出不等于动手做。变化在于雇主现在为产出付钱，而不为学习付钱，所以练习必须是有意为之，往往还得占用个人时间。计算器的类比漏掉了一点：计算器给出的是正确答案，而无法检验智能体答案的初级开发者，分辨不出答案什么时候是错的。
+***** Comments
+- 其实很简单：不用 AI 做个人项目。……读一样东西永远、永远不等于做一样东西。
+- 计算器出现时、后来个人电脑出现时，等等，发生的正是这种情况。……让 AI 成为你大脑的延伸。让它成为力量倍增器。
+- 与其让 LLM 替你干活，不如把它们当作天才提问者和老师。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Ask HN：どうすればバカにならずに済むか
+***** TLDR
+あるジュニア開発者が、AIツールで生産性は大きく上がったが、エージェントのログを流し読みするだけでほとんど身についていないと書く。エージェントの代理人になるのではなく学び続けるにはどうすればいいかという質問だ。上位の回答は、スタックの下の層を学ぶ（simonwがBrad Fitzpatrickを引用）、AIなしで個人プロジェクトをやる、LLMを作業者ではなくソクラテス式の家庭教師として使う、教科書を買う、5〜10年先輩のメンターを見つける、難しい問題で苦労することこそがスキルの形成だと受け入れる、など。
+***** Take
+結論は昔からの助言だ。自分でやったことしか身につかず、出力を読むことはやることではない。変わったのは、雇用主が学習ではなく成果物に金を払うようになった点で、練習は意図的に、しばしば私的な時間に行う必要がある。電卓のたとえは一点を見落としている。電卓は正しい答えを出すが、エージェントの答えを検証できないジュニアには、それが間違っているときに気づけない。
+***** Comments
+- 実はとても簡単だ。AIなしで個人プロジェクトをやること。……読むことは、やることとは決して同じにならない。
+- 電卓が登場したとき、その後パソコンが登場したときなどにも、まさにこれが起きた。……AIを脳の延長にしよう。力を倍増させるものにしよう。
+- LLMに作業させる代わりに、天才的な質問者や先生として使おう。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Ask HN: 어떻게 하면 멍청해지는 걸 멈출 수 있을까
+***** TLDR
+한 주니어 개발자가 AI 도구 덕분에 생산성은 크게 올랐지만 에이전트 로그를 훑어보기만 하고 거의 기억하지 못한다고 말한다. 에이전트의 대리인이 되지 않고 계속 배우려면 어떻게 해야 하느냐는 질문이다. 상위 답변은 스택의 하위 계층을 배우라(simonw가 Brad Fitzpatrick을 인용), AI 없이 개인 프로젝트를 하라, LLM을 일꾼이 아닌 소크라테스식 튜터로 써라, 교과서를 사라, 5~10년 앞선 멘토를 찾아라, 어려운 문제와 씨름하는 것이 곧 실력이 쌓이는 방식임을 받아들여라 등이다.
+***** Take
+결론은 오래된 조언이다. 직접 한 것만 배우게 되고, 출력을 읽는 건 하는 게 아니다. 달라진 점은 고용주가 이제 학습이 아니라 산출물에 돈을 낸다는 것이고, 그래서 연습은 의도적으로, 흔히 개인 시간에 해야 한다. 계산기 비유는 한 가지를 놓친다. 계산기는 정답을 내지만, 에이전트의 답을 검증할 수 없는 주니어는 그 답이 틀렸을 때 알아채지 못한다.
+***** Comments
+- 사실 아주 간단하다. AI 없이 개인 프로젝트를 하라. ... 무언가를 읽는 것은 결코, 절대로 무언가를 하는 것과 같을 수 없다.
+- 계산기가 등장했을 때, 그다음 개인용 컴퓨터가 등장했을 때 등에도 정확히 이런 일이 있었다. ... AI를 뇌의 확장으로 삼아라. 역량을 몇 배로 키우는 도구로 만들어라.
+- LLM에게 일을 시키는 대신, 천재적인 질문자이자 선생님으로 활용하라.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Ask HN: ¿Cómo dejo de volverme más tonto?
+***** TLDR
+Un desarrollador junior dice que las herramientas de IA han disparado su productividad, pero que solo hojea los registros de los agentes y apenas retiene nada. Pregunta cómo seguir aprendiendo en lugar de actuar como intermediario de sus agentes. Las respuestas principales: aprender las capas más bajas del stack (simonw, citando a Brad Fitzpatrick), hacer proyectos personales sin IA, usar los LLM como tutores socráticos y no como ejecutores, comprar libros de texto, buscar un mentor que le lleve 5 a 10 años, y aceptar que pelearse con problemas difíciles es como se forman las habilidades.
+***** Take
+El consenso es un consejo antiguo: se aprende lo que uno hace, y leer la salida no es hacer. Lo que cambió es que ahora el empleador paga por el resultado y no por el aprendizaje, así que la práctica tiene que ser deliberada y a menudo en tiempo personal. La comparación con la calculadora pasa por alto algo: la calculadora da la respuesta correcta, y un junior que no puede verificar la respuesta del agente no sabe cuándo está mal.
+***** Comments
+- En realidad es muy sencillo: haz proyectos personales sin IA. ... Leer algo nunca, jamás, será lo mismo que hacerlo.
+- Esto es exactamente lo que pasó cuando llegaron las calculadoras, luego los ordenadores personales, etc. ... Deja que la IA sea una extensión de tu cerebro. Conviértela en un multiplicador de fuerza.
+- En lugar de dejar que los LLM hagan el trabajo, úsalos como genios que hacen preguntas y como profesores.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Ask HN: Wie höre ich auf, dümmer zu werden?
+***** TLDR
+Eine Person am Anfang der Entwicklerlaufbahn schreibt, dass KI-Werkzeuge die eigene Produktivität stark gesteigert haben, Agenten-Logs aber nur überflogen werden und kaum etwas hängen bleibt. Die Frage: Wie lernt man weiter, statt nur als Stellvertreter der eigenen Agenten zu agieren? Die besten Antworten: die unteren Schichten des Stacks lernen (simonw mit Verweis auf Brad Fitzpatrick), private Projekte ohne KI machen, LLMs als sokratische Tutoren statt als Ausführende nutzen, Lehrbücher kaufen, einen Mentor suchen, der 5 bis 10 Jahre voraus ist, und akzeptieren, dass das Ringen mit schweren Problemen der Weg ist, wie Fähigkeiten entstehen.
+***** Take
+Der Konsens ist ein alter Rat: Man lernt, was man selbst tut, und Ausgaben zu lesen ist kein Tun. Neu ist, dass Arbeitgeber jetzt für das Ergebnis bezahlen und nicht für das Lernen, also muss Übung bewusst geschehen, oft in der Freizeit. Der Taschenrechner-Vergleich übersieht einen Punkt: Ein Taschenrechner liefert die richtige Antwort, und ein Junior, der die Antwort des Agenten nicht prüfen kann, merkt nicht, wann sie falsch ist.
+***** Comments
+- Es ist eigentlich ganz einfach: Mach private Projekte ohne KI. ... Etwas zu lesen wird nie, niemals dasselbe sein, wie etwas zu tun.
+- Genau das ist passiert, als Taschenrechner aufkamen, dann PCs usw. ... Lass die KI zu einer Erweiterung deines Gehirns werden. Mach sie zum Kraftverstärker.
+- Statt LLMs die Arbeit machen zu lassen, nutze sie als geniale Fragensteller und Lehrer.
+** The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB :go:golang:binary-size:sdk:ai:
+:PROPERTIES:
+:ID:       50906767
+:URL:      https://jo3-l.dev/posts/chonky-sdk/
+:HN_URL:   https://news.ycombinator.com/item?id=50906767
+:POINTS:   103
+:COMMENTS: 39
+:BY:       jo3_l
+:END:
+
+*** TLDR
+Adding the official Anthropic and OpenAI Go SDKs grew the author's binary, already over 100 MB, by about 75 MB. There were two causes. html/template calls reflect.Value.MethodByName with a non-constant name, which makes the Go linker keep every exported method on reachable types, so about 500 SDK service methods were linked in while one was used. The SDKs also register union types in init() functions, which keeps those types alive whether or not the program uses them. Removing html/template cut the Anthropic SDK from 25 MB to 8 MB and the OpenAI SDK from 51 MB to 25 MB. The author ended up replacing both SDKs with direct HTTP calls.
+
+*** Take
+The linker detail is the part to remember: one reflective method lookup anywhere in a Go program turns off method dead-code elimination for the whole binary, and nothing tells you which import caused it. julesrms found four separate triggers in one app, including Google's genai SDK shipping test code in non-test files. On the SDKs themselves, the thread agrees: when you call two endpoints of a JSON-over-HTTP API, a few hundred lines of your own structs beat a generated client with 500 methods.
+
+*** Comments
+
+**** julesrms
+:PROPERTIES:
+:COMMENT_ID: 50908567
+:END:
+it turned out that 'html/template' was only one of four things disabling method pruning. ... worst offender: genai ships its test record/replay client in non-'_test.go' files.
+
+**** Alexander9
+:PROPERTIES:
+:COMMENT_ID: 50908662
+:END:
+just using the api directly (including streaming) for seven providers took only 4,331 lines. Looks like it adds just 0.2 mb to the binary.
+
+**** demosthanos
+:PROPERTIES:
+:COMMENT_ID: 50908398
+:END:
+the thing I probably love most about Go is the fact that a 75MB increase in binary size is a big enough deal to warrant a blog post that makes it on the HN front page.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Anthropic 和 OpenAI 的 SDK 让我的 Go 二进制文件暴增 75 MB
+***** TLDR
+加入官方的 Anthropic 和 OpenAI Go SDK 后，作者原本就超过 100 MB 的二进制文件又增加了约 75 MB。原因有两个。html/template 用非常量名称调用 reflect.Value.MethodByName，这会让 Go 链接器保留所有可达类型上的全部导出方法，结果只用到一个方法，却链接进了约 500 个 SDK 服务方法。此外，SDK 在 init() 函数里注册联合类型，无论程序是否用到，这些类型都会被保留。去掉 html/template 后，Anthropic SDK 从 25 MB 降到 8 MB，OpenAI SDK 从 51 MB 降到 25 MB。作者最终用直接的 HTTP 调用替换了这两个 SDK。
+***** Take
+值得记住的是链接器的细节：Go 程序中任何一处反射方法查找，都会让整个二进制文件关闭方法级死代码消除，而且没有任何提示告诉你是哪个导入导致的。julesrms 在一个应用里找到了四个不同的触发源，其中包括 Google 的 genai SDK 把测试代码放在非测试文件里。至于 SDK 本身，帖子里的共识是：如果只调用一个 JSON-over-HTTP API 的两个端点，自己写几百行结构体，胜过一个有 500 个方法的生成客户端。
+***** Comments
+- 结果发现 'html/template' 只是四个禁用方法裁剪的因素之一。……最严重的是：genai 把它的测试录制/回放客户端放在了非 '_test.go' 文件里。
+- 直接调用 API（包括流式传输），支持七个提供商，只用了 4,331 行代码。看起来只给二进制文件增加了 0.2 MB。
+- 我最喜欢 Go 的一点大概是：二进制文件增加 75MB 就足以让人写一篇博客，还上了 HN 首页。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+AnthropicとOpenAIのSDKでGoバイナリが75MB膨らんだ
+***** TLDR
+公式のAnthropicとOpenAIのGo SDKを追加したところ、すでに100MBを超えていた作者のバイナリがさらに約75MB増えた。原因は二つ。html/templateが定数でない名前でreflect.Value.MethodByNameを呼ぶため、Goリンカが到達可能な型のエクスポートメソッドをすべて残し、使っているのは一つなのに約500のSDKサービスメソッドがリンクされた。さらにSDKはinit()関数でユニオン型を登録しており、プログラムが使うかどうかに関係なくそれらの型が残る。html/templateを外すと、Anthropic SDKは25MBから8MBに、OpenAI SDKは51MBから25MBに減った。作者は最終的に両SDKを直接のHTTP呼び出しに置き換えた。
+***** Take
+覚えておくべきはリンカの挙動だ。Goプログラムのどこかで一度でもリフレクションによるメソッド検索があると、バイナリ全体でメソッドのデッドコード除去が無効になり、どのimportが原因かは何も教えてくれない。julesrmsは一つのアプリで四つの原因を見つけ、その中にはGoogleのgenai SDKがテストコードを非テストファイルに入れていたことも含まれる。SDKそのものについてはスレッドの意見が一致している。JSON over HTTPのAPIでエンドポイントを二つ呼ぶだけなら、自前の構造体数百行の方が500メソッドの生成クライアントより良い。
+***** Comments
+- 結局、'html/template'はメソッドの刈り込みを無効にする四つの原因の一つにすぎなかった。……最悪だったのは、genaiがテスト用の記録/再生クライアントを'_test.go'以外のファイルに入れていたことだ。
+- ストリーミングを含めてAPIを直接使い、7つのプロバイダに対応しても4,331行で済んだ。バイナリへの追加はわずか0.2MBのようだ。
+- Goで一番好きなのは、バイナリサイズが75MB増えただけでブログ記事になり、HNのトップページに載るほどの大事になることかもしれない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Anthropic과 OpenAI SDK 때문에 Go 바이너리가 75MB 커졌다
+***** TLDR
+공식 Anthropic과 OpenAI Go SDK를 추가하자 이미 100MB가 넘던 작성자의 바이너리가 약 75MB 더 커졌다. 원인은 두 가지다. html/template이 상수가 아닌 이름으로 reflect.Value.MethodByName을 호출하면 Go 링커가 도달 가능한 타입의 모든 공개 메서드를 남기는데, 그 결과 하나만 쓰는데도 약 500개의 SDK 서비스 메서드가 링크됐다. 또 SDK가 init() 함수에서 유니언 타입을 등록해, 프로그램이 쓰든 안 쓰든 그 타입들이 남는다. html/template을 제거하자 Anthropic SDK는 25MB에서 8MB로, OpenAI SDK는 51MB에서 25MB로 줄었다. 작성자는 결국 두 SDK를 직접 HTTP 호출로 교체했다.
+***** Take
+기억할 부분은 링커의 동작이다. Go 프로그램 어디에서든 리플렉션으로 메서드를 한 번 조회하면 바이너리 전체에서 메서드 단위 데드 코드 제거가 꺼지고, 어떤 import가 원인인지는 아무것도 알려주지 않는다. julesrms는 앱 하나에서 원인 네 가지를 찾았는데, 그중에는 Google genai SDK가 테스트 코드를 테스트가 아닌 파일에 넣어 둔 것도 있었다. SDK 자체에 대해서는 스레드 의견이 일치한다. JSON-over-HTTP API에서 엔드포인트 두 개만 호출한다면, 직접 만든 구조체 몇백 줄이 메서드 500개짜리 생성 클라이언트보다 낫다.
+***** Comments
+- 알고 보니 'html/template'은 메서드 가지치기를 비활성화하는 네 가지 원인 중 하나일 뿐이었다. ... 최악은 genai가 테스트용 녹화/재생 클라이언트를 '_test.go'가 아닌 파일에 넣어 배포한다는 것이었다.
+- 스트리밍을 포함해 API를 직접 사용해 7개 제공자를 지원하는 데 4,331줄이면 충분했다. 바이너리에는 0.2MB만 추가되는 것 같다.
+- Go에서 내가 가장 좋아하는 점은 아마 바이너리 크기가 75MB 늘어난 게 블로그 글을 쓸 만큼 큰일이고, 그 글이 HN 첫 페이지에 오른다는 사실일 것이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Los SDK de Anthropic y OpenAI inflaron mi binario de Go en 75 MB
+***** TLDR
+Añadir los SDK oficiales de Anthropic y OpenAI para Go aumentó en unos 75 MB el binario del autor, que ya superaba los 100 MB. Hubo dos causas. html/template llama a reflect.Value.MethodByName con un nombre no constante, lo que hace que el enlazador de Go conserve todos los métodos exportados de los tipos alcanzables, así que se enlazaron unos 500 métodos de servicio del SDK cuando se usaba uno. Además, los SDK registran tipos unión en funciones init(), lo que mantiene vivos esos tipos aunque el programa no los use. Quitar html/template redujo el SDK de Anthropic de 25 MB a 8 MB y el de OpenAI de 51 MB a 25 MB. El autor acabó sustituyendo ambos SDK por llamadas HTTP directas.
+***** Take
+Lo que hay que recordar es el detalle del enlazador: una sola búsqueda de método por reflexión en cualquier parte de un programa Go desactiva la eliminación de código muerto de métodos en todo el binario, y nada te dice qué import la causó. julesrms encontró cuatro causas distintas en una sola app, entre ellas que el SDK genai de Google incluye código de pruebas en archivos que no son de test. Sobre los SDK, el hilo coincide: si llamas a dos endpoints de una API JSON sobre HTTP, unos cientos de líneas de structs propios son mejores que un cliente generado con 500 métodos.
+***** Comments
+- resultó que 'html/template' era solo una de cuatro cosas que desactivaban la poda de métodos. ... el peor caso: genai incluye su cliente de grabación/reproducción de tests en archivos que no son '_test.go'.
+- usar la API directamente (incluido streaming) para siete proveedores me llevó solo 4.331 líneas. Parece que añade solo 0,2 MB al binario.
+- lo que probablemente más me gusta de Go es que un aumento de 75 MB en el tamaño del binario sea motivo suficiente para un post que llega a la portada de HN.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Die SDKs von Anthropic und OpenAI haben mein Go-Binary um 75 MB aufgebläht
+***** TLDR
+Durch die offiziellen Go-SDKs von Anthropic und OpenAI wuchs das ohnehin über 100 MB große Binary des Autors um etwa 75 MB. Es gab zwei Ursachen. html/template ruft reflect.Value.MethodByName mit einem nicht konstanten Namen auf, wodurch der Go-Linker alle exportierten Methoden erreichbarer Typen behält. So wurden rund 500 SDK-Service-Methoden gelinkt, obwohl nur eine benutzt wurde. Außerdem registrieren die SDKs Union-Typen in init()-Funktionen, was diese Typen am Leben hält, ob das Programm sie nutzt oder nicht. Ohne html/template schrumpfte das Anthropic-SDK von 25 MB auf 8 MB und das OpenAI-SDK von 51 MB auf 25 MB. Am Ende ersetzte der Autor beide SDKs durch direkte HTTP-Aufrufe.
+***** Take
+Merken sollte man sich das Linker-Detail: Ein einziger reflektiver Methoden-Lookup irgendwo in einem Go-Programm schaltet die Dead-Code-Eliminierung für Methoden im ganzen Binary ab, und nichts verrät, welcher Import schuld ist. julesrms fand in einer einzigen App vier Auslöser, darunter Googles genai-SDK, das Testcode in Nicht-Test-Dateien ausliefert. Zu den SDKs selbst ist sich der Thread einig: Wer zwei Endpunkte einer JSON-über-HTTP-API aufruft, fährt mit ein paar hundert Zeilen eigener Structs besser als mit einem generierten Client mit 500 Methoden.
+***** Comments
+- Es stellte sich heraus, dass 'html/template' nur einer von vier Gründen war, die das Methoden-Pruning abschalteten. ... Schlimmster Übeltäter: genai liefert seinen Test-Record/Replay-Client in Nicht-'_test.go'-Dateien aus.
+- Die API direkt zu nutzen (inklusive Streaming) hat für sieben Anbieter nur 4.331 Zeilen gebraucht. Das fügt dem Binary anscheinend nur 0,2 MB hinzu.
+- Was ich an Go wohl am meisten mag: Dass 75 MB mehr Binary-Größe Grund genug für einen Blogpost sind, der es auf die HN-Startseite schafft.
+** Owl Attacks Persist Outside Boston, Despite Capture of Top Suspect :wildlife:boston:birds:paywall:
+:PROPERTIES:
+:ID:       50872035
+:URL:      https://www.nytimes.com/2026/12/10/us/owl-attacks-brookline-massachusetts.html
+:HN_URL:   https://news.ycombinator.com/item?id=50872035
+:POINTS:   108
+:COMMENTS: 79
+:BY:       bookofjoe
+:END:
+
+*** TLDR
+［from title + comments, article unreachable］ Owls have been swooping at people in Brookline, Massachusetts, just outside Boston, for months. A Brookline News piece linked in the thread counts at least a dozen people attacked, mostly after dark; victims quoted in the article thought a squirrel had fallen on them or that someone had slapped the back of their head. Authorities captured the suspected owl. An updated version of the NYT article says it then died of suspected rodenticide poisoning. Reports in the thread say at least one aggressive owl is still active.
+
+*** Take
+The useful fact here is the rat poison. Anticoagulant rodenticides build up in the predators that eat poisoned rodents, and owls are among them. Commenters ask whether poisoning could explain the aggression, and nobody in the thread can answer that yet. The attacks also continued after the capture, so there is more than one owl involved.
+
+*** Comments
+
+**** prosopts
+:PROPERTIES:
+:COMMENT_ID: 50908019
+:END:
+Sadly, the owl died shortly after being captured, apparently from rodenticide poisoning. ... I really wish the stuff would just be banned.
+
+**** GoofGarage
+:PROPERTIES:
+:COMMENT_ID: 50906952
+:END:
+This has been going on for months, and is an increasingly talked about thing. Boston/Cambridge (and honestly, the entire greater metro) is used to its turkey shenanigans, but owl swooping is far less common.
+
+**** pugworthy
+:PROPERTIES:
+:COMMENT_ID: 50908114
+:END:
+Salem Oregon has had owl attack problems for a while. ... The Salem Women's rugby team is called the Attack Owls.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+波士顿郊外猫头鹰袭击事件持续，尽管"头号嫌疑犯"已被捕
+***** TLDR
+［根据标题和评论，文章无法访问］ 几个月来，在波士顿近郊的马萨诸塞州布鲁克莱恩，猫头鹰不断俯冲袭击行人。帖子中链接的 Brookline News 文章称至少有十几人遭到袭击，大多发生在天黑后；文章引用的受害者以为是松鼠从树上掉到身上，或是有人拍了一下后脑勺。当局抓获了疑似肇事的猫头鹰。《纽约时报》文章的更新版本称，这只猫头鹰随后死于疑似灭鼠药中毒。帖子中的报道称，至少还有一只具攻击性的猫头鹰仍在活动。
+***** Take
+这里有用的事实是灭鼠药。抗凝血类灭鼠药会在捕食中毒啮齿动物的捕食者体内累积，猫头鹰就是其中之一。评论者问中毒是否能解释这种攻击行为，目前帖子里没人能回答。抓捕之后袭击仍在继续，说明涉及的猫头鹰不止一只。
+***** Comments
+- 遗憾的是，这只猫头鹰被抓后不久就死了，显然是灭鼠药中毒。……我真希望这种东西被直接禁止。
+- 这种情况已经持续了好几个月，讨论也越来越多。波士顿/剑桥（老实说整个大都市区）已经习惯了火鸡闹事，但猫头鹰俯冲袭人要少见得多。
+- 俄勒冈州塞勒姆的猫头鹰袭击问题已经有一段时间了。……塞勒姆女子橄榄球队就叫"进攻猫头鹰"。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+ボストン郊外でフクロウの襲撃続く、「主犯」捕獲後も
+***** TLDR
+［タイトルとコメントから作成、記事は取得不可］ ボストンのすぐ外、マサチューセッツ州ブルックラインで、数か月前からフクロウが人に急降下して襲いかかっている。スレッドでリンクされたBrookline Newsの記事によると、少なくとも十数人が襲われ、大半は日没後だった。記事で引用された被害者は、リスが木から落ちてきたと思った、あるいは誰かに後頭部を叩かれたと思ったという。当局は容疑のフクロウを捕獲した。NYT記事の更新版によれば、その後このフクロウは殺鼠剤中毒の疑いで死んだ。スレッドの報告では、攻撃的なフクロウが少なくとも1羽まだ活動している。
+***** Take
+ここで役に立つ事実は殺鼠剤だ。抗凝血性の殺鼠剤は、毒を食べたネズミを捕食する動物の体内に蓄積し、フクロウもその一つだ。中毒が攻撃性の原因かとコメントで問われているが、スレッドではまだ誰も答えられていない。捕獲後も襲撃は続いており、関わっているフクロウは1羽ではない。
+***** Comments
+- 残念ながら、フクロウは捕獲後まもなく死んだ。殺鼠剤中毒のようだ。……あんなものはいっそ禁止してほしい。
+- これは何か月も続いていて、ますます話題になっている。ボストン／ケンブリッジ（正直に言えば都市圏全体）は七面鳥の騒動には慣れているが、フクロウの急降下はずっと珍しい。
+- オレゴン州セーラムでもしばらく前からフクロウの襲撃問題がある。……セーラムの女子ラグビーチームの名前は「アタック・アウルズ」だ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+보스턴 외곽 부엉이 공격 계속, '주요 용의자' 포획에도
+***** TLDR
+［제목과 댓글 기반, 기사 접근 불가］ 보스턴 바로 외곽인 매사추세츠주 브루클라인에서 몇 달째 부엉이가 사람에게 급강하해 공격하고 있다. 스레드에 링크된 Brookline News 기사에 따르면 최소 12명 이상이 공격당했고 대부분 해가 진 뒤였다. 기사에 인용된 피해자들은 다람쥐가 나무에서 떨어진 줄 알았거나 누가 뒤통수를 때린 줄 알았다고 했다. 당국은 용의 부엉이를 포획했다. NYT 기사 업데이트판에 따르면 이 부엉이는 이후 쥐약 중독 의심으로 죽었다. 스레드의 보고에 따르면 공격적인 부엉이가 적어도 한 마리 더 활동 중이다.
+***** Take
+여기서 쓸모 있는 사실은 쥐약이다. 항응고성 쥐약은 중독된 설치류를 먹는 포식자의 몸에 쌓이며, 부엉이도 그중 하나다. 댓글에서는 중독이 공격성을 설명할 수 있는지 묻지만, 스레드에서 아직 아무도 답하지 못했다. 포획 이후에도 공격이 이어졌으니 관련된 부엉이는 한 마리가 아니다.
+***** Comments
+- 안타깝게도 부엉이는 포획된 직후 죽었는데, 쥐약 중독 때문인 것 같다. ... 그런 건 그냥 금지됐으면 좋겠다.
+- 이건 몇 달째 계속되고 있고 점점 더 화제가 되고 있다. 보스턴/케임브리지(솔직히 광역 도시권 전체)는 칠면조 소동에는 익숙하지만, 부엉이 급강하는 훨씬 드물다.
+- 오리건주 세일럼은 꽤 오래전부터 부엉이 공격 문제가 있었다. ... 세일럼 여자 럭비팀 이름이 '어택 아울스'다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Los ataques de búhos continúan a las afueras de Boston pese a la captura del principal sospechoso
+***** TLDR
+［a partir del título y los comentarios, artículo inaccesible］ Desde hace meses, búhos se lanzan en picado contra personas en Brookline, Massachusetts, justo a las afueras de Boston. Un artículo de Brookline News enlazado en el hilo cuenta al menos una docena de personas atacadas, sobre todo de noche; víctimas citadas en el artículo creyeron que les había caído una ardilla o que alguien les había dado una palmada en la nuca. Las autoridades capturaron al búho sospechoso. Una versión actualizada del artículo del NYT dice que después murió por sospecha de envenenamiento con raticida. Según el hilo, al menos un búho agresivo sigue activo.
+***** Take
+El dato útil aquí es el veneno para ratas. Los raticidas anticoagulantes se acumulan en los depredadores que comen roedores envenenados, y los búhos están entre ellos. Los comentaristas preguntan si el envenenamiento podría explicar la agresividad, y nadie en el hilo puede responderlo todavía. Los ataques siguieron después de la captura, así que hay más de un búho implicado.
+***** Comments
+- Lamentablemente, el búho murió poco después de ser capturado, al parecer por envenenamiento con raticida. ... Ojalá prohibieran esa sustancia.
+- Esto lleva meses pasando y cada vez se habla más de ello. Boston/Cambridge (y, sinceramente, toda el área metropolitana) está acostumbrada a las travesuras de los pavos, pero los ataques en picado de búhos son mucho menos comunes.
+- Salem, Oregón, tiene problemas con ataques de búhos desde hace tiempo. ... El equipo femenino de rugby de Salem se llama Attack Owls.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Eulenangriffe bei Boston gehen weiter, obwohl der Hauptverdächtige gefasst ist
+***** TLDR
+［aus Titel und Kommentaren, Artikel nicht erreichbar］ Seit Monaten stoßen in Brookline, Massachusetts, direkt vor Boston, Eulen auf Menschen herab. Ein im Thread verlinkter Artikel von Brookline News zählt mindestens ein Dutzend Angegriffene, meist nach Einbruch der Dunkelheit; zitierte Opfer dachten, ein Eichhörnchen sei auf sie gefallen oder jemand habe ihnen auf den Hinterkopf geschlagen. Die Behörden fingen die verdächtige Eule ein. Laut einer aktualisierten Fassung des NYT-Artikels starb sie danach an mutmaßlicher Vergiftung durch Rattengift. Laut Berichten im Thread ist mindestens eine aggressive Eule weiter aktiv.
+***** Take
+Die nützliche Tatsache ist hier das Rattengift. Gerinnungshemmende Rodentizide reichern sich in Raubtieren an, die vergiftete Nagetiere fressen, und Eulen gehören dazu. Kommentatoren fragen, ob die Vergiftung die Aggression erklären könnte, und im Thread kann das noch niemand beantworten. Die Angriffe gingen nach dem Fang weiter, es ist also mehr als eine Eule beteiligt.
+***** Comments
+- Leider ist die Eule kurz nach dem Einfangen gestorben, offenbar an Rattengift. ... Ich wünschte wirklich, das Zeug würde einfach verboten.
+- Das geht schon seit Monaten so und wird immer mehr zum Gesprächsthema. Boston/Cambridge (und ehrlich gesagt der ganze Großraum) ist an die Eskapaden der Truthähne gewöhnt, aber Sturzflüge von Eulen sind viel seltener.
+- Salem in Oregon hat schon länger Probleme mit Eulenangriffen. ... Das Frauen-Rugbyteam von Salem heißt Attack Owls.
