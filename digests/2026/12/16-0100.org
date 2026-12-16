@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-16 01:00 UTC
+#+DATE: 2026-12-16T01:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+openpilot reaches 1.0, Go sets rules for LLM patches, and a CVS health app's policy says your records leave HIPAA
+
+* Highlights
+- openpilot 1.0: one end-to-end model, 335 cars, no safety numbers
+- Go: explain every line or your CL gets closed
+- Vibecoded tools: everyone builds one, nobody uses anyone else's
+- Health100: records imported from your doctor stop being HIPAA data
+- Open-models petition: the TRACE Act pushback arrives
+
+* Stories
+
+** OpenPilot 1.0 :selfdriving:cars:ml:opensource:safety:
+:PROPERTIES:
+:ID:       50909348
+:URL:      https://blog.comma.ai/openpilot1.0/
+:HN_URL:   https://news.ycombinator.com/item?id=50909348
+:POINTS:   596
+:COMMENTS: 229
+:BY:       aghuang
+:END:
+
+*** TLDR
+comma.ai released openpilot 1.0, ten years after 0.1. Steering, gas and brake now come from a single end-to-end model trained on 10 million minutes of human driving, with no hand-written rules for red lights or lane lines. It runs on the comma four device (about a 5-minute install) on 335 car models from 26 brands. New always-on sleep detection works even when openpilot is not engaged. comma claims 420M+ miles driven and state-of-the-art results on NVIDIA's driving benchmark against open models such as Alpamayo and Qwen-Drive. It is still "hands off, eyes on": the driver stays responsible.
+
+*** Take
+The post reports fleet miles but no crash rate. The top HN comment links an NHTSA preliminary evaluation, and a reply quotes it: every incident was openpilot failing to brake for a stopped vehicle in its lane, the same failure that has followed Tesla Autopilot for years. One commenter's math puts the cited deaths below the US per-mile human rate, but that compares supervised, mostly highway miles against all driving. A 1.0 release should come with its own safety numbers.
+
+*** Comments
+
+**** druidsbane
+:PROPERTIES:
+:COMMENT_ID: 50910160
+:END:
+I'm much more worried about their safety record. They've been involved in at least 2 crashes and 3 fatalities so far.
+
+**** physhster
+:PROPERTIES:
+:COMMENT_ID: 50910473
+:END:
+I've been driving with Comma for about 6 years over 3 different hardware versions. It has saved me from hundreds of hours of otherwise boring driving.
+
+**** dosshell
+:PROPERTIES:
+:COMMENT_ID: 50910059
+:END:
+A deterministic algo is easier to verify and reason about. Having a ML network directly coupled to my car feels a bit scary.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+OpenPilot 1.0
+***** TLDR
+comma.ai 在 0.1 版发布十年后推出 openpilot 1.0。转向、油门和刹车现在由同一个端到端模型控制，该模型基于 1000 万分钟的人类驾驶数据训练，没有为红灯或车道线手写规则。它运行在 comma four 设备上（安装约 5 分钟），支持 26 个品牌的 335 款车型。新增的疲劳检测始终开启，即使 openpilot 未启用也会工作。comma 称累计行驶超过 4.2 亿英里，并在 NVIDIA 驾驶基准上相对 Alpamayo、Qwen-Drive 等开源模型达到最先进水平。系统仍是“手可以离开，眼不能离开”，责任仍在驾驶员。
+***** Take
+文章给出了车队里程，却没有给出事故率。HN 上最高的评论链接了 NHTSA 的初步调查，有回复引用其内容：每起事故都是 openpilot 没有为本车道内停着的车辆刹车，这正是多年来困扰特斯拉 Autopilot 的同一种故障。有评论者计算后认为所列死亡人数低于美国人类驾驶的每英里死亡率，但这是拿有人监督、以高速为主的里程去比所有驾驶。一个 1.0 版本应该附上自己的安全数据。
+***** Comments
+- 我更担心他们的安全记录。到目前为止至少涉及 2 起事故和 3 人死亡。
+- 我用 Comma 开车大约 6 年，换过 3 代硬件。它帮我省下了数百小时原本无聊的驾驶。
+- 确定性算法更容易验证和推理。让一个机器学习网络直接控制我的车，感觉有点吓人。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+OpenPilot 1.0
+***** TLDR
+comma.aiは0.1から10年を経てopenpilot 1.0をリリースした。ステアリング、アクセル、ブレーキは、1000万分の人間の運転データで学習した単一のエンドツーエンドモデルが担い、赤信号や車線に関する手書きルールはない。comma fourデバイス（取り付け約5分）で26ブランド335車種に対応。新たに常時オンの居眠り検知が加わり、openpilot非作動時も動く。commaは累計4.2億マイル超の走行と、NVIDIAの運転ベンチマークでAlpamayoやQwen-Driveなどのオープンモデルを上回る最先端の結果を主張している。あくまで「ハンズオフ、アイズオン」で、責任はドライバーにある。
+***** Take
+記事は総走行距離を示すが事故率は示さない。HNのトップコメントはNHTSAの予備調査を引用し、返信によればすべての事故が自車線に停止中の車両に対してopenpilotがブレーキをかけなかったケースで、テスラのAutopilotを何年も悩ませてきたのと同じ故障だ。あるコメント者の計算では挙げられた死亡数は米国の人間の1マイルあたり死亡率を下回るが、監視付きで主に高速道路の走行と全運転を比べている。1.0を名乗るなら自前の安全データを出すべきだ。
+***** Comments
+- 安全記録のほうがずっと心配だ。これまでに少なくとも2件の事故と3人の死者に関わっている。
+- 3世代のハードウェアで約6年Commaを使って運転している。退屈な運転を何百時間も肩代わりしてくれた。
+- 決定論的なアルゴリズムのほうが検証も推論もしやすい。MLネットワークが車に直結しているのは少し怖い。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+OpenPilot 1.0
+***** TLDR
+comma.ai가 0.1 이후 10년 만에 openpilot 1.0을 출시했다. 조향, 가속, 제동은 이제 1,000만 분의 사람 운전 데이터로 학습한 단일 엔드투엔드 모델이 맡으며, 신호등이나 차선에 대한 수작업 규칙은 없다. comma four 장치(설치 약 5분)로 26개 브랜드 335개 차종에서 작동한다. 새로 추가된 졸음 감지는 openpilot이 꺼져 있어도 항상 켜져 있다. comma는 누적 4억 2천만 마일 이상 주행과 NVIDIA 주행 벤치마크에서 Alpamayo, Qwen-Drive 같은 오픈 모델 대비 최고 수준 성능을 주장한다. 여전히 '손은 떼도 눈은 떼지 말라'는 방식이며 책임은 운전자에게 있다.
+***** Take
+글은 누적 주행거리는 보여주지만 사고율은 없다. HN 최상위 댓글은 NHTSA 예비 조사를 링크했고, 한 답글은 모든 사고가 같은 차로에 정지한 차량 앞에서 openpilot이 제동하지 못한 경우라고 인용했다. 테슬라 Autopilot을 수년간 따라다닌 바로 그 결함이다. 한 댓글은 언급된 사망자 수가 미국의 마일당 인간 운전 사망률보다 낮다고 계산했지만, 감독 하의 고속도로 위주 주행과 전체 운전을 비교한 것이다. 1.0이라면 자체 안전 수치를 함께 내놓아야 한다.
+***** Comments
+- 나는 그들의 안전 기록이 훨씬 걱정된다. 지금까지 최소 2건의 사고와 3명의 사망에 연루됐다.
+- 하드웨어 3세대에 걸쳐 약 6년간 Comma로 운전해 왔다. 지루했을 운전 수백 시간을 덜어줬다.
+- 결정론적 알고리즘이 검증하고 추론하기 더 쉽다. ML 네트워크가 내 차에 직접 연결된다는 건 좀 무섭다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+OpenPilot 1.0
+***** TLDR
+comma.ai lanzó openpilot 1.0, diez años después de la 0.1. Dirección, acelerador y freno salen ahora de un único modelo de extremo a extremo entrenado con 10 millones de minutos de conducción humana, sin reglas escritas a mano para semáforos o líneas de carril. Funciona con el dispositivo comma four (unos 5 minutos de instalación) en 335 modelos de 26 marcas. Una nueva detección de sueño está siempre activa, incluso con openpilot desconectado. comma afirma más de 420 millones de millas recorridas y resultados punteros en el benchmark de conducción de NVIDIA frente a modelos abiertos como Alpamayo y Qwen-Drive. Sigue siendo "manos fuera, ojos en la vía": el conductor sigue siendo responsable.
+***** Take
+El artículo da millas de la flota pero ninguna tasa de accidentes. El comentario principal en HN enlaza una evaluación preliminar de la NHTSA y una respuesta la cita: todos los incidentes fueron openpilot sin frenar ante un vehículo detenido en su carril, el mismo fallo que persigue al Autopilot de Tesla desde hace años. Un comentarista calcula que las muertes citadas quedan por debajo de la tasa humana por milla en EE. UU., pero compara millas supervisadas, sobre todo en autopista, con toda la conducción. Una versión 1.0 debería traer sus propias cifras de seguridad.
+***** Comments
+- Me preocupa mucho más su historial de seguridad. Han estado involucrados en al menos 2 choques y 3 muertes hasta ahora.
+- Llevo unos 6 años conduciendo con Comma en 3 versiones de hardware. Me ha ahorrado cientos de horas de conducción aburrida.
+- Un algoritmo determinista es más fácil de verificar y razonar. Tener una red de ML conectada directamente a mi coche da un poco de miedo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+OpenPilot 1.0
+***** TLDR
+comma.ai hat openpilot 1.0 veröffentlicht, zehn Jahre nach 0.1. Lenkung, Gas und Bremse kommen jetzt aus einem einzigen End-to-End-Modell, trainiert auf 10 Millionen Minuten menschlichen Fahrens, ohne handgeschriebene Regeln für rote Ampeln oder Fahrbahnmarkierungen. Es läuft auf dem comma four (Einbau etwa 5 Minuten) in 335 Modellen von 26 Marken. Eine neue, immer aktive Müdigkeitserkennung arbeitet auch, wenn openpilot nicht eingeschaltet ist. comma nennt über 420 Mio. gefahrene Meilen und Spitzenwerte im Fahr-Benchmark von NVIDIA gegenüber offenen Modellen wie Alpamayo und Qwen-Drive. Es bleibt bei "Hände weg, Augen drauf": Verantwortlich ist der Fahrer.
+***** Take
+Der Beitrag nennt Flottenmeilen, aber keine Unfallrate. Der oberste HN-Kommentar verlinkt eine vorläufige NHTSA-Untersuchung, eine Antwort zitiert daraus: Bei jedem Vorfall bremste openpilot nicht für ein stehendes Fahrzeug in der eigenen Spur, derselbe Fehler, der Teslas Autopilot seit Jahren begleitet. Ein Kommentator rechnet vor, dass die genannten Todesfälle unter der US-Rate pro Meile für menschliche Fahrer liegen, vergleicht dabei aber überwachte, meist Autobahnmeilen mit allem Fahren. Ein 1.0-Release sollte eigene Sicherheitszahlen mitbringen.
+***** Comments
+- Mich beunruhigt ihre Sicherheitsbilanz viel mehr. Sie waren bisher an mindestens 2 Unfällen und 3 Todesfällen beteiligt.
+- Ich fahre seit etwa 6 Jahren mit Comma, über 3 Hardware-Generationen. Es hat mir Hunderte Stunden langweiliges Fahren erspart.
+- Ein deterministischer Algorithmus ist leichter zu verifizieren und nachzuvollziehen. Ein ML-Netz direkt an meinem Auto finde ich etwas beängstigend.
+** Go Contributions in the LLM Era :go:opensource:llm:codereview:
+:PROPERTIES:
+:ID:       50905666
+:URL:      https://go.dev/blog/llm-era
+:HN_URL:   https://news.ycombinator.com/item?id=50905666
+:POINTS:   330
+:COMMENTS: 114
+:BY:       technics256
+:END:
+
+*** TLDR
+The Go team's 14 December post sets new contribution rules. CL volume has more than doubled versus the same three months last year, and "casual" contributions have tripled while their landing rate fell to about 30%. Contributors must self-review everything, be able to explain every changed line, say why a fix matters, write CL summaries preferably by hand, and must not list AI tools as co-authors, since only humans can sign the CLA. LLM use is not banned, and unreviewed drafts are fine if labelled as such. Noncompliant CLs can be closed without review and repeat offenders banned. An AGENTS.md file and self-attestation for newcomers are under consideration.
+
+*** Take
+The number that matters is the 30% landing rate: maintainers spend review time on work that mostly gets rejected. As several commenters note, the policy cannot catch a contributor who believes they understand a change because their agent explained it to them. What it does give reviewers is explicit permission to close a CL without writing a review, and that is the part that saves maintainer time.
+
+*** Comments
+
+**** theptip
+:PROPERTIES:
+:COMMENT_ID: 50909916
+:END:
+It's directionally sensible, but I don't see a strong enforcement mechanism. I think it's likely that some reputational system will be needed to solve the OSS problem.
+
+**** ricardobeat
+:PROPERTIES:
+:COMMENT_ID: 50911775
+:END:
+At this point the implementation is so much cheaper than human attention, that I believe the model should be flipped: stop accepting code contributions except as proof of concept.
+
+**** sparefolio
+:PROPERTIES:
+:COMMENT_ID: 50911337
+:END:
+Banning LLMs isn't enforceable, so holding authors to "explain and defend every line in review" puts the filter where it actually works.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+LLM 时代的 Go 贡献
+***** TLDR
+Go 团队 12 月 14 日的文章制定了新的贡献规则。与去年同期三个月相比，CL 数量翻了一倍多；“随手”贡献增至三倍，而合入率降到约 30%。贡献者必须自我审查所有内容，能解释每一行改动，说明修复为什么重要，CL 摘要最好亲手写，且不得把 AI 工具列为共同作者，因为只有人能签署 CLA。并不禁止使用 LLM，未经审查的草稿只要标明即可。不合规的 CL 可以不经审查直接关闭，屡犯者可被禁止贡献。团队正在考虑 AGENTS.md 文件和新贡献者自我声明。
+***** Take
+关键数字是 30% 的合入率：维护者把审查时间花在大多会被拒的提交上。正如多位评论者指出，这项政策无法识别那些因为 agent 给自己讲解过就自认为理解了改动的贡献者。它真正给审查者的是不写审查就关闭 CL 的明确许可，这才是节省维护者时间的部分。
+***** Comments
+- 方向是合理的，但我看不到强有力的执行机制。我认为很可能需要某种声誉系统来解决开源的这个问题。
+- 现在实现代码比人的注意力便宜太多了，我认为模式应该反过来：除了作为概念验证，不再接受代码贡献。
+- 禁止 LLM 无法执行，所以要求作者“在审查中解释并捍卫每一行”，才是把过滤器放在真正有效的地方。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+LLM時代のGoへのコントリビューション
+***** TLDR
+Goチームの12月14日の投稿が新しい貢献ルールを定めた。CL数は前年同期3か月比で2倍超、「カジュアル」な貢献は3倍になり、マージ率は約30%に落ちた。貢献者はすべてを自己レビューし、変更した全行を説明でき、修正の重要性を示し、CLの要約はできれば手書きし、AIツールを共著者に挙げてはならない。CLAに署名できるのは人間だけだからだ。LLMの使用自体は禁止されず、未レビューの下書きも明示すればよい。非準拠のCLはレビューなしで閉じられ、常習者は貢献禁止になりうる。AGENTS.mdと新規貢献者の自己申告も検討中。
+***** Take
+重要なのは30%というマージ率だ。メンテナはほとんど却下される作業にレビュー時間を使っている。複数のコメント者が指摘するように、エージェントに説明してもらって理解したつもりの貢献者をこの方針は見抜けない。実際に効くのは、レビューを書かずにCLを閉じてよいという明示的な許可で、これがメンテナの時間を節約する部分だ。
+***** Comments
+- 方向性は妥当だが、強い強制手段が見えない。OSSの問題を解くには何らかの評判システムが必要になりそうだ。
+- 今や実装は人間の注意力よりはるかに安いので、モデルを逆転すべきだと思う。概念実証以外のコード貢献は受け付けないことだ。
+- LLMの禁止は強制できないので、「レビューで全行を説明し擁護せよ」と著者に求めるのが、実際に効く場所にフィルターを置くことになる。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+LLM 시대의 Go 기여
+***** TLDR
+Go 팀이 12월 14일 글에서 새 기여 규칙을 발표했다. CL 수는 작년 같은 3개월 대비 두 배 넘게 늘었고, '가벼운' 기여는 세 배가 됐지만 반영률은 약 30%로 떨어졌다. 기여자는 모든 것을 직접 검토하고, 바뀐 모든 줄을 설명할 수 있어야 하며, 수정이 왜 중요한지 밝히고, CL 요약은 가급적 직접 쓰고, AI 도구를 공동 저자로 올려서는 안 된다. CLA에 서명할 수 있는 건 사람뿐이기 때문이다. LLM 사용 자체는 금지되지 않으며, 검토하지 않은 초안도 표시만 하면 된다. 규칙을 어긴 CL은 검토 없이 닫힐 수 있고 반복 위반자는 기여가 금지될 수 있다. AGENTS.md 파일과 신규 기여자 자기 확인도 검토 중이다.
+***** Take
+핵심 숫자는 30% 반영률이다. 메인테이너가 대부분 거절될 작업에 리뷰 시간을 쓰고 있다는 뜻이다. 여러 댓글이 지적하듯, 에이전트의 설명을 듣고 이해했다고 믿는 기여자를 이 정책은 걸러내지 못한다. 실제로 리뷰어에게 주는 것은 리뷰를 쓰지 않고 CL을 닫아도 된다는 명시적 허가이고, 메인테이너의 시간을 아끼는 건 바로 이 부분이다.
+***** Comments
+- 방향은 합리적이지만 강력한 집행 수단이 보이지 않는다. 오픈소스 문제를 풀려면 어떤 평판 시스템이 필요할 것 같다.
+- 이제 구현은 사람의 주의력보다 훨씬 싸므로 모델을 뒤집어야 한다고 본다. 개념 증명이 아닌 코드 기여는 받지 말자.
+- LLM 금지는 집행할 수 없으니, 작성자에게 '리뷰에서 모든 줄을 설명하고 방어하라'고 요구하는 것이 실제로 효과 있는 곳에 필터를 두는 것이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Contribuciones a Go en la era de los LLM
+***** TLDR
+El post del equipo de Go del 14 de diciembre fija nuevas reglas de contribución. El volumen de CL se ha más que duplicado frente a los mismos tres meses del año pasado, y las contribuciones "casuales" se triplicaron mientras su tasa de aceptación cayó a cerca del 30%. Los contribuyentes deben revisar todo ellos mismos, poder explicar cada línea cambiada, justificar por qué importa un arreglo, escribir el resumen del CL preferiblemente a mano y no listar herramientas de IA como coautoras, porque solo humanos pueden firmar el CLA. El uso de LLM no está prohibido y los borradores sin revisar valen si se etiquetan. Los CL que no cumplan pueden cerrarse sin revisión y los reincidentes ser vetados. Se estudian un archivo AGENTS.md y una autodeclaración para recién llegados.
+***** Take
+La cifra que importa es el 30% de aceptación: los mantenedores gastan tiempo de revisión en trabajo que casi siempre se rechaza. Como señalan varios comentaristas, la política no detecta a quien cree entender un cambio porque su agente se lo explicó. Lo que sí da a los revisores es permiso explícito para cerrar un CL sin escribir una revisión, y esa es la parte que ahorra tiempo.
+***** Comments
+- Va en la dirección correcta, pero no veo un mecanismo de cumplimiento sólido. Creo que hará falta algún sistema de reputación para resolver el problema del código abierto.
+- A estas alturas la implementación es mucho más barata que la atención humana, así que creo que el modelo debería invertirse: dejar de aceptar contribuciones de código salvo como prueba de concepto.
+- Prohibir los LLM no se puede hacer cumplir, así que exigir a los autores "explicar y defender cada línea en la revisión" pone el filtro donde realmente funciona.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Go-Beiträge im LLM-Zeitalter
+***** TLDR
+Der Beitrag des Go-Teams vom 14. Dezember legt neue Regeln für Beiträge fest. Die Zahl der CLs hat sich gegenüber denselben drei Monaten im Vorjahr mehr als verdoppelt, "gelegentliche" Beiträge haben sich verdreifacht, ihre Annahmequote fiel auf etwa 30%. Beitragende müssen alles selbst prüfen, jede geänderte Zeile erklären können, begründen, warum ein Fix wichtig ist, CL-Zusammenfassungen möglichst selbst schreiben und dürfen KI-Tools nicht als Co-Autoren nennen, da nur Menschen die CLA unterschreiben können. LLMs sind nicht verboten, ungeprüfte Entwürfe sind erlaubt, wenn sie gekennzeichnet sind. Nicht konforme CLs können ohne Review geschlossen, Wiederholungstäter gesperrt werden. Eine AGENTS.md und eine Selbstauskunft für Neue werden geprüft.
+***** Take
+Die entscheidende Zahl ist die Annahmequote von 30%: Maintainer verbringen Review-Zeit mit Arbeit, die größtenteils abgelehnt wird. Wie mehrere Kommentatoren anmerken, erkennt die Regel niemanden, der eine Änderung zu verstehen glaubt, weil sein Agent sie ihm erklärt hat. Was sie Reviewern gibt, ist die ausdrückliche Erlaubnis, einen CL ohne Review zu schließen, und genau das spart Maintainern Zeit.
+***** Comments
+- Die Richtung stimmt, aber ich sehe keinen starken Durchsetzungsmechanismus. Vermutlich braucht es ein Reputationssystem, um das Open-Source-Problem zu lösen.
+- Implementierung ist inzwischen so viel billiger als menschliche Aufmerksamkeit, dass man das Modell umdrehen sollte: keine Code-Beiträge mehr annehmen, außer als Proof of Concept.
+- Ein LLM-Verbot lässt sich nicht durchsetzen, also setzt die Pflicht, "jede Zeile im Review zu erklären und zu verteidigen", den Filter dort an, wo er wirklich wirkt.
+** Ask HN: Are you using your co-workers vibecoded tools? :vibecoding:ai:devtools:askhn:security:
+:PROPERTIES:
+:ID:       50908326
+:URL:      https://news.ycombinator.com/item?id=50908326
+:HN_URL:   https://news.ycombinator.com/item?id=50908326
+:POINTS:   232
+:COMMENTS: 218
+:BY:       ex-aws-dude
+:END:
+
+*** TLDR
+The poster sits through many demos of coworkers' vibecoded internal tools, each ending with a download link, and notices nobody uses anyone else's: their team has about 10 small tools and each person uses only their own. Replies offer reasons. Building your own takes 20 minutes, while learning a coworker's quirks takes longer. Tools for other people need docs, error handling and support that vibecoded ones skip. Some argue apps are now disposable personal artifacts, like meeting notes. One company now requires shared tools to be registered and reviewed for overlap and for sending internal data offsite.
+
+*** Take
+The thread answers its own question: a tool for one person only has to work on that person's machine and in that person's workflow. One commenter pulled a coworker's tool, it failed to build, then ran at 90% CPU, and they never opened it again. The concern worth acting on is security: ten unreviewed tools, each with its own dependency tree, on every laptop, and nobody auditing them. The company that requires registration and review for shared tools has the right fix.
+
+*** Comments
+
+**** fathermarz
+:PROPERTIES:
+:COMMENT_ID: 50909071
+:END:
+When it takes 20 minutes to build your own thing, there is more friction in learning a coworker's tool and working around their quirks and flows than just prompting your way to something decent.
+
+**** svachalek
+:PROPERTIES:
+:COMMENT_ID: 50909833
+:END:
+I'm starting to realize software is no longer a product. Apps are like your notes from a class or a meeting, something you do for yourself and may or may not ever use again.
+
+**** ActionHank
+:PROPERTIES:
+:COMMENT_ID: 50910144
+:END:
+I don't want to be the beta tester for your vibe-and-forget side project.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Ask HN：你在用同事 vibecoding 出来的工具吗？
+***** TLDR
+发帖人看过许多同事用 vibecoding 做的内部工具演示，每次都以“这里可以下载”结束，却发现没人用别人的工具：他们团队大约有 10 个小工具，每个人只用自己的。回复给出了原因：自己做一个只要 20 分钟，而学习同事工具的怪癖花的时间更长；给别人用的工具需要文档、错误处理和支持，而 vibecoding 的工具都跳过了；还有人认为应用现在就像会议笔记一样是一次性的个人产物。一家公司现在要求共享工具必须登记，并审查是否重复以及是否把内部数据发往外部。
+***** Take
+这个帖子自己回答了问题：只给一个人用的工具，只需要在那个人的机器和工作流里能跑。一位评论者拉下同事的工具，先是编译失败，修好后又占用 90% CPU，之后再没打开过。真正值得处理的是安全问题：每台笔记本上都有十个未经审查、各带依赖树的工具，没人审计。那家要求共享工具登记审查的公司做法是对的。
+***** Comments
+- 当自己做一个东西只要 20 分钟时，学习同事的工具、绕开他们的怪癖和流程，反而比直接用提示词做出一个还行的东西更费劲。
+- 我开始意识到软件不再是产品。应用就像课堂或会议笔记，是给自己做的，可能再也不会用。
+- 我不想给你那个做完就忘的副业项目当 beta 测试员。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Ask HN：同僚がバイブコーディングしたツールを使っていますか？
+***** TLDR
+投稿者は同僚がバイブコーディングした社内ツールのデモを何度も見てきた。毎回「ここからダウンロードできます」で終わるが、誰も他人のツールを使っていない。チームには小さなツールが約10個あり、各自が自分のものしか使わない。返信では理由が挙がる。自作は20分で済むが、同僚のツールの癖を覚えるほうが時間がかかる。他人向けのツールにはドキュメント、エラー処理、サポートが要るが、バイブコーディングのツールはそれを省く。アプリは会議メモのような使い捨ての個人的な産物になったという意見もある。ある会社は共有ツールの登録と、重複や社外へのデータ送信の審査を義務付けた。
+***** Take
+スレッドが自ら答えを出している。一人用のツールはその人のマシンとワークフローで動けば十分だ。あるコメント者は同僚のツールを取得したところビルドに失敗し、直すとCPUを90%食い、二度と開かなかった。対処すべきはセキュリティだ。依存関係ツリーをそれぞれ抱えた未審査のツールが全員のノートPCに10個あり、誰も監査していない。共有ツールに登録と審査を課す会社のやり方が正しい。
+***** Comments
+- 自作が20分で済むなら、同僚のツールを覚えて癖や流れに合わせるより、プロンプトでまあまあのものを作るほうが手間が少ない。
+- ソフトウェアはもはや製品ではないと気づき始めた。アプリは授業や会議のメモのようなもので、自分のために作り、二度と使わないかもしれない。
+- 作って忘れるだけの君のサイドプロジェクトのベータテスターにはなりたくない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Ask HN: 동료가 바이브코딩한 도구를 쓰고 있나요?
+***** TLDR
+글쓴이는 동료들이 바이브코딩으로 만든 사내 도구 데모를 수없이 봤다. 매번 '여기서 내려받으세요'로 끝나지만 아무도 남의 도구를 쓰지 않는다. 팀에 작은 도구가 10개쯤 있는데 각자 자기 것만 쓴다. 답글은 이유를 든다. 직접 만들면 20분이지만 동료 도구의 특이점을 익히는 데는 더 걸린다. 남을 위한 도구에는 문서, 오류 처리, 지원이 필요한데 바이브코딩 도구는 이를 건너뛴다. 앱이 이제 회의록처럼 일회용 개인 산출물이 됐다는 주장도 있다. 한 회사는 공유 도구를 등록하게 하고 중복 여부와 사내 데이터의 외부 전송 여부를 검토한다.
+***** Take
+스레드가 스스로 답을 낸다. 한 사람용 도구는 그 사람의 기기와 작업 흐름에서만 돌아가면 된다. 한 댓글러는 동료의 도구를 받았더니 빌드가 실패했고, 고치고 나니 CPU를 90% 먹어서 다시는 열지 않았다. 실제로 대응할 문제는 보안이다. 각자 의존성 트리를 가진 검토되지 않은 도구 10개가 모든 노트북에 깔려 있고 아무도 감사하지 않는다. 공유 도구에 등록과 검토를 요구하는 회사가 맞는 해법을 택했다.
+***** Comments
+- 직접 만드는 데 20분이면, 동료의 도구를 익히고 그 특이점과 흐름에 맞추는 것보다 프롬프트로 쓸 만한 걸 만드는 게 덜 번거롭다.
+- 소프트웨어가 더 이상 제품이 아니라는 걸 깨닫기 시작했다. 앱은 수업이나 회의 노트 같은 것이다. 자기를 위해 만들고 다시 안 쓸 수도 있다.
+- 만들고 잊어버리는 당신의 사이드 프로젝트 베타 테스터는 되고 싶지 않다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Ask HN: ¿Usas las herramientas vibecodeadas de tus compañeros?
+***** TLDR
+El autor asiste a muchas demos de herramientas internas vibecodeadas por compañeros, todas terminan con un enlace de descarga, y nota que nadie usa las de los demás: su equipo tiene unas 10 herramientas pequeñas y cada uno usa solo la suya. Las respuestas dan razones. Hacer la tuya lleva 20 minutos y aprender las manías de la de un compañero lleva más. Las herramientas para otros necesitan documentación, manejo de errores y soporte que las vibecodeadas omiten. Algunos dicen que las apps son ahora artefactos personales desechables, como notas de una reunión. Una empresa exige ya registrar las herramientas compartidas y revisarlas por solapamiento y por envío de datos internos fuera.
+***** Take
+El hilo responde su propia pregunta: una herramienta para una sola persona solo tiene que funcionar en su máquina y su flujo de trabajo. Un comentarista bajó la de un compañero, no compiló, luego consumía el 90% de la CPU y no volvió a abrirla. Lo que merece acción es la seguridad: diez herramientas sin revisar, cada una con su árbol de dependencias, en cada portátil y sin que nadie las audite. La empresa que exige registro y revisión para las compartidas tiene la solución correcta.
+***** Comments
+- Cuando hacer lo tuyo lleva 20 minutos, aprender la herramienta de un compañero y sortear sus manías y flujos cuesta más que pedirle al modelo algo decente.
+- Empiezo a darme cuenta de que el software ya no es un producto. Las apps son como tus apuntes de clase o de una reunión, algo que haces para ti y quizá no vuelvas a usar.
+- No quiero ser el beta tester de tu proyecto paralelo de vibecodear y olvidar.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Ask HN: Nutzt ihr die vibegecodeten Tools eurer Kollegen?
+***** TLDR
+Der Autor sitzt durch viele Demos vibegecodeter interner Tools von Kollegen, die alle mit einem Download-Link enden, und merkt, dass niemand die Tools der anderen nutzt: Das Team hat etwa 10 kleine Tools, jeder nutzt nur sein eigenes. Die Antworten nennen Gründe. Ein eigenes zu bauen dauert 20 Minuten, die Eigenheiten eines fremden zu lernen länger. Tools für andere brauchen Doku, Fehlerbehandlung und Support, die vibegecodete weglassen. Manche meinen, Apps seien jetzt Wegwerfprodukte wie Besprechungsnotizen. Eine Firma verlangt inzwischen, geteilte Tools zu registrieren und auf Überschneidungen und Datenabfluss nach außen prüfen zu lassen.
+***** Take
+Der Thread beantwortet seine Frage selbst: Ein Tool für eine Person muss nur auf deren Rechner und in deren Arbeitsablauf laufen. Ein Kommentator holte sich das Tool eines Kollegen, es baute nicht, danach lief es mit 90% CPU, und er öffnete es nie wieder. Handlungsbedarf besteht bei der Sicherheit: zehn ungeprüfte Tools mit eigenen Abhängigkeitsbäumen auf jedem Laptop, und niemand prüft sie. Die Firma mit Registrierungs- und Prüfpflicht für geteilte Tools hat die richtige Lösung.
+***** Comments
+- Wenn das eigene Ding in 20 Minuten gebaut ist, macht es mehr Mühe, das Tool eines Kollegen zu lernen und seine Eigenheiten zu umgehen, als sich per Prompt etwas Brauchbares zu bauen.
+- Mir wird klar, dass Software kein Produkt mehr ist. Apps sind wie Notizen aus einer Vorlesung oder Besprechung, etwas für einen selbst, das man vielleicht nie wieder benutzt.
+- Ich will nicht der Betatester für dein Vibe-und-vergessen-Nebenprojekt sein.
+** Privacy and Security Notice: Health100 Personal Health Records Privacy Policy :privacy:health:hipaa:cvs:ads:
+:PROPERTIES:
+:ID:       50910525
+:URL:      https://www.health100.com/phr_privacy_policy
+:HN_URL:   https://news.ycombinator.com/item?id=50910525
+:POINTS:   334
+:COMMENTS: 99
+:BY:       sklargh
+:END:
+
+*** TLDR
+This is the privacy policy for Health100's personal health record service, run by Health 100 Personal Health Records, LLC, which commenters identify as a CVS Health subsidiary. The app can pull records from your doctors and their EHR systems. It collects mental and physical health data and will use it, including sensitive data, for targeted ads, "sales" and "sharing" only if you consent at sign-up; "Personalized offers" and "Consent to Sale" toggles turn this off later. Once records move from a HIPAA-covered source into the app, "it is not subject to HIPAA." De-identified data can be used commercially, including for data models. AI chat features may be run by third-party vendors and "trained on your inputs." Data can be transferred in a merger or bankruptcy. Commenters say CVS is moving its app users onto Health100.
+
+*** Take
+The ad consent is opt-in, which beats most consumer apps, and much of the thread argued about whether the app is mandatory (it is not; phone refills still work). The clause that matters is the HIPAA one. Importing your records into this app removes HIPAA protection, and what protects them afterwards is this policy, which the company can revise with notice. How much the opt-in protects you depends on how hard the sign-up screen pushes you to tap yes, and nobody in the thread had seen it yet.
+
+*** Comments
+
+**** thereader12
+:PROPERTIES:
+:COMMENT_ID: 50910931
+:END:
+They sell the ads based on personal data if you agree to allow it. They train ai models on anonymized data. (Which is not really possible to do thoroughly)
+
+**** alistairSH
+:PROPERTIES:
+:COMMENT_ID: 50910911
+:END:
+Health 100 is a subsidiary of CVS. But, the app is still optional, and even if you use the app, linking outside of CVS is optional as well.
+
+**** heisenbit
+:PROPERTIES:
+:COMMENT_ID: 50911678
+:END:
+Pushing targeted products to people in vulnerable moments leveraging their private information when there are health implications - it may be a new angle but the principles that are violated are old.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+隐私与安全声明：Health100 个人健康记录隐私政策
+***** TLDR
+这是 Health100 个人健康记录服务的隐私政策，运营方为 Health 100 Personal Health Records, LLC，评论者指出它是 CVS Health 的子公司。该应用可以从你的医生及其电子病历系统拉取记录。它收集心理和身体健康数据，只有在你注册时同意后，才会将这些数据（包括敏感数据）用于定向广告、“出售”和“共享”；之后可通过“个性化优惠”和“同意出售”开关关闭。记录一旦从受 HIPAA 保护的来源转入该应用，“就不再受 HIPAA 约束”。去标识化数据可用于商业用途，包括数据模型。AI 聊天功能可能由第三方供应商运营，并“基于你的输入进行训练”。数据可在并购或破产时转移。评论者称 CVS 正把应用用户迁移到 Health100。
+***** Take
+广告同意是主动选择加入的，比大多数消费类应用好，帖子里很多人在争论这个应用是否强制（并不强制，电话续药仍然可行）。真正重要的是 HIPAA 那一条。把病历导入这个应用就失去了 HIPAA 保护，之后保护它们的只有这份政策，而公司在通知后即可修改。选择加入能保护你多少，取决于注册界面有多用力地推你点“同意”，而帖子里还没人见过那个界面。
+***** Comments
+- 如果你同意，他们会基于个人数据卖广告。他们用匿名化数据训练 AI 模型。（这其实很难做得彻底）
+- Health 100 是 CVS 的子公司。但这个应用仍是可选的，即使用了它，与 CVS 以外的机构关联也是可选的。
+- 在人们脆弱的时刻，利用他们的私密信息推送与健康相关的定向产品，也许角度是新的，但被违背的原则是旧的。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+プライバシーおよびセキュリティ通知：Health100 個人健康記録プライバシーポリシー
+***** TLDR
+Health100の個人健康記録サービスのプライバシーポリシーで、運営はHealth 100 Personal Health Records, LLC。コメント者によればCVS Healthの子会社だ。アプリは医師や電子カルテから記録を取り込める。心身の健康データを収集し、登録時に同意した場合に限り、機微データを含めてターゲティング広告、「販売」「共有」に使う。後から「パーソナライズされたオファー」「販売への同意」のトグルでオフにできる。HIPAA対象の提供元からアプリに移った記録は「HIPAAの対象外」になる。匿名化データはデータモデルを含む商業目的に使える。AIチャット機能は第三者ベンダーが運営し「入力で学習される」場合がある。合併や破産の際にデータは移転されうる。CVSはアプリ利用者をHealth100に移行させているという。
+***** Take
+広告への同意はオプトインで、多くの消費者向けアプリより良い。スレッドの多くはアプリが必須かどうかの議論だった（必須ではなく、電話での再処方も使える）。重要なのはHIPAAの条項だ。記録をこのアプリに取り込むとHIPAAの保護が外れ、その後守るのはこのポリシーだけで、会社は通知すれば改定できる。オプトインの効果は登録画面がどれだけ「はい」を押させようとするか次第で、スレッドではまだ誰もその画面を見ていない。
+***** Comments
+- 同意すれば個人データに基づく広告を売る。匿名化データでAIモデルを学習する。（徹底的にやるのは実質不可能だが）
+- Health 100はCVSの子会社だ。でもアプリは任意だし、使ってもCVS以外との連携も任意だ。
+- 健康に関わる場面で、弱っている人の個人情報を使ってターゲット商品を押し付ける。切り口は新しくても、破られている原則は古い。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+개인정보 및 보안 고지: Health100 개인 건강 기록 개인정보처리방침
+***** TLDR
+Health100 개인 건강 기록 서비스의 개인정보처리방침이다. 운영사는 Health 100 Personal Health Records, LLC로, 댓글에 따르면 CVS Health의 자회사다. 앱은 의사와 전자의무기록 시스템에서 기록을 가져올 수 있다. 정신·신체 건강 데이터를 수집하며, 가입 시 동의한 경우에만 민감 데이터를 포함해 맞춤형 광고, '판매', '공유'에 사용한다. 나중에 '맞춤 혜택'과 '판매 동의' 토글로 끌 수 있다. HIPAA 적용 출처에서 앱으로 옮겨진 기록은 'HIPAA의 적용을 받지 않는다'. 비식별 데이터는 데이터 모델을 포함한 상업적 목적에 쓰일 수 있다. AI 채팅 기능은 제3자 업체가 운영하며 '입력으로 학습'될 수 있다. 합병이나 파산 시 데이터가 이전될 수 있다. 댓글에 따르면 CVS는 앱 사용자를 Health100으로 옮기고 있다.
+***** Take
+광고 동의가 옵트인이라는 점은 대부분의 소비자 앱보다 낫고, 스레드의 상당 부분은 앱이 필수인지 논쟁했다(필수 아니며 전화 재처방도 된다). 중요한 건 HIPAA 조항이다. 기록을 이 앱으로 가져오면 HIPAA 보호가 사라지고, 그 뒤로는 회사가 고지만 하면 바꿀 수 있는 이 방침만 남는다. 옵트인이 얼마나 보호해 주는지는 가입 화면이 '예'를 얼마나 밀어붙이느냐에 달렸는데, 스레드에서 아직 그 화면을 본 사람은 없다.
+***** Comments
+- 동의하면 개인 데이터 기반 광고를 판다. 익명화된 데이터로 AI 모델을 학습시킨다. (철저하게 하는 건 사실상 불가능하다)
+- Health 100은 CVS의 자회사다. 하지만 앱은 여전히 선택이고, 앱을 써도 CVS 외부와의 연동은 선택이다.
+- 건강과 관련된 취약한 순간에 개인 정보를 이용해 맞춤 상품을 밀어붙인다. 각도는 새로울지 몰라도 어기는 원칙은 오래된 것이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Aviso de privacidad y seguridad: política de privacidad de los historiales de salud personales de Health100
+***** TLDR
+Es la política de privacidad del servicio de historial de salud personal de Health100, operado por Health 100 Personal Health Records, LLC, que los comentaristas identifican como filial de CVS Health. La app puede traer registros de tus médicos y sus sistemas de historia clínica. Recoge datos de salud mental y física y los usará, incluidos los sensibles, para anuncios dirigidos, "venta" y "compartición" solo si das tu consentimiento al registrarte; los interruptores "Ofertas personalizadas" y "Consentimiento de venta" lo desactivan después. Cuando los registros pasan de una fuente cubierta por HIPAA a la app, "no están sujetos a HIPAA". Los datos desidentificados pueden usarse comercialmente, incluso para modelos de datos. Las funciones de chat con IA pueden operarlas proveedores externos y estar "entrenadas con tus entradas". Los datos pueden transferirse en una fusión o quiebra. Según los comentarios, CVS está pasando a sus usuarios a Health100.
+***** Take
+El consentimiento para anuncios es opt-in, mejor que en la mayoría de apps de consumo, y buena parte del hilo discutió si la app es obligatoria (no lo es; las recetas por teléfono siguen funcionando). La cláusula importante es la de HIPAA. Importar tus registros a esta app les quita la protección de HIPAA, y lo que los protege después es esta política, que la empresa puede modificar con aviso. Cuánto protege el opt-in depende de cuánto empuje la pantalla de registro a pulsar sí, y nadie en el hilo la había visto todavía.
+***** Comments
+- Venden anuncios basados en datos personales si aceptas. Entrenan modelos de IA con datos anonimizados. (Lo cual no es realmente posible hacer a fondo)
+- Health 100 es filial de CVS. Pero la app sigue siendo opcional, e incluso si la usas, vincular servicios fuera de CVS también es opcional.
+- Empujar productos dirigidos a personas en momentos vulnerables usando su información privada cuando hay implicaciones de salud: puede que el enfoque sea nuevo, pero los principios que se violan son viejos.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Datenschutz- und Sicherheitshinweis: Datenschutzrichtlinie für Health100-Gesundheitsakten
+***** TLDR
+Das ist die Datenschutzrichtlinie für die persönliche Gesundheitsakte von Health100, betrieben von Health 100 Personal Health Records, LLC, laut Kommentaren eine Tochter von CVS Health. Die App kann Daten von Ärzten und deren Praxissystemen abrufen. Sie erhebt psychische und körperliche Gesundheitsdaten und nutzt sie, auch sensible, für gezielte Werbung, "Verkauf" und "Weitergabe" nur mit Einwilligung bei der Registrierung; die Schalter "Personalisierte Angebote" und "Zustimmung zum Verkauf" schalten das später ab. Sobald Daten aus einer HIPAA-geschützten Quelle in die App übertragen sind, "unterliegen sie nicht HIPAA". Anonymisierte Daten dürfen kommerziell genutzt werden, auch für Datenmodelle. KI-Chatfunktionen können von Drittanbietern betrieben und "mit Ihren Eingaben trainiert" werden. Bei Fusion oder Insolvenz können Daten übertragen werden. Laut Kommentaren zieht CVS seine App-Nutzer zu Health100 um.
+***** Take
+Die Werbeeinwilligung ist Opt-in, besser als bei den meisten Verbraucher-Apps, und ein Großteil des Threads stritt darüber, ob die App Pflicht ist (ist sie nicht, Nachbestellung per Telefon geht weiter). Entscheidend ist die HIPAA-Klausel. Wer seine Akten in diese App holt, verliert den HIPAA-Schutz, und danach schützt sie nur diese Richtlinie, die das Unternehmen nach Ankündigung ändern kann. Wie viel das Opt-in taugt, hängt davon ab, wie stark der Anmeldebildschirm zum Ja drängt, und den hatte im Thread noch niemand gesehen.
+***** Comments
+- Sie verkaufen Werbung auf Basis persönlicher Daten, wenn man zustimmt. Sie trainieren KI-Modelle mit anonymisierten Daten. (Was sich gründlich eigentlich nicht machen lässt)
+- Health 100 ist eine Tochter von CVS. Aber die App bleibt freiwillig, und selbst wenn man sie nutzt, ist die Verknüpfung mit Stellen außerhalb von CVS freiwillig.
+- Menschen in verletzlichen Momenten mithilfe ihrer privaten Daten gezielt Produkte mit gesundheitlichen Folgen aufzudrängen: Der Ansatz mag neu sein, die verletzten Prinzipien sind alt.
+** An Open Letter and Public Petition to the United States Congress :ai:openweights:policy:firstamendment:trace-act:
+:PROPERTIES:
+:ID:       50913048
+:URL:      https://openintelligence.foundation/protect-open-models/
+:HN_URL:   https://news.ycombinator.com/item?id=50913048
+:POINTS:   236
+:COMMENTS: 80
+:BY:       blueSky1989
+:END:
+
+*** TLDR
+The Open Intelligence Foundation's open letter, originally titled "Protect Open Models. Protect Free Speech. Protect American Innovation.", asks Congress to protect open-source and open-weight AI. Its main target is the bipartisan TRACE Act (H.R. 11301), which would make platforms collect identifying information from anyone uploading or downloading designated foreign-origin AI models and their derivatives. The letter argues model weights are protected expression, citing Lamont v. Postmaster General, Bernstein, Junger v. Daley, Sorrell and McIntyre, while conceding no court has ruled on weights. It also flags the Ban Artificial Superintelligence Act, SAFE AI Act, MONITOR Act, RSI Safety Act and export rules. Five asks: reject TRACE as written, protect computational expression and anonymous inquiry, preserve open weights, prevent regulatory capture, and keep regulation evidence-based. The site buckled under HN traffic, and the signatory list was empty when commenters checked.
+
+*** Take
+The legal argument is the strongest part. Lamont struck down a registration step for receiving foreign political mail, which is close to what TRACE would require for model downloads. The risk section is weak: it answers concerns about cyber capability with "downloading a model is not a crime" and nothing more. The thread split on that same point, between people who fear a few labs controlling access and people asking what happens when frontier-level cyber capability ships as open weights six months later. We covered the TRACE Act itself on 11 December; this is the organized pushback.
+
+*** Comments
+
+**** est31
+:PROPERTIES:
+:COMMENT_ID: 50913435
+:END:
+AI without open models will suck badly. Eventually only the large labs will remain. Then we'll have high prices, i.e. pricing models not per token but ones that take a tax on the value you create.
+
+**** bergpeter
+:PROPERTIES:
+:COMMENT_ID: 50913482
+:END:
+It seems like maybe having Fable (or "Model 7") level open weight models available 6 months from now with no safeguards might not be that great.
+
+**** NetOpWibby
+:PROPERTIES:
+:COMMENT_ID: 50913518
+:END:
+LOL, "signatories" is empty.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+致美国国会的公开信与公众请愿
+***** TLDR
+Open Intelligence Foundation 的公开信原标题为“保护开放模型，保护言论自由，保护美国创新”，呼吁国会保护开源和开放权重 AI。主要矛头指向两党共同提出的 TRACE 法案（H.R. 11301），该法案要求平台收集上传或下载指定外国来源 AI 模型及其衍生品的用户身份信息。信中援引 Lamont v. Postmaster General、Bernstein、Junger v. Daley、Sorrell 和 McIntyre 等案例，主张模型权重属于受保护的表达，同时承认尚无法院就权重作出裁决。信中还点名了《禁止人工超级智能法案》、SAFE AI 法案、MONITOR 法案、RSI 安全法案和出口管制。五项诉求：否决现行版本的 TRACE、保护计算表达和匿名研究、保留开放权重、防止监管俘获、坚持基于证据的监管。网站被 HN 流量压垮，评论者查看时签名列表还是空的。
+***** Take
+法律论证是最有力的部分。Lamont 案推翻了接收外国政治邮件需登记的要求，这与 TRACE 对模型下载的要求很接近。风险部分很弱：面对网络攻击能力的担忧，只回答了一句“下载模型不是犯罪”。帖子也在这一点上分裂：一方担心少数实验室控制访问，另一方追问当前沿级网络攻击能力在六个月后以开放权重发布时会怎样。我们在 12 月 11 日报道过 TRACE 法案本身，这是有组织的反击。
+***** Comments
+- 没有开放模型的 AI 会非常糟糕。最终只剩下大实验室。然后价格会很高，也就是不按 token 计价，而是对你创造的价值抽税。
+- 六个月后出现没有任何防护措施的 Fable（或“Model 7”）级别开放权重模型，可能不是什么好事。
+- 哈哈，“签名人”是空的。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+米国議会への公開書簡と請願
+***** TLDR
+Open Intelligence Foundationの公開書簡で、原題は「オープンモデルを守れ。言論の自由を守れ。米国のイノベーションを守れ。」。議会にオープンソースとオープンウェイトAIの保護を求める。主な標的は超党派のTRACE法（H.R. 11301）で、指定された外国由来のAIモデルとその派生物をアップロード・ダウンロードする者の身元情報収集をプラットフォームに義務付ける。書簡はLamont対郵政長官、Bernstein、Junger対Daley、Sorrell、McIntyreを引き、モデルの重みは保護される表現だと主張するが、重みについての判決はまだないと認めている。人工超知能禁止法、SAFE AI法、MONITOR法、RSI安全法、輸出規制も懸念に挙げる。要求は5つ：現行案のTRACE否決、計算的表現と匿名の研究の保護、オープンウェイトの維持、規制の虜の防止、証拠に基づく規制。サイトはHNのアクセスで落ち、コメント者が確認した時点で署名者リストは空だった。
+***** Take
+最も強いのは法的な議論だ。Lamont判決は外国の政治郵便を受け取るための登録手続きを無効にしたもので、TRACEがモデルのダウンロードに求めることに近い。リスクの部分は弱く、サイバー能力への懸念に「モデルのダウンロードは犯罪ではない」と答えるだけだ。スレッドも同じ点で割れた。少数のラボがアクセスを握ることを恐れる側と、最先端級のサイバー能力が半年後にオープンウェイトで出たらどうなるかを問う側だ。TRACE法自体は12月11日に取り上げた。これは組織的な反撃だ。
+***** Comments
+- オープンモデルのないAIはひどいことになる。最終的に大手ラボしか残らない。そうなれば価格は高くなり、トークン単位ではなく、生み出した価値に課税するような料金体系になる。
+- 安全策のないFable（あるいは「Model 7」）級のオープンウェイトモデルが半年後に出回るのは、あまり良くないかもしれない。
+- 笑、「署名者」が空だ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+미국 의회에 보내는 공개 서한 및 청원
+***** TLDR
+Open Intelligence Foundation의 공개 서한으로, 원제는 '오픈 모델을 지켜라. 표현의 자유를 지켜라. 미국의 혁신을 지켜라.'이다. 의회에 오픈소스·오픈 웨이트 AI 보호를 요구한다. 주된 표적은 초당적 TRACE 법안(H.R. 11301)으로, 지정된 외국산 AI 모델과 그 파생물을 올리거나 내려받는 사람의 신원 정보를 플랫폼이 수집하도록 한다. 서한은 Lamont v. Postmaster General, Bernstein, Junger v. Daley, Sorrell, McIntyre 판례를 들어 모델 가중치가 보호받는 표현이라고 주장하지만, 가중치에 대한 판결은 아직 없다고 인정한다. 인공초지능 금지법, SAFE AI 법, MONITOR 법, RSI 안전법, 수출 규제도 우려로 든다. 요구는 다섯 가지다: 현행 TRACE 거부, 계산적 표현과 익명 연구 보호, 오픈 웨이트 보존, 규제 포획 방지, 증거 기반 규제. 사이트는 HN 트래픽에 다운됐고, 댓글러들이 확인했을 때 서명자 목록은 비어 있었다.
+***** Take
+가장 강한 부분은 법적 논거다. Lamont 판결은 외국 정치 우편물을 받기 위한 등록 절차를 무효화했는데, TRACE가 모델 다운로드에 요구하는 것과 비슷하다. 위험에 관한 부분은 약하다. 사이버 역량에 대한 우려에 '모델을 내려받는 건 범죄가 아니다'라고만 답한다. 스레드도 같은 지점에서 갈렸다. 소수 연구소의 접근 통제를 두려워하는 쪽과, 최첨단 수준의 사이버 역량이 6개월 뒤 오픈 웨이트로 풀리면 어떻게 되느냐고 묻는 쪽이다. TRACE 법안 자체는 12월 11일에 다뤘다. 이번 건은 조직적인 반발이다.
+***** Comments
+- 오픈 모델이 없는 AI는 형편없을 것이다. 결국 대형 연구소만 남는다. 그러면 가격이 비싸지고, 토큰당이 아니라 당신이 만든 가치에 세금을 매기는 요금제가 될 것이다.
+- 안전장치 없는 Fable(또는 'Model 7')급 오픈 웨이트 모델이 6개월 뒤에 풀리는 건 그리 좋지 않을 수도 있다.
+- ㅋㅋ '서명자'가 비어 있다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Carta abierta y petición pública al Congreso de los Estados Unidos
+***** TLDR
+La carta abierta de la Open Intelligence Foundation, titulada originalmente "Protejan los modelos abiertos. Protejan la libertad de expresión. Protejan la innovación estadounidense.", pide al Congreso proteger la IA de código y pesos abiertos. Su blanco principal es la TRACE Act bipartidista (H.R. 11301), que obligaría a las plataformas a recoger datos de identidad de quien suba o descargue modelos de IA de origen extranjero designados y sus derivados. La carta sostiene que los pesos son expresión protegida, citando Lamont v. Postmaster General, Bernstein, Junger v. Daley, Sorrell y McIntyre, aunque admite que ningún tribunal se ha pronunciado sobre pesos. También señala la Ban Artificial Superintelligence Act, SAFE AI Act, MONITOR Act, RSI Safety Act y controles de exportación. Cinco peticiones: rechazar TRACE tal como está, proteger la expresión computacional y la investigación anónima, preservar los pesos abiertos, evitar la captura regulatoria y regular con base en evidencia. El sitio cayó por el tráfico de HN y la lista de firmantes estaba vacía cuando la miraron los comentaristas.
+***** Take
+El argumento jurídico es lo más sólido. Lamont anuló un registro para recibir correo político extranjero, algo cercano a lo que TRACE exigiría para descargar modelos. La parte de riesgos es floja: responde a la preocupación por capacidades ofensivas con "descargar un modelo no es delito" y nada más. El hilo se dividió justo ahí, entre quienes temen que unos pocos laboratorios controlen el acceso y quienes preguntan qué pasa cuando capacidades ofensivas de nivel frontera salgan como pesos abiertos seis meses después. Cubrimos la TRACE Act el 11 de diciembre; esta es la respuesta organizada.
+***** Comments
+- La IA sin modelos abiertos será malísima. Al final solo quedarán los grandes laboratorios. Entonces tendremos precios altos, es decir, no por token sino modelos que cobren un impuesto sobre el valor que creas.
+- Tener modelos de pesos abiertos del nivel de Fable (o "Model 7") disponibles dentro de 6 meses sin salvaguardas quizá no sea tan buena idea.
+- JAJA, la lista de "firmantes" está vacía.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Offener Brief und öffentliche Petition an den US-Kongress
+***** TLDR
+Der offene Brief der Open Intelligence Foundation, ursprünglich betitelt "Schützt offene Modelle. Schützt die Meinungsfreiheit. Schützt amerikanische Innovation.", fordert den Kongress auf, Open-Source- und Open-Weight-KI zu schützen. Hauptziel ist der parteiübergreifende TRACE Act (H.R. 11301), der Plattformen verpflichten würde, Identitätsdaten aller zu erfassen, die bestimmte KI-Modelle ausländischer Herkunft und deren Ableitungen hoch- oder herunterladen. Der Brief argumentiert, Modellgewichte seien geschützte Meinungsäußerung, und zitiert Lamont v. Postmaster General, Bernstein, Junger v. Daley, Sorrell und McIntyre, räumt aber ein, dass noch kein Gericht über Gewichte entschieden hat. Genannt werden auch Ban Artificial Superintelligence Act, SAFE AI Act, MONITOR Act, RSI Safety Act und Exportregeln. Fünf Forderungen: TRACE in dieser Form ablehnen, rechnerische Äußerung und anonyme Forschung schützen, offene Gewichte erhalten, Regulierungsvereinnahmung verhindern, evidenzbasiert regulieren. Die Seite brach unter dem HN-Ansturm zusammen, und die Unterzeichnerliste war leer, als Kommentatoren nachsahen.
+***** Take
+Am stärksten ist die juristische Argumentation. Lamont kippte eine Registrierungspflicht für den Empfang ausländischer politischer Post, was dem nahekommt, was TRACE für Modell-Downloads verlangen würde. Der Risikoteil ist schwach: Auf Sorgen über Cyberfähigkeiten antwortet er nur mit "ein Modell herunterzuladen ist kein Verbrechen". Der Thread spaltete sich genau dort, zwischen denen, die fürchten, dass wenige Labore den Zugang kontrollieren, und denen, die fragen, was passiert, wenn Cyberfähigkeiten auf Frontier-Niveau sechs Monate später als offene Gewichte erscheinen. Den TRACE Act selbst hatten wir am 11. Dezember; dies ist der organisierte Gegenwind.
+***** Comments
+- KI ohne offene Modelle wird richtig schlecht. Am Ende bleiben nur die großen Labore. Dann gibt es hohe Preise, also keine Abrechnung pro Token, sondern Modelle, die eine Steuer auf den von dir geschaffenen Wert erheben.
+- Offene Modelle auf Fable-Niveau (oder "Model 7") in 6 Monaten ohne Schutzmaßnahmen verfügbar zu haben, ist vielleicht keine so gute Idee.
+- LOL, die Liste der "Unterzeichner" ist leer.
