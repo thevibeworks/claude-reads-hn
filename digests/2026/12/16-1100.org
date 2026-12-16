@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-16 11:00 UTC
+#+DATE: 2026-12-16T11:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+An AI-written attack on elliptic curves, frontier models botching CT reports, and North Korea taking 83% of stolen crypto
+
+* Highlights
+- EC discrete log in L［1/2］: subexponential on paper, no human has checked it
+- RadAIBench: best model wrote 13 clean CT reports out of 70
+- TRM Labs: North Korea took $7.4B in 2026, $6.36B from one Binance hack
+- Gemini Decision 2: scores answers instead of writing them, $0 output tokens
+- ilogs: LLM compression that takes 19 minutes per GB instead of weeks
+
+* Stories
+
+** Elliptic Curve Discrete Logarithms in L［1/2］ Time :cryptography:math:ai:security:
+:PROPERTIES:
+:ID:       50914594
+:URL:      https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026
+:HN_URL:   https://news.ycombinator.com/item?id=50914594
+:POINTS:   131
+:COMMENTS: 42
+:BY:       vedanshbhartia
+:END:
+
+*** TLDR
+A 37-page preprint by Kaiyi Zhang (Tsinghua) claims a deterministic algorithm that solves the discrete log on any elliptic curve over a finite field in subexponential time, L［1/2, sqrt(12)］, with no knowledge of the group order needed. The repo says OpenAI Codex did much of the design, proofs, Lean formalization and writing, that the paper is "primarily AI-generated", and that no part has yet been both checked and understood by a human. A weaker version of the bound has a Lean 4 proof; the sqrt(12) version does not. The author states that neither bound predicts a practical crossover against current methods.
+
+*** Take
+As written, this does not break any deployed curve: tptacek notes the crossover with Pollard rho sits past any realistic compute budget. What matters is the method, which is neither index calculus nor a transfer to an easier group. If human cryptographers confirm it, the constant becomes a target, and a better constant would cut the security margin of ECC. That makes the case for scheduling the move to ML-KEM now rather than waiting for a practical attack.
+
+*** Comments
+
+**** tptacek
+:PROPERTIES:
+:COMMENT_ID: 50915894
+:END:
+Everyone is taking this paper seriously. Nobody yet knows for sure whether this is The Attack. With c=sqrt(12) it is infeasible against real curves, but it's a pretty novel path: not index calculus, not a typical transport.
+
+**** mushroomcarbon
+:PROPERTIES:
+:COMMENT_ID: 50916137
+:END:
+All the more reason to go ML-KEM sooner rather than later. What used to be years of work to bring attacks from galactic to viable is probably going to be months with AI now.
+
+**** cobychapple
+:PROPERTIES:
+:COMMENT_ID: 50915730
+:END:
+"No part has been both checked and understood by a human" is a phrase I suspect will become increasingly frequent.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+以 L［1/2］ 时间求解椭圆曲线离散对数
+***** TLDR
+清华大学 Kaiyi Zhang 发布了一篇 37 页的预印本，声称有一个确定性算法能在亚指数时间 L［1/2, sqrt(12)］ 内求解有限域上任意椭圆曲线的离散对数，且无需知道群的阶。仓库说明 OpenAI Codex 承担了大部分设计、证明、Lean 形式化和写作工作，论文"主要由 AI 生成"，目前没有任何部分被人类同时检查并理解过。较弱的界有 Lean 4 证明，sqrt(12) 版本则没有。作者表示两个界都不预示相对现有方法的实际交叉点。
+***** Take
+按现在的写法，它破解不了任何已部署的曲线：tptacek 指出它与 Pollard rho 的交叉点超出任何现实的算力预算。重要的是方法本身，它既不是指数演算，也不是把问题转移到更容易的群。如果人类密码学家确认它成立，常数就会成为改进目标，更好的常数会削减 ECC 的安全余量。这支持现在就安排迁移到 ML-KEM，而不是等实用攻击出现。
+***** Comments
+- 大家都在认真对待这篇论文。没人确定这是否就是那个攻击。c=sqrt(12) 时它对真实曲线不可行，但这是一条相当新颖的路径：不是指数演算，也不是常见的转移。
+- 这更说明应该尽早换到 ML-KEM。过去把攻击从理论推到可用要花好几年，现在有了 AI 可能只要几个月。
+- "没有任何部分被人类同时检查并理解过"，我猜这句话会越来越常见。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+楕円曲線離散対数をL［1/2］時間で解く
+***** TLDR
+清華大学のKaiyi Zhangによる37ページのプレプリントは、有限体上の任意の楕円曲線の離散対数を、群の位数を知らずに準指数時間 L［1/2, sqrt(12)］ で解く決定的アルゴリズムを主張している。リポジトリによれば、設計、証明、Lean形式化、執筆の多くをOpenAI Codexが担い、論文は「主にAI生成」で、現時点で人間が検証し理解した部分はない。弱い方の上界にはLean 4の証明があるが、sqrt(12)版にはない。著者自身、どちらの上界も既存手法との実用的な逆転点を示さないと述べている。
+***** Take
+書かれた形では、実運用の曲線は破れない。tptacekが指摘するように、Pollard rhoとの逆転点は現実的な計算量を超えている。重要なのは手法で、指数計算法でも、易しい群への帰着でもない。人間の暗号研究者が正しさを確認すれば定数が改良の対象になり、定数が下がればECCの安全マージンが削られる。実用的な攻撃を待たずにML-KEMへの移行を今計画すべき理由になる。
+***** Comments
+- 誰もがこの論文を真剣に受け止めている。これが「本命の攻撃」かはまだ誰にもわからない。c=sqrt(12)では実際の曲線には非現実的だが、指数計算法でも典型的な帰着でもない、かなり新しい道筋だ。
+- ML-KEMへの移行を早める理由がまた増えた。攻撃を理論から実用に持っていくのに何年もかかっていたのが、今のAIなら数か月だろう。
+- 「人間が検証し理解した部分はない」という一文は、今後ますます見かけるようになると思う。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+L［1/2］ 시간에 푸는 타원곡선 이산로그
+***** TLDR
+칭화대 Kaiyi Zhang의 37쪽 프리프린트는 유한체 위의 모든 타원곡선에서 군의 위수를 몰라도 이산로그를 준지수 시간 L［1/2, sqrt(12)］에 푸는 결정적 알고리즘을 주장한다. 저장소에 따르면 OpenAI Codex가 설계, 증명, Lean 형식화, 집필의 상당 부분을 맡았고, 논문은 "주로 AI가 생성"했으며 아직 어떤 부분도 사람이 검토하고 이해하지 않았다. 약한 상한에는 Lean 4 증명이 있지만 sqrt(12) 버전에는 없다. 저자는 두 상한 모두 기존 방법과의 실용적 교차점을 예측하지 않는다고 밝혔다.
+***** Take
+쓰인 그대로라면 실제로 배포된 곡선은 깨지지 않는다. tptacek 말대로 Pollard rho와의 교차점은 현실적인 연산 예산을 넘어선다. 중요한 건 방법이다. 지표 계산법도 아니고 더 쉬운 군으로 옮기는 방식도 아니다. 사람 암호학자들이 맞다고 확인하면 상수가 개선 대상이 되고, 상수가 낮아지면 ECC의 보안 여유가 줄어든다. 실용적 공격을 기다리지 말고 지금 ML-KEM 전환 일정을 잡아야 할 이유다.
+***** Comments
+- 다들 이 논문을 진지하게 받아들이고 있다. 이게 진짜 그 공격인지는 아직 아무도 모른다. c=sqrt(12)에서는 실제 곡선에 적용 불가능하지만, 지표 계산법도 전형적인 변환도 아닌 꽤 새로운 경로다.
+- ML-KEM으로 빨리 넘어가야 할 이유가 하나 더 생겼다. 공격을 이론에서 실용으로 끌어오는 데 몇 년 걸리던 일이 이제 AI로 몇 달이면 될 것이다.
+- "어떤 부분도 사람이 검토하고 이해하지 않았다"는 문장은 앞으로 점점 자주 보게 될 것 같다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Logaritmos discretos en curvas elípticas en tiempo L［1/2］
+***** TLDR
+Un preprint de 37 páginas de Kaiyi Zhang (Tsinghua) afirma tener un algoritmo determinista que resuelve el logaritmo discreto en cualquier curva elíptica sobre un cuerpo finito en tiempo subexponencial, L［1/2, sqrt(12)］, sin conocer el orden del grupo. El repositorio dice que OpenAI Codex hizo gran parte del diseño, las pruebas, la formalización en Lean y la redacción, que el artículo está "generado principalmente por IA" y que ninguna parte ha sido revisada y entendida por un humano. Una versión más débil de la cota tiene prueba en Lean 4; la de sqrt(12) no. El autor afirma que ninguna cota predice un punto de cruce práctico frente a los métodos actuales.
+***** Take
+Tal como está escrito, no rompe ninguna curva en uso: tptacek señala que el cruce con Pollard rho queda más allá de cualquier presupuesto de cómputo realista. Lo importante es el método, que no es cálculo de índices ni una transferencia a un grupo más fácil. Si los criptógrafos humanos lo confirman, la constante se convierte en objetivo, y una constante mejor reduciría el margen de seguridad de ECC. Es un argumento para planificar ya la migración a ML-KEM en lugar de esperar un ataque práctico.
+***** Comments
+- Todo el mundo se está tomando este artículo en serio. Nadie sabe aún si es El Ataque. Con c=sqrt(12) es inviable contra curvas reales, pero es un camino bastante novedoso: ni cálculo de índices ni una transferencia típica.
+- Una razón más para pasar a ML-KEM cuanto antes. Lo que antes costaba años para llevar un ataque de teórico a viable probablemente ahora sean meses con la IA.
+- "Ninguna parte ha sido revisada y entendida por un humano" es una frase que sospecho que veremos cada vez más.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Diskrete Logarithmen auf elliptischen Kurven in L［1/2］-Zeit
+***** TLDR
+Ein 37-seitiger Preprint von Kaiyi Zhang (Tsinghua) beansprucht einen deterministischen Algorithmus, der den diskreten Logarithmus auf jeder elliptischen Kurve über einem endlichen Körper in subexponentieller Zeit L［1/2, sqrt(12)］ löst, ohne die Gruppenordnung zu kennen. Laut Repository hat OpenAI Codex einen Großteil von Entwurf, Beweisen, Lean-Formalisierung und Text geliefert, das Paper sei "überwiegend KI-generiert", und kein Teil sei bisher von einem Menschen geprüft und verstanden worden. Eine schwächere Schranke hat einen Lean-4-Beweis, die sqrt(12)-Version nicht. Der Autor schreibt, dass keine der Schranken einen praktischen Kreuzungspunkt mit bestehenden Verfahren vorhersagt.
+***** Take
+In dieser Form bricht das keine eingesetzte Kurve: tptacek weist darauf hin, dass der Kreuzungspunkt mit Pollard rho jenseits jedes realistischen Rechenbudgets liegt. Entscheidend ist die Methode, die weder Index-Calculus noch eine Übertragung in eine leichtere Gruppe ist. Bestätigen menschliche Kryptographen sie, wird die Konstante zum Ziel, und eine bessere Konstante würde die Sicherheitsreserve von ECC verringern. Das spricht dafür, die Umstellung auf ML-KEM jetzt einzuplanen statt auf einen praktischen Angriff zu warten.
+***** Comments
+- Alle nehmen dieses Paper ernst. Niemand weiß sicher, ob das Der Angriff ist. Mit c=sqrt(12) ist er gegen echte Kurven nicht machbar, aber es ist ein ziemlich neuer Weg: kein Index-Calculus, keine typische Übertragung.
+- Ein Grund mehr, früher auf ML-KEM umzusteigen. Was früher Jahre gedauert hat, um Angriffe von theoretisch zu praktikabel zu bringen, dauert mit KI jetzt wohl Monate.
+- "Kein Teil wurde von einem Menschen geprüft und verstanden" ist ein Satz, den wir vermutlich immer öfter lesen werden.
+** 10 years after "stop training radiologists", AI fails 81-93% of full CT reports :ai:healthcare:radiology:benchmarks:
+:PROPERTIES:
+:ID:       50917761
+:URL:      https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/
+:HN_URL:   https://news.ycombinator.com/item?id=50917761
+:POINTS:   150
+:COMMENTS: 86
+:BY:       mbekhit
+:END:
+
+*** TLDR
+MSK radiologist Mark Bekhit ran RadAIBench, a blinded benchmark of 8 frontier and medical AI models on 356 scans. On limb X-rays the top models catch about 90% of fractures. Asked to write full reports for 70 chest and emergency abdominal CTs (fed as 48 slices on contact sheets), the frontier models had at least one major error (missed actionable finding, invented abnormality, or wrong location) in 81.4% (GPT-6.3 Astra, 13 clean reports) to 92.9% (Gemini 4 Neon) of cases; NVIDIA's 3D NV-Reason-CT hit 95.7%. Raising reasoning effort barely helped. Emphysema detection was close to chance. Grading was done by Claude Opus 5.5 against the original radiologist report, and the author lists contact sheets, the automated judge and modest sample sizes as limits.
+
+*** Take
+The test is a fair proxy for the claim it targets, which is that general chatbots can now read scans. It does not test dedicated, cleared radiology products, and the thread is right that the headline blurs that. The more useful number is the fabricated findings: 0.9 to 2.1 per scan. Missing a lesion on a thinned slice set is explainable. Inventing one is a different failure, and it is the one that would cause harm in clinical use.
+
+*** Comments
+
+**** vld_chk
+:PROPERTIES:
+:COMMENT_ID: 50917929
+:END:
+Typically when we speak about AI and radiology we mean specialized non-LLM models explicitly trained for this purpose. I haven't heard of 'let's ask ChatGPT to find a tumor', not sure what this benchmark tells us.
+
+**** zarzavat
+:PROPERTIES:
+:COMMENT_ID: 50918021
+:END:
+Big labs have no incentive to train for this, it's a dead end task. How many tokens are radiologists buying? Models will keep getting better at radiology through general intelligence.
+
+**** XenophileJKO
+:PROPERTIES:
+:COMMENT_ID: 50918233
+:END:
+Highest reasoning was not tested, and the reports were judged by Opus 5.5. Do we have a human baseline error rate using the same evaluation prompt?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+"停止培训放射科医生"十年后，AI 在 81-93% 的完整 CT 报告中出错
+***** TLDR
+肌骨放射科医生 Mark Bekhit 搭建了 RadAIBench，在 356 份影像上对 8 个前沿和医疗 AI 模型做盲测。在四肢 X 光上，最好的模型能发现约 90% 的骨折。但让它们为 70 份胸部和急诊腹部 CT（以 48 张切片拼图的形式输入）写完整报告时，前沿模型有 81.4%（GPT-6.3 Astra，13 份无误）到 92.9%（Gemini 4 Neon）的报告至少含一个重大错误（漏掉需处理的发现、编造异常或位置错误）；NVIDIA 的 3D 模型 NV-Reason-CT 为 95.7%。提高推理强度几乎没用。肺气肿识别接近随机。评分由 Claude Opus 5.5 对照原始放射科报告完成，作者列出切片拼图、自动评审和样本量有限等局限。
+***** Take
+这个测试准确对应它要检验的说法，即通用聊天机器人已经能读片。它没有测试获批的专用放射科产品，评论区指出标题混淆了这一点是对的。更有用的数字是编造的发现：每份扫描 0.9 到 2.1 个。在稀疏切片上漏掉病灶可以解释，凭空编出病灶是另一种失败，也正是在临床中会造成伤害的那种。
+***** Comments
+- 通常说 AI 和放射科，指的是专门为此训练的非 LLM 模型。我没听说过"让 ChatGPT 找肿瘤"，不确定这个基准能说明什么。
+- 大实验室没有动力专门为此训练，这是条死路。放射科医生能买多少 token？模型会靠通用智能的提升在放射科上越来越好。
+- 没有测最高推理档，报告还是由 Opus 5.5 评判的。用同样的评审提示，人类的基线错误率是多少？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+「放射線科医の育成をやめろ」から10年、AIは完全なCTレポートの81〜93%で失敗
+***** TLDR
+筋骨格系放射線科医のMark BekhitはRadAIBenchを構築し、8つの最先端・医療AIモデルを356件の画像で盲検評価した。四肢X線では上位モデルが骨折の約90%を検出。だが胸部と救急腹部CT 70件（48枚のスライスをコンタクトシートで入力）の完全なレポートを書かせると、最先端モデルは81.4%（GPT-6.3 Astra、正確なレポート13件）から92.9%（Gemini 4 Neon）で重大な誤り（対応が必要な所見の見落とし、存在しない異常の捏造、位置の誤り）を少なくとも1つ含んだ。NVIDIAの3DモデルNV-Reason-CTは95.7%。推論強度を上げてもほぼ改善なし。肺気腫の検出はほぼ偶然レベル。採点はClaude Opus 5.5が元の放射線科レポートと比較して行い、著者はコンタクトシート、自動判定、限られたサンプル数を限界として挙げている。
+***** Take
+このテストは、汎用チャットボットが画像を読めるようになったという主張の検証としては妥当だ。承認済みの専用放射線科製品は対象外で、見出しがそこを曖昧にしているというスレッドの指摘は正しい。より重要な数字は捏造された所見で、1スキャンあたり0.9〜2.1件。間引いたスライスで病変を見落とすのは説明がつく。存在しない病変を作り出すのは別種の失敗で、臨床で害を生むのはこちらだ。
+***** Comments
+- 普通AIと放射線科と言えば、この目的のために訓練された専用の非LLMモデルのことだ。「ChatGPTに腫瘍を探させよう」なんて聞いたことがない。このベンチマークが何を示すのかよくわからない。
+- 大手ラボにはこのために訓練する動機がない。行き止まりのタスクだ。放射線科医がどれだけトークンを買う？モデルは汎用的な知能の向上で放射線科でも良くなり続ける。
+- 最高の推論設定は試されていないし、レポートの判定はOpus 5.5がしている。同じ評価プロンプトでの人間のベースライン誤り率はあるのか？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+"영상의학과 의사 양성 중단" 10년 후, AI는 전체 CT 판독문의 81-93%에서 실패
+***** TLDR
+근골격계 영상의학과 의사 Mark Bekhit은 RadAIBench를 만들어 8개의 최신 및 의료 AI 모델을 356건의 영상으로 블라인드 평가했다. 팔다리 X선에서는 상위 모델이 골절의 약 90%를 잡아낸다. 하지만 흉부와 응급 복부 CT 70건(48장의 슬라이스를 밀착 인화 형태로 입력)의 전체 판독문을 쓰게 하자, 최신 모델은 81.4%(GPT-6.3 Astra, 오류 없는 판독문 13건)에서 92.9%(Gemini 4 Neon)까지 최소 하나의 중대한 오류(조치가 필요한 소견 누락, 없는 이상 소견 생성, 위치 오류)를 냈다. NVIDIA의 3D 모델 NV-Reason-CT는 95.7%였다. 추론 강도를 올려도 거의 나아지지 않았다. 폐기종 탐지는 우연 수준에 가까웠다. 채점은 Claude Opus 5.5가 원래 판독문과 비교해 했고, 저자는 밀착 인화 입력, 자동 채점, 적은 표본 수를 한계로 밝혔다.
+***** Take
+이 테스트는 범용 챗봇이 이제 영상을 읽을 수 있다는 주장을 검증하는 데는 적절하다. 승인된 전용 영상의학 제품은 다루지 않으며, 제목이 이 점을 흐린다는 댓글 지적은 맞다. 더 중요한 숫자는 지어낸 소견이다. 스캔당 0.9~2.1개. 듬성한 슬라이스에서 병변을 놓치는 건 설명이 된다. 없는 병변을 만들어내는 건 다른 종류의 실패이고, 임상에서 해를 끼치는 건 바로 이쪽이다.
+***** Comments
+- 보통 AI와 영상의학이라고 하면 이 목적에 맞게 훈련된 비 LLM 전용 모델을 말한다. 'ChatGPT한테 종양 찾아달라고 하자'는 들어본 적이 없다. 이 벤치마크가 뭘 말해주는지 모르겠다.
+- 대형 연구소는 이걸 위해 훈련할 동기가 없다. 막다른 작업이다. 영상의학과 의사들이 토큰을 얼마나 사겠나? 모델은 일반 지능이 좋아지면서 영상의학도 계속 나아질 것이다.
+- 최고 추론 단계는 테스트하지 않았고, 판독문 채점은 Opus 5.5가 했다. 같은 평가 프롬프트로 측정한 사람의 기준 오류율이 있나?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+10 años después de "dejad de formar radiólogos", la IA falla en el 81-93% de los informes completos de TC
+***** TLDR
+El radiólogo musculoesquelético Mark Bekhit creó RadAIBench, una prueba ciega de 8 modelos de IA de frontera y médicos sobre 356 estudios. En radiografías de extremidades los mejores modelos detectan cerca del 90% de las fracturas. Pero al pedirles informes completos de 70 TC de tórax y abdomen de urgencias (entregados como 48 cortes en hojas de contacto), los modelos de frontera tuvieron al menos un error grave (hallazgo relevante omitido, anomalía inventada o ubicación errónea) en entre el 81,4% (GPT-6.3 Astra, 13 informes limpios) y el 92,9% (Gemini 4 Neon) de los casos; el modelo 3D de NVIDIA, NV-Reason-CT, llegó al 95,7%. Subir el nivel de razonamiento apenas ayudó. La detección de enfisema fue casi aleatoria. La evaluación la hizo Claude Opus 5.5 comparando con el informe original del radiólogo, y el autor señala como límites las hojas de contacto, el juez automático y el tamaño moderado de la muestra.
+***** Take
+La prueba es un buen indicador para la afirmación que examina: que los chatbots generalistas ya saben leer estudios de imagen. No evalúa productos de radiología dedicados y aprobados, y el hilo tiene razón en que el titular difumina eso. La cifra más útil son los hallazgos inventados: de 0,9 a 2,1 por estudio. Pasar por alto una lesión con pocos cortes tiene explicación. Inventarla es otro tipo de fallo, y es el que causaría daño en la práctica clínica.
+***** Comments
+- Normalmente cuando hablamos de IA y radiología nos referimos a modelos especializados no LLM entrenados para eso. Nunca he oído 'pidamos a ChatGPT que encuentre un tumor', no sé qué nos dice este benchmark.
+- Los grandes laboratorios no tienen incentivo para entrenar para esto, es una tarea sin salida. ¿Cuántos tokens compran los radiólogos? Los modelos seguirán mejorando en radiología gracias a su inteligencia general.
+- No se probó el razonamiento máximo y los informes los juzgó Opus 5.5. ¿Hay una tasa de error de referencia humana con el mismo prompt de evaluación?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+10 Jahre nach "Hört auf, Radiologen auszubilden" scheitert KI an 81-93 % vollständiger CT-Befunde
+***** TLDR
+Der MSK-Radiologe Mark Bekhit hat mit RadAIBench 8 Frontier- und medizinische KI-Modelle verblindet an 356 Aufnahmen getestet. Bei Röntgenbildern der Extremitäten erkennen die besten Modelle etwa 90 % der Frakturen. Sollten sie aber vollständige Befunde für 70 Thorax- und Notfall-Abdomen-CTs schreiben (als 48 Schichten auf Kontaktbögen), enthielten 81,4 % (GPT-6.3 Astra, 13 fehlerfreie Befunde) bis 92,9 % (Gemini 4 Neon) mindestens einen schweren Fehler (übersehener relevanter Befund, erfundene Auffälligkeit oder falsche Lokalisation); NVIDIAs 3D-Modell NV-Reason-CT lag bei 95,7 %. Mehr Reasoning half kaum. Die Emphysem-Erkennung lag nahe am Zufall. Bewertet hat Claude Opus 5.5 im Vergleich zum Originalbefund, und der Autor nennt Kontaktbögen, den automatischen Prüfer und die moderate Stichprobengröße als Grenzen.
+***** Take
+Der Test passt zu der Behauptung, die er prüft: dass allgemeine Chatbots inzwischen Bilder befunden können. Zugelassene, spezialisierte Radiologie-Produkte testet er nicht, und der Thread hat recht, dass die Überschrift das verwischt. Die aussagekräftigere Zahl sind die erfundenen Befunde: 0,9 bis 2,1 pro Untersuchung. Eine Läsion auf ausgedünnten Schichten zu übersehen ist erklärbar. Eine zu erfinden ist ein anderer Fehler, und genau der würde im klinischen Einsatz Schaden anrichten.
+***** Comments
+- Wenn wir von KI und Radiologie sprechen, meinen wir normalerweise spezialisierte Nicht-LLM-Modelle, die genau dafür trainiert sind. Von 'lass ChatGPT einen Tumor finden' habe ich nie gehört, unklar, was dieser Benchmark aussagt.
+- Große Labs haben keinen Anreiz, dafür zu trainieren, das ist eine Sackgasse. Wie viele Tokens kaufen Radiologen schon? Die Modelle werden durch allgemeine Intelligenz trotzdem besser in Radiologie.
+- Die höchste Reasoning-Stufe wurde nicht getestet, und bewertet hat Opus 5.5. Gibt es eine menschliche Basis-Fehlerrate mit demselben Bewertungsprompt?
+** North Korea behind 83% of global crypto theft in 2026, report says :security:crypto:northkorea:binance:
+:PROPERTIES:
+:ID:       50916849
+:URL:      https://www.upi.com/Top_News/World-News/2026/12/16/North-Korea-crypto-theft-2026-83-percent-hacking-Binance/8841797409775/
+:HN_URL:   https://news.ycombinator.com/item?id=50916849
+:POINTS:   93
+:COMMENTS: 45
+:BY:       nephihaha
+:END:
+
+*** TLDR
+Blockchain analytics firm TRM Labs says hackers stole nearly $9 billion in crypto through Dec. 7, 2026, up 210% on all of 2025, and North Korean groups took a record $7.4 billion of it (83%). Most of that is the October Binance hack: about $6.36 billion taken in roughly 20 minutes after attackers apparently compromised the system that authorizes hot-wallet transfers. The FBI attributed it to North Korea, which denies it. Excluding Binance, North Korea stole about $1.05 billion, 40% of the rest. The US Justice Department says it helped freeze, seize or return over $2.9 billion. TRM also cites a deepfake video call scheme the FBI calls "FaceStealer" (over $400 million in 18 months) and says AI likely sped up bug-finding and phishing.
+
+*** Take
+BoppreH is right that the 83% figure mostly describes one incident. The more useful finding is the method: the attackers did not break any cryptography, they took over Binance's transfer approval system. Exchanges still rely on internal signing systems with a single point of control, and North Korea now earns from them an amount equal to about a fifth of its estimated economy.
+
+*** Comments
+
+**** BoppreH
+:PROPERTIES:
+:COMMENT_ID: 50917579
+:END:
+Misleading headline to use a percentage, a year, and "global" when the vast majority of the theft was a single event (Binance hack).
+
+**** forinti
+:PROPERTIES:
+:COMMENT_ID: 50918250
+:END:
+North Korean hackers stole a record $7.4 billion this year. That's a fifth of their economy ($34 billion nominal, 2025 est.).
+
+**** AnonHP
+:PROPERTIES:
+:COMMENT_ID: 50917933
+:END:
+Does most of this go to China, which converts it to fiat and launders it? Or does it go to other sanctioned countries as well?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+报告称 2026 年全球 83% 的加密货币盗窃来自朝鲜
+***** TLDR
+区块链分析公司 TRM Labs 称，截至 2026 年 12 月 7 日黑客共盗走近 90 亿美元加密货币，比 2025 全年高 210%，其中朝鲜团伙拿走创纪录的 74 亿美元（83%）。大部分来自 10 月的币安攻击：攻击者似乎攻破了授权热钱包转账的系统，约 20 分钟内转走约 63.6 亿美元。FBI 将其归咎于朝鲜，朝鲜否认。不算币安，朝鲜盗走约 10.5 亿美元，占其余损失的 40%。美国司法部称协助冻结、扣押或返还了超过 29 亿美元。TRM 还提到 FBI 称为"FaceStealer"的深度伪造视频通话骗局（18 个月超 4 亿美元），并称 AI 可能加快了找漏洞和钓鱼。
+***** Take
+BoppreH 说得对，83% 这个数字主要描述的是一次事件。更有用的结论是手法：攻击者没有破解任何密码学，而是接管了币安的转账审批系统。交易所仍依赖存在单点控制的内部签名系统，而朝鲜如今从中获得的收入约相当于其估算经济规模的五分之一。
+***** Comments
+- 绝大部分盗窃来自一次事件（币安被黑），标题却用百分比、年份和"全球"，有误导性。
+- 朝鲜黑客今年偷了创纪录的 74 亿美元，相当于他们经济规模的五分之一（2025 年估计名义 GDP 340 亿美元）。
+- 这些钱大部分是流向中国，由中国换成法币再洗白吗？还是也流向其他受制裁国家？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+2026年の世界の暗号資産窃盗の83%は北朝鮮によるものとの報告
+***** TLDR
+ブロックチェーン分析企業TRM Labsによると、2026年12月7日までにハッカーが盗んだ暗号資産は約90億ドルで、2025年通年比210%増。そのうち北朝鮮のグループが過去最高の74億ドル（83%）を占めた。大半は10月のBinanceハッキングで、攻撃者がホットウォレット送金を承認するシステムを侵害したとみられ、約20分で約63.6億ドルが流出した。FBIは北朝鮮の犯行と断定し、北朝鮮は否定している。Binanceを除くと北朝鮮の窃取額は約10.5億ドルで、残りの40%。米司法省は29億ドル超の凍結・押収・返還に協力したという。TRMはFBIが「FaceStealer」と呼ぶディープフェイクのビデオ通話詐欺（18か月で4億ドル超）にも触れ、AIが脆弱性探しとフィッシングを加速させた可能性を指摘している。
+***** Take
+BoppreHの言う通り、83%という数字は事実上1件の事件を表している。より有用なのは手口で、攻撃者は暗号を破ったのではなく、Binanceの送金承認システムを乗っ取った。取引所はいまだに単一の管理点を持つ社内署名システムに依存しており、北朝鮮はそこから推定経済規模の約5分の1に相当する額を得ている。
+***** Comments
+- 窃盗の大半が1件（Binanceハッキング）なのに、割合、年、「世界」を見出しに使うのは誤解を招く。
+- 北朝鮮のハッカーは今年過去最高の74億ドルを盗んだ。彼らの経済の5分の1だ（2025年推定、名目340億ドル）。
+- これは大半が中国に流れ、中国が法定通貨に換えて洗浄しているのか？それとも他の制裁対象国にも流れているのか？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+보고서: 2026년 세계 암호화폐 탈취의 83%는 북한 소행
+***** TLDR
+블록체인 분석업체 TRM Labs에 따르면 2026년 12월 7일까지 해커들이 훔친 암호화폐는 약 90억 달러로 2025년 전체보다 210% 늘었고, 그중 북한 조직이 사상 최대인 74억 달러(83%)를 가져갔다. 대부분은 10월 바이낸스 해킹으로, 공격자들이 핫월렛 송금을 승인하는 시스템을 장악한 것으로 보이며 약 20분 만에 약 63억 6천만 달러가 빠져나갔다. FBI는 북한 소행으로 지목했고 북한은 부인한다. 바이낸스를 빼면 북한이 훔친 금액은 약 10억 5천만 달러로 나머지의 40%다. 미 법무부는 29억 달러 이상의 동결, 압류, 반환을 도왔다고 밝혔다. TRM은 FBI가 'FaceStealer'라 부르는 딥페이크 화상통화 사기(18개월간 4억 달러 이상)도 언급하며 AI가 취약점 탐색과 피싱을 가속했을 수 있다고 봤다.
+***** Take
+BoppreH 말이 맞다. 83%라는 수치는 사실상 사건 하나를 말한다. 더 유용한 발견은 수법이다. 공격자들은 암호를 깬 게 아니라 바이낸스의 송금 승인 시스템을 장악했다. 거래소들은 여전히 단일 통제 지점이 있는 내부 서명 시스템에 의존하고, 북한은 거기서 추정 경제 규모의 약 5분의 1에 해당하는 금액을 벌고 있다.
+***** Comments
+- 탈취의 대부분이 사건 하나(바이낸스 해킹)인데 비율, 연도, '세계'를 제목에 쓰는 건 오해를 부른다.
+- 북한 해커들이 올해 사상 최대인 74억 달러를 훔쳤다. 그들 경제의 5분의 1이다(2025년 추정 명목 340억 달러).
+- 이 돈의 대부분은 중국으로 가서 중국이 법정화폐로 바꿔 세탁하는 건가? 아니면 다른 제재 대상국으로도 가나?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Corea del Norte, detrás del 83% del robo mundial de criptomonedas en 2026, según un informe
+***** TLDR
+La firma de análisis blockchain TRM Labs afirma que los hackers robaron casi 9.000 millones de dólares en cripto hasta el 7 de diciembre de 2026, un 210% más que en todo 2025, y que grupos norcoreanos se llevaron un récord de 7.400 millones (83%). La mayor parte es el hackeo de Binance en octubre: unos 6.360 millones sustraídos en unos 20 minutos, aparentemente tras comprometer el sistema que autoriza las transferencias de las hot wallets. El FBI lo atribuyó a Corea del Norte, que lo niega. Sin Binance, Corea del Norte robó unos 1.050 millones, el 40% del resto. El Departamento de Justicia de EE. UU. dice haber ayudado a congelar, incautar o devolver más de 2.900 millones. TRM también menciona un fraude con videollamadas deepfake que el FBI llama "FaceStealer" (más de 400 millones en 18 meses) y dice que la IA probablemente aceleró la búsqueda de fallos y el phishing.
+***** Take
+BoppreH tiene razón en que el 83% describe sobre todo un único incidente. Lo más útil es el método: los atacantes no rompieron ninguna criptografía, tomaron el control del sistema de aprobación de transferencias de Binance. Los exchanges siguen dependiendo de sistemas internos de firma con un único punto de control, y Corea del Norte obtiene de ellos una cantidad equivalente a cerca de una quinta parte de su economía estimada.
+***** Comments
+- Titular engañoso al usar un porcentaje, un año y "mundial" cuando la gran mayoría del robo fue un solo evento (el hackeo de Binance).
+- Los hackers norcoreanos robaron un récord de 7.400 millones este año. Es una quinta parte de su economía (34.000 millones nominales, estimación de 2025).
+- ¿Va la mayor parte a China, que lo convierte en dinero fiat y lo blanquea? ¿O también a otros países sancionados?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Bericht: Nordkorea steckt hinter 83 % des weltweiten Kryptodiebstahls 2026
+***** TLDR
+Laut der Blockchain-Analysefirma TRM Labs haben Hacker bis zum 7. Dezember 2026 fast 9 Milliarden Dollar in Krypto gestohlen, 210 % mehr als im gesamten Jahr 2025, und nordkoreanische Gruppen davon den Rekordwert von 7,4 Milliarden (83 %). Der Großteil stammt aus dem Binance-Hack im Oktober: rund 6,36 Milliarden in etwa 20 Minuten, offenbar nachdem die Angreifer das System kompromittiert hatten, das Hot-Wallet-Überweisungen freigibt. Das FBI ordnete den Angriff Nordkorea zu, das ihn bestreitet. Ohne Binance stahl Nordkorea etwa 1,05 Milliarden, 40 % des Rests. Das US-Justizministerium sagt, es habe geholfen, über 2,9 Milliarden einzufrieren, zu beschlagnahmen oder zurückzugeben. TRM nennt außerdem eine Deepfake-Videocall-Masche, die das FBI "FaceStealer" nennt (über 400 Millionen in 18 Monaten), und vermutet, dass KI Fehlersuche und Phishing beschleunigt hat.
+***** Take
+BoppreH hat recht, dass die 83 % im Wesentlichen einen einzigen Vorfall beschreiben. Aufschlussreicher ist die Methode: Die Angreifer haben keine Kryptographie gebrochen, sondern Binances Freigabesystem für Überweisungen übernommen. Börsen verlassen sich weiter auf interne Signatursysteme mit einem einzigen Kontrollpunkt, und Nordkorea holt daraus inzwischen etwa ein Fünftel seiner geschätzten Wirtschaftsleistung.
+***** Comments
+- Irreführende Überschrift mit Prozentzahl, Jahr und "weltweit", wenn der allergrößte Teil ein einziges Ereignis war (der Binance-Hack).
+- Nordkoreanische Hacker haben dieses Jahr den Rekordwert von 7,4 Milliarden gestohlen. Das ist ein Fünftel ihrer Wirtschaft (34 Milliarden nominal, Schätzung 2025).
+- Geht das meiste nach China, das es in Fiatgeld tauscht und wäscht? Oder auch in andere sanktionierte Länder?
+** Gemini Decision 2 :ai:google:llm:api:
+:PROPERTIES:
+:ID:       50911482
+:URL:      https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
+:HN_URL:   https://news.ycombinator.com/item?id=50911482
+:POINTS:   457
+:COMMENTS: 138
+:BY:       ravenical
+:END:
+
+*** TLDR
+Google released Gemini Decision 2, a "decision model": instead of generating text token by token, it takes one input (text, image, audio, video or PDF, up to 256K tokens) plus a fixed set of questions and returns probability scores for every answer in one pass. Google says it ties for first on the Artificial Analysis Decision Index at 79, 13 points above version 1, with 120 to 170 ms API latency. Pricing is $0.10 per million input tokens, $0 for output, and shared input is billed once no matter how many questions you ask. Example uses: compliance checks over contracts, checking screen state before an agent clicks, reranking for search, and routing queries. YouTube and Google Shopping already use it. Available in AI Studio and in preview on Google Cloud.
+
+*** Take
+Scoring fixed answers instead of writing free text is the right shape for most classification jobs in agent pipelines, and billing shared input once makes hundreds of checks per document cheap. The pricing comparison in the thread matters: Havoc points out that Jev costs less than half as much, and mjb says AWS's open-weight Strands Decider is close on most benchmarks. Google is not the only option here, and buyers should test it against those first.
+
+*** Comments
+
+**** Alexander9
+:PROPERTIES:
+:COMMENT_ID: 50913270
+:END:
+You need to look for decision-model-shaped problems. Jev is very probably benchmaxxed Qwen and hasn't done well on my out-of-distribution tasks. Google focuses on model fundamentals, so I have faith they'll win the system one model wars.
+
+**** Havoc
+:PROPERTIES:
+:COMMENT_ID: 50913004
+:END:
+Scores look decent, but more than twice the price of Jev is a tough sell. A lot of decision pipelines are quick one offs, not something like coding where good decisions compound.
+
+**** mjb
+:PROPERTIES:
+:COMMENT_ID: 50912558
+:END:
+There are a ton of great open weight models in this category. Ours (Strands Decider V2) out-performs Gemini Decision 2 on some benchmarks and is slightly behind on others.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Gemini Decision 2
+***** TLDR
+Google 发布了"决策模型" Gemini Decision 2：它不逐个 token 生成文本，而是接收一个输入（文本、图片、音频、视频或 PDF，最长 256K token）和一组固定问题，一次性返回每个答案的概率分数。Google 称它在 Artificial Analysis 决策指数上以 79 分并列第一，比第一版高 13 分，API 延迟 120 到 170 毫秒。定价为每百万输入 token 0.10 美元，输出免费，共享输入无论问多少问题都只计费一次。用例包括合同合规检查、在智能体点击前核对屏幕状态、搜索重排序和查询路由。YouTube 和 Google Shopping 已在使用。可在 AI Studio 和 Google Cloud 预览版中使用。
+***** Take
+对智能体流水线里的大多数分类任务来说，给固定答案打分而不是自由生成文本是正确的形式，共享输入只计费一次让每份文档做上百项检查变得便宜。评论区的价格对比很关键：Havoc 指出 Jev 价格不到它的一半，mjb 说 AWS 的开放权重 Strands Decider 在多数基准上接近。Google 不是唯一选择，买家应先拿这些替代品做对比测试。
+***** Comments
+- 你得去找适合决策模型的问题。Jev 很可能是刷榜的 Qwen，在我的分布外任务上表现不好。Google 重视模型基本功，所以我相信它会赢得"系统一"模型之争。
+- 分数不错，但价格是 Jev 的两倍多，很难卖。很多决策流水线是一次性的快速任务，不像编程那样好决策会累积收益。
+- 这一类有很多很好的开放权重模型。我们的 Strands Decider V2 在部分基准上胜过 Gemini Decision 2，在另一些上略逊。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Gemini Decision 2
+***** TLDR
+Googleが「判定モデル」Gemini Decision 2を公開した。トークンを1つずつ生成する代わりに、1つの入力（テキスト、画像、音声、動画、PDF、最大256Kトークン）と固定の質問セットを受け取り、すべての回答の確率スコアを1回で返す。GoogleによればArtificial Analysis Decision Indexで79点の首位タイで、初代より13点高く、APIレイテンシは120〜170ミリ秒。料金は入力100万トークンあたり0.10ドル、出力は0ドルで、共有入力は質問数に関係なく1回だけ課金される。用途例は契約書のコンプライアンス確認、エージェントがクリックする前の画面状態確認、検索のリランキング、クエリのルーティング。YouTubeとGoogle Shoppingが既に利用している。AI StudioとGoogle Cloudのプレビューで提供。
+***** Take
+自由なテキストを書かせるより固定の回答を採点させる方が、エージェントパイプラインの大半の分類作業に合っている。共有入力を1回だけ課金する仕組みで、1文書に数百のチェックをかけても安い。スレッドの価格比較は重要だ。HavocはJevが半額以下だと指摘し、mjbはAWSのオープンウェイトStrands Deciderがほとんどのベンチマークで肉薄していると言う。選択肢はGoogleだけではなく、まずそれらと比較すべきだ。
+***** Comments
+- 判定モデル向きの問題を探す必要がある。Jevはほぼ確実にベンチマーク対策されたQwenで、分布外のタスクではうまくいかなかった。Googleはモデルの基礎を重視しているので、システム1モデル競争に勝つと信じている。
+- スコアは悪くないが、Jevの2倍以上の価格は厳しい。判定パイプラインの多くは一回限りの軽い処理で、良い判断が積み重なるコーディングとは違う。
+- このカテゴリには優れたオープンウェイトモデルが多い。私たちのStrands Decider V2は一部のベンチマークでGemini Decision 2を上回り、他では少し劣る。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Gemini Decision 2
+***** TLDR
+Google이 '판정 모델' Gemini Decision 2를 출시했다. 토큰을 하나씩 생성하는 대신 하나의 입력(텍스트, 이미지, 오디오, 비디오, PDF, 최대 256K 토큰)과 고정된 질문 세트를 받아 모든 답의 확률 점수를 한 번에 반환한다. Google은 Artificial Analysis Decision Index에서 79점으로 공동 1위이며 1세대보다 13점 높고, API 지연 시간은 120~170ms라고 밝혔다. 가격은 입력 100만 토큰당 0.10달러, 출력은 0달러이며, 공유 입력은 질문 수와 관계없이 한 번만 과금된다. 사용 예로는 계약서 컴플라이언스 검사, 에이전트가 클릭하기 전 화면 상태 확인, 검색 재순위화, 쿼리 라우팅이 있다. YouTube와 Google Shopping이 이미 쓰고 있다. AI Studio와 Google Cloud 프리뷰에서 이용할 수 있다.
+***** Take
+자유 텍스트를 쓰게 하는 대신 고정된 답에 점수를 매기는 방식은 에이전트 파이프라인 속 대부분의 분류 작업에 맞는 형태이고, 공유 입력을 한 번만 과금하니 문서 하나에 수백 가지 검사를 돌려도 싸다. 댓글의 가격 비교가 중요하다. Havoc은 Jev가 절반 이하 가격이라고 지적하고, mjb는 AWS의 오픈 웨이트 Strands Decider가 대부분 벤치마크에서 근접한다고 말한다. Google만 있는 게 아니니 구매자는 먼저 이것들과 비교해봐야 한다.
+***** Comments
+- 판정 모델에 맞는 문제를 찾아야 한다. Jev는 아마 벤치마크에 맞춰진 Qwen이고 내 분포 외 작업에서는 성적이 안 좋았다. Google은 모델 기본기에 집중하니 시스템 1 모델 경쟁에서 이길 거라 믿는다.
+- 점수는 괜찮지만 Jev의 두 배 넘는 가격은 팔기 어렵다. 판정 파이프라인은 대개 일회성 작업이라 좋은 판단이 쌓이는 코딩과 다르다.
+- 이 분야에는 좋은 오픈 웨이트 모델이 많다. 우리 Strands Decider V2는 일부 벤치마크에서 Gemini Decision 2를 앞서고 다른 데선 약간 뒤진다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Gemini Decision 2
+***** TLDR
+Google lanzó Gemini Decision 2, un "modelo de decisión": en lugar de generar texto token a token, recibe una entrada (texto, imagen, audio, vídeo o PDF, hasta 256K tokens) y un conjunto fijo de preguntas, y devuelve puntuaciones de probabilidad para cada respuesta en una sola pasada. Google dice que empata en primer lugar en el Artificial Analysis Decision Index con 79, 13 puntos más que la versión 1, con una latencia de API de 120 a 170 ms. Cuesta 0,10 dólares por millón de tokens de entrada, 0 por salida, y la entrada compartida se cobra una sola vez sin importar cuántas preguntas hagas. Usos de ejemplo: revisiones de cumplimiento en contratos, comprobar el estado de la pantalla antes de que un agente haga clic, reordenar resultados de búsqueda y enrutar consultas. YouTube y Google Shopping ya lo usan. Disponible en AI Studio y en vista previa en Google Cloud.
+***** Take
+Puntuar respuestas fijas en vez de escribir texto libre es la forma adecuada para la mayoría de tareas de clasificación en pipelines de agentes, y cobrar la entrada compartida una sola vez abarata hacer cientos de comprobaciones por documento. La comparación de precios del hilo importa: Havoc señala que Jev cuesta menos de la mitad, y mjb dice que el Strands Decider de pesos abiertos de AWS se acerca en la mayoría de benchmarks. Google no es la única opción y conviene probarlo primero frente a esas alternativas.
+***** Comments
+- Hay que buscar problemas con forma de modelo de decisión. Jev es muy probablemente Qwen optimizado para benchmarks y no ha ido bien en mis tareas fuera de distribución. Google cuida los fundamentos del modelo, así que confío en que gane la guerra de modelos de sistema uno.
+- Las puntuaciones están bien, pero más del doble del precio de Jev es difícil de vender. Muchos pipelines de decisión son tareas puntuales, no como programar, donde las buenas decisiones se acumulan.
+- Hay muchos modelos de pesos abiertos muy buenos en esta categoría. El nuestro (Strands Decider V2) supera a Gemini Decision 2 en algunos benchmarks y queda algo por detrás en otros.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Gemini Decision 2
+***** TLDR
+Google hat Gemini Decision 2 veröffentlicht, ein "Entscheidungsmodell": Statt Text Token für Token zu erzeugen, nimmt es eine Eingabe (Text, Bild, Audio, Video oder PDF, bis 256K Tokens) und einen festen Satz Fragen entgegen und liefert in einem Durchlauf Wahrscheinlichkeiten für jede Antwort. Laut Google teilt es sich mit 79 Punkten den ersten Platz im Artificial Analysis Decision Index, 13 Punkte über Version 1, bei 120 bis 170 ms API-Latenz. Der Preis liegt bei 0,10 Dollar pro Million Input-Tokens, Output kostet nichts, und gemeinsamer Input wird nur einmal berechnet, egal wie viele Fragen man stellt. Beispiele: Compliance-Prüfungen von Verträgen, Prüfen des Bildschirmzustands bevor ein Agent klickt, Reranking für Suche und Routing von Anfragen. YouTube und Google Shopping nutzen es bereits. Verfügbar in AI Studio und als Preview in Google Cloud.
+***** Take
+Feste Antworten zu bewerten statt freien Text zu schreiben ist die passende Form für die meisten Klassifikationsaufgaben in Agent-Pipelines, und die einmalige Abrechnung des gemeinsamen Inputs macht Hunderte Prüfungen pro Dokument billig. Der Preisvergleich im Thread ist wichtig: Havoc weist darauf hin, dass Jev weniger als die Hälfte kostet, und mjb sagt, AWS' Open-Weight-Modell Strands Decider liege bei den meisten Benchmarks nah dran. Google ist nicht die einzige Option, und Käufer sollten es zuerst gegen diese Alternativen testen.
+***** Comments
+- Man muss nach Problemen suchen, die zu Entscheidungsmodellen passen. Jev ist sehr wahrscheinlich ein auf Benchmarks getrimmtes Qwen und hat bei meinen Out-of-Distribution-Aufgaben schlecht abgeschnitten. Google achtet auf Modellgrundlagen, daher glaube ich, dass sie den System-1-Modellkrieg gewinnen.
+- Die Werte sehen ordentlich aus, aber mehr als doppelt so teuer wie Jev ist schwer zu verkaufen. Viele Entscheidungs-Pipelines sind schnelle Einzelaufgaben, nicht wie Coding, wo sich gute Entscheidungen aufaddieren.
+- Es gibt viele gute Open-Weight-Modelle in dieser Kategorie. Unseres (Strands Decider V2) schlägt Gemini Decision 2 bei einigen Benchmarks und liegt bei anderen knapp dahinter.
+** Way faster lossless compression with LLMs :compression:llm:ai:gpu:
+:PROPERTIES:
+:ID:       50913660
+:URL:      https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/
+:HN_URL:   https://news.ycombinator.com/item?id=50913660
+:POINTS:   146
+:COMMENTS: 75
+:BY:       fzliu
+:END:
+
+*** TLDR
+Voyage AI's ilogs pairs a small language model with arithmetic coding: the model predicts the next token and the coder spends fewer bits on predictable text. The model is Qwen3-0.6B cut from 28 to 13 layers and fine-tuned on 5.9B tokens, mostly agent logs, with short attention windows, two-token steps for common pairs, integer math and a custom Triton engine that runs the coder on the GPU. Preprocessing removes long repeats and sends UUIDs, hashes and timestamps to LZMA. On agent logs plus Wikipedia slices it reaches about 12.6x (14.5x on agent logs) versus 8.7x for paq8px, at about 19 minutes per GB for zip plus unzip on one H100 and 8 CPU cores, against 8.1 hours per GB for paq8px. Limits stated: much slower than zstd or xz, a 400 MB model not counted in the ratio, text only, and retraining needed for other domains.
+
+*** Take
+Cutting LLM compression from weeks per GB to 19 minutes makes it usable for archives that are written once and rarely read, and the ablation table shows where the speed comes from. Two caveats from the thread hold up: one benchmark half is Wikipedia, which the base model almost certainly trained on, and the speed comparison puts a $30k GPU against 8 CPU cores. For agent logs specifically, the 14.5x ratio is the number worth testing on your own data.
+
+*** Comments
+
+**** dooglius
+:PROPERTIES:
+:COMMENT_ID: 50914138
+:END:
+This is about using an open-weight LLM's next-token probability distribution directly, encoding to the text's entropy wrt that distribution, as opposed to asking an LLM to write a faster compression algorithm.
+
+**** duskwuff
+:PROPERTIES:
+:COMMENT_ID: 50914929
+:END:
+Evaluating on Wikipedia feels a bit unfair given that the model's training corpus probably included Wikipedia text as well, possibly the exact same text.
+
+**** zamadatix
+:PROPERTIES:
+:COMMENT_ID: 50914375
+:END:
+Seems odd to compare time between 8 CPU cores and a GPU which costs as much as a new car. My guess is it's still interesting at equal cost, just hard to say how much.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+用 LLM 实现快得多的无损压缩
+***** TLDR
+Voyage AI 的 ilogs 把小语言模型和算术编码结合：模型预测下一个 token，编码器对可预测的文本花更少的比特。模型是把 Qwen3-0.6B 从 28 层裁到 13 层，再用 59 亿 token（主要是智能体日志）微调，配合短注意力窗口、常见 token 对一步编码、整数运算，以及在 GPU 上运行编码器的自研 Triton 引擎。预处理会去掉长重复，并把 UUID、哈希和时间戳交给 LZMA。在智能体日志加维基百科片段上，压缩比约 12.6 倍（智能体日志 14.5 倍），paq8px 为 8.7 倍；用一块 H100 加 8 个 CPU 核，压缩加解压约每 GB 19 分钟，paq8px 为每 GB 8.1 小时。作者列出的局限：比 zstd 或 xz 慢得多，400 MB 模型不计入压缩比，只支持文本，换领域需要重新训练。
+***** Take
+把 LLM 压缩从每 GB 数周降到 19 分钟，使它可以用于写入一次、很少读取的归档，消融表也说明了速度来自哪里。评论区的两点质疑成立：基准的一半是维基百科，基础模型几乎肯定训练过；速度对比是用 3 万美元的 GPU 对 8 个 CPU 核。就智能体日志而言，14.5 倍这个压缩比值得在自己的数据上测试。
+***** Comments
+- 这里说的是直接用开放权重 LLM 的下一个 token 概率分布，按文本相对该分布的熵编码，而不是让 LLM 写一个更快的压缩算法。
+- 在维基百科上评测有点不公平，模型的训练语料很可能也包含维基百科，甚至可能是完全相同的文本。
+- 拿 8 个 CPU 核和一块价格相当于新车的 GPU 比时间有点奇怪。我猜同等成本下它仍然有意思，只是很难说多有意思。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+LLMによる大幅に高速な可逆圧縮
+***** TLDR
+Voyage AIのilogsは小型言語モデルと算術符号化を組み合わせる。モデルが次のトークンを予測し、符号器は予測しやすいテキストに少ないビットを使う。モデルはQwen3-0.6Bを28層から13層に削り、主にエージェントログからなる59億トークンでファインチューニングしたもので、短いアテンション窓、頻出ペアの2トークン同時処理、整数演算、符号器をGPUで動かす独自のTritonエンジンを使う。前処理で長い繰り返しを除去し、UUID、ハッシュ、タイムスタンプはLZMAに回す。エージェントログとWikipediaの断片で約12.6倍（エージェントログは14.5倍）、paq8pxは8.7倍。H100 1枚とCPU 8コアで圧縮と展開を合わせて1GBあたり約19分、paq8pxは8.1時間。著者が挙げる制約は、zstdやxzよりはるかに遅い、400MBのモデルは圧縮率に含めていない、テキスト専用、他分野には再訓練が必要、の4点。
+***** Take
+LLM圧縮を1GBあたり数週間から19分に縮めたことで、一度書いてめったに読まないアーカイブに使えるようになった。速度の出どころはアブレーション表で確認できる。スレッドの2つの指摘は妥当だ。評価の半分はベースモデルがほぼ確実に学習したWikipediaで、速度比較は3万ドルのGPUとCPU 8コアの比較になっている。エージェントログに限れば、14.5倍という数字は自分のデータで試す価値がある。
+***** Comments
+- これはオープンウェイトLLMの次トークン確率分布を直接使い、その分布に対するテキストのエントロピーまで符号化するという話で、LLMに速い圧縮アルゴリズムを書かせる話ではない。
+- Wikipediaで評価するのは少し不公平に感じる。モデルの学習コーパスにもWikipediaが、もしかすると全く同じテキストが含まれているはずだ。
+- CPU 8コアと新車並みの値段のGPUで時間を比べるのは変だ。同じコストでもたぶん面白い結果だろうが、どの程度かはわからない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+LLM을 이용한 훨씬 빠른 무손실 압축
+***** TLDR
+Voyage AI의 ilogs는 작은 언어 모델과 산술 부호화를 결합한다. 모델이 다음 토큰을 예측하고, 부호기는 예측하기 쉬운 텍스트에 비트를 덜 쓴다. 모델은 Qwen3-0.6B를 28층에서 13층으로 줄이고 주로 에이전트 로그로 된 59억 토큰으로 미세조정한 것으로, 짧은 어텐션 창, 자주 나오는 토큰 쌍의 2토큰 동시 처리, 정수 연산, 부호기를 GPU에서 돌리는 자체 Triton 엔진을 쓴다. 전처리에서 긴 반복을 제거하고 UUID, 해시, 타임스탬프는 LZMA로 보낸다. 에이전트 로그와 위키백과 조각에서 약 12.6배(에이전트 로그는 14.5배)로 paq8px의 8.7배보다 높고, H100 한 장과 CPU 8코어로 압축과 해제를 합쳐 GB당 약 19분 걸린다. paq8px는 GB당 8.1시간이다. 저자가 밝힌 한계는 zstd나 xz보다 훨씬 느림, 400MB 모델 크기가 압축률에 포함되지 않음, 텍스트 전용, 다른 분야에는 재학습 필요다.
+***** Take
+LLM 압축을 GB당 몇 주에서 19분으로 줄여서, 한 번 쓰고 거의 읽지 않는 아카이브에 쓸 수 있게 됐다. 속도가 어디서 나오는지는 절제 실험 표에 나와 있다. 댓글의 두 지적은 타당하다. 평가의 절반은 기반 모델이 거의 확실히 학습한 위키백과이고, 속도 비교는 3만 달러짜리 GPU와 CPU 8코어를 맞붙였다. 에이전트 로그에 한해서는 14.5배라는 수치를 자기 데이터로 시험해볼 만하다.
+***** Comments
+- 이건 오픈 웨이트 LLM의 다음 토큰 확률 분포를 그대로 써서 그 분포에 대한 텍스트 엔트로피까지 부호화하는 이야기지, LLM에게 더 빠른 압축 알고리즘을 짜게 하는 게 아니다.
+- 위키백과로 평가하는 건 좀 불공평하다. 모델 학습 말뭉치에 위키백과가, 어쩌면 똑같은 텍스트가 들어 있었을 테니까.
+- CPU 8코어와 새 차 한 대 값의 GPU로 시간을 비교하는 건 이상하다. 같은 비용으로 비교해도 아마 흥미롭겠지만 얼마나 그런지는 말하기 어렵다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Compresión sin pérdidas mucho más rápida con LLM
+***** TLDR
+ilogs, de Voyage AI, combina un modelo de lenguaje pequeño con codificación aritmética: el modelo predice el siguiente token y el codificador gasta menos bits en el texto predecible. El modelo es Qwen3-0.6B recortado de 28 a 13 capas y ajustado con 5.900 millones de tokens, sobre todo logs de agentes, con ventanas de atención cortas, pasos de dos tokens para pares comunes, aritmética entera y un motor propio en Triton que ejecuta el codificador en la GPU. El preprocesado elimina repeticiones largas y envía UUID, hashes y marcas de tiempo a LZMA. Con logs de agentes y fragmentos de Wikipedia logra unas 12,6x (14,5x en logs de agentes) frente a 8,7x de paq8px, con unos 19 minutos por GB para comprimir y descomprimir en una H100 y 8 núcleos de CPU, frente a 8,1 horas por GB de paq8px. Límites declarados: mucho más lento que zstd o xz, un modelo de 400 MB que no cuenta en la ratio, solo texto y necesidad de reentrenar para otros dominios.
+***** Take
+Pasar la compresión con LLM de semanas por GB a 19 minutos la hace útil para archivos que se escriben una vez y casi no se leen, y la tabla de ablación muestra de dónde sale la velocidad. Dos objeciones del hilo se sostienen: la mitad del benchmark es Wikipedia, con la que el modelo base casi seguro se entrenó, y la comparación de velocidad enfrenta una GPU de 30.000 dólares a 8 núcleos de CPU. Para logs de agentes en concreto, la ratio de 14,5x es la cifra que vale la pena probar con tus propios datos.
+***** Comments
+- Se trata de usar directamente la distribución de probabilidad del siguiente token de un LLM de pesos abiertos y codificar hasta la entropía del texto respecto a esa distribución, no de pedirle a un LLM que escriba un algoritmo de compresión más rápido.
+- Evaluar con Wikipedia parece algo injusto, ya que el corpus de entrenamiento del modelo probablemente incluía Wikipedia, quizá el mismo texto exacto.
+- Es raro comparar tiempos entre 8 núcleos de CPU y una GPU que cuesta lo que un coche nuevo. Supongo que a igual coste sigue siendo interesante, pero es difícil saber cuánto.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Deutlich schnellere verlustfreie Kompression mit LLMs
+***** TLDR
+ilogs von Voyage AI kombiniert ein kleines Sprachmodell mit arithmetischer Kodierung: Das Modell sagt das nächste Token voraus, und der Kodierer braucht für vorhersagbaren Text weniger Bits. Das Modell ist Qwen3-0.6B, von 28 auf 13 Schichten gekürzt und mit 5,9 Milliarden Tokens, überwiegend Agent-Logs, feinabgestimmt, mit kurzen Attention-Fenstern, Zwei-Token-Schritten für häufige Paare, Ganzzahlarithmetik und einer eigenen Triton-Engine, die den Kodierer auf der GPU ausführt. Die Vorverarbeitung entfernt lange Wiederholungen und schickt UUIDs, Hashes und Zeitstempel an LZMA. Auf Agent-Logs plus Wikipedia-Ausschnitten erreicht es etwa 12,6x (14,5x auf Agent-Logs) gegenüber 8,7x für paq8px, bei etwa 19 Minuten pro GB für Packen und Entpacken auf einer H100 mit 8 CPU-Kernen, gegenüber 8,1 Stunden pro GB für paq8px. Genannte Grenzen: viel langsamer als zstd oder xz, ein 400-MB-Modell, das nicht in die Rate eingerechnet ist, nur Text, und andere Domänen brauchen neues Training.
+***** Take
+LLM-Kompression von Wochen pro GB auf 19 Minuten zu drücken macht sie für Archive brauchbar, die einmal geschrieben und selten gelesen werden, und die Ablationstabelle zeigt, woher die Geschwindigkeit kommt. Zwei Einwände aus dem Thread sind berechtigt: Die Hälfte des Benchmarks ist Wikipedia, worauf das Basismodell fast sicher trainiert wurde, und der Geschwindigkeitsvergleich stellt eine 30.000-Dollar-GPU gegen 8 CPU-Kerne. Speziell für Agent-Logs ist die Rate von 14,5x die Zahl, die man mit eigenen Daten prüfen sollte.
+***** Comments
+- Es geht darum, die Next-Token-Wahrscheinlichkeitsverteilung eines Open-Weight-LLMs direkt zu nutzen und bis zur Entropie des Textes bezüglich dieser Verteilung zu kodieren, nicht darum, ein LLM einen schnelleren Kompressionsalgorithmus schreiben zu lassen.
+- Die Auswertung auf Wikipedia wirkt etwas unfair, weil der Trainingskorpus des Modells vermutlich auch Wikipedia enthielt, womöglich genau denselben Text.
+- Seltsam, die Zeit zwischen 8 CPU-Kernen und einer GPU zu vergleichen, die so viel kostet wie ein Neuwagen. Bei gleichen Kosten ist es vermutlich trotzdem interessant, nur schwer zu sagen, wie sehr.
