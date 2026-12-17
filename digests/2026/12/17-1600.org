@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-17 16:00 UTC
+#+DATE: 2026-12-17T16:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+OpenCode drops Electron, Google locks a business out of its billing inbox, and PHP's shell escaping breaks on Shift_JIS
+
+* Highlights
+- OpenCode v2.6.0: desktop app moves from Electron to Rune, a Rust UI framework
+- Google disables a free Gmail account that held a company's billing and logins
+- PHP CVE-2026-128988: escapeshellcmd() bypass under GBK, Big5 and Shift_JIS locales
+- 2027 is a safe, twin and super prime, and the post's "obviously prime" proof isn't one
+- Northstar: Debian and Arch push back on an LLM-written browser and its no-AI README
+
+* Stories
+
+** OpenCode ditches Electron for native Rust: up to 100x faster, 40 MB RAM :rust:electron:ai:devtools:
+:PROPERTIES:
+:ID:       50936753
+:URL:      https://opencode.ai/changelog/v2.6.0
+:HN_URL:   https://news.ycombinator.com/item?id=50936753
+:POINTS:   319
+:COMMENTS: 160
+:BY:       wondersky
+:END:
+
+*** TLDR
+OpenCode v2.6.0 moves the desktop app and embedded Web UI off Electron and SolidJS onto Rune, a Rust UI framework from the same company, Anomaly. The changelog claims up to 100x faster, about 40 MB CPU and 90 MB GPU memory in Windows Task Manager, and installers up to 40% smaller. No Chromium ships at launch, but turning on the built-in browser downloads a 134-186 MB engine in the background. The Web UI now needs browsers with WebAssembly JSPI (Chrome 137+, Firefox 153+, Safari 27+). Breaking changes: GUI plugins must move to a new format, browser sessions must re-pair, and the beta channel, legacy sidebar and Inbox view are gone. The TUI is still TypeScript; commenters say a Rust rewrite is underway.
+
+*** Take
+The 100x figure has no stated baseline, and the model is still the slow part of any coding agent. The numbers that matter are memory and installer size, and even those have a catch: enable the built-in browser and you download a browser engine anyway. Most of the thread argues about which language agents should write. One side says Rust's compiler catches agent mistakes before they run. The other says cargo's build times and huge target/ folders can't keep up with several agents editing at once.
+
+*** Comments
+
+**** breuleux
+:PROPERTIES:
+:COMMENT_ID: 50937649
+:END:
+"Up to" 100x faster doesn't exactly mean much. The bottleneck is still the LLM, so it's most certainly a much more modest improvement during typical use.
+
+**** antoineMoPa
+:PROPERTIES:
+:COMMENT_ID: 50937508
+:END:
+Rust for agentic is a bit overrated. cargo simply isn't built for the pace of development that multi-agent setups can reach. target/ folders quickly become immense, compilation is slow.
+
+**** weinzierl
+:PROPERTIES:
+:COMMENT_ID: 50938395
+:END:
+Compilation is slow but it catches a lot more issues than other compilers so you need fewer runs to reach the same goal.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+OpenCode 抛弃 Electron 改用原生 Rust：最高快 100 倍，内存 40 MB
+***** TLDR
+OpenCode v2.6.0 将桌面应用和内嵌 Web UI 从 Electron 和 SolidJS 迁移到 Rune，这是同一家公司 Anomaly 开发的 Rust UI 框架。更新日志声称最高快 100 倍，在 Windows 任务管理器中约占 40 MB CPU 内存和 90 MB GPU 内存，安装包最多缩小 40%。启动时不带 Chromium，但开启内置浏览器后会在后台下载 134-186 MB 的浏览器引擎。Web UI 现在需要支持 WebAssembly JSPI 的浏览器（Chrome 137+、Firefox 153+、Safari 27+）。破坏性变更：GUI 插件必须迁移到新格式，浏览器会话需要重新配对，beta 渠道、旧版侧边栏和收件箱视图被移除。TUI 仍是 TypeScript，评论者称 Rust 重写正在进行。
+***** Take
+100 倍这个数字没有说明对比基准，而且任何编程代理最慢的部分仍然是模型。真正有意义的是内存和安装包大小，但这也有前提：开启内置浏览器后照样要下载一个浏览器引擎。讨论串大部分在争论代理该用什么语言写代码。一方认为 Rust 编译器能在运行前拦下代理的错误，另一方认为 cargo 的编译时间和庞大的 target/ 目录跟不上多个代理同时修改代码的节奏。
+***** Comments
+- “最高”100 倍其实说明不了什么。瓶颈仍然是 LLM，所以日常使用中的提升肯定小得多。
+- Rust 用于代理开发有点被高估了。cargo 根本跟不上多代理配置能达到的开发节奏。target/ 目录很快变得巨大，编译也慢。
+- 编译确实慢，但它能比其他编译器发现多得多的问题，所以达到同样目标需要的运行次数更少。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+OpenCodeがElectronを捨ててネイティブRustへ：最大100倍高速、メモリ40 MB
+***** TLDR
+OpenCode v2.6.0は、デスクトップアプリと組み込みWeb UIをElectronとSolidJSから、同じ会社Anomalyが開発するRust製UIフレームワークRuneに移行した。変更履歴によると最大100倍高速、Windowsのタスクマネージャーで約40 MBのCPUメモリと90 MBのGPUメモリ、インストーラーは最大40%小さい。起動時にChromiumは含まれないが、内蔵ブラウザを有効にするとバックグラウンドで134〜186 MBのブラウザエンジンをダウンロードする。Web UIはWebAssembly JSPI対応ブラウザ（Chrome 137+、Firefox 153+、Safari 27+）が必要になった。破壊的変更として、GUIプラグインは新形式への移行が必要、ブラウザセッションは再ペアリングが必要、ベータチャネル、旧サイドバー、Inboxビューは削除された。TUIはまだTypeScriptで、コメントによるとRustへの書き換えが進行中。
+***** Take
+100倍という数字には比較対象が書かれておらず、コーディングエージェントで一番遅いのは依然としてモデルだ。意味があるのはメモリとインストーラーのサイズだが、それにも条件がある。内蔵ブラウザを有効にすれば結局ブラウザエンジンをダウンロードする。スレッドの大半は、エージェントにどの言語で書かせるべきかの議論だ。一方はRustのコンパイラが実行前にエージェントのミスを捕まえると言い、もう一方はcargoのビルド時間と巨大なtarget/フォルダが、複数エージェントの同時編集に追いつけないと言う。
+***** Comments
+- 「最大」100倍高速というのは大した意味がない。ボトルネックは依然としてLLMなので、普段の使用での改善はずっと控えめなはずだ。
+- エージェント用途のRustは少し過大評価されている。cargoはマルチエージェント構成のペースに対応できるようにできていない。target/フォルダはすぐ巨大になり、コンパイルも遅い。
+- コンパイルは遅いが、他のコンパイラよりはるかに多くの問題を見つけるので、同じゴールに到達するまでの実行回数が少なくて済む。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+OpenCode, Electron 버리고 네이티브 Rust로: 최대 100배 빠르고 메모리 40 MB
+***** TLDR
+OpenCode v2.6.0은 데스크톱 앱과 내장 Web UI를 Electron과 SolidJS에서 같은 회사 Anomaly가 만든 Rust UI 프레임워크 Rune으로 옮겼다. 변경 로그는 최대 100배 빠르고, Windows 작업 관리자 기준 CPU 메모리 약 40 MB와 GPU 메모리 90 MB, 설치 파일은 최대 40% 작다고 주장한다. 실행 시 Chromium은 포함되지 않지만, 내장 브라우저를 켜면 백그라운드에서 134~186 MB짜리 브라우저 엔진을 내려받는다. Web UI는 이제 WebAssembly JSPI를 지원하는 브라우저(Chrome 137+, Firefox 153+, Safari 27+)가 필요하다. 호환성이 깨지는 변경으로 GUI 플러그인은 새 형식으로 옮겨야 하고, 브라우저 세션은 다시 페어링해야 하며, 베타 채널, 기존 사이드바, Inbox 보기가 삭제됐다. TUI는 아직 TypeScript이며, 댓글에 따르면 Rust 재작성이 진행 중이다.
+***** Take
+100배라는 수치에는 비교 기준이 없고, 코딩 에이전트에서 가장 느린 부분은 여전히 모델이다. 의미 있는 숫자는 메모리와 설치 파일 크기인데, 이것도 조건이 붙는다. 내장 브라우저를 켜면 결국 브라우저 엔진을 내려받는다. 스레드 대부분은 에이전트가 어떤 언어로 코드를 써야 하는지에 대한 논쟁이다. 한쪽은 Rust 컴파일러가 실행 전에 에이전트의 실수를 잡아준다고 하고, 다른 쪽은 cargo의 빌드 시간과 거대한 target/ 폴더가 여러 에이전트의 동시 수정을 따라가지 못한다고 한다.
+***** Comments
+- "최대" 100배 빠르다는 건 별 의미가 없다. 병목은 여전히 LLM이라서 일반적인 사용에서는 개선 폭이 훨씬 작을 것이다.
+- 에이전트 개발용 Rust는 좀 과대평가됐다. cargo는 멀티 에이전트 구성이 낼 수 있는 개발 속도에 맞게 만들어지지 않았다. target/ 폴더는 금방 거대해지고 컴파일도 느리다.
+- 컴파일은 느리지만 다른 컴파일러보다 훨씬 많은 문제를 잡아내서 같은 목표에 도달하는 데 필요한 실행 횟수가 적다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+OpenCode abandona Electron por Rust nativo: hasta 100 veces más rápido, 40 MB de RAM
+***** TLDR
+OpenCode v2.6.0 traslada la app de escritorio y la Web UI integrada de Electron y SolidJS a Rune, un framework de interfaz en Rust de la misma empresa, Anomaly. El changelog afirma que es hasta 100 veces más rápido, que usa unos 40 MB de memoria de CPU y 90 MB de GPU en el Administrador de tareas de Windows, y que los instaladores son hasta un 40% más pequeños. No incluye Chromium al arrancar, pero activar el navegador integrado descarga en segundo plano un motor de 134-186 MB. La Web UI ahora requiere navegadores con WebAssembly JSPI (Chrome 137+, Firefox 153+, Safari 27+). Cambios incompatibles: los plugins de GUI deben migrar a un nuevo formato, las sesiones del navegador deben volver a emparejarse y desaparecen el canal beta, la barra lateral antigua y la vista Inbox. La TUI sigue en TypeScript; según los comentarios, se está reescribiendo en Rust.
+***** Take
+La cifra de 100 veces no indica con qué se compara, y la parte lenta de cualquier agente de programación sigue siendo el modelo. Lo que importa es la memoria y el tamaño del instalador, y aun así hay una trampa: si activas el navegador integrado, descargas un motor de navegador de todos modos. Casi todo el hilo discute en qué lenguaje deberían escribir los agentes. Un bando dice que el compilador de Rust detecta los errores del agente antes de ejecutar. El otro dice que los tiempos de compilación de cargo y las enormes carpetas target/ no aguantan el ritmo de varios agentes editando a la vez.
+***** Comments
+- "Hasta" 100 veces más rápido no significa gran cosa. El cuello de botella sigue siendo el LLM, así que en uso normal la mejora seguramente es mucho más modesta.
+- Rust para agentes está un poco sobrevalorado. cargo no está hecho para el ritmo de desarrollo que alcanzan las configuraciones multiagente. Las carpetas target/ se vuelven enormes enseguida y la compilación es lenta.
+- La compilación es lenta, pero detecta muchos más problemas que otros compiladores, así que necesitas menos ejecuciones para llegar al mismo objetivo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+OpenCode wirft Electron raus und setzt auf natives Rust: bis zu 100x schneller, 40 MB RAM
+***** TLDR
+OpenCode v2.6.0 stellt die Desktop-App und die eingebettete Web-UI von Electron und SolidJS auf Rune um, ein Rust-UI-Framework derselben Firma Anomaly. Laut Changelog ist es bis zu 100x schneller, braucht im Windows-Task-Manager etwa 40 MB CPU- und 90 MB GPU-Speicher, und die Installer sind bis zu 40% kleiner. Beim Start ist kein Chromium dabei, aber wer den eingebauten Browser aktiviert, lädt im Hintergrund eine 134-186 MB große Browser-Engine herunter. Die Web-UI braucht jetzt Browser mit WebAssembly JSPI (Chrome 137+, Firefox 153+, Safari 27+). Inkompatible Änderungen: GUI-Plugins müssen auf ein neues Format umziehen, Browser-Sitzungen müssen neu gekoppelt werden, und Beta-Kanal, alte Seitenleiste und Inbox-Ansicht sind entfernt. Die TUI ist weiter TypeScript; laut Kommentaren läuft eine Neuschreibung in Rust.
+***** Take
+Die 100x haben keine genannte Vergleichsbasis, und der langsamste Teil jedes Coding-Agenten bleibt das Modell. Was zählt, sind Speicher und Installergröße, und auch da gibt es einen Haken: Wer den eingebauten Browser aktiviert, lädt trotzdem eine Browser-Engine. Der Großteil des Threads streitet darüber, in welcher Sprache Agenten schreiben sollten. Die eine Seite sagt, der Rust-Compiler fängt Agentenfehler vor der Ausführung ab. Die andere sagt, cargos Buildzeiten und riesige target/-Ordner kommen nicht hinterher, wenn mehrere Agenten gleichzeitig editieren.
+***** Comments
+- "Bis zu" 100x schneller heißt nicht viel. Der Flaschenhals ist weiterhin das LLM, also ist die Verbesserung im normalen Gebrauch sicher deutlich bescheidener.
+- Rust für Agenten wird etwas überschätzt. cargo ist schlicht nicht für das Entwicklungstempo gebaut, das Multi-Agenten-Setups erreichen. target/-Ordner werden schnell riesig, die Kompilierung ist langsam.
+- Die Kompilierung ist langsam, aber sie findet viel mehr Probleme als andere Compiler, also braucht man weniger Durchläufe bis zum selben Ziel.
+** Ask HN: Google disabled my company's billing mail out of the blue :google:gemini:email:account-bans:
+:PROPERTIES:
+:ID:       50936177
+:URL:      https://news.ycombinator.com/item?id=50936177
+:HN_URL:   https://news.ycombinator.com/item?id=50936177
+:POINTS:   312
+:COMMENTS: 122
+:BY:       natezwe
+:END:
+
+*** TLDR
+An HN user's business used a free @gmail.com address as its billing inbox, where every subscription and invoice landed. Google disabled the account without warning. Recovery requires an SMS step that loops even though the phone number still works, so the user can't appeal. A call to Google One support and a BBB complaint returned canned answers pointing back to the recovery tool. The account had a Gemini subscription, and several other services were linked through Sign in with Google, so the user can't log into them or cancel paid plans that keep charging. The rest of the company's email already runs on Workspace.
+
+*** Take
+Nobody in the thread knows why it happened. One commenter ties the recent wave of bans to people stacking Gemini new-user discounts across several accounts; others say Google punishes the whole account for anything Gemini flags. Nobody has a way back in either. The practical advice: dispute the recurring charges with the bank, ask each linked service to recover the account another way, run Google Takeout on every account you still control, and receive important mail on a domain you own. The mistake was making one free account the login, the billing address and the AI subscription at once, at a company with no human appeal.
+
+*** Comments
+
+**** mitxela
+:PROPERTIES:
+:COMMENT_ID: 50936870
+:END:
+Your account is toast. There is no way to recover a Google account - it's not possible. You will either deal with it or go bankrupt - there isn't a third option. Workspace accounts are not immune.
+
+**** WarmWash
+:PROPERTIES:
+:COMMENT_ID: 50937244
+:END:
+The most recent wave of bans around gemini was from people using multiple accounts to stack gemini annual plan promos for new users. You will get a full account ban for backdooring a new user promo.
+
+**** 1970-01-01
+:PROPERTIES:
+:COMMENT_ID: 50937228
+:END:
+You have the right to sue. That is the proper channel. Please stop begging HN for help and contact your attorney.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Ask HN：Google 毫无征兆地停用了我公司的账单邮箱
+***** TLDR
+一位 HN 用户的公司用一个免费的 @gmail.com 地址作为账单邮箱，所有订阅和发票都发到这里。Google 没有任何警告就停用了该账户。恢复流程需要短信验证，但即使手机号仍然有效，验证也一直循环，因此无法申诉。打给 Google One 客服和向 BBB 投诉都只得到模板回复，让他去用恢复工具。该账户订阅了 Gemini，其他几项服务也是通过“使用 Google 登录”关联的，所以他无法登录这些服务，也无法取消仍在扣费的付费套餐。公司其余邮箱已经在用 Workspace。
+***** Take
+讨论串里没人知道原因。一位评论者把最近的封号潮归因于有人用多个账户叠加 Gemini 新用户优惠；其他人则说只要 Gemini 标记了问题，Google 就会封掉整个账户。也没人有办法恢复。实用建议：向银行对持续扣费提出争议，请每个关联服务通过其他方式恢复账户，对你仍能控制的每个账户运行 Google Takeout，并用自己拥有的域名接收重要邮件。错误在于让一个免费账户同时充当登录凭据、账单地址和 AI 订阅，而且对方是一家没有人工申诉渠道的公司。
+***** Comments
+- 你的账户完了。Google 账户没有办法恢复，这不可能。你要么接受，要么破产，没有第三种选择。Workspace 账户也不能幸免。
+- 最近这波 Gemini 相关的封号，是因为有人用多个账户叠加 Gemini 年度套餐的新用户优惠。钻新用户优惠的空子会导致整个账户被封。
+- 你有权起诉。那才是正规途径。别再向 HN 求助了，去联系你的律师。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Ask HN：Googleが突然、会社の請求用メールを停止した
+***** TLDR
+あるHNユーザーの会社は、無料の@gmail.comアドレスを請求用の受信箱にしていて、すべてのサブスクリプションと請求書がそこに届いていた。Googleは警告なしにそのアカウントを停止した。復旧にはSMS認証が必要だが、電話番号は生きているのにループして進まず、異議申し立てもできない。Google Oneサポートへの電話とBBBへの苦情は、復旧ツールを使えという定型文が返ってきただけだった。アカウントはGeminiを契約しており、他のいくつかのサービスも「Googleでログイン」で連携していたため、それらにログインできず、課金が続く有料プランも解約できない。会社の他のメールはすでにWorkspaceで運用している。
+***** Take
+なぜこうなったのか、スレッドの誰にもわからない。あるコメントは、最近のBANの波は複数アカウントでGeminiの新規ユーザー割引を重ねた人によるものだと言い、他の人はGeminiが何かを検知するとGoogleはアカウント全体を罰すると言う。復旧方法を知る人もいない。実用的な助言は、継続課金について銀行に異議を申し立てる、連携サービスごとに別の方法での復旧を頼む、まだ管理できる全アカウントでGoogle Takeoutを実行する、重要なメールは自分が所有するドメインで受ける、の4つ。間違いは、人間による異議申し立て窓口のない会社で、1つの無料アカウントをログイン、請求先、AI契約に同時に使ったことだ。
+***** Comments
+- そのアカウントはもう終わりだ。Googleアカウントを復旧する方法はない。不可能だ。受け入れるか破産するかで、第三の選択肢はない。Workspaceアカウントも例外ではない。
+- 最近のGemini関連のBANの波は、複数アカウントを使ってGemini年間プランの新規ユーザー向けプロモを重ねた人たちによるものだ。新規ユーザー向けプロモを不正に使うとアカウント全体がBANされる。
+- あなたには訴える権利がある。それが正規の手段だ。HNに助けを乞うのはやめて弁護士に連絡しなさい。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Ask HN: Google이 갑자기 우리 회사 청구용 메일을 정지시켰다
+***** TLDR
+한 HN 사용자의 회사는 무료 @gmail.com 주소를 청구용 메일함으로 썼고, 모든 구독과 청구서가 그곳으로 왔다. Google은 경고 없이 이 계정을 정지했다. 복구하려면 SMS 인증이 필요한데, 전화번호는 멀쩡한데도 인증이 계속 반복돼 이의 제기조차 할 수 없다. Google One 고객센터 전화와 BBB 민원에는 복구 도구를 쓰라는 정형화된 답변만 돌아왔다. 이 계정에는 Gemini 구독이 있었고 다른 여러 서비스도 'Google로 로그인'으로 연결돼 있어서, 그 서비스들에 로그인할 수도, 계속 요금이 나가는 유료 플랜을 해지할 수도 없다. 회사의 나머지 이메일은 이미 Workspace를 쓰고 있다.
+***** Take
+스레드에서 원인을 아는 사람은 없다. 한 댓글은 최근 정지 사태를 여러 계정으로 Gemini 신규 사용자 할인을 중복으로 받은 사람들 탓으로 보고, 다른 사람들은 Gemini가 무언가를 감지하면 Google이 계정 전체를 처벌한다고 말한다. 다시 들어갈 방법을 아는 사람도 없다. 실질적인 조언은 반복 결제를 은행에 이의 제기하고, 연결된 서비스마다 다른 방법으로 계정 복구를 요청하고, 아직 통제할 수 있는 모든 계정에서 Google Takeout을 실행하고, 중요한 메일은 직접 소유한 도메인으로 받으라는 것이다. 실수는 사람이 처리하는 이의 제기 창구가 없는 회사에서 무료 계정 하나를 로그인, 청구 주소, AI 구독에 동시에 쓴 것이다.
+***** Comments
+- 그 계정은 끝났다. Google 계정을 복구할 방법은 없다. 불가능하다. 받아들이든지 파산하든지, 세 번째 선택지는 없다. Workspace 계정도 예외가 아니다.
+- 최근 Gemini 관련 정지 사태는 여러 계정으로 Gemini 연간 플랜 신규 사용자 프로모션을 중복으로 받은 사람들 때문이었다. 신규 사용자 프로모션을 편법으로 쓰면 계정 전체가 정지된다.
+- 당신에게는 소송할 권리가 있다. 그게 정식 절차다. HN에 도움을 구걸하지 말고 변호사에게 연락하라.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Ask HN: Google desactivó de la nada el correo de facturación de mi empresa
+***** TLDR
+La empresa de un usuario de HN usaba una dirección gratuita @gmail.com como buzón de facturación, donde llegaban todas las suscripciones y facturas. Google desactivó la cuenta sin aviso. La recuperación exige un paso por SMS que entra en bucle aunque el número de teléfono sigue funcionando, así que no puede apelar. Una llamada al soporte de Google One y una queja ante el BBB solo devolvieron respuestas de plantilla que remitían a la herramienta de recuperación. La cuenta tenía una suscripción a Gemini y varios servicios estaban vinculados con Iniciar sesión con Google, así que no puede entrar en ellos ni cancelar planes de pago que siguen cobrando. El resto del correo de la empresa ya funciona con Workspace.
+***** Take
+Nadie en el hilo sabe por qué ocurrió. Un comentarista atribuye la reciente ola de bloqueos a gente que acumuló descuentos de Gemini para nuevos usuarios en varias cuentas; otros dicen que Google castiga la cuenta entera por cualquier cosa que Gemini marque. Tampoco nadie sabe cómo volver a entrar. Los consejos prácticos: disputar los cargos recurrentes con el banco, pedir a cada servicio vinculado que recupere la cuenta por otra vía, ejecutar Google Takeout en cada cuenta que aún controles y recibir el correo importante en un dominio propio. El error fue usar una sola cuenta gratuita como inicio de sesión, dirección de facturación y suscripción de IA a la vez, en una empresa sin apelación humana.
+***** Comments
+- Tu cuenta está perdida. No hay forma de recuperar una cuenta de Google, no es posible. O lo asumes o quiebras, no hay tercera opción. Las cuentas de Workspace no son inmunes.
+- La ola más reciente de bloqueos relacionados con Gemini fue por gente que usaba varias cuentas para acumular promociones del plan anual de Gemini para nuevos usuarios. Te banean la cuenta entera por colarte en una promoción para nuevos usuarios.
+- Tienes derecho a demandar. Ese es el canal adecuado. Deja de suplicar ayuda en HN y contacta a tu abogado.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Ask HN: Google hat aus heiterem Himmel die Rechnungs-Mail meiner Firma gesperrt
+***** TLDR
+Die Firma eines HN-Nutzers nutzte eine kostenlose @gmail.com-Adresse als Rechnungspostfach, in dem alle Abos und Rechnungen landeten. Google hat das Konto ohne Vorwarnung deaktiviert. Die Wiederherstellung verlangt einen SMS-Schritt, der in einer Schleife hängt, obwohl die Telefonnummer funktioniert, also ist kein Einspruch möglich. Ein Anruf beim Google-One-Support und eine BBB-Beschwerde brachten nur Standardantworten, die zurück zum Wiederherstellungstool verwiesen. Das Konto hatte ein Gemini-Abo, und mehrere Dienste waren über Mit Google anmelden verknüpft, also kommt der Nutzer dort nicht mehr hinein und kann laufende Bezahlabos nicht kündigen. Die übrige Firmen-Mail läuft bereits über Workspace.
+***** Take
+Niemand im Thread weiß, warum es passiert ist. Ein Kommentator führt die jüngste Sperrwelle auf Leute zurück, die Gemini-Neukundenrabatte über mehrere Konten gestapelt haben; andere sagen, Google bestraft das ganze Konto für alles, was Gemini markiert. Einen Weg zurück kennt auch niemand. Die praktischen Ratschläge: wiederkehrende Abbuchungen bei der Bank anfechten, jeden verknüpften Dienst um Wiederherstellung auf anderem Weg bitten, Google Takeout für jedes Konto laufen lassen, das man noch kontrolliert, und wichtige Mail über eine eigene Domain empfangen. Der Fehler war, ein einziges Gratiskonto gleichzeitig als Login, Rechnungsadresse und KI-Abo zu nutzen, bei einer Firma ohne menschlichen Einspruchsweg.
+***** Comments
+- Dein Konto ist hinüber. Es gibt keinen Weg, ein Google-Konto wiederherzustellen, das geht nicht. Entweder du findest dich damit ab oder du gehst pleite, eine dritte Option gibt es nicht. Workspace-Konten sind nicht immun.
+- Die jüngste Sperrwelle rund um Gemini kam von Leuten, die mit mehreren Konten die Neukunden-Aktionen für Gemini-Jahrespläne gestapelt haben. Wer eine Neukunden-Aktion erschleicht, bekommt eine Sperre des ganzen Kontos.
+- Du hast das Recht zu klagen. Das ist der richtige Weg. Hör auf, HN um Hilfe anzubetteln, und kontaktiere deinen Anwalt.
+** CVE-2026-128988: PHP shell escaping bypass legacy charsets - command injection :php:security:cve:unicode:
+:PROPERTIES:
+:ID:       50936130
+:URL:      https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp
+:HN_URL:   https://news.ycombinator.com/item?id=50936130
+:POINTS:   134
+:COMMENTS: 46
+:BY:       petecooper
+:END:
+
+*** TLDR
+PHP's escapeshellcmd() and escapeshellarg() can fail to escape a shell metacharacter when its byte is part of a valid multibyte character in the current locale. The affected charsets are GBK, GB18030, Big5 and the Shift_JIS family, plus the Windows double-byte code pages 932, 936, 949 and 950. An attacker needs request data to reach one of those functions while PHP or /bin/sh runs under such a locale. The most direct route is untrusted input in mail()'s fifth argument with a shell-based sendmail_path. Rated critical (CVSS 4.0 score 9.2), the bug dates back to PHP 5.2.6. It is fixed in 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1, which also patch two Apache module memory bugs and a gb18030 escaping bypass that allows SQL injection in MySQL. Seven people reported it independently.
+
+*** Take
+A site running PHP under a UTF-8 or C locale, with no user input in mail()'s fifth argument, is not exposed, which is why the CVSS vector lists high attack complexity. The real targets are servers in China, Taiwan and Japan that still run legacy locales for old CJK software. The more telling detail is seven unrelated reporters for one bug, which suggests a widely available model can now find this class of flaw when pointed at the right code. Patch, keep locales at C or UTF-8, and pass process arguments as arrays instead of escaping strings.
+
+*** Comments
+
+**** dofm
+:PROPERTIES:
+:COMMENT_ID: 50937170
+:END:
+The limiting factor for severity here is that it requires user-controlled data to be sent to mail()'s fifth parameter, which is 'additional_parameters'. This seems an unlikely scenario.
+
+**** numpad0
+:PROPERTIES:
+:COMMENT_ID: 50938049
+:END:
+In case anyone's wondering who the h have non-UTF8 system locale in 2026 especially if they use CJK languages: anyone and anything running non-UTF8 CJK binaries.
+
+**** knuckleheads
+:PROPERTIES:
+:COMMENT_ID: 50937401
+:END:
+There were 7 different reporters on this one bug alone. If I had to hazard a guess, some model somewhere got smart enough recently and they were the ones who happened to point at PHP in the right way.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+CVE-2026-128988：PHP shell 转义在旧字符集下可被绕过，导致命令注入
+***** TLDR
+当某个 shell 元字符的字节是当前 locale 中合法多字节字符的一部分时，PHP 的 escapeshellcmd() 和 escapeshellarg() 可能无法转义它。受影响的字符集是 GBK、GB18030、Big5 和 Shift_JIS 系列，以及 Windows 双字节代码页 932、936、949 和 950。攻击者需要让请求数据进入这些函数，同时 PHP 或 /bin/sh 运行在这类 locale 下。最直接的途径是把不可信输入传给 mail() 的第五个参数，且 sendmail_path 基于 shell。该漏洞评级为严重（CVSS 4.0 评分 9.2），可追溯到 PHP 5.2.6。已在 8.2.37、8.3.38、8.4.29、8.5.14 和 8.6.1 中修复，这些版本还修复了两个 Apache 模块内存漏洞，以及一个 gb18030 转义绕过导致的 MySQL SQL 注入。有七人独立报告了该漏洞。
+***** Take
+在 UTF-8 或 C locale 下运行 PHP、且 mail() 第五个参数中没有用户输入的网站不受影响，这也是 CVSS 向量标注攻击复杂度高的原因。真正的目标是中国大陆、台湾和日本那些仍为旧 CJK 软件使用旧 locale 的服务器。更值得注意的是同一个漏洞有七个互不相关的报告者，这说明一个广泛可用的模型如今只要指向正确的代码，就能找到这类漏洞。打补丁，把 locale 保持为 C 或 UTF-8，并用数组传递进程参数，而不是转义字符串。
+***** Comments
+- 限制严重程度的因素是，它需要用户控制的数据被传给 mail() 的第五个参数，也就是 'additional_parameters'。这种情况似乎不太可能。
+- 如果有人想知道 2026 年到底谁还在用非 UTF-8 的系统 locale，尤其是用 CJK 语言的人：任何运行非 UTF-8 CJK 二进制程序的人和系统。
+- 仅这一个漏洞就有 7 个不同的报告者。要我猜的话，某个模型最近变得足够聪明了，而他们恰好用正确的方式把它指向了 PHP。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+CVE-2026-128988：PHPのシェルエスケープがレガシー文字コードで回避され、コマンドインジェクションに
+***** TLDR
+PHPのescapeshellcmd()とescapeshellarg()は、シェルのメタ文字のバイトが現在のロケールで有効なマルチバイト文字の一部になっている場合、それをエスケープできないことがある。影響を受ける文字コードはGBK、GB18030、Big5、Shift_JIS系、およびWindowsの2バイトコードページ932、936、949、950。攻撃にはリクエストのデータがこれらの関数に届き、かつPHPまたは/bin/shがそうしたロケールで動いている必要がある。最も直接的な経路は、シェル経由のsendmail_pathで、信頼できない入力をmail()の第5引数に渡すケースだ。深刻度はCritical（CVSS 4.0スコア9.2）で、バグはPHP 5.2.6までさかのぼる。8.2.37、8.3.38、8.4.29、8.5.14、8.6.1で修正され、これらのリリースはApacheモジュールのメモリバグ2件と、MySQLでSQLインジェクションにつながるgb18030のエスケープ回避も修正している。7人が独立に報告した。
+***** Take
+UTF-8またはCロケールでPHPを動かし、mail()の第5引数にユーザー入力を渡していないサイトは影響を受けない。CVSSベクトルで攻撃の複雑さが高とされているのはそのためだ。本当の標的は、古いCJKソフトのためにレガシーロケールを使い続けている中国、台湾、日本のサーバーだ。より示唆的なのは、1つのバグに無関係な報告者が7人いたことで、広く使えるモデルが正しいコードに向ければこの種の欠陥を見つけられるようになったことを示している。パッチを当て、ロケールはCかUTF-8にし、文字列をエスケープする代わりにプロセス引数を配列で渡すこと。
+***** Comments
+- 深刻度を抑えている要因は、ユーザーが制御するデータがmail()の第5引数、つまり'additional_parameters'に渡される必要があることだ。そういう状況はあまりなさそうだ。
+- 2026年に一体誰が非UTF-8のシステムロケールを使っているのか、特にCJK言語で、と思っている人へ：非UTF-8のCJKバイナリを動かしている人やシステムすべてだ。
+- このバグ1つだけで報告者が7人いた。推測するなら、どこかのモデルが最近十分賢くなって、たまたま彼らがPHPに正しい向け方をしたのだろう。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+CVE-2026-128988: 레거시 문자셋에서 PHP 셸 이스케이프 우회, 명령어 주입 가능
+***** TLDR
+PHP의 escapeshellcmd()와 escapeshellarg()는 셸 메타 문자의 바이트가 현재 로케일에서 유효한 멀티바이트 문자의 일부일 때 이를 이스케이프하지 못할 수 있다. 영향받는 문자셋은 GBK, GB18030, Big5, Shift_JIS 계열과 Windows 2바이트 코드 페이지 932, 936, 949, 950이다. 공격하려면 요청 데이터가 이 함수에 도달하고, PHP나 /bin/sh가 그런 로케일에서 실행 중이어야 한다. 가장 직접적인 경로는 셸 기반 sendmail_path 환경에서 신뢰할 수 없는 입력을 mail()의 다섯 번째 인자로 넘기는 경우다. 심각도는 Critical(CVSS 4.0 점수 9.2)이며 버그는 PHP 5.2.6까지 거슬러 올라간다. 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1에서 수정됐고, 이 릴리스는 Apache 모듈 메모리 버그 2건과 MySQL에서 SQL 주입으로 이어지는 gb18030 이스케이프 우회도 고쳤다. 7명이 독립적으로 보고했다.
+***** Take
+UTF-8이나 C 로케일에서 PHP를 돌리고 mail()의 다섯 번째 인자에 사용자 입력을 넣지 않는 사이트는 영향이 없다. CVSS 벡터에서 공격 복잡도가 높음으로 표시된 이유다. 실제 표적은 오래된 CJK 소프트웨어 때문에 레거시 로케일을 계속 쓰는 중국, 대만, 일본의 서버들이다. 더 눈여겨볼 점은 버그 하나에 서로 무관한 보고자가 7명이라는 것으로, 널리 쓰이는 모델이 이제 올바른 코드를 가리키면 이런 종류의 결함을 찾아낸다는 뜻이다. 패치하고, 로케일은 C나 UTF-8로 유지하고, 문자열을 이스케이프하는 대신 프로세스 인자를 배열로 넘겨라.
+***** Comments
+- 심각도를 제한하는 요인은 사용자가 제어하는 데이터가 mail()의 다섯 번째 인자, 즉 'additional_parameters'로 전달돼야 한다는 점이다. 그런 상황은 드물어 보인다.
+- 2026년에 도대체 누가 비 UTF-8 시스템 로케일을 쓰는지, 특히 CJK 언어를 쓰는 사람 중에 궁금하다면: 비 UTF-8 CJK 바이너리를 돌리는 모든 사람과 모든 시스템이다.
+- 이 버그 하나에만 보고자가 7명이었다. 추측하자면 어딘가의 모델이 최근 충분히 똑똑해졌고, 그들이 마침 PHP를 제대로 가리켰던 것 같다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+CVE-2026-128988: bypass del escapado de shell de PHP con charsets antiguos permite inyección de comandos
+***** TLDR
+escapeshellcmd() y escapeshellarg() de PHP pueden no escapar un metacarácter de shell cuando su byte forma parte de un carácter multibyte válido en el locale actual. Los charsets afectados son GBK, GB18030, Big5 y la familia Shift_JIS, además de las páginas de códigos de doble byte de Windows 932, 936, 949 y 950. El atacante necesita que datos de la petición lleguen a esas funciones mientras PHP o /bin/sh se ejecutan con ese locale. La vía más directa es pasar entrada no confiable al quinto argumento de mail() con un sendmail_path basado en shell. Calificado como crítico (CVSS 4.0, 9.2), el fallo existe desde PHP 5.2.6. Está corregido en 8.2.37, 8.3.38, 8.4.29, 8.5.14 y 8.6.1, que también arreglan dos fallos de memoria del módulo de Apache y un bypass de escapado con gb18030 que permite inyección SQL en MySQL. Siete personas lo reportaron de forma independiente.
+***** Take
+Un sitio que ejecuta PHP con locale UTF-8 o C y no pasa entrada del usuario al quinto argumento de mail() no está expuesto, y por eso el vector CVSS indica complejidad de ataque alta. Los objetivos reales son servidores en China, Taiwán y Japón que siguen usando locales antiguos para software CJK viejo. El detalle más revelador son siete reporteros sin relación entre sí para un solo fallo, lo que sugiere que un modelo ampliamente disponible ya encuentra este tipo de fallo si se le apunta al código correcto. Parchea, mantén los locales en C o UTF-8 y pasa los argumentos de procesos como arrays en lugar de escapar cadenas.
+***** Comments
+- El factor que limita la gravedad es que requiere que datos controlados por el usuario lleguen al quinto parámetro de mail(), 'additional_parameters'. Parece un escenario poco probable.
+- Por si alguien se pregunta quién demonios tiene un locale de sistema no UTF-8 en 2026, sobre todo con idiomas CJK: cualquiera y cualquier cosa que ejecute binarios CJK no UTF-8.
+- Hubo 7 reporteros distintos solo para este fallo. Si tuviera que adivinar, algún modelo se volvió lo bastante listo hace poco y ellos fueron los que apuntaron a PHP de la forma correcta.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+CVE-2026-128988: PHP-Shell-Escaping lässt sich mit Legacy-Zeichensätzen umgehen, Command Injection möglich
+***** TLDR
+PHPs escapeshellcmd() und escapeshellarg() können ein Shell-Metazeichen unescaped lassen, wenn sein Byte Teil eines gültigen Multibyte-Zeichens in der aktuellen Locale ist. Betroffen sind GBK, GB18030, Big5 und die Shift_JIS-Familie sowie die Windows-Doppelbyte-Codepages 932, 936, 949 und 950. Ein Angreifer braucht Request-Daten, die eine dieser Funktionen erreichen, während PHP oder /bin/sh unter einer solchen Locale läuft. Der direkteste Weg ist nicht vertrauenswürdige Eingabe im fünften Argument von mail() mit einem shell-basierten sendmail_path. Der Fehler ist als kritisch eingestuft (CVSS 4.0, 9,2) und reicht bis PHP 5.2.6 zurück. Behoben in 8.2.37, 8.3.38, 8.4.29, 8.5.14 und 8.6.1, die außerdem zwei Speicherfehler im Apache-Modul und eine gb18030-Escaping-Umgehung mit SQL Injection in MySQL schließen. Sieben Personen haben ihn unabhängig gemeldet.
+***** Take
+Eine Site, die PHP unter UTF-8- oder C-Locale betreibt und keine Nutzereingaben ins fünfte Argument von mail() gibt, ist nicht betroffen, deshalb steht im CVSS-Vektor hohe Angriffskomplexität. Die eigentlichen Ziele sind Server in China, Taiwan und Japan, die für alte CJK-Software noch Legacy-Locales nutzen. Aufschlussreicher sind sieben voneinander unabhängige Melder für einen einzigen Bug, was darauf hindeutet, dass ein breit verfügbares Modell diese Fehlerklasse inzwischen findet, wenn man es auf den richtigen Code richtet. Patchen, Locales auf C oder UTF-8 halten und Prozessargumente als Arrays übergeben statt Strings zu escapen.
+***** Comments
+- Was die Schwere begrenzt: Es braucht nutzerkontrollierte Daten im fünften Parameter von mail(), also 'additional_parameters'. Das scheint ein unwahrscheinliches Szenario.
+- Falls sich jemand fragt, wer zum Teufel 2026 noch eine Nicht-UTF-8-System-Locale hat, besonders bei CJK-Sprachen: jeder und alles, was Nicht-UTF-8-CJK-Binaries ausführt.
+- Allein für diesen einen Bug gab es 7 verschiedene Melder. Wenn ich raten müsste: Irgendein Modell ist kürzlich schlau genug geworden, und sie waren diejenigen, die es zufällig richtig auf PHP angesetzt haben.
+** 2027 is prime year :math:primes:wolfram:
+:PROPERTIES:
+:ID:       50877720
+:URL:      https://community.wolfram.com/t/2027-is-prime-year/28811
+:HN_URL:   https://news.ycombinator.com/item?id=50877720
+:POINTS:   275
+:COMMENTS: 76
+:BY:       antononcube
+:END:
+
+*** TLDR
+Anton Antonov's Wolfram Community post, chosen as a Staff Pick, lists number theory properties of 2027 with Wolfram Language code. The body is an embedded notebook that did not render for us, so details come from passages quoted in the thread. It opens by calling 2027 "obviously prime" because it equals 2×1013+1 with 1013 prime, a joke referring to his earlier post on 2026 = 2×1013. Commenters add more: 2027 is a safe prime, a super prime (the 307th prime, and 307 is prime), and a twin prime with 2029. One reader spotted the leftover phrase "reinforces blog's angle." at the bottom of a table.
+
+*** Take
+The "obviously prime" line got the most replies, because p being prime does not make 2p+1 prime: 15 = 2×7+1. The author later said the line was tongue-in-cheek, which the post did not make clear. The useful part is the thread. Olympiad problem setters like to build questions around the current year, and one contest math teacher says they will use the list of properties for practice problems.
+
+*** Comments
+
+**** raldi
+:PROPERTIES:
+:COMMENT_ID: 50936586
+:END:
+I don't see how the conclusion has to obviously follow from the premise. 15 isn't prime even though it's 2x7+1.
+
+**** antononcube
+:PROPERTIES:
+:COMMENT_ID: 50938843
+:END:
+The references point to discussions about 2026 being a semi-prime, 2026 = 2x1013. I.e, it is assumed (tongue-in-cheek) that 2026 being a semiprime is "well known" by the reader.
+
+**** dmurray
+:PROPERTIES:
+:COMMENT_ID: 50933641
+:END:
+This should be required reading for anyone doing competitive mathematics (Olympiads etc). Problem setters love to use the current year and rely on some property of it.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+2027 是素数年
+***** TLDR
+Anton Antonov 在 Wolfram Community 发布的帖子被选为 Staff Pick，用 Wolfram Language 代码列举了 2027 的数论性质。正文是一个内嵌 notebook，我们这边没能渲染出来，所以细节来自讨论串中引用的段落。帖子开头称 2027“显然是素数”，因为它等于 2×1013+1 且 1013 是素数，这是在调侃他之前关于 2026 = 2×1013 的帖子。评论者补充了更多：2027 是安全素数、超级素数（第 307 个素数，而 307 也是素数），并与 2029 构成孪生素数。有读者在一个表格底部发现了残留的短语“reinforces blog's angle.”。
+***** Take
+“显然是素数”这句话引来最多回复，因为 p 是素数并不能推出 2p+1 是素数：15 = 2×7+1。作者后来说这句是开玩笑，但帖子里并没有说清楚。真正有用的是讨论串本身。奥赛出题人喜欢围绕当年年份出题，一位竞赛数学老师说会用这份性质清单出练习题。
+***** Comments
+- 我看不出这个结论怎么就能从前提显然推出。15 不是素数，尽管它等于 2x7+1。
+- 这些引用指向关于 2026 是半素数的讨论，2026 = 2x1013。也就是说，（开玩笑地）假定读者都“熟知”2026 是半素数。
+- 这应该是所有搞竞赛数学（奥赛等）的人的必读材料。出题人喜欢用当年年份，并依赖它的某个性质出题。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+2027年は素数の年
+***** TLDR
+Anton AntonovによるWolfram Communityの投稿はStaff Pickに選ばれ、Wolfram Languageのコードとともに2027の数論的性質を列挙している。本文は埋め込みノートブックで表示できなかったため、詳細はスレッドで引用された部分による。冒頭で2027は「明らかに素数」だとしており、その理由は2×1013+1に等しく1013が素数だからというもので、2026 = 2×1013についての以前の投稿を受けた冗談だ。コメント欄はさらに追加している。2027は安全素数で、スーパー素数（307番目の素数で、307も素数）で、2029と双子素数をなす。ある読者は表の末尾に残った「reinforces blog's angle.」という文言を見つけた。
+***** Take
+「明らかに素数」という一文に最も多くの返信がついた。pが素数でも2p+1が素数になるとは限らないからだ。15 = 2×7+1。著者は後で冗談だったと説明したが、投稿ではそれがはっきりしなかった。役に立つのはスレッドのほうだ。数学オリンピックの出題者はその年の西暦を使った問題を好み、競技数学を教えるある教師は、この性質のリストを練習問題に使うと書いている。
+***** Comments
+- その前提から結論が「明らかに」導かれる理由がわからない。15は2x7+1なのに素数ではない。
+- 参照先は2026が半素数である、2026 = 2x1013という議論だ。つまり、2026が半素数であることは読者に「よく知られている」と（冗談半分で）仮定している。
+- これは競技数学（オリンピックなど）をやる人の必読資料にすべきだ。出題者はその年の西暦を使い、その何らかの性質に頼るのが大好きだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+2027년은 소수의 해
+***** TLDR
+Anton Antonov의 Wolfram Community 글은 Staff Pick으로 선정됐고, Wolfram Language 코드와 함께 2027의 정수론적 성질을 나열한다. 본문은 내장 노트북이라 우리 쪽에서 렌더링되지 않았고, 세부 내용은 스레드에 인용된 부분을 바탕으로 했다. 글은 2027이 "당연히 소수"라며 시작하는데, 2×1013+1이고 1013이 소수라는 이유다. 이는 2026 = 2×1013에 관한 그의 이전 글을 두고 한 농담이다. 댓글은 더 보탠다. 2027은 안전 소수이고, 슈퍼 소수(307번째 소수이며 307도 소수)이며, 2029와 쌍둥이 소수다. 한 독자는 표 아래에 남아 있는 "reinforces blog's angle."이라는 문구를 발견했다.
+***** Take
+"당연히 소수"라는 문장에 가장 많은 답글이 달렸다. p가 소수라고 2p+1이 소수가 되는 건 아니기 때문이다. 15 = 2×7+1. 저자는 나중에 농담이었다고 했지만 글에서는 그게 분명하지 않았다. 쓸모 있는 건 스레드다. 올림피아드 출제자들은 그해 연도를 이용한 문제를 좋아하고, 한 경시 수학 강사는 이 성질 목록을 연습 문제에 쓰겠다고 했다.
+***** Comments
+- 그 전제에서 결론이 어떻게 당연히 따라나오는지 모르겠다. 15는 2x7+1이지만 소수가 아니다.
+- 참고 문헌은 2026이 반소수, 즉 2026 = 2x1013이라는 논의를 가리킨다. 즉 2026이 반소수라는 건 독자가 "잘 알고" 있다고 (농담 삼아) 가정한 것이다.
+- 경시 수학(올림피아드 등)을 하는 사람이라면 필독해야 한다. 출제자들은 그해 연도를 쓰고 그 수의 어떤 성질에 기대는 걸 좋아한다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+2027 es un año primo
+***** TLDR
+La publicación de Anton Antonov en Wolfram Community, elegida como Staff Pick, enumera propiedades de teoría de números de 2027 con código en Wolfram Language. El cuerpo es un notebook incrustado que no se nos mostró, así que los detalles vienen de pasajes citados en el hilo. Empieza diciendo que 2027 es "obviamente primo" porque es igual a 2×1013+1 y 1013 es primo, una broma que remite a su publicación anterior sobre 2026 = 2×1013. Los comentaristas añaden más: 2027 es un primo seguro, un superprimo (el primo número 307, y 307 es primo) y forma una pareja de primos gemelos con 2029. Un lector encontró la frase sobrante "reinforces blog's angle." al pie de una tabla.
+***** Take
+La frase "obviamente primo" fue la que más respuestas recibió, porque que p sea primo no hace primo a 2p+1: 15 = 2×7+1. El autor dijo después que era una broma, algo que la publicación no dejaba claro. Lo útil es el hilo. A quienes preparan problemas de olimpiadas les gusta construirlos alrededor del año en curso, y un profesor de matemáticas de competición dice que usará la lista de propiedades para problemas de práctica.
+***** Comments
+- No veo cómo la conclusión se sigue obviamente de la premisa. 15 no es primo aunque sea 2x7+1.
+- Las referencias apuntan a discusiones sobre 2026 como semiprimo, 2026 = 2x1013. Es decir, se asume (en broma) que el lector "ya sabe" que 2026 es semiprimo.
+- Esto debería ser lectura obligatoria para cualquiera que haga matemáticas de competición (olimpiadas, etc.). A quienes ponen los problemas les encanta usar el año en curso y apoyarse en alguna de sus propiedades.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+2027 ist ein Primzahljahr
+***** TLDR
+Anton Antonovs Beitrag in der Wolfram Community, als Staff Pick ausgewählt, listet zahlentheoretische Eigenschaften von 2027 mit Wolfram-Language-Code auf. Der Inhalt ist ein eingebettetes Notebook, das bei uns nicht angezeigt wurde, daher stammen die Details aus im Thread zitierten Passagen. Er beginnt damit, 2027 sei "offensichtlich prim", weil es 2×1013+1 ist und 1013 prim ist, ein Scherz mit Bezug auf seinen früheren Beitrag zu 2026 = 2×1013. Kommentatoren ergänzen: 2027 ist eine sichere Primzahl, eine Super-Primzahl (die 307. Primzahl, und 307 ist prim) und bildet mit 2029 ein Primzahlzwillingspaar. Ein Leser fand am Ende einer Tabelle die übrig gebliebene Phrase "reinforces blog's angle.".
+***** Take
+Die Zeile "offensichtlich prim" bekam die meisten Antworten, denn aus p prim folgt nicht, dass 2p+1 prim ist: 15 = 2×7+1. Der Autor sagte später, die Zeile sei scherzhaft gemeint, was der Beitrag nicht deutlich machte. Nützlich ist der Thread. Aufgabensteller bei Mathe-Olympiaden bauen gern Aufgaben um die aktuelle Jahreszahl, und ein Lehrer für Wettbewerbsmathematik will die Liste der Eigenschaften für Übungsaufgaben nutzen.
+***** Comments
+- Ich sehe nicht, wie die Schlussfolgerung offensichtlich aus der Prämisse folgt. 15 ist nicht prim, obwohl es 2x7+1 ist.
+- Die Verweise zeigen auf Diskussionen darüber, dass 2026 eine Semiprimzahl ist, 2026 = 2x1013. Es wird also (augenzwinkernd) angenommen, dass dem Leser "bekannt" ist, dass 2026 semiprim ist.
+- Das sollte Pflichtlektüre für alle sein, die Wettbewerbsmathematik machen (Olympiaden usw.). Aufgabensteller benutzen liebend gern die aktuelle Jahreszahl und bauen auf eine ihrer Eigenschaften.
+** The campaign to push Northstar web browser into Linux distributions :linux:browsers:security:ai:
+:PROPERTIES:
+:ID:       50935927
+:URL:      https://lwn.net/Articles/1102738/
+:HN_URL:   https://news.ycombinator.com/item?id=50935927
+:POINTS:   35
+:COMMENTS: 13
+:BY:       rwmj
+:END:
+
+*** TLDR
+LWN reports on Andreas Røsdal's push to get Northstar, a minimal browser with no tabs, written in C mostly by Claude and Codex, into Debian and the Arch User Repository. The announcement called the engine about 88,000 lines, small enough for one person to audit; Røsdal later cited about 245,000. He filed a Debian intent-to-package bug, emailed Debian contributors directly and asked for inclusion in the next stable release, then turned to Arch. Ted Ts'o ran a Google model against the code and got a report listing eight critical and eight high-severity issues, including undocumented environment hooks that load extensions, silent webcam access for every site, and a packaging script that downloaded unverified binaries (since fixed). The README added a no-AI policy in October, yet more than 70 commits since then list Claude Opus 5.5 as co-author. Debian and Arch maintainers advised against packaging it, and Røsdal called Ts'o biased because he works at Google.
+
+*** Take
+The maintainers asked the right questions: who reviews this code, who backports security fixes for the next several years, and why the README promises no AI while the commit log credits Claude. Røsdal answered none of them and attacked the reviewer instead. A browser sees every password and every site you visit, so it is the worst package to accept on trust from a young one-person project. After the XZ backdoor, maintainers are right to treat pressure to package something quickly as a warning sign.
+
+*** Comments
+
+**** j16sdiz
+:PROPERTIES:
+:COMMENT_ID: 50937081
+:END:
+it would be insane to include this browser in any distro: undocumented environment hooks that automatically load extensions, silently grant webcam access to all sites, and more ... basically you can't trust anything on their website or their author.
+
+**** graemep
+:PROPERTIES:
+:COMMENT_ID: 50937679
+:END:
+its dual licensed GPL-3 so there is not problem.
+
+**** phendrenad2
+:PROPERTIES:
+:COMMENT_ID: 50938035
+:END:
+Writing code used to be a signal that you were passionate about the thing you're building. Now it's just a signal that you are passionate about getting a fame or fortune.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+推动 Northstar 浏览器进入 Linux 发行版的游说行动
+***** TLDR
+LWN 报道了 Andreas Røsdal 推动 Northstar 进入 Debian 和 Arch 用户仓库（AUR）的经过。Northstar 是一个没有标签页的极简浏览器，用 C 编写，主要由 Claude 和 Codex 生成。公告称引擎约 88,000 行，小到一个人就能审计；Røsdal 后来又说约 245,000 行。他提交了 Debian 打包意向 bug，直接给 Debian 贡献者发邮件，要求加入下一个稳定版，之后转向 Arch。Ted Ts'o 用一个 Google 模型审查了代码，报告列出八个严重和八个高危问题，包括会加载扩展的未公开环境变量钩子、静默给所有网站授予摄像头权限，以及一个下载未经验证二进制文件的打包脚本（现已修复）。README 在 10 月加入了禁止 AI 的政策，但此后有 70 多个提交把 Claude Opus 5.5 列为共同作者。Debian 和 Arch 维护者建议不要打包，Røsdal 则称 Ts'o 因为在 Google 工作而有偏见。
+***** Take
+维护者问的都是该问的问题：谁来审查这些代码，谁在接下来几年里回移植安全修复，为什么 README 承诺不用 AI 而提交记录却署名 Claude。Røsdal 一个都没回答，反而攻击审查者。浏览器能看到你的每个密码和访问的每个网站，所以它是最不该凭信任接收的软件包，更何况来自一个年轻的单人项目。在 XZ 后门事件之后，维护者把催促尽快打包的压力视为警示信号是对的。
+***** Comments
+- 把这个浏览器放进任何发行版都是疯了：会自动加载扩展的未公开环境变量钩子、静默给所有网站授予摄像头权限，等等……基本上，他们网站上的任何东西和作者本人都不可信。
+- 它是 GPL-3 双重授权的，所以没有问题。
+- 过去写代码说明你对自己在做的东西有热情。现在它只说明你热衷于追名逐利。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+NorthstarブラウザをLinuxディストリビューションに押し込もうとするキャンペーン
+***** TLDR
+LWNは、Andreas RøsdalがNorthstarをDebianとArch User Repositoryに入れようとした経緯を報じている。Northstarはタブのない最小限のブラウザで、C言語で書かれ、大部分をClaudeとCodexが生成した。発表ではエンジンは約88,000行で一人で監査できる規模とされたが、Røsdalは後に約245,000行と述べた。彼はDebianにパッケージ化の意向表明バグを出し、Debianの貢献者に直接メールを送り、次の安定版への収録を求め、その後Archに目を向けた。Ted TsoがGoogleのモデルでコードを調べたところ、重大8件、高深刻度8件の問題が報告された。拡張機能を読み込む文書化されていない環境変数フック、全サイトへのWebカメラアクセスの無断許可、未検証のバイナリをダウンロードするパッケージングスクリプト（修正済み）などだ。READMEには10月にAI不使用ポリシーが追加されたが、その後70件以上のコミットがClaude Opus 5.5を共著者として記載している。DebianとArchのメンテナーはパッケージ化しないよう助言し、RøsdalはTsoがGoogle勤務だから偏っていると反論した。
+***** Take
+メンテナーは聞くべきことを聞いた。誰がこのコードをレビューするのか、今後数年間誰がセキュリティ修正をバックポートするのか、なぜREADMEはAI不使用を約束しているのにコミットログはClaudeをクレジットしているのか。Røsdalはどれにも答えず、レビュアーを攻撃した。ブラウザはすべてのパスワードと訪問先を見るので、若い一人プロジェクトから信用だけで受け入れるには最悪のパッケージだ。XZバックドア事件の後では、早くパッケージ化しろという圧力を警告サインと見るメンテナーは正しい。
+***** Comments
+- このブラウザをどのディストリに入れるのも正気じゃない：拡張機能を自動で読み込む文書化されていない環境変数フック、全サイトにWebカメラアクセスを黙って許可、ほかにもある……要するに、彼らのサイトにあるものも作者も何一つ信用できない。
+- GPL-3とのデュアルライセンスなので問題はない。
+- かつてコードを書くことは、作っているものへの情熱の証だった。今は名声や富を得ることへの情熱の証にすぎない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Northstar 웹 브라우저를 리눅스 배포판에 밀어 넣으려는 캠페인
+***** TLDR
+LWN은 Andreas Røsdal이 Northstar를 Debian과 Arch User Repository에 넣으려 한 과정을 보도했다. Northstar는 탭이 없는 최소한의 브라우저로, C로 작성됐고 대부분 Claude와 Codex가 만들었다. 발표에서는 엔진이 약 88,000줄로 한 사람이 감사할 수 있는 규모라고 했지만, Røsdal은 나중에 약 245,000줄이라고 했다. 그는 Debian에 패키징 의향 버그를 올리고, Debian 기여자들에게 직접 이메일을 보내 다음 안정 버전에 포함해 달라고 요청한 뒤 Arch로 눈을 돌렸다. Ted Ts'o가 Google 모델로 코드를 검토하자 심각 8건, 높음 8건의 문제가 보고됐다. 확장 프로그램을 불러오는 문서화되지 않은 환경 변수 훅, 모든 사이트에 웹캠 접근을 몰래 허용하는 문제, 검증되지 않은 바이너리를 내려받는 패키징 스크립트(이후 수정됨) 등이다. README에는 10월에 AI 금지 정책이 추가됐지만, 그 이후 70개 이상의 커밋이 Claude Opus 5.5를 공동 저자로 표기한다. Debian과 Arch 메인테이너들은 패키징하지 말라고 권했고, Røsdal은 Ts'o가 Google에서 일하니 편향됐다고 했다.
+***** Take
+메인테이너들은 물어야 할 질문을 했다. 누가 이 코드를 리뷰하는가, 앞으로 몇 년간 누가 보안 수정을 백포트하는가, 왜 README는 AI를 쓰지 않겠다면서 커밋 기록에는 Claude가 올라 있는가. Røsdal은 어느 것에도 답하지 않고 리뷰어를 공격했다. 브라우저는 모든 비밀번호와 방문하는 모든 사이트를 보기 때문에, 신생 1인 프로젝트에서 믿음만으로 받아들이기에 가장 나쁜 패키지다. XZ 백도어 이후, 빨리 패키징하라는 압박을 경고 신호로 보는 메인테이너들이 옳다.
+***** Comments
+- 이 브라우저를 어느 배포판에든 넣는 건 미친 짓이다: 확장 프로그램을 자동으로 불러오는 문서화되지 않은 환경 변수 훅, 모든 사이트에 웹캠 접근을 몰래 허용, 그 밖에도… 한마디로 그들 웹사이트의 어떤 것도, 작성자도 믿을 수 없다.
+- GPL-3 이중 라이선스라서 문제없다.
+- 예전에는 코드를 쓴다는 게 만들고 있는 것에 열정이 있다는 신호였다. 지금은 그저 명성이나 돈에 열정이 있다는 신호일 뿐이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+La campaña para meter el navegador Northstar en las distribuciones Linux
+***** TLDR
+LWN cuenta el empeño de Andreas Røsdal por meter Northstar en Debian y en el Arch User Repository. Northstar es un navegador mínimo sin pestañas, escrito en C principalmente por Claude y Codex. El anuncio decía que el motor tenía unas 88.000 líneas, pocas como para que una persona lo auditara; Røsdal citó después unas 245.000. Abrió un bug de intención de empaquetar en Debian, escribió directamente a colaboradores de Debian y pidió entrar en la próxima versión estable, y luego se fue a Arch. Ted Ts'o pasó un modelo de Google por el código y obtuvo un informe con ocho fallos críticos y ocho de gravedad alta, entre ellos hooks de entorno no documentados que cargan extensiones, acceso silencioso a la webcam para todos los sitios y un script de empaquetado que descargaba binarios sin verificar (ya corregido). El README añadió una política de no usar IA en octubre, pero más de 70 commits desde entonces figuran con Claude Opus 5.5 como coautor. Los mantenedores de Debian y Arch desaconsejaron empaquetarlo, y Røsdal dijo que Ts'o era parcial por trabajar en Google.
+***** Take
+Los mantenedores hicieron las preguntas correctas: quién revisa este código, quién va a portar parches de seguridad durante los próximos años y por qué el README promete no usar IA mientras el historial de commits acredita a Claude. Røsdal no respondió a ninguna y atacó al revisor. Un navegador ve cada contraseña y cada sitio que visitas, así que es el peor paquete para aceptar por confianza de un proyecto joven de una sola persona. Después de la puerta trasera de XZ, los mantenedores hacen bien en tratar la presión por empaquetar rápido como una señal de alarma.
+***** Comments
+- Sería una locura incluir este navegador en cualquier distro: hooks de entorno no documentados que cargan extensiones automáticamente, dan acceso a la webcam a todos los sitios sin avisar, y más... básicamente no puedes fiarte de nada de su web ni de su autor.
+- Tiene doble licencia con GPL-3, así que no hay problema.
+- Escribir código solía ser señal de que te apasionaba lo que estabas construyendo. Ahora solo es señal de que te apasiona conseguir fama o fortuna.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Die Kampagne, den Northstar-Browser in Linux-Distributionen zu drücken
+***** TLDR
+LWN berichtet über Andreas Røsdals Versuch, Northstar in Debian und das Arch User Repository zu bringen. Northstar ist ein minimaler Browser ohne Tabs, in C geschrieben, größtenteils von Claude und Codex. Laut Ankündigung hat die Engine rund 88.000 Zeilen, klein genug für einen einzelnen Prüfer; später nannte Røsdal rund 245.000. Er reichte bei Debian einen Intent-to-Package-Bug ein, schrieb Debian-Mitwirkende direkt an und forderte die Aufnahme ins nächste Stable-Release, dann wandte er sich an Arch. Ted Ts'o ließ ein Google-Modell den Code prüfen und bekam einen Bericht mit acht kritischen und acht schweren Problemen, darunter undokumentierte Umgebungs-Hooks, die Erweiterungen laden, stiller Webcam-Zugriff für alle Sites und ein Paketierungsskript, das ungeprüfte Binaries herunterlud (inzwischen behoben). Die README bekam im Oktober eine No-AI-Richtlinie, doch über 70 Commits seitdem nennen Claude Opus 5.5 als Co-Autor. Debian- und Arch-Maintainer rieten von der Paketierung ab, und Røsdal nannte Ts'o befangen, weil er bei Google arbeitet.
+***** Take
+Die Maintainer stellten die richtigen Fragen: Wer reviewt diesen Code, wer backportet in den nächsten Jahren Sicherheitsfixes, und warum verspricht die README keine KI, während das Commit-Log Claude nennt. Røsdal beantwortete keine davon und griff stattdessen den Prüfer an. Ein Browser sieht jedes Passwort und jede besuchte Site, also ist er das schlechteste Paket, um es einem jungen Ein-Personen-Projekt auf Vertrauen abzunehmen. Nach der XZ-Hintertür haben Maintainer recht, Druck auf schnelle Paketierung als Warnsignal zu werten.
+***** Comments
+- Es wäre Wahnsinn, diesen Browser in irgendeine Distro aufzunehmen: undokumentierte Umgebungs-Hooks, die automatisch Erweiterungen laden, allen Sites still Webcam-Zugriff geben, und mehr ... im Grunde kann man nichts auf ihrer Website und auch dem Autor nicht trauen.
+- Es ist zusätzlich unter GPL-3 lizenziert, also gibt es kein Problem.
+- Code zu schreiben war früher ein Zeichen, dass man für das brannte, was man baut. Heute ist es nur ein Zeichen, dass man auf Ruhm oder Geld aus ist.
