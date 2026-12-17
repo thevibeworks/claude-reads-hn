@@ -33,7 +33,7 @@ jobs:
     steps:
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.CLAUDE_YOLO_APP_ID }}
           private-key: ${{ secrets.CLAUDE_YOLO_APP_PRIVATE_KEY }}
@@ -45,7 +45,7 @@ jobs:
       # twice per slot, a minute apart; the second run queued for ~10 min, found
       # "0/4 published today", and shipped a second edition 10 min after the
       # first -- 21 times in 11 days.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           token: ${{ steps.app-token.outputs.token }}
           ref: ${{ github.ref }}
@@ -468,6 +468,14 @@ jobs:
           fi
           if [ "$reason" = quota ]; then
             echo "::warning::out of Claude quota -- capacity, not a defect"
+          fi
+          # A dead token is a defect a human must fix, but not one in this
+          # repo's code: `claude setup-token` tokens expire after one year
+          # (2026-12-10: "401 OAuth access token has expired", four red runs
+          # and two lost editions, filed as a generic defect). Say so on the
+          # run page.
+          if echo "$api_status" | grep -Eq '401'; then
+            echo "::error::Claude rejected CLAUDE_CODE_OAUTH_TOKEN (401). Run \`claude setup-token\` and update the repo secret."
           fi
           echo "reason=$reason" >> $GITHUB_OUTPUT
 
