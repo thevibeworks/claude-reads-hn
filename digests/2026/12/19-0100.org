@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-19 01:00 UTC
+#+DATE: 2026-12-19T01:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+Anthropic blocks pretraining research, Google names another model after an element, CockroachDB hides its source, and volunteers reseed Anna's Archive
+
+* Highlights
+- Anthropic: next Opus blocks LLM pretraining research
+- Gemini Helium: cheaper subagent model, confusing name
+- Rattle: Anthropic's verified Rust-like language
+- CockroachDB: new releases go private-source
+- ATor: find the Anna's Archive torrents nobody seeds
+
+* Stories
+
+** Expanding our safeguards on AI research :ai:anthropic:policy:llm:
+:PROPERTIES:
+:ID:       50960304
+:URL:      https://www.anthropic.com/news/expanding-safeguards-ai-research
+:HN_URL:   https://news.ycombinator.com/item?id=50960304
+:POINTS:   301
+:COMMENTS: 254
+:BY:       surprisetalk
+:END:
+
+*** TLDR
+Anthropic's Responsible Scaling Officer Sam McCandlish says the next Opus model will block work on LLM pretraining: data, tokenizers, architectures, optimizers and scaling, at any model size. Since Claude Fable 5.2, public models have also been trained to improve more slowly at LLM R&D. Blocks apply to all users, are shown to the user, and hand the task to an earlier Claude model. Most RL and kernel work stays allowed for now, and Anthropic's internal research models have no such limits. The stated reasons: 'compute multipliers' spread and can't be recalled, progress could outrun human control, and Chinese labs could catch up.
+
+*** Take
+The rules apply to every customer and not to Anthropic's internal models, which is why 'pulling up the ladder' is the top comment. The post does commit to checkable things: visible blocks with a fallback model, an admission that a silent downgrade in June was wrong, and an expectation of false positives on ordinary LLM training work. Anyone fine-tuning models or writing tokenizers should test the next Opus on their own tasks before depending on it.
+
+*** Comments
+
+**** blinded
+:PROPERTIES:
+:COMMENT_ID: 50961543
+:END:
+Kinda like pulling up the ladder behind them?
+
+**** ajkjk
+:PROPERTIES:
+:COMMENT_ID: 50961581
+:END:
+I'm surprised how overt they're being about the need to stay ahead of China.
+
+**** airstrike
+:PROPERTIES:
+:COMMENT_ID: 50960621
+:END:
+Yeah, I'm cancelling my 2x $200 sub. Good bye, Anthropic and thanks for the 450B tokens
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+扩大我们对 AI 研究的安全限制
+***** TLDR
+Anthropic 负责任扩展官 Sam McCandlish 表示，下一代 Opus 模型将阻止 LLM 预训练相关工作：数据、分词器、架构、优化器和扩展，不论模型大小。自 Claude Fable 5.2 起，公开模型在训练时也被刻意放慢在 LLM 研发方面的提升速度。限制对所有用户生效，会向用户明示，并把任务交给更早的 Claude 模型处理。大部分强化学习和内核工作目前仍然允许，Anthropic 内部研究模型不受这些限制。给出的理由是：“算力乘数”会扩散且无法收回，进展可能超出人类控制，中国实验室可能追上来。
+***** Take
+这些规则适用于所有客户，却不适用于 Anthropic 自己的内部模型，所以“过河拆桥”成了最高赞评论。不过文章确实给出了可验证的承诺：限制是可见的并有回退模型，承认 6 月那次静默降级是错误的，并预计普通 LLM 训练工作会被误拦。做微调或写分词器的人，在依赖下一代 Opus 之前应该先用自己的任务测一遍。
+***** Comments
+- 这不就是过河拆桥吗？
+- 他们这么公开地强调必须领先中国，让我很意外。
+- 我要取消两个 200 美元的订阅了。再见 Anthropic，感谢这 4500 亿个 token。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+AI研究に関するセーフガードの拡大
+***** TLDR
+AnthropicのResponsible Scaling OfficerであるSam McCandlishによると、次のOpusモデルはLLMの事前学習に関する作業をブロックする。対象はデータ、トークナイザ、アーキテクチャ、オプティマイザ、スケーリングで、モデルサイズを問わない。Claude Fable 5.2以降、公開モデルはLLM研究開発能力の伸びが遅くなるよう学習されている。ブロックは全ユーザーに適用され、ユーザーに表示され、作業は以前のClaudeモデルに引き継がれる。強化学習やカーネル作業の大半は当面許可され、Anthropic社内の研究用モデルにはこの制限がない。理由として、「計算乗数」は拡散して回収できないこと、進歩が人間の制御を超えうること、中国のラボが追いつく可能性が挙げられている。
+***** Take
+ルールは全顧客に適用されるがAnthropic社内のモデルには適用されない。だから「はしごを外す」がトップコメントになった。ただし記事は検証可能な約束もしている。ブロックは可視化されフォールバックモデルがあること、6月の無告知の性能低下は誤りだったと認めたこと、通常のLLM学習作業でも誤検知が起きると見込んでいること。ファインチューニングやトークナイザ開発をしている人は、次のOpusに頼る前に自分のタスクで試すべきだ。
+***** Comments
+- 自分たちが登った後にはしごを外すようなもの？
+- 中国より先を行く必要性をここまで露骨に語るとは驚きだ。
+- 200ドルのサブスク2つを解約する。さよならAnthropic、4500億トークンをありがとう。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+AI 연구에 대한 안전장치 확대
+***** TLDR
+Anthropic의 책임 있는 확장 책임자 Sam McCandlish는 다음 Opus 모델이 LLM 사전학습 작업을 차단한다고 밝혔다. 데이터, 토크나이저, 아키텍처, 옵티마이저, 스케일링이 모델 크기와 관계없이 대상이다. Claude Fable 5.2 이후 공개 모델은 LLM 연구개발 능력이 더 느리게 향상되도록 학습되고 있다. 차단은 모든 사용자에게 적용되고 사용자에게 표시되며, 작업은 이전 Claude 모델로 넘어간다. 대부분의 강화학습과 커널 작업은 당분간 허용되며 Anthropic 내부 연구 모델에는 이런 제한이 없다. 이유로는 '컴퓨트 승수'가 퍼지면 회수할 수 없다는 점, 진전이 인간의 통제를 넘어설 수 있다는 점, 중국 연구소가 따라잡을 수 있다는 점을 들었다.
+***** Take
+규칙은 모든 고객에게 적용되지만 Anthropic 내부 모델에는 적용되지 않는다. 그래서 '사다리 걷어차기'가 최상위 댓글이 됐다. 다만 글은 확인 가능한 약속도 담았다. 차단은 눈에 보이고 대체 모델이 있으며, 6월의 무고지 성능 저하가 잘못이었다고 인정했고, 일반적인 LLM 학습 작업에서도 오탐이 있을 것이라고 예상했다. 파인튜닝이나 토크나이저 작업을 하는 사람은 다음 Opus에 의존하기 전에 자기 작업으로 먼저 시험해 봐야 한다.
+***** Comments
+- 자기들이 올라간 뒤 사다리를 걷어차는 거 아닌가?
+- 중국보다 앞서야 한다는 걸 이렇게 노골적으로 말하다니 놀랍다.
+- 200달러 구독 두 개 해지한다. 잘 가라 Anthropic, 4500억 토큰 고마웠다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Ampliamos nuestras salvaguardas sobre la investigación en IA
+***** TLDR
+Sam McCandlish, responsable de escalado responsable de Anthropic, dice que el próximo modelo Opus bloqueará el trabajo sobre preentrenamiento de LLM: datos, tokenizadores, arquitecturas, optimizadores y escalado, para cualquier tamaño de modelo. Desde Claude Fable 5.2, los modelos públicos también se entrenan para mejorar más despacio en I+D de LLM. Los bloqueos se aplican a todos los usuarios, se muestran al usuario y pasan la tarea a un modelo Claude anterior. La mayor parte del trabajo de RL y kernels sigue permitido por ahora, y los modelos internos de Anthropic no tienen estos límites. Las razones: los 'multiplicadores de cómputo' se difunden y no se pueden retirar, el progreso podría superar el control humano y los laboratorios chinos podrían alcanzarlos.
+***** Take
+Las reglas se aplican a todos los clientes pero no a los modelos internos de Anthropic, y por eso 'quitar la escalera' es el comentario más votado. El texto sí incluye compromisos verificables: bloqueos visibles con un modelo de respaldo, la admisión de que una degradación silenciosa en junio fue un error y la previsión de falsos positivos en trabajo normal de entrenamiento de LLM. Quien haga fine-tuning o escriba tokenizadores debería probar el próximo Opus con sus propias tareas antes de depender de él.
+***** Comments
+- ¿Algo así como quitar la escalera después de subir?
+- Me sorprende lo abiertamente que hablan de la necesidad de mantenerse por delante de China.
+- Cancelo mis 2 suscripciones de 200 $. Adiós, Anthropic, y gracias por los 450.000 millones de tokens.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Wir erweitern unsere Schutzmaßnahmen für KI-Forschung
+***** TLDR
+Sam McCandlish, Responsible Scaling Officer bei Anthropic, kündigt an, dass das nächste Opus-Modell Arbeit am LLM-Pretraining blockiert: Daten, Tokenizer, Architekturen, Optimierer und Skalierung, bei jeder Modellgröße. Seit Claude Fable 5.2 werden öffentliche Modelle zudem so trainiert, dass sie bei LLM-Forschung langsamer besser werden. Die Sperren gelten für alle Nutzer, werden angezeigt und geben die Aufgabe an ein älteres Claude-Modell ab. Die meiste RL- und Kernel-Arbeit bleibt vorerst erlaubt, Anthropics interne Forschungsmodelle haben keine solchen Grenzen. Begründung: 'Compute-Multiplikatoren' verbreiten sich und lassen sich nicht zurückholen, der Fortschritt könnte der menschlichen Kontrolle entgleiten, und chinesische Labore könnten aufholen.
+***** Take
+Die Regeln gelten für alle Kunden, aber nicht für Anthropics interne Modelle, deshalb ist 'die Leiter hinter sich hochziehen' der Top-Kommentar. Der Beitrag enthält aber überprüfbare Zusagen: sichtbare Sperren mit Ersatzmodell, das Eingeständnis, dass eine stille Verschlechterung im Juni falsch war, und die Erwartung von Fehlalarmen bei normaler LLM-Trainingsarbeit. Wer Modelle feintunt oder Tokenizer schreibt, sollte das nächste Opus mit eigenen Aufgaben testen, bevor er sich darauf verlässt.
+***** Comments
+- Quasi die Leiter hinter sich hochziehen?
+- Mich überrascht, wie offen sie sagen, dass sie vor China bleiben müssen.
+- Ich kündige meine 2 Abos zu je 200 $. Tschüss, Anthropic, und danke für die 450 Mrd. Tokens.
+** Gemini Helium :ai:google:llm:gemini:
+:PROPERTIES:
+:ID:       50953587
+:URL:      https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+:HN_URL:   https://news.ycombinator.com/item?id=50953587
+:POINTS:   655
+:COMMENTS: 540
+:BY:       _hmj
+:END:
+
+*** TLDR
+Google's new fast, cheap model replaces Gemini Hydrogen and is aimed at subagents and high-volume tasks, with Gemini Neon doing the planning above it. Price is $1.50 per million input tokens and $7.50 per million output, with a 1M-token context. Google claims over 40% fewer output tokens than Hydrogen at the same top score, up to 2x faster coding turns, and a median agent task cost of $1.25 versus $2.42. It is live in the Gemini API, AI Studio, Antigravity, and the Gemini app, where free users get it through automatic model selection.
+
+*** Take
+The benchmark gains over Hydrogen are real, but most of the 540 comments are about the names. Hydrogen, Helium, Neon, Argon and Titanium don't tell a buyer which model is bigger or cheaper, so people compare on price, and on price DeepSeek Flash 4.1 gets cited at a tenth of the cost. Google needs a lineup customers can rank without reading a model-selection guide.
+
+*** Comments
+
+**** legitster
+:PROPERTIES:
+:COMMENT_ID: 50955604
+:END:
+I think Google has a really bad branding problem on their hands. Gemini's models are actually fairly competitive, and for some tasks actually represent an amazing value.
+
+**** nfw2
+:PROPERTIES:
+:COMMENT_ID: 50954253
+:END:
+flash 4.1 is a tenth of the cost, and for many tasks, the increased intelligence doesn't meaningfully help.
+
+**** vikrum
+:PROPERTIES:
+:COMMENT_ID: 50953733
+:END:
+On our multi-agent long time horizon benchmark that we run in Minecraft, we found Helium to be the best performing Google model.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Gemini Helium
+***** TLDR
+Google 新推出的快速廉价模型取代 Gemini Hydrogen，面向子代理和大批量任务，由更上层的 Gemini Neon 负责规划。价格为每百万输入 token 1.50 美元、输出 7.50 美元，上下文 100 万 token。Google 称在相同最高分下输出 token 比 Hydrogen 少 40% 以上，编程回合最快 2 倍，代理任务中位成本 1.25 美元，而 Hydrogen 为 2.42 美元。已上线 Gemini API、AI Studio、Antigravity 和 Gemini 应用，免费用户通过自动选择模型使用。
+***** Take
+相对 Hydrogen 的基准提升是实打实的，但 540 条评论大多在讨论命名。Hydrogen、Helium、Neon、Argon、Titanium 无法告诉买家哪个更大或更便宜，于是大家只能比价格，而论价格，评论里提到 DeepSeek Flash 4.1 只要十分之一。Google 需要一个客户不读选型指南就能排出高低的产品线。
+***** Comments
+- 我觉得 Google 的品牌问题很严重。Gemini 的模型其实相当有竞争力，某些任务上性价比惊人。
+- flash 4.1 的价格只有十分之一，而且很多任务里更高的智能并没有实质帮助。
+- 在我们用 Minecraft 跑的多代理长周期基准上，Helium 是表现最好的 Google 模型。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Gemini Helium
+***** TLDR
+Googleの新しい高速・低価格モデルはGemini Hydrogenの後継で、サブエージェントや大量処理向け。上位のGemini Neonが計画を担う。価格は入力100万トークンあたり1.50ドル、出力7.50ドル、コンテキストは100万トークン。Googleによると、同じ最高スコアでHydrogenより出力トークンが40%以上少なく、コーディングのターンは最大2倍速く、エージェントタスクのコスト中央値は1.25ドル(Hydrogenは2.42ドル)。Gemini API、AI Studio、Antigravity、Geminiアプリで提供され、無料ユーザーは自動モデル選択で使える。
+***** Take
+Hydrogenからのベンチマーク向上は本物だが、540件のコメントの大半は名前の話だ。Hydrogen、Helium、Neon、Argon、Titaniumでは、どれが大きいか安いかが買い手にわからない。だから価格で比べることになり、価格ではDeepSeek Flash 4.1が10分の1だと指摘されている。Googleには、選定ガイドを読まなくても顧客が順位をつけられるラインナップが必要だ。
+***** Comments
+- Googleはかなりひどいブランディング問題を抱えていると思う。Geminiのモデルは実際かなり競争力があり、タスクによっては驚くほどお得だ。
+- flash 4.1はコストが10分の1で、多くのタスクでは賢さの向上は大して役に立たない。
+- Minecraftで回しているマルチエージェントの長期ベンチマークでは、HeliumがGoogleのモデルで最も成績が良かった。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Gemini Helium
+***** TLDR
+Google의 새 빠르고 저렴한 모델은 Gemini Hydrogen을 대체하며 서브에이전트와 대량 작업용이다. 계획은 상위의 Gemini Neon이 맡는다. 가격은 입력 100만 토큰당 1.50달러, 출력 7.50달러이고 컨텍스트는 100만 토큰이다. Google은 같은 최고 점수에서 Hydrogen보다 출력 토큰이 40% 이상 적고, 코딩 턴이 최대 2배 빠르며, 에이전트 작업 중간 비용이 2.42달러에서 1.25달러로 줄었다고 주장한다. Gemini API, AI Studio, Antigravity, Gemini 앱에서 쓸 수 있고 무료 사용자는 자동 모델 선택으로 사용한다.
+***** Take
+Hydrogen 대비 벤치마크 향상은 진짜지만 540개 댓글 대부분은 이름 이야기다. Hydrogen, Helium, Neon, Argon, Titanium으로는 어느 모델이 더 크고 싼지 알 수 없으니 사람들은 가격으로 비교하고, 가격으로는 DeepSeek Flash 4.1이 10분의 1이라는 말이 나온다. Google에는 모델 선택 가이드를 읽지 않아도 고객이 순서를 매길 수 있는 라인업이 필요하다.
+***** Comments
+- Google은 정말 심각한 브랜딩 문제를 안고 있다고 본다. Gemini 모델은 실제로 꽤 경쟁력 있고, 어떤 작업에선 가성비가 놀랍다.
+- flash 4.1은 비용이 10분의 1이고, 많은 작업에서 더 높은 지능이 크게 도움이 되지 않는다.
+- Minecraft에서 돌리는 멀티에이전트 장기 벤치마크에서 Helium이 가장 성능 좋은 Google 모델이었다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Gemini Helium
+***** TLDR
+El nuevo modelo rápido y barato de Google sustituye a Gemini Hydrogen y está pensado para subagentes y tareas de gran volumen, con Gemini Neon planificando por encima. Cuesta 1,50 $ por millón de tokens de entrada y 7,50 $ de salida, con contexto de 1M de tokens. Google afirma que usa un 40% menos de tokens de salida que Hydrogen con la misma puntuación máxima, turnos de programación hasta 2 veces más rápidos y un coste mediano por tarea de agente de 1,25 $ frente a 2,42 $. Está en la API de Gemini, AI Studio, Antigravity y la app de Gemini, donde los usuarios gratuitos lo reciben por selección automática de modelo.
+***** Take
+La mejora en benchmarks sobre Hydrogen es real, pero la mayoría de los 540 comentarios hablan de los nombres. Hydrogen, Helium, Neon, Argon y Titanium no le dicen al comprador qué modelo es más grande o más barato, así que se compara por precio, y por precio se cita DeepSeek Flash 4.1 a una décima parte del coste. Google necesita una gama que el cliente pueda ordenar sin leer una guía de selección de modelos.
+***** Comments
+- Creo que Google tiene un problema de marca muy serio. Los modelos de Gemini son bastante competitivos y para algunas tareas ofrecen una relación calidad-precio increíble.
+- flash 4.1 cuesta una décima parte y, para muchas tareas, la mayor inteligencia no ayuda de forma significativa.
+- En nuestro benchmark multiagente de horizonte largo que ejecutamos en Minecraft, Helium fue el modelo de Google con mejor rendimiento.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Gemini Helium
+***** TLDR
+Googles neues schnelles, günstiges Modell ersetzt Gemini Hydrogen und ist für Subagenten und Massenaufgaben gedacht, die Planung übernimmt das größere Gemini Neon. Preis: 1,50 $ pro Million Input-Tokens und 7,50 $ Output, 1 Mio. Tokens Kontext. Google nennt über 40% weniger Output-Tokens als Hydrogen bei gleichem Spitzenwert, bis zu doppelt so schnelle Coding-Runden und mittlere Kosten pro Agentenaufgabe von 1,25 $ statt 2,42 $. Verfügbar in der Gemini API, AI Studio, Antigravity und der Gemini-App, wo Gratisnutzer es über die automatische Modellwahl bekommen.
+***** Take
+Die Benchmark-Gewinne gegenüber Hydrogen sind echt, aber die meisten der 540 Kommentare drehen sich um die Namen. Hydrogen, Helium, Neon, Argon und Titanium sagen Käufern nicht, welches Modell größer oder billiger ist, also vergleicht man über den Preis, und da wird DeepSeek Flash 4.1 zu einem Zehntel der Kosten genannt. Google braucht eine Modellreihe, die Kunden ohne Auswahlleitfaden einordnen können.
+***** Comments
+- Ich glaube, Google hat ein echtes Markenproblem. Die Gemini-Modelle sind ziemlich konkurrenzfähig und bei manchen Aufgaben ein erstaunlich gutes Angebot.
+- flash 4.1 kostet ein Zehntel, und bei vielen Aufgaben bringt die höhere Intelligenz kaum etwas.
+- In unserem Multi-Agenten-Langzeitbenchmark, den wir in Minecraft fahren, war Helium das beste Google-Modell.
+** Anthropic's Rattle Language :programming-languages:formal-verification:rust:anthropic:
+:PROPERTIES:
+:ID:       50953345
+:URL:      https://github.com/anthropics/rattle
+:HN_URL:   https://news.ycombinator.com/item?id=50953345
+:POINTS:   621
+:COMMENTS: 371
+:BY:       guybedo
+:END:
+
+*** TLDR
+Rattle is a research-preview language from Anthropic with Rust's syntax, type system and borrow checking, plus function contracts (requires/ensures) written in AnTT, Anthropic's own proof assistant. The goal is verification all the way down to x86-64 Linux executable bytes, debug builds 10x faster than Rust, and a verified backend competitive with LLVM O3. Demos include a verified zlib about 1.5x faster than libdeflate, a verified ray tracer, nearly all of Lean's Mathlib checked in AnTT, and an x86 model that boots Linux. The README says it is unmaintained, closed to contributions, unaudited and has known holes; the step from Rattle source to MIR is trusted, not proved.
+
+*** Take
+The demo list is the strongest evidence yet that LLMs make large proofs affordable. The limits are in the README: the frontend is trusted, AnTT itself is unverified, and proofs stop at a model of x86 and Linux. A separate front-page post found three bugs in Rattle's verified parser, and in each case the parser matched its spec while the spec was wrong. Verification moves the risk into the specs, and a person still has to read them.
+
+*** Comments
+
+**** becquerel
+:PROPERTIES:
+:COMMENT_ID: 50954197
+:END:
+Am I going to be the first person here to say this looks like it might be good? Haven't we wanted languages with stronger guarantees for years...?
+
+**** jacobgold
+:PROPERTIES:
+:COMMENT_ID: 50954314
+:END:
+Isn't formal verification ultimately a bet against AI model progress as far as 'correct and secure' go?
+
+**** egorelik
+:PROPERTIES:
+:COMMENT_ID: 50954357
+:END:
+From only a skim I have yet to find any dependent types in the guide - statically-checked assertions are not quite the same thing.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Anthropic 的 Rattle 语言
+***** TLDR
+Rattle 是 Anthropic 的研究预览语言，沿用 Rust 的语法、类型系统和借用检查，并用 Anthropic 自研证明助手 AnTT 编写函数契约（requires/ensures）。目标是一直验证到 x86-64 Linux 可执行文件的字节，调试构建比 Rust 快 10 倍，并有可与 LLVM O3 竞争的已验证后端。演示包括比 libdeflate 快约 1.5 倍的已验证 zlib、已验证光线追踪器、在 AnTT 中检查过的几乎全部 Lean Mathlib，以及能启动 Linux 的 x86 模型。README 写明它不再维护、不接受贡献、未经审计且有已知漏洞；从 Rattle 源码到 MIR 这一步是被信任的，而非被证明的。
+***** Take
+这份演示清单是迄今最有力的证据，说明 LLM 让大规模证明变得负担得起。局限也写在 README 里：前端是被信任的，AnTT 本身未经验证，证明止步于 x86 和 Linux 的模型。首页另一篇文章在 Rattle 已验证的解析器里找到三个 bug，每个都是解析器符合规范、而规范本身写错了。验证把风险转移到了规范上，而规范仍然需要人去读。
+***** Comments
+- 难道我是第一个说这看起来可能不错的人？我们不是多年来一直想要有更强保证的语言吗？
+- 就“正确和安全”而言，形式化验证归根结底不是在押注 AI 模型不会进步吗？
+- 粗看了一下，指南里我还没找到任何依赖类型，静态检查的断言可不是一回事。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+AnthropicのRattle言語
+***** TLDR
+RattleはAnthropicの研究プレビュー言語で、Rustの構文、型システム、借用チェックを引き継ぎ、Anthropic独自の証明支援系AnTTで関数の契約(requires/ensures)を書く。目標はx86-64 Linux実行ファイルのバイトまでの検証、Rustの10倍速いデバッグビルド、LLVM O3に匹敵する検証済みバックエンド。デモには、libdeflateより約1.5倍速い検証済みzlib、検証済みレイトレーサ、AnTTで検査したLeanのMathlibのほぼ全体、Linuxを起動するx86モデルがある。READMEには、メンテナンスされず、貢献を受け付けず、監査されておらず、既知の穴があると書かれている。RattleソースからMIRへの変換は証明ではなく信頼されている。
+***** Take
+このデモ一覧は、LLMが大規模な証明を手の届くコストにしたという、これまでで最も強い証拠だ。限界もREADMEに書かれている。フロントエンドは信頼ベースで、AnTT自体は未検証、証明はx86とLinuxのモデルで止まる。トップページの別記事はRattleの検証済みパーサに3つのバグを見つけたが、どれもパーサは仕様どおりで仕様の方が間違っていた。検証はリスクを仕様に移すだけで、仕様は今も人が読む必要がある。
+***** Comments
+- これ良さそうだと言うのは私が最初？もっと強い保証のある言語を何年も望んでいたのでは？
+- 「正しく安全」という点では、形式検証は結局AIモデルの進歩に逆張りする賭けでは？
+- ざっと見た限り、ガイドに依存型が見当たらない。静的にチェックされるアサーションは同じものではない。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Anthropic의 Rattle 언어
+***** TLDR
+Rattle은 Anthropic의 연구 프리뷰 언어로, Rust의 문법, 타입 시스템, 빌림 검사를 따르고 Anthropic 자체 증명 보조기 AnTT로 함수 계약(requires/ensures)을 작성한다. 목표는 x86-64 Linux 실행 파일 바이트까지의 검증, Rust보다 10배 빠른 디버그 빌드, LLVM O3에 견줄 만한 검증된 백엔드다. 데모로는 libdeflate보다 약 1.5배 빠른 검증된 zlib, 검증된 레이 트레이서, AnTT로 검사한 Lean Mathlib 거의 전체, Linux를 부팅하는 x86 모델이 있다. README는 유지보수되지 않고, 기여를 받지 않으며, 감사받지 않았고, 알려진 허점이 있다고 밝힌다. Rattle 소스에서 MIR로 가는 단계는 증명이 아니라 신뢰에 기반한다.
+***** Take
+이 데모 목록은 LLM이 대규모 증명을 감당 가능한 비용으로 만들었다는 지금까지 가장 강력한 증거다. 한계도 README에 있다. 프런트엔드는 신뢰 기반이고, AnTT 자체는 검증되지 않았으며, 증명은 x86과 Linux 모델에서 멈춘다. 첫 페이지의 다른 글은 Rattle의 검증된 파서에서 버그 세 개를 찾았는데, 모두 파서는 명세대로 동작했고 명세가 틀렸다. 검증은 위험을 명세로 옮길 뿐이고, 명세는 여전히 사람이 읽어야 한다.
+***** Comments
+- 이거 괜찮아 보인다고 말하는 게 내가 처음인가? 더 강한 보장을 주는 언어를 몇 년째 원해 오지 않았나?
+- '정확하고 안전한' 측면에서 형식 검증은 결국 AI 모델의 발전에 반대로 거는 베팅 아닌가?
+- 대충 훑어봤는데 가이드에서 의존 타입을 아직 못 찾았다. 정적으로 검사되는 단언은 같은 게 아니다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+El lenguaje Rattle de Anthropic
+***** TLDR
+Rattle es un lenguaje en vista previa de investigación de Anthropic con la sintaxis, el sistema de tipos y el borrow checker de Rust, más contratos de funciones (requires/ensures) escritos en AnTT, el asistente de pruebas propio de Anthropic. El objetivo es verificar hasta los bytes del ejecutable x86-64 Linux, compilaciones de depuración 10 veces más rápidas que Rust y un backend verificado competitivo con LLVM O3. Las demos incluyen un zlib verificado unas 1,5 veces más rápido que libdeflate, un trazador de rayos verificado, casi toda la Mathlib de Lean comprobada en AnTT y un modelo x86 que arranca Linux. El README dice que no se mantiene, no acepta contribuciones, no está auditado y tiene fallos conocidos; el paso de código Rattle a MIR es de confianza, no está demostrado.
+***** Take
+La lista de demos es la prueba más sólida hasta ahora de que los LLM abaratan las demostraciones a gran escala. Los límites están en el propio README: el frontend es de confianza, AnTT no está verificado y las pruebas terminan en un modelo de x86 y Linux. Otro artículo de portada encontró tres bugs en el parser verificado de Rattle, y en cada caso el parser cumplía su especificación y era la especificación la que estaba mal. La verificación traslada el riesgo a las especificaciones, y alguien todavía tiene que leerlas.
+***** Comments
+- ¿Voy a ser el primero en decir que esto podría estar bien? ¿No llevamos años queriendo lenguajes con garantías más fuertes?
+- ¿No es la verificación formal, en el fondo, una apuesta contra el progreso de los modelos de IA en cuanto a 'correcto y seguro'?
+- Tras un vistazo rápido no he encontrado tipos dependientes en la guía; las aserciones comprobadas estáticamente no son lo mismo.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Anthropics Programmiersprache Rattle
+***** TLDR
+Rattle ist eine Forschungsvorschau-Sprache von Anthropic mit Rusts Syntax, Typsystem und Borrow Checker sowie Funktionsverträgen (requires/ensures) in AnTT, Anthropics eigenem Beweisassistenten. Ziel ist Verifikation bis zu den Bytes der x86-64-Linux-Binärdatei, Debug-Builds 10-mal schneller als Rust und ein verifiziertes Backend auf dem Niveau von LLVM O3. Zu den Demos gehören ein verifiziertes zlib, etwa 1,5-mal schneller als libdeflate, ein verifizierter Raytracer, fast die gesamte Mathlib von Lean in AnTT geprüft und ein x86-Modell, das Linux bootet. Laut README wird es nicht gepflegt, nimmt keine Beiträge an, ist nicht auditiert und hat bekannte Lücken; der Schritt von Rattle-Quellcode zu MIR wird vertraut, nicht bewiesen.
+***** Take
+Die Demo-Liste ist der bisher stärkste Beleg, dass LLMs große Beweise bezahlbar machen. Die Grenzen stehen im README: Das Frontend ist vertraut, AnTT selbst ist unverifiziert, und die Beweise enden an einem Modell von x86 und Linux. Ein anderer Beitrag auf der Startseite fand drei Bugs in Rattles verifiziertem Parser, und jedes Mal entsprach der Parser seiner Spezifikation, während die Spezifikation falsch war. Verifikation verlagert das Risiko in die Spezifikationen, und die muss weiterhin ein Mensch lesen.
+***** Comments
+- Bin ich der Erste hier, der sagt, dass das gut aussehen könnte? Wollen wir nicht seit Jahren Sprachen mit stärkeren Garantien?
+- Ist formale Verifikation beim Thema 'korrekt und sicher' nicht letztlich eine Wette gegen den Fortschritt der KI-Modelle?
+- Beim Überfliegen habe ich im Guide noch keine abhängigen Typen gefunden; statisch geprüfte Assertions sind nicht dasselbe.
+** New versions of CockroachDB are going to be closed source :databases:open-source:licensing:security:
+:PROPERTIES:
+:ID:       50957123
+:URL:      https://www.cockroachlabs.com/blog/source-code-protection/
+:HN_URL:   https://news.ycombinator.com/item?id=50957123
+:POINTS:   292
+:COMMENTS: 186
+:BY:       aghuang
+:END:
+
+*** TLDR
+Cockroach Labs will stop publishing source code for new CockroachDB releases and for its Pebble storage engine. Development moves to private repositories and external contributions to the core end. The license (the CockroachDB Software License, adopted in 2024), pricing and support stay the same, and the public repo stays up without updates. The stated reasons: AI tools can find and exploit vulnerabilities in public code faster than fixes ship, and copyright on code is uncertain when AI can derive it. A commenter notes the post dates from September.
+
+*** Take
+The security argument got taken apart in the thread by a professional reverse engineer, who says LLMs make binaries easier to audit than source. CockroachDB hasn't been open source since 2019, so little changes for paying users. For anyone building on the code, the remaining public paths are the old Apache-licensed 23.1 release, Oxide's fork and Cloudflare's fork, and Cloudflare is hiring for its fork this week.
+
+*** Comments
+
+**** bri3d
+:PROPERTIES:
+:COMMENT_ID: 50958253
+:END:
+I preferred reversing binaries over source code to find vulns before LLMs, and post-LLM, it isn't even close; I'd almost rather not have the source.
+
+**** pcj-github
+:PROPERTIES:
+:COMMENT_ID: 50959186
+:END:
+Probably unpopular opinion, but I kind of agree with this.
+
+**** shin_lao
+:PROPERTIES:
+:COMMENT_ID: 50957576
+:END:
+Don't overthink it: they are doing this because it's better for their business.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+CockroachDB 新版本将闭源
+***** TLDR
+Cockroach Labs 将不再公开新版 CockroachDB 及其 Pebble 存储引擎的源代码。开发转入私有仓库，核心部分不再接受外部贡献。许可证（2024 年采用的 CockroachDB Software License）、价格和支持不变，公开仓库保留但不再更新。给出的理由是：AI 工具能比修复发布更快地发现并利用公开代码中的漏洞，而且在 AI 能派生代码的情况下，代码版权处于不确定状态。有评论指出这篇文章发布于 9 月。
+***** Take
+一位专业逆向工程师在讨论中驳斥了安全理由，他说 LLM 让二进制比源码更容易审计。CockroachDB 自 2019 年起就不是开源软件，所以付费用户几乎没有变化。对于基于这份代码开发的人，剩下的公开途径只有旧的 Apache 许可 23.1 版本、Oxide 的分支和 Cloudflare 的分支，而 Cloudflare 本周正在为其分支招人。
+***** Comments
+- 在 LLM 之前我就更喜欢逆向二进制而不是读源码来找漏洞，有了 LLM 之后更是差距悬殊；我几乎宁愿没有源码。
+- 可能是不受欢迎的观点，但我有点认同这个做法。
+- 别想太多：他们这么做是因为这对生意更好。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+CockroachDBの新バージョンはクローズドソースに
+***** TLDR
+Cockroach Labsは、CockroachDBの新リリースとストレージエンジンPebbleのソースコード公開をやめる。開発は非公開リポジトリに移り、コアへの外部コントリビューションは終了する。ライセンス(2024年に採用したCockroachDB Software License)、価格、サポートは変わらず、公開リポジトリは更新なしで残る。理由として、AIツールは修正の公開より速く公開コードの脆弱性を見つけて悪用できること、AIがコードを派生できる状況ではコードの著作権が不透明であることを挙げている。コメントによれば記事は9月のもの。
+***** Take
+セキュリティ上の理由は、スレッドでプロのリバースエンジニアに論破された。LLMのおかげでバイナリの方がソースより監査しやすいという。CockroachDBは2019年からオープンソースではないので、有料ユーザーにとってはほとんど変わらない。コードを使って開発する人に残る公開ルートは、Apacheライセンスの旧23.1リリース、Oxideのフォーク、Cloudflareのフォークで、Cloudflareは今週そのフォークのエンジニアを募集している。
+***** Comments
+- LLM以前から脆弱性探しはソースよりバイナリのリバースの方が好きだった。LLM以後は比べものにならない。ソースがない方がいいくらいだ。
+- たぶん不人気な意見だけど、これにはちょっと賛成だ。
+- 考えすぎるな。ビジネス上その方が得だからやっているだけ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+CockroachDB 새 버전은 비공개 소스로 전환
+***** TLDR
+Cockroach Labs는 CockroachDB 새 릴리스와 Pebble 스토리지 엔진의 소스 코드 공개를 중단한다. 개발은 비공개 저장소로 옮기고 코어에 대한 외부 기여는 받지 않는다. 라이선스(2024년에 도입한 CockroachDB Software License), 가격, 지원은 그대로이며 공개 저장소는 업데이트 없이 남는다. 이유로는 AI 도구가 수정이 배포되기 전에 공개 코드의 취약점을 찾아 악용할 수 있다는 점, AI가 코드를 파생할 수 있는 상황에서 코드 저작권이 불확실하다는 점을 들었다. 한 댓글은 이 글이 9월에 나온 것이라고 지적한다.
+***** Take
+보안 논리는 스레드에서 전문 리버스 엔지니어에게 반박당했다. LLM 덕분에 바이너리가 소스보다 감사하기 쉽다는 것이다. CockroachDB는 2019년부터 오픈소스가 아니었으니 유료 사용자에게는 달라지는 게 거의 없다. 이 코드를 기반으로 개발하는 사람에게 남은 공개 경로는 Apache 라이선스의 옛 23.1 릴리스, Oxide 포크, Cloudflare 포크뿐이며, Cloudflare는 이번 주 자사 포크 개발자를 채용하고 있다.
+***** Comments
+- LLM 이전에도 취약점 찾을 땐 소스보다 바이너리 리버싱을 선호했고, LLM 이후엔 비교도 안 된다. 차라리 소스가 없는 게 낫다.
+- 아마 인기 없는 의견이겠지만, 나는 어느 정도 동의한다.
+- 너무 깊게 생각하지 마라. 사업상 더 유리하니까 하는 거다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Las nuevas versiones de CockroachDB serán de código cerrado
+***** TLDR
+Cockroach Labs dejará de publicar el código fuente de las nuevas versiones de CockroachDB y de su motor de almacenamiento Pebble. El desarrollo pasa a repositorios privados y se acaban las contribuciones externas al núcleo. La licencia (CockroachDB Software License, adoptada en 2024), los precios y el soporte no cambian, y el repositorio público sigue disponible sin actualizaciones. Las razones: las herramientas de IA pueden encontrar y explotar vulnerabilidades en código público antes de que salgan los parches, y el copyright del código es incierto cuando la IA puede derivarlo. Un comentarista señala que el texto es de septiembre.
+***** Take
+Un ingeniero inverso profesional desmontó en el hilo el argumento de seguridad: dice que los LLM hacen más fácil auditar binarios que código fuente. CockroachDB no es open source desde 2019, así que poco cambia para los clientes de pago. Para quien construye sobre el código, las vías públicas que quedan son la antigua versión 23.1 con licencia Apache, el fork de Oxide y el de Cloudflare, que esta semana está contratando para su fork.
+***** Comments
+- Ya antes de los LLM prefería revertir binarios que leer código fuente para buscar vulnerabilidades, y después de los LLM no hay comparación; casi prefiero no tener el código.
+- Probablemente es una opinión impopular, pero en parte estoy de acuerdo.
+- No le des más vueltas: lo hacen porque es mejor para su negocio.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Neue CockroachDB-Versionen werden Closed Source
+***** TLDR
+Cockroach Labs veröffentlicht den Quellcode neuer CockroachDB-Releases und der Storage-Engine Pebble nicht mehr. Die Entwicklung wandert in private Repositories, externe Beiträge zum Kern enden. Lizenz (die 2024 eingeführte CockroachDB Software License), Preise und Support bleiben gleich, das öffentliche Repo bleibt ohne Updates online. Begründung: KI-Werkzeuge können Schwachstellen in öffentlichem Code schneller finden und ausnutzen, als Fixes erscheinen, und das Urheberrecht an Code ist unsicher, wenn KI ihn ableiten kann. Ein Kommentar merkt an, dass der Beitrag aus dem September stammt.
+***** Take
+Das Sicherheitsargument hat ein professioneller Reverse Engineer im Thread zerlegt: Mit LLMs seien Binärdateien leichter zu prüfen als Quellcode. CockroachDB ist seit 2019 kein Open Source mehr, für zahlende Nutzer ändert sich also wenig. Wer auf dem Code aufbaut, hat als öffentliche Wege nur noch das alte Apache-lizenzierte 23.1-Release, den Fork von Oxide und den von Cloudflare, das diese Woche Leute für seinen Fork sucht.
+***** Comments
+- Schon vor LLMs habe ich zum Schwachstellensuchen lieber Binaries reversed als Quellcode gelesen, und seit LLMs ist es kein Vergleich mehr; ich hätte fast lieber gar keinen Quellcode.
+- Wahrscheinlich eine unpopuläre Meinung, aber ich stimme dem irgendwie zu.
+- Nicht überdenken: Sie machen das, weil es besser fürs Geschäft ist.
+** Anna's Archive Torrent Swarm Triage :archives:bittorrent:preservation:books:
+:PROPERTIES:
+:ID:       50955002
+:URL:      https://project-elyx.github.io/ATor/
+:HN_URL:   https://news.ycombinator.com/item?id=50955002
+:POINTS:   1004
+:COMMENTS: 293
+:BY:       rendx
+:END:
+
+*** TLDR
+ATor is a volunteer-built dashboard for the Anna's Archive torrent swarm. It sorts torrents into dead (0 seeders), critical (1-2), endangered (3-5) and healthy, and a seed generator picks the most at-risk torrents that fit the disk space you enter and exports their magnet links. Data comes from Anna's Archive's combined torrent catalog with a Dec 10 2026 baseline; anyone can refresh it by running the scrape script and opening a pull request. It follows this week's news about the end of Anna's Archive.
+
+*** Take
+This is the most practical response to the shutdown so far: it turns 'save the archive' into a list of magnet links sized to your disk. Commenters are pledging terabytes and sharing a Go CLI that feeds Transmission automatically. The 'dead' label should change, because a torrent with no seeders can still be 99% recoverable from partial copies, and calling it dead tells people not to try.
+
+*** Comments
+
+**** throwaway89201
+:PROPERTIES:
+:COMMENT_ID: 50956543
+:END:
+The 'dead' category of torrents should urgently be renamed to something like 'partially available' / 'unseeded' / 'sleeping'... An unseeded torrent could very well be 99% available.
+
+**** konart
+:PROPERTIES:
+:COMMENT_ID: 50956039
+:END:
+But what's the point of trying to grab a dead torrent? No seeds means no full download, no?
+
+**** tzu321
+:PROPERTIES:
+:COMMENT_ID: 50955229
+:END:
+Wouldn't some sort of P2P distributed filesystem/object storage be better at preserving less popular items than torrents?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Anna's Archive 种子群分诊
+***** TLDR
+ATor 是志愿者为 Anna's Archive 种子群做的仪表盘。它把种子分为死亡（0 个做种者）、危急（1-2）、濒危（3-5）和健康，做种生成器会根据你输入的磁盘空间挑出风险最高的种子并导出磁力链接。数据来自 Anna's Archive 的综合种子目录，以 2026 年 12 月 10 日为基准；任何人都可以运行抓取脚本并提交 PR 来更新数据。它是在本周 Anna's Archive 关闭的消息之后出现的。
+***** Take
+这是迄今对关闭消息最实用的回应：把“拯救档案馆”变成一份按你的硬盘大小挑好的磁力链接清单。评论里有人承诺贡献数 TB 空间，还有人分享了自动喂给 Transmission 的 Go 命令行工具。“死亡”这个标签应该改掉，因为没有做种者的种子仍可能通过部分副本恢复 99%，叫它死亡等于告诉大家别试了。
+***** Comments
+- “死亡”这一类种子应该尽快改名为“部分可用”“无人做种”或“休眠”之类……一个无人做种的种子完全可能有 99% 可用。
+- 那去抓一个死种子有什么意义？没有种子就没法完整下载，不是吗？
+- 某种 P2P 分布式文件系统或对象存储，在保存冷门内容方面不会比种子更好吗？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Anna's Archiveトレントスウォームのトリアージ
+***** TLDR
+ATorはボランティアが作ったAnna's Archiveトレントスウォームのダッシュボード。トレントをdead(シーダー0)、critical(1-2)、endangered(3-5)、healthyに分類し、シードジェネレーターは入力したディスク容量に収まる最も危険なトレントを選んでマグネットリンクを出力する。データはAnna's Archiveの統合トレントカタログ(2026年12月10日基準)から取り、誰でもスクレイプスクリプトを実行してプルリクエストを出せば更新できる。今週のAnna's Archive終了のニュースを受けて登場した。
+***** Take
+閉鎖への対応としてこれまでで最も実用的だ。「アーカイブを救え」を、自分のディスクに合ったマグネットリンクの一覧に変えてくれる。コメントでは数TBの提供を表明する人や、Transmissionに自動投入するGo製CLIを共有する人がいる。「dead」というラベルは変えるべきだ。シーダーのいないトレントでも部分的なコピーから99%復元できることがあり、deadと呼べば試す気をなくさせる。
+***** Comments
+- 「dead」カテゴリは今すぐ「部分的に入手可能」「未シード」「休眠」などに改名すべきだ…シードされていないトレントでも99%入手可能かもしれない。
+- でもdeadなトレントを取りにいく意味は？シードがなければ完全にはダウンロードできないよね？
+- あまり人気のないものを保存するなら、トレントよりP2P分散ファイルシステムやオブジェクトストレージの方が良くない？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Anna's Archive 토렌트 스웜 분류
+***** TLDR
+ATor는 자원봉사자가 만든 Anna's Archive 토렌트 스웜 대시보드다. 토렌트를 dead(시더 0), critical(1-2), endangered(3-5), healthy로 분류하고, 시드 생성기는 입력한 디스크 용량에 맞는 가장 위험한 토렌트를 골라 마그넷 링크를 내보낸다. 데이터는 Anna's Archive의 통합 토렌트 카탈로그(2026년 12월 10일 기준)에서 가져오며, 누구나 스크레이프 스크립트를 실행하고 PR을 올려 갱신할 수 있다. 이번 주 Anna's Archive 종료 소식 뒤에 나왔다.
+***** Take
+폐쇄에 대한 대응 중 지금까지 가장 실용적이다. '아카이브를 살리자'를 내 디스크 크기에 맞춘 마그넷 링크 목록으로 바꿔 준다. 댓글에선 테라바이트 단위로 공간을 내놓겠다는 사람과 Transmission에 자동으로 넣어 주는 Go CLI를 공유한 사람이 있다. 'dead' 라벨은 바뀌어야 한다. 시더가 없는 토렌트도 부분 사본으로 99% 복구될 수 있는데, dead라고 부르면 시도조차 하지 말라는 뜻이 된다.
+***** Comments
+- 'dead' 범주는 당장 '부분 이용 가능', '미시드', '휴면' 같은 이름으로 바꿔야 한다... 시드가 없는 토렌트도 99% 이용 가능할 수 있다.
+- 그런데 dead 토렌트를 받으려는 게 무슨 의미가 있나? 시드가 없으면 전체 다운로드가 안 되지 않나?
+- 덜 인기 있는 자료를 보존하는 데는 토렌트보다 P2P 분산 파일시스템이나 오브젝트 스토리지가 낫지 않을까?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Triaje del enjambre de torrents de Anna's Archive
+***** TLDR
+ATor es un panel hecho por voluntarios para el enjambre de torrents de Anna's Archive. Clasifica los torrents como muertos (0 seeders), críticos (1-2), en peligro (3-5) y sanos, y un generador elige los torrents en mayor riesgo que caben en el espacio de disco que indiques y exporta sus enlaces magnet. Los datos vienen del catálogo combinado de torrents de Anna's Archive con base del 10 de diciembre de 2026; cualquiera puede actualizarlos ejecutando el script de scraping y abriendo un pull request. Llega tras la noticia de esta semana sobre el fin de Anna's Archive.
+***** Take
+Es la respuesta más práctica al cierre hasta ahora: convierte 'salvar el archivo' en una lista de enlaces magnet ajustada a tu disco. En los comentarios hay gente comprometiendo terabytes y un CLI en Go que alimenta Transmission automáticamente. La etiqueta 'muerto' debería cambiar, porque un torrent sin seeders puede seguir siendo recuperable al 99% a partir de copias parciales, y llamarlo muerto le dice a la gente que no lo intente.
+***** Comments
+- La categoría 'muerto' debería renombrarse urgentemente a algo como 'parcialmente disponible' / 'sin seeders' / 'dormido'... Un torrent sin seeders podría estar disponible al 99%.
+- ¿Pero qué sentido tiene intentar bajar un torrent muerto? Sin seeds no hay descarga completa, ¿no?
+- ¿No sería mejor algún tipo de sistema de archivos o almacenamiento de objetos P2P distribuido que los torrents para preservar lo menos popular?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Triage für den Torrent-Schwarm von Anna's Archive
+***** TLDR
+ATor ist ein von Freiwilligen gebautes Dashboard für den Torrent-Schwarm von Anna's Archive. Es teilt Torrents in tot (0 Seeder), kritisch (1-2), gefährdet (3-5) und gesund ein, und ein Seed-Generator wählt die gefährdetsten Torrents, die in den angegebenen Speicherplatz passen, und exportiert ihre Magnet-Links. Die Daten stammen aus dem kombinierten Torrent-Katalog von Anna's Archive mit Stand 10. Dezember 2026; jeder kann sie per Scrape-Skript und Pull Request aktualisieren. Es folgt auf die Nachricht dieser Woche über das Ende von Anna's Archive.
+***** Take
+Das ist bisher die praktischste Antwort auf die Schließung: Aus 'rettet das Archiv' wird eine Liste von Magnet-Links passend zur eigenen Festplatte. In den Kommentaren sagen Leute Terabytes zu und teilen ein Go-CLI, das Transmission automatisch befüllt. Das Label 'tot' sollte sich ändern, denn ein Torrent ohne Seeder kann aus Teilkopien noch zu 99% wiederherstellbar sein, und 'tot' sagt den Leuten, dass sich ein Versuch nicht lohnt.
+***** Comments
+- Die Kategorie 'tot' sollte dringend in etwas wie 'teilweise verfügbar' / 'ungeseedet' / 'schlafend' umbenannt werden... Ein ungeseedeter Torrent kann sehr wohl zu 99% verfügbar sein.
+- Aber was bringt es, einen toten Torrent zu holen? Ohne Seeds kein vollständiger Download, oder?
+- Wäre irgendein verteiltes P2P-Dateisystem oder Objektspeicher nicht besser als Torrents, um weniger beliebte Inhalte zu erhalten?
