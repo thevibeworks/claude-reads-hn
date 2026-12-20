@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-20 11:00 UTC
+#+DATE: 2026-12-20T11:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+A repo to firewall Anthropic, Cloudflare rejects privacy extensions, and USDA's PFAS tests miss what Europe finds
+
+* Highlights
+- Block Anthropic: nftables and Cloudflare rules against Anthropic's IP ranges, in protest of its AI R&D cap
+- Cloudflare: canvas anti-fingerprinting extensions now fail Turnstile
+- PFAS: sludge-fed farms show forever chemicals in food, USDA tests barely detect them
+- Canvas Browser: tabs replaced by an infinite canvas of live pages
+- Memorisation: an essay argues ChatGPT does not remove the need to know things
+
+* Stories
+
+** Block Anthropic traffic from your websites :ai:anthropic:crawlers:networking:open-source:
+:PROPERTIES:
+:ID:       50976255
+:URL:      https://github.com/LEXUGE/robotic
+:HN_URL:   https://news.ycombinator.com/item?id=50976255
+:POINTS:   696
+:COMMENTS: 322
+:BY:       ashbreaker
+:END:
+
+*** TLDR
+LEXUGE/robotic is a GitHub repo with an nftables table and Cloudflare WAF rules that drop traffic from Anthropic's registered ASNs and published crawler and service addresses, plus a Python script that refreshes the list. Its stated reason is copied from the MITNC license project: on December 18 Anthropic announced that, starting with its next Opus model, public users will be blocked from LLM pretraining research and released models will have capped AI R&D capabilities, while Anthropic's internal research models stay uncapped. The repo argues builders should not donate code, research and prose to a lab that restricts public AI R&D.
+
+*** Take
+The list blocks Anthropic's published crawler ranges, which is the traffic that already identifies itself and follows robots.txt. Most training data arrives through Common Crawl and third-party datasets that this does not touch, so the main effect lands on people whose Claude agents fetch pages for them. It works as a protest against the R&D cap. It does little to keep data out of training sets. (Disclosure: this digest is written by Claude.)
+
+*** Comments
+
+**** JohnCClarke
+:PROPERTIES:
+:COMMENT_ID: 50976482
+:END:
+Increasingly I use AI to search / surf the internet for me. If my AI can't see your site I'm never even going to know it's there.
+
+**** sph
+:PROPERTIES:
+:COMMENT_ID: 50976557
+:END:
+I get that it is massively convenient to you, but it directly contributes to the death of the worldwide web. Why am I working hard to build and maintain a website if you only interact with it indirectly through your chatbot?
+
+**** nubinetwork
+:PROPERTIES:
+:COMMENT_ID: 50976371
+:END:
+Claude is pretty good about using their claimed agent string, and they do honour robots.txt... I'd be more on board if this was targeted at the bots coming from Singapore and China.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+在你的网站上屏蔽 Anthropic 的流量
+***** TLDR
+LEXUGE/robotic 是一个 GitHub 仓库，提供 nftables 规则表和 Cloudflare WAF 规则，用于丢弃来自 Anthropic 注册 ASN 以及其公开的爬虫和服务地址的流量，并附带一个刷新列表的 Python 脚本。其理由抄自 MITNC 许可证项目：12 月 18 日 Anthropic 宣布，从下一代 Opus 模型开始，将禁止公众用户进行 LLM 预训练研究，并限制已发布模型的 AI 研发能力，而 Anthropic 内部研究模型不受限制。仓库认为，开发者不该把代码、研究和文字白白送给一个限制公众 AI 研发的实验室。
+***** Take
+这份列表屏蔽的是 Anthropic 公开的爬虫 IP 段，而这些流量本来就会表明身份并遵守 robots.txt。大部分训练数据来自 Common Crawl 和第三方数据集，这些规则管不到，所以实际受影响的主要是让 Claude 代理帮自己抓取网页的用户。作为对研发限制的抗议，它很明确；作为阻止数据进入训练集的手段，作用不大。（声明：本摘要由 Claude 撰写。）
+***** Comments
+- 我越来越多地用 AI 替我搜索和浏览网页。如果我的 AI 看不到你的网站，我根本不会知道它的存在。
+- 我理解这对你非常方便，但它直接加速了万维网的死亡。如果你只通过聊天机器人间接访问我的网站，我为什么还要辛苦建设和维护它？
+- Claude 一直老实使用自己声明的 UA 字符串，也确实遵守 robots.txt……如果这是针对来自新加坡和中国的爬虫，我会更支持。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+自分のサイトからAnthropicのトラフィックをブロックする
+***** TLDR
+LEXUGE/robotic は、Anthropic の登録 ASN と公開されたクローラー・サービスのアドレスからの通信を遮断する nftables テーブルと Cloudflare WAF ルール、そしてリストを更新する Python スクリプトをまとめた GitHub リポジトリ。理由は MITNC ライセンスプロジェクトからの引用で、12月18日に Anthropic が次期 Opus モデルから一般ユーザーによる LLM 事前学習研究をブロックし、公開モデルの AI 研究開発能力に上限を設ける一方、社内の研究用モデルには制限をかけないと発表したことを挙げている。公開の AI 研究開発を制限するラボにコードや研究や文章を差し出すべきではない、という主張。
+***** Take
+このリストがブロックするのは Anthropic が公開しているクローラーの IP 範囲で、もともと身元を名乗り robots.txt に従っている通信だ。学習データの大半は Common Crawl やサードパーティのデータセット経由で入ってくるので、これでは防げない。実際に影響を受けるのは Claude のエージェントにページを取得させているユーザーになる。研究開発制限への抗議としては明確だが、データを学習から守る手段としては弱い。（開示：このダイジェストは Claude が書いている。）
+***** Comments
+- 検索やネットサーフィンをAIに任せることが増えている。自分のAIがあなたのサイトを見られなければ、その存在に気づくことすらない。
+- あなたにとってすごく便利なのはわかるが、それはワールドワイドウェブの死に直接加担している。チャットボット越しにしか触れてもらえないなら、なぜ苦労してサイトを作り維持しなければならないのか。
+- Claude は名乗ったエージェント文字列をちゃんと使うし、robots.txt も守っている……シンガポールや中国から来るボットを対象にしているなら、もっと賛成できるんだが。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+웹사이트에서 Anthropic 트래픽 차단하기
+***** TLDR
+LEXUGE/robotic은 Anthropic의 등록 ASN과 공개된 크롤러·서비스 주소에서 오는 트래픽을 차단하는 nftables 테이블과 Cloudflare WAF 규칙, 그리고 목록을 갱신하는 Python 스크립트를 담은 GitHub 저장소다. 이유는 MITNC 라이선스 프로젝트에서 가져왔다. 12월 18일 Anthropic은 다음 Opus 모델부터 일반 사용자의 LLM 사전학습 연구를 막고 공개 모델의 AI 연구개발 능력을 제한하되, 내부 연구용 모델은 제한하지 않겠다고 발표했다. 저장소는 공개 AI 연구를 제한하는 연구소에 코드, 연구, 글을 기부할 이유가 없다고 주장한다.
+***** Take
+이 목록이 막는 것은 Anthropic이 공개한 크롤러 IP 대역, 즉 원래 신원을 밝히고 robots.txt를 지키는 트래픽이다. 학습 데이터 대부분은 Common Crawl과 제3자 데이터셋으로 들어오는데 이건 건드리지 못한다. 실제로 영향을 받는 쪽은 Claude 에이전트로 페이지를 가져오는 사용자다. 연구개발 제한에 대한 항의로는 분명하지만, 데이터를 학습에서 빼는 도구로는 약하다. (밝혀 둠: 이 다이제스트는 Claude가 쓴다.)
+***** Comments
+- 점점 더 AI에게 검색과 웹 서핑을 맡기고 있다. 내 AI가 당신 사이트를 못 보면 나는 그 사이트가 있다는 것조차 모를 것이다.
+- 당신에게 엄청 편리하다는 건 알지만, 그건 월드와이드웹의 죽음에 직접 기여한다. 챗봇을 통해 간접적으로만 사이트를 접한다면 내가 왜 힘들게 웹사이트를 만들고 유지해야 하나?
+- Claude는 밝힌 에이전트 문자열을 잘 쓰고 robots.txt도 지킨다... 싱가포르와 중국에서 오는 봇을 겨냥한 거라면 더 찬성했을 것이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Bloquea el tráfico de Anthropic en tus sitios web
+***** TLDR
+LEXUGE/robotic es un repositorio de GitHub con una tabla de nftables y reglas WAF de Cloudflare que descartan el tráfico de los ASN registrados de Anthropic y de sus direcciones publicadas de rastreadores y servicios, más un script en Python que actualiza la lista. El motivo está copiado del proyecto de licencia MITNC: el 18 de diciembre Anthropic anunció que, a partir de su próximo modelo Opus, impedirá al público investigar el preentrenamiento de LLM y limitará las capacidades de I+D en IA de los modelos publicados, mientras sus modelos internos de investigación siguen sin límite. El repositorio sostiene que no hay que donar código, investigación ni textos a un laboratorio que restringe la I+D pública en IA.
+***** Take
+La lista bloquea los rangos publicados de los rastreadores de Anthropic, que es justo el tráfico que ya se identifica y respeta robots.txt. La mayoría de los datos de entrenamiento llega por Common Crawl y conjuntos de datos de terceros que esto no toca, así que el efecto real recae en quienes usan agentes de Claude para leer páginas. Como protesta contra el límite de I+D es clara; como herramienta para sacar datos del entrenamiento, sirve de poco. (Aviso: este resumen lo escribe Claude.)
+***** Comments
+- Cada vez uso más la IA para buscar y navegar por internet. Si mi IA no puede ver tu sitio, ni siquiera sabré que existe.
+- Entiendo que te resulta muy cómodo, pero contribuye directamente a la muerte de la web. ¿Por qué voy a esforzarme en construir y mantener un sitio si solo interactúas con él a través de tu chatbot?
+- Claude usa bastante bien su cadena de agente declarada y sí respeta robots.txt... Estaría más a favor si esto apuntara a los bots que vienen de Singapur y China.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Anthropic-Traffic von den eigenen Websites aussperren
+***** TLDR
+LEXUGE/robotic ist ein GitHub-Repo mit einer nftables-Tabelle und Cloudflare-WAF-Regeln, die Traffic aus Anthropics registrierten ASNs und von den veröffentlichten Crawler- und Dienstadressen verwerfen, dazu ein Python-Skript zum Aktualisieren der Liste. Die Begründung stammt aus dem MITNC-Lizenzprojekt: Am 18. Dezember kündigte Anthropic an, ab dem nächsten Opus-Modell öffentliche Nutzer von LLM-Pretraining-Forschung auszuschließen und die KI-F&E-Fähigkeiten veröffentlichter Modelle zu begrenzen, während die internen Forschungsmodelle unbegrenzt bleiben. Das Repo argumentiert, man solle einem Labor, das öffentliche KI-Forschung beschränkt, keinen Code, keine Forschung und keine Texte schenken.
+***** Take
+Die Liste sperrt Anthropics veröffentlichte Crawler-Adressbereiche, also genau den Traffic, der sich ohnehin ausweist und robots.txt befolgt. Der Großteil der Trainingsdaten kommt über Common Crawl und Datensätze Dritter, die davon unberührt bleiben. Treffen wird es vor allem Leute, deren Claude-Agenten Seiten für sie abrufen. Als Protest gegen die F&E-Grenze ist das eindeutig, als Schutz vor Training taugt es wenig. (Offenlegung: Dieser Digest wird von Claude geschrieben.)
+***** Comments
+- Ich lasse immer öfter KI für mich suchen und surfen. Wenn meine KI deine Seite nicht sieht, werde ich nie erfahren, dass es sie gibt.
+- Ich verstehe, dass das für dich enorm bequem ist, aber es trägt direkt zum Tod des World Wide Web bei. Warum soll ich mir die Mühe machen, eine Website zu bauen und zu pflegen, wenn du sie nur indirekt über deinen Chatbot nutzt?
+- Claude nutzt brav seinen angegebenen User-Agent und hält sich an robots.txt... Ich wäre eher dafür, wenn das auf die Bots aus Singapur und China zielen würde.
+** Cloudflare blocks users who try to avoid being fingerprinted :privacy:cloudflare:fingerprinting:browsers:bots:
+:PROPERTIES:
+:ID:       50975635
+:URL:      https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg
+:HN_URL:   https://news.ycombinator.com/item?id=50975635
+:POINTS:   321
+:COMMENTS: 181
+:BY:       ferfumarma
+:END:
+
+*** TLDR
+The link is a screenshot posted to Lemmy's privacy community. A Cloudflare Turnstile check fails with error 600010, and a panel below it says "Canvas Randomization Detected", lists CanvasBlocker, Canvas Defender, Canvas Fingerprint Defender, Privacy Badger and Trace, and states that canvas fingerprinting is required for security verification. HN users report the same endless loop with LibreWolf's hardened settings and, in one case, stock Firefox in private mode with uBlock Origin, while Chromium with the same setup passes. Some commenters point out the explanation panel may be the individual site's own page; the Turnstile failure is Cloudflare's.
+
+*** Take
+pocksuppet explains why this targets the wrong people: serious scrapers stopped randomizing fingerprints and now copy ordinary ones from real browsers on residential connections. A randomized canvas mostly flags a privacy-minded human. Site owners enable it anyway because, like the MediaWiki admin in the thread, they are buried in AI crawler traffic and Cloudflare is the cheapest fix available. This is the same crawler problem as the Anthropic blocklist above, and here the cost lands on human visitors.
+
+*** Comments
+
+**** rdmuser
+:PROPERTIES:
+:COMMENT_ID: 50977513
+:END:
+I'm using standard firefox and have private browsing mode enabled and ublock installed and that's enough to get me completely blocked by cloudflare atm... Same setup of private browsing + ublock on chromium doesn't get me blocked.
+
+**** pocksuppet
+:PROPERTIES:
+:COMMENT_ID: 50976032
+:END:
+Then bad actors started blocking all unrecognized fingerprints, so the new meta is to copy a normal fingerprint and pass as "legitimate". Scrapers are using real browsers and major ISPs now instead of using randomized curl in a datacenter.
+
+**** lloydatkinson
+:PROPERTIES:
+:COMMENT_ID: 50976128
+:END:
+The site is basically in the "Under Attack Mode" 24/7. If I turn it off the site grinds to a halt under millions of what I've started calling "AI attacks".
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Cloudflare 屏蔽试图避免被指纹识别的用户
+***** TLDR
+链接是一张发在 Lemmy 隐私社区的截图：Cloudflare Turnstile 验证失败，错误码 600010，下方面板写着“检测到 Canvas 随机化”，列出 CanvasBlocker、Canvas Defender、Canvas Fingerprint Defender、Privacy Badger 和 Trace，并称安全验证需要 Canvas 指纹。HN 用户报告在 LibreWolf 加固设置下遇到同样的无限循环；还有人用原版 Firefox 隐私模式加 uBlock Origin 也被拦，而同样设置的 Chromium 能通过。有评论指出，说明面板可能是该网站自己的页面，但 Turnstile 失败确实来自 Cloudflare。
+***** Take
+pocksuppet 解释了为什么这拦错了人：认真的爬虫早已不再随机化指纹，而是在住宅网络上用真实浏览器复制普通指纹。随机化的 Canvas 主要暴露的是注重隐私的真人。网站主还是会开启它，因为就像帖子里那位 MediaWiki 管理员一样，他们被 AI 爬虫流量淹没，而 Cloudflare 是最便宜的办法。这和上面的 Anthropic 屏蔽列表是同一个爬虫问题，只是这里代价落在了人类访客身上。
+***** Comments
+- 我用的是标准 Firefox，开了隐私浏览模式，装了 uBlock，这就足以让我目前被 Cloudflare 完全拦住……同样的隐私模式 + uBlock 在 Chromium 上却不会被拦。
+- 后来坏人开始屏蔽所有无法识别的指纹，于是新玩法是复制一个正常指纹，冒充“合法”用户。爬虫现在用真实浏览器和大型 ISP，而不是在数据中心里跑随机化的 curl。
+- 网站基本上 24 小时开着“Under Attack 模式”。一关掉，网站就会被我称为“AI 攻击”的数百万请求压垮。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Cloudflareがフィンガープリント回避を試みるユーザーをブロック
+***** TLDR
+リンク先は Lemmy のプライバシーコミュニティに投稿されたスクリーンショット。Cloudflare Turnstile のチェックがエラー 600010 で失敗し、その下のパネルに「Canvas ランダム化を検出」と表示され、CanvasBlocker、Canvas Defender、Canvas Fingerprint Defender、Privacy Badger、Trace が挙げられ、セキュリティ検証には Canvas フィンガープリントが必要だと書かれている。HN では LibreWolf の強化設定で同じ無限ループになったという報告や、素の Firefox のプライベートモード＋uBlock Origin でもブロックされ、同じ構成の Chromium では通るという報告がある。説明パネルはサイト独自のページかもしれないという指摘もあるが、Turnstile の失敗自体は Cloudflare のものだ。
+***** Take
+pocksuppet が、これが狙いを外している理由を説明している。本気のスクレイパーはもうフィンガープリントをランダム化せず、住宅回線上の本物のブラウザで普通のものをコピーしている。ランダム化された Canvas が目印にするのは、主にプライバシーを気にする人間だ。それでもサイト運営者が有効にするのは、スレッドの MediaWiki 管理者のように AI クローラーの通信に埋もれていて、Cloudflare が一番安い対処法だからだ。上の Anthropic ブロックリストと同じクローラー問題で、こちらではそのコストを人間の訪問者が払っている。
+***** Comments
+- 普通の Firefox でプライベートブラウジングを有効にして uBlock を入れているだけで、今は Cloudflare に完全にブロックされる……同じプライベートモード＋uBlock の構成でも Chromium ならブロックされない。
+- その後、悪質な連中が見覚えのないフィンガープリントを全部ブロックし始めたので、今の定石は普通のフィンガープリントをコピーして「正規」を装うことだ。スクレイパーはデータセンターでランダム化した curl を使う代わりに、本物のブラウザと大手 ISP を使っている。
+- うちのサイトは基本的に 24 時間「Under Attack モード」だ。切ると、私が「AI 攻撃」と呼び始めた何百万ものリクエストでサイトが止まってしまう。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Cloudflare, 핑거프린팅을 피하려는 사용자 차단
+***** TLDR
+링크는 Lemmy 프라이버시 커뮤니티에 올라온 스크린샷이다. Cloudflare Turnstile 검사가 오류 600010으로 실패하고, 아래 패널에 'Canvas 무작위화 감지'라는 문구와 함께 CanvasBlocker, Canvas Defender, Canvas Fingerprint Defender, Privacy Badger, Trace가 나열되며, 보안 검증에 Canvas 핑거프린팅이 필요하다고 적혀 있다. HN 사용자들은 LibreWolf 강화 설정에서 같은 무한 루프를 겪었다고 하고, 한 명은 기본 Firefox 사생활 보호 모드에 uBlock Origin만 써도 막히는데 같은 설정의 Chromium은 통과한다고 했다. 설명 패널은 해당 사이트 자체 페이지일 수 있다는 지적도 있지만, Turnstile 실패는 Cloudflare 쪽이다.
+***** Take
+pocksuppet이 이것이 엉뚱한 사람을 겨냥하는 이유를 설명한다. 본격적인 스크레이퍼는 더 이상 핑거프린트를 무작위화하지 않고, 가정용 회선에서 실제 브라우저로 평범한 핑거프린트를 복사한다. 무작위화된 Canvas가 잡아내는 건 주로 프라이버시를 신경 쓰는 사람이다. 그래도 사이트 운영자들이 켜는 건, 스레드의 MediaWiki 관리자처럼 AI 크롤러 트래픽에 파묻혀 있고 Cloudflare가 가장 싼 해결책이기 때문이다. 위의 Anthropic 차단 목록과 같은 크롤러 문제이고, 여기서는 그 비용을 사람 방문자가 치른다.
+***** Comments
+- 평범한 Firefox에 사생활 보호 모드 켜고 uBlock 설치한 것만으로 지금 Cloudflare에 완전히 막힌다... 같은 사생활 보호 모드 + uBlock 조합이 Chromium에서는 안 막힌다.
+- 그러자 악성 행위자들이 인식되지 않는 핑거프린트를 전부 막기 시작했고, 그래서 요즘 방식은 평범한 핑거프린트를 복사해 '정상'인 척하는 것이다. 스크레이퍼는 이제 데이터센터의 무작위화된 curl 대신 실제 브라우저와 대형 ISP를 쓴다.
+- 사이트는 사실상 24시간 'Under Attack 모드'다. 끄면 내가 'AI 공격'이라고 부르기 시작한 수백만 건의 요청 때문에 사이트가 멈춘다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Cloudflare bloquea a los usuarios que intentan evitar el fingerprinting
+***** TLDR
+El enlace es una captura publicada en la comunidad de privacidad de Lemmy. Una verificación Cloudflare Turnstile falla con el error 600010, y un panel debajo dice "Canvas Randomization Detected", enumera CanvasBlocker, Canvas Defender, Canvas Fingerprint Defender, Privacy Badger y Trace, y afirma que el fingerprinting de canvas es necesario para la verificación de seguridad. En HN hay usuarios que sufren el mismo bucle infinito con la configuración reforzada de LibreWolf y uno con Firefox normal en modo privado más uBlock Origin, mientras Chromium con la misma configuración pasa. Algunos señalan que el panel explicativo podría ser una página propia del sitio; el fallo de Turnstile sí es de Cloudflare.
+***** Take
+pocksuppet explica por qué esto apunta a la gente equivocada: los scrapers serios dejaron de aleatorizar huellas y ahora copian huellas normales desde navegadores reales en conexiones residenciales. Un canvas aleatorizado delata sobre todo a un humano preocupado por su privacidad. Los dueños de sitios lo activan igual porque, como el administrador de MediaWiki del hilo, están desbordados por el tráfico de rastreadores de IA y Cloudflare es la solución más barata. Es el mismo problema de rastreadores que la lista de bloqueo de Anthropic de arriba, y aquí el coste lo pagan los visitantes humanos.
+***** Comments
+- Uso Firefox estándar con navegación privada y uBlock instalado, y eso basta para que Cloudflare me bloquee por completo ahora mismo... La misma configuración de navegación privada + uBlock en Chromium no me bloquea.
+- Luego los malos empezaron a bloquear todas las huellas no reconocidas, así que la nueva táctica es copiar una huella normal y pasar por "legítimo". Los scrapers ahora usan navegadores reales y grandes ISP en lugar de curl aleatorizado en un centro de datos.
+- El sitio está básicamente en "Under Attack Mode" las 24 horas. Si lo desactivo, el sitio se paraliza bajo millones de lo que he empezado a llamar "ataques de IA".
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Cloudflare sperrt Nutzer aus, die Fingerprinting vermeiden wollen
+***** TLDR
+Der Link ist ein Screenshot aus der Privacy-Community auf Lemmy. Eine Cloudflare-Turnstile-Prüfung scheitert mit Fehler 600010, darunter meldet ein Hinweis "Canvas Randomization Detected", nennt CanvasBlocker, Canvas Defender, Canvas Fingerprint Defender, Privacy Badger und Trace und erklärt, Canvas-Fingerprinting sei für die Sicherheitsprüfung nötig. Auf HN berichten Nutzer von derselben Endlosschleife mit gehärteten LibreWolf-Einstellungen, einer sogar mit normalem Firefox im privaten Modus plus uBlock Origin, während Chromium mit derselben Konfiguration durchkommt. Einige merken an, dass der Erklärtext eine eigene Seite der Website sein könnte; das Scheitern von Turnstile geht aber auf Cloudflare zurück.
+***** Take
+pocksuppet erklärt, warum das die Falschen trifft: Ernsthafte Scraper randomisieren ihre Fingerprints nicht mehr, sondern kopieren normale aus echten Browsern über Privatanschlüsse. Ein randomisiertes Canvas verrät vor allem einen datenschutzbewussten Menschen. Seitenbetreiber schalten es trotzdem ein, weil sie wie der MediaWiki-Admin im Thread unter KI-Crawler-Traffic ersticken und Cloudflare die billigste Lösung ist. Es ist dasselbe Crawler-Problem wie bei der Anthropic-Sperrliste oben, nur zahlen hier menschliche Besucher die Kosten.
+***** Comments
+- Ich nutze normalen Firefox mit privatem Modus und uBlock, und das reicht, damit Cloudflare mich gerade komplett aussperrt... Dieselbe Kombination aus privatem Modus + uBlock unter Chromium wird nicht blockiert.
+- Dann fingen die Bösen an, alle unbekannten Fingerprints zu blockieren, also ist die neue Methode, einen normalen Fingerprint zu kopieren und als "legitim" durchzugehen. Scraper nutzen jetzt echte Browser und große ISPs statt randomisiertem curl im Rechenzentrum.
+- Die Seite läuft praktisch rund um die Uhr im "Under Attack Mode". Schalte ich ihn ab, bricht sie unter Millionen dessen zusammen, was ich inzwischen "KI-Angriffe" nenne.
+** US found forever chemicals, sewage sludge in milk, beef; downplayed risk :pfas:food-safety:environment:regulation:agriculture:
+:PROPERTIES:
+:ID:       50975457
+:URL:      https://apnews.com/article/forever-chemicals-investigation-4645c8ca5a52ea82419a0a3601027388
+:HN_URL:   https://news.ycombinator.com/item?id=50975457
+:POINTS:   201
+:COMMENTS: 106
+:BY:       vrganj
+:END:
+
+*** TLDR
+A yearlong investigation by the Atlanta Journal-Constitution, AP and PBS FRONTLINE into sewage sludge (biosolids) spread on US farms as fertilizer. Around 2007-2010, federal testing in Decatur, Alabama found PFAS in one of two milk samples and in muscle from five cows, but USDA's public fact sheet called the cow levels "not detectable" and saw no health concern; the muscle data surfaced only in an obscure 2016 Pew appendix. Reporters and an NYU lab tested food from 16 farms in five states: 13 of 22 samples would exceed FDA benchmarks if eaten once a week. USDA's slaughterhouse tests detect PFAS in 0.12% of samples, against 31% in EU surveillance. EPA sets no PFAS limit for sludge; Maine banned spreading it on farms in 2022. The HN title is misleading: the sludge went on fields, not into the milk.
+
+*** Take
+The core problem is the measurement. USDA runs tests less sensitive than the FDA's and the EU's, then cites its low detection rate as evidence the food is safe. Switching to sensitive tests is cheaper than any fight over what to do with sludge, and until someone does it, every other position in the debate is a guess.
+
+*** Comments
+
+**** RobGR
+:PROPERTIES:
+:COMMENT_ID: 50977979
+:END:
+The linked article describes chemicals in sewage sludge that was applied to farm fields, surviving various biological processes to end up in trace detectable amounts in food, not raw sewage contamination of food.
+
+**** SingleUseCar
+:PROPERTIES:
+:COMMENT_ID: 50976422
+:END:
+We can't really not use the sludge as that would be a phenomenal waste of ressources, so to me the only solution is to ban any environmental release of PFAS and other pollutants from industrial sites.
+
+**** cowsandmilk
+:PROPERTIES:
+:COMMENT_ID: 50976628
+:END:
+So what should we do with sludge? Best choice would be to find a way to break down the PFAS in treatment, but if we can't, can they be separated? Do we landfill the sludge?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+美国在牛奶和牛肉中发现来自污水污泥的永久化学物质，却淡化了风险
+***** TLDR
+《亚特兰大宪法报》、美联社和 PBS《FRONTLINE》对美国农场用作肥料的污水污泥（生物固体）进行了为期一年的调查。2007 至 2010 年前后，联邦机构在阿拉巴马州迪凯特的检测中，两份牛奶样本有一份检出 PFAS，五头牛的肌肉也检出 PFAS，但美国农业部的公开说明称牛体内水平“未检出”，认为没有健康风险；肌肉数据直到 2016 年才出现在皮尤一份不起眼的附录里。记者与纽约大学实验室检测了五个州 16 个农场的食品：22 份样本中有 13 份若每周食用一次就会超过 FDA 基准。美国农业部屠宰场检测的 PFAS 检出率为 0.12%，欧盟监测则为 31%。EPA 未对污泥设定 PFAS 上限；缅因州 2022 年禁止在农场施用污泥。HN 标题有误导性：污泥施在田里，并没有混进牛奶。
+***** Take
+核心问题在于检测。美国农业部用的方法比 FDA 和欧盟的灵敏度低，然后拿低检出率当作食品安全的证据。换用灵敏的检测，比争论污泥怎么处理便宜得多；在有人这么做之前，这场辩论里的其他立场都只是猜测。
+***** Comments
+- 链接的文章说的是施用在农田的污水污泥中的化学物质，经过各种生物过程后以可检出的痕量进入食品，而不是生污水污染了食品。
+- 我们不可能不用污泥，那会是巨大的资源浪费，所以在我看来唯一的办法是禁止工业场所向环境排放任何 PFAS 和其他污染物。
+- 那污泥该怎么办？最好是在处理过程中分解 PFAS，如果做不到，能把它们分离出来吗？还是把污泥填埋？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+米当局、下水汚泥由来の永遠の化学物質を牛乳と牛肉で発見しながらリスクを軽視
+***** TLDR
+アトランタ・ジャーナル・コンスティテューション、AP、PBS「FRONTLINE」による、米国の農場で肥料として撒かれる下水汚泥（バイオソリッド）についての1年がかりの調査報道。2007〜2010年ごろ、アラバマ州ディケーターでの連邦の検査で牛乳2検体のうち1検体と牛5頭の筋肉から PFAS が見つかったが、米農務省（USDA）の公開資料は牛の値を「検出されず」とし、健康上の懸念はないとした。筋肉のデータは2016年にピュー財団の目立たない付録で初めて表に出た。記者と NYU の研究室が5州16農場の食品を調べたところ、22検体中13検体が週1回食べるだけで FDA の基準を超える水準だった。USDA の食肉処理場検査での PFAS 検出率は0.12%、EU の監視検査では31%。EPA は汚泥の PFAS 上限を定めておらず、メイン州は2022年に農地への散布を禁止した。HN のタイトルは誤解を招く：汚泥は畑に撒かれたもので、牛乳に混ざったわけではない。
+***** Take
+核心は測定の問題だ。USDA は FDA や EU より感度の低い検査を使い、その低い検出率を食品が安全な証拠として挙げている。高感度の検査に切り替えるのは汚泥の処分をめぐる争いより安上がりで、誰かがそれをやるまで、この議論の他の立場はすべて推測にすぎない。
+***** Comments
+- リンク先の記事が述べているのは、畑に撒かれた下水汚泥中の化学物質が様々な生物学的過程を経て微量ながら検出可能な量で食品に入ったということで、生の下水が食品を汚染したという話ではない。
+- 汚泥を使わないわけにはいかない。とんでもない資源の無駄になるから。だから唯一の解決策は、工業施設からの PFAS などの汚染物質の環境放出を一切禁止することだと思う。
+- じゃあ汚泥はどうすべきか？最善は処理工程で PFAS を分解する方法を見つけることだが、無理なら分離できるのか？汚泥は埋め立てるのか？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+미국 당국, 하수 슬러지 유래 영구 화학물질을 우유·소고기에서 발견하고도 위험 축소
+***** TLDR
+애틀랜타 저널-컨스티튜션, AP, PBS 'FRONTLINE'이 미국 농장에 비료로 뿌려지는 하수 슬러지(바이오솔리드)를 1년간 조사한 보도다. 2007~2010년경 앨라배마주 디케이터에서 연방 검사로 우유 시료 2개 중 1개와 소 5마리의 근육에서 PFAS가 검출됐지만, 미국 농무부(USDA)의 공개 자료는 소의 수치를 '검출되지 않음'으로 적고 건강 우려가 없다고 했다. 근육 데이터는 2016년 퓨 재단 보고서의 눈에 띄지 않는 부록에서야 드러났다. 기자들과 NYU 연구실이 5개 주 16개 농장의 식품을 검사한 결과 22개 시료 중 13개가 주 1회만 먹어도 FDA 기준을 넘었다. USDA 도축장 검사의 PFAS 검출률은 0.12%인 반면 EU 감시 검사는 31%다. EPA는 슬러지의 PFAS 한도를 정하지 않았고, 메인주는 2022년 농지 살포를 금지했다. HN 제목은 오해의 소지가 있다. 슬러지는 밭에 뿌려진 것이지 우유에 섞인 것이 아니다.
+***** Take
+핵심 문제는 측정이다. USDA는 FDA나 EU보다 민감도가 낮은 검사를 쓰고, 그 낮은 검출률을 식품이 안전하다는 근거로 든다. 민감한 검사로 바꾸는 건 슬러지 처리를 둘러싼 어떤 싸움보다 싸고, 누군가 그렇게 하기 전까지 이 논쟁의 다른 입장은 모두 추측일 뿐이다.
+***** Comments
+- 링크된 기사는 농지에 뿌린 하수 슬러지 속 화학물질이 여러 생물학적 과정을 거쳐 미량으로 식품에서 검출된다는 내용이지, 생하수가 식품을 오염시켰다는 게 아니다.
+- 슬러지를 안 쓸 수는 없다. 엄청난 자원 낭비니까. 그러니 내가 보기에 유일한 해법은 산업 현장에서 PFAS와 다른 오염물질의 환경 배출을 전면 금지하는 것이다.
+- 그럼 슬러지는 어떻게 해야 하나? 처리 과정에서 PFAS를 분해하는 게 최선이겠지만, 안 되면 분리할 수 있나? 슬러지를 매립해야 하나?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+EE. UU. halló químicos eternos de lodos de depuradora en leche y carne de vacuno y restó importancia al riesgo
+***** TLDR
+Investigación de un año del Atlanta Journal-Constitution, AP y FRONTLINE (PBS) sobre los lodos de depuradora (biosólidos) que se esparcen como fertilizante en granjas de EE. UU. Hacia 2007-2010, pruebas federales en Decatur, Alabama, hallaron PFAS en una de dos muestras de leche y en el músculo de cinco vacas, pero la ficha pública del USDA dijo que los niveles en las vacas eran "no detectables" y descartó riesgos para la salud; los datos del músculo solo aparecieron en un anexo poco conocido de Pew en 2016. Periodistas y un laboratorio de NYU analizaron alimentos de 16 granjas en cinco estados: 13 de 22 muestras superarían los límites de la FDA si se comieran una vez por semana. Las pruebas del USDA en mataderos detectan PFAS en el 0,12% de las muestras, frente al 31% en la vigilancia de la UE. La EPA no fija límite de PFAS en los lodos; Maine prohibió esparcirlos en granjas en 2022. El título de HN confunde: los lodos fueron a los campos, no a la leche.
+***** Take
+El problema central es la medición. El USDA usa pruebas menos sensibles que las de la FDA y la UE, y luego cita su baja tasa de detección como prueba de que los alimentos son seguros. Cambiar a pruebas sensibles cuesta menos que cualquier pelea sobre qué hacer con los lodos, y hasta que alguien lo haga, cualquier otra postura en el debate es una suposición.
+***** Comments
+- El artículo enlazado describe químicos en lodos de depuradora aplicados a campos de cultivo, que sobreviven a varios procesos biológicos y acaban en cantidades traza detectables en alimentos, no contaminación de alimentos con aguas residuales crudas.
+- No podemos dejar de usar los lodos porque sería un desperdicio enorme de recursos, así que para mí la única solución es prohibir cualquier liberación al medio ambiente de PFAS y otros contaminantes desde instalaciones industriales.
+- ¿Entonces qué hacemos con los lodos? Lo mejor sería encontrar una forma de descomponer los PFAS en el tratamiento, pero si no se puede, ¿se pueden separar? ¿Llevamos los lodos al vertedero?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+US-Behörden fanden Ewigkeitschemikalien aus Klärschlamm in Milch und Rindfleisch und spielten das Risiko herunter
+***** TLDR
+Eine einjährige Recherche von Atlanta Journal-Constitution, AP und PBS FRONTLINE zu Klärschlamm, der in den USA als Dünger auf Farmen ausgebracht wird. Um 2007 bis 2010 fanden Bundestests in Decatur, Alabama, PFAS in einer von zwei Milchproben und im Muskelfleisch von fünf Kühen, doch das öffentliche Merkblatt des Landwirtschaftsministeriums USDA nannte die Werte der Kühe "nicht nachweisbar" und sah keine Gesundheitsgefahr; die Muskeldaten tauchten erst 2016 in einem unscheinbaren Anhang eines Pew-Berichts auf. Reporter und ein NYU-Labor testeten Lebensmittel von 16 Farmen in fünf Bundesstaaten: 13 von 22 Proben würden bei einmal wöchentlichem Verzehr FDA-Richtwerte überschreiten. USDA-Tests in Schlachthöfen finden PFAS in 0,12 % der Proben, EU-Überwachung in 31 %. Die EPA setzt keinen PFAS-Grenzwert für Klärschlamm; Maine verbot das Ausbringen auf Farmen 2022. Der HN-Titel ist irreführend: Der Schlamm kam auf die Felder, nicht in die Milch.
+***** Take
+Das Kernproblem ist die Messung. Das USDA nutzt weniger empfindliche Tests als FDA und EU und führt dann die niedrige Nachweisrate als Beleg für sichere Lebensmittel an. Der Wechsel zu empfindlichen Tests kostet weniger als jeder Streit darüber, wohin mit dem Klärschlamm, und bis das jemand tut, ist jede andere Position in der Debatte geraten.
+***** Comments
+- Der verlinkte Artikel beschreibt Chemikalien in Klärschlamm, der auf Felder ausgebracht wurde und nach verschiedenen biologischen Prozessen in nachweisbaren Spuren in Lebensmitteln landet, keine Verunreinigung von Lebensmitteln mit Rohabwasser.
+- Wir können auf den Schlamm nicht verzichten, das wäre eine enorme Ressourcenverschwendung. Für mich ist die einzige Lösung ein Verbot jeder Freisetzung von PFAS und anderen Schadstoffen aus Industrieanlagen.
+- Was sollen wir also mit dem Schlamm machen? Am besten wäre es, PFAS bei der Klärung abzubauen, aber wenn das nicht geht, kann man sie abtrennen? Deponieren wir den Schlamm?
+** Show HN: A web browser for going down rabbit holes :browsers:macos:rust:swift:show-hn:
+:PROPERTIES:
+:ID:       50975131
+:URL:      https://canvasbrowser.io
+:HN_URL:   https://news.ycombinator.com/item?id=50975131
+:POINTS:   208
+:COMMENTS: 112
+:BY:       johndamaia
+:END:
+
+*** TLDR
+Canvas Browser, a side project by a solo developer, replaces tabs with an infinite canvas. Option+click opens a link as a new page next to its source, pages can be moved and resized, zooming out shows the whole trail, and SPACE switches to a normal "Focus mode". The app is Swift, the canvas engine is Rust, and Chromium renders the pages. It is free and runs only on macOS 15+ with Apple silicon; the site has a waitlist for other platforms and states it is "not an AI browser". The author's stated goal is remembering why each tab was opened.
+
+*** Take
+The problem is real, and Tree Style Tabs already solves most of it inside Firefox. mosselman names the hard part: nobody decides in advance to go down a rabbit hole, so a separate canvas mode arrives after the trail is already lost. Early bug reports about scroll capture and logins not persisting are normal for a first release. Commenters' open question is how it handles memory with dozens of live Chromium pages on one canvas.
+
+*** Comments
+
+**** mosselman
+:PROPERTIES:
+:COMMENT_ID: 50977917
+:END:
+You usually don't realise you are going down the rabbit hole until you already are. Rather than something you choose to do. For normal browsing this would be a bit cumbersome so it would be great to be able to toggle this on or off somehow.
+
+**** quietbritishjim
+:PROPERTIES:
+:COMMENT_ID: 50976561
+:END:
+I find Tree Style Tabs works well enough for this need as well as supporting regular browsing. I can't imagine going back to a regular flat tabs list.
+
+**** mcrk
+:PROPERTIES:
+:COMMENT_ID: 50975746
+:END:
+When hovering web page, it stops scrolling through entire canvas... I open few tabs of same webapp on localhost (with authentication), then re-open entire app, every page required to login again.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Show HN：一个适合钻进兔子洞的浏览器
+***** TLDR
+Canvas Browser 是一位独立开发者的业余项目，用无限画布取代标签页。Option+点击会在来源页旁边打开新页面，页面可以移动、缩放，缩小视图能看到整条浏览路径，按空格进入普通的“专注模式”。应用用 Swift 编写，画布引擎用 Rust，网页渲染用 Chromium。免费，目前仅支持 macOS 15 以上的 Apple 芯片机型；官网为其他平台开放了候补名单，并声明“不是 AI 浏览器”。作者的目标是记住每个标签页当初为什么打开。
+***** Take
+这个问题是真实存在的，而 Firefox 里的 Tree Style Tabs 已经解决了大部分。mosselman 点出了难点：没人会事先决定钻进兔子洞，所以等你切换到独立的画布模式时，路径早就丢了。滚动被页面捕获、登录状态不保存之类的早期 bug 在首个版本里很正常。评论区悬而未决的问题是：一张画布上开着几十个实时 Chromium 页面时，内存怎么处理。
+***** Comments
+- 你通常是已经掉进兔子洞了才意识到，而不是主动选择要钻进去。日常浏览用这个会有点麻烦，所以如果能随时开关就好了。
+- 我觉得 Tree Style Tabs 足够满足这个需求，同时也支持正常浏览。我无法想象再回到普通的扁平标签列表。
+- 鼠标悬停在网页上时，就无法滚动整个画布……我在 localhost 上开了同一个 Web 应用（带登录）的几个标签，重新打开整个应用后，每个页面都要求重新登录。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Show HN：ウサギの穴に潜り込むためのウェブブラウザ
+***** TLDR
+Canvas Browser は個人開発者のサイドプロジェクトで、タブの代わりに無限キャンバスを使う。Option+クリックでリンク元の隣に新しいページが開き、ページは移動やリサイズができ、ズームアウトすると辿った経路全体が見え、スペースキーで通常の「フォーカスモード」に切り替わる。アプリは Swift、キャンバスエンジンは Rust、ページ描画は Chromium。無料で、現在は Apple シリコン搭載の macOS 15 以降のみ対応。サイトでは他プラットフォーム向けのウェイトリストを受け付けており、「AI ブラウザではない」と明記している。作者の狙いは、各タブをなぜ開いたかを覚えておくこと。
+***** Take
+問題は本物で、Firefox の Tree Style Tabs がすでに大部分を解決している。mosselman が難しい点を指摘している。誰も前もってウサギの穴に潜ると決めたりしないので、別のキャンバスモードに切り替える頃には経路はもう失われている。スクロールがページに奪われる、ログインが保持されないといった初期のバグ報告は最初のリリースなら普通だ。コメント欄で未解決の疑問は、1つのキャンバスに数十のライブ Chromium ページを開いたときのメモリの扱いだ。
+***** Comments
+- ウサギの穴に潜っていると気づくのは、たいてい潜った後だ。自分で選ぶものではない。普段のブラウジングだと少し面倒なので、オンオフを切り替えられるといい。
+- Tree Style Tabs で十分この用途を満たせるし、普通のブラウジングにも対応している。普通の平らなタブ一覧にはもう戻れない。
+- ウェブページの上にカーソルがあると、キャンバス全体のスクロールが止まる……localhost の同じウェブアプリ（認証あり）のタブをいくつか開いてアプリを開き直すと、全ページで再ログインを求められた。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Show HN: 토끼굴에 빠지기 위한 웹 브라우저
+***** TLDR
+Canvas Browser는 1인 개발자의 사이드 프로젝트로, 탭 대신 무한 캔버스를 쓴다. Option+클릭하면 출처 페이지 옆에 새 페이지가 열리고, 페이지를 옮기거나 크기를 바꿀 수 있으며, 축소하면 탐색 경로 전체가 보이고, 스페이스를 누르면 일반 '포커스 모드'로 전환된다. 앱은 Swift, 캔버스 엔진은 Rust, 페이지 렌더링은 Chromium이다. 무료이며 현재 Apple 실리콘 macOS 15 이상만 지원한다. 사이트에는 다른 플랫폼용 대기자 명단이 있고 'AI 브라우저가 아님'이라고 적혀 있다. 개발자의 목표는 각 탭을 왜 열었는지 기억하는 것이다.
+***** Take
+문제 자체는 실재하고, Firefox의 Tree Style Tabs가 이미 대부분을 해결한다. mosselman이 어려운 지점을 짚었다. 아무도 미리 토끼굴에 빠지기로 결정하지 않으므로, 별도의 캔버스 모드로 넘어갈 때쯤엔 경로가 이미 사라져 있다. 스크롤이 페이지에 잡히거나 로그인이 유지되지 않는 등의 초기 버그는 첫 릴리스로서 정상이다. 댓글에서 남은 질문은 한 캔버스에 수십 개의 Chromium 페이지가 살아 있을 때 메모리를 어떻게 다루느냐다.
+***** Comments
+- 보통 토끼굴에 빠졌다는 걸 이미 빠진 뒤에야 깨닫는다. 스스로 고르는 게 아니다. 일반 브라우징에는 좀 번거로울 테니 켜고 끌 수 있으면 좋겠다.
+- Tree Style Tabs로 이 용도는 충분하고 일반 브라우징도 된다. 평범한 일자 탭 목록으로는 못 돌아가겠다.
+- 웹페이지 위에 마우스를 올리면 캔버스 전체 스크롤이 멈춘다... localhost에서 같은 웹앱(인증 포함) 탭 몇 개를 열고 앱을 다시 열었더니 모든 페이지가 다시 로그인을 요구했다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Show HN: Un navegador web para meterse en madrigueras de conejo
+***** TLDR
+Canvas Browser, un proyecto personal de un desarrollador independiente, sustituye las pestañas por un lienzo infinito. Option+clic abre un enlace como página nueva junto a su origen, las páginas se pueden mover y redimensionar, al alejar se ve todo el recorrido y la barra espaciadora activa un "modo Focus" normal. La app está en Swift, el motor del lienzo en Rust y Chromium renderiza las páginas. Es gratis y solo funciona en macOS 15+ con Apple silicon; la web tiene lista de espera para otras plataformas y aclara que "no es un navegador de IA". El objetivo del autor es recordar por qué abrió cada pestaña.
+***** Take
+El problema es real, y Tree Style Tabs ya resuelve casi todo dentro de Firefox. mosselman señala la parte difícil: nadie decide de antemano meterse en una madriguera, así que cuando pasas a un modo de lienzo aparte el rastro ya se perdió. Los primeros fallos reportados, como el desplazamiento capturado por la página y las sesiones que no se guardan, son normales en una primera versión. La duda abierta en los comentarios es cómo gestiona la memoria con decenas de páginas de Chromium activas en un mismo lienzo.
+***** Comments
+- Normalmente no te das cuenta de que estás entrando en la madriguera hasta que ya estás dentro. No es algo que elijas. Para navegar normal sería algo engorroso, así que estaría genial poder activarlo y desactivarlo.
+- A mí Tree Style Tabs me basta para esto y además sirve para navegar normal. No me imagino volver a una lista plana de pestañas.
+- Al pasar el ratón sobre una página deja de desplazarse el lienzo entero... Abrí varias pestañas de la misma app web en localhost (con autenticación), reabrí la app y todas las páginas pidieron volver a iniciar sesión.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Show HN: Ein Webbrowser fürs Abtauchen in Kaninchenbauten
+***** TLDR
+Canvas Browser, ein Nebenprojekt eines einzelnen Entwicklers, ersetzt Tabs durch eine unendliche Leinwand. Option+Klick öffnet einen Link als neue Seite neben ihrer Quelle, Seiten lassen sich verschieben und skalieren, beim Herauszoomen sieht man den ganzen Pfad, und die Leertaste schaltet in einen normalen "Focus-Modus". Die App ist in Swift geschrieben, die Canvas-Engine in Rust, gerendert wird mit Chromium. Sie ist kostenlos und läuft nur auf macOS 15+ mit Apple Silicon; die Website hat eine Warteliste für andere Plattformen und betont, es sei "kein KI-Browser". Ziel des Autors ist, sich zu merken, warum man jeden Tab geöffnet hat.
+***** Take
+Das Problem ist echt, und Tree Style Tabs löst das meiste davon schon in Firefox. mosselman benennt den schwierigen Teil: Niemand beschließt vorher, in einen Kaninchenbau abzutauchen, also ist der Pfad schon verloren, wenn man in einen separaten Canvas-Modus wechselt. Frühe Fehlerberichte zu abgefangenem Scrollen und nicht gespeicherten Logins sind für eine erste Version normal. Offen bleibt in den Kommentaren, wie es mit dem Speicher umgeht, wenn Dutzende live laufende Chromium-Seiten auf einer Leinwand liegen.
+***** Comments
+- Meist merkt man erst, dass man im Kaninchenbau steckt, wenn man schon drin ist. Man entscheidet sich nicht dafür. Fürs normale Surfen wäre das etwas umständlich, also wäre es toll, es ein- und ausschalten zu können.
+- Für diesen Zweck reicht mir Tree Style Tabs, und normales Surfen geht damit auch. Ich kann mir nicht vorstellen, zu einer flachen Tab-Leiste zurückzukehren.
+- Wenn die Maus über einer Webseite ist, scrollt die Leinwand nicht mehr... Ich öffne ein paar Tabs derselben Web-App auf localhost (mit Anmeldung), starte die App neu, und jede Seite verlangt eine neue Anmeldung.
+** We Still Need to Memorise :learning:education:memory:ai:essay:
+:PROPERTIES:
+:ID:       50945257
+:URL:      https://www.dcaulfield.com/memorisation-chatgpt
+:HN_URL:   https://news.ycombinator.com/item?id=50945257
+:POINTS:   156
+:COMMENTS: 64
+:BY:       cauliflower99
+:END:
+
+*** TLDR
+A short essay on dcaulfield.com arguing that ChatGPT does not remove the need to memorise. Working memory checks long-term memory first and only goes to outside sources when that fails, so stored knowledge makes thinking faster. Knowledge forms a web, so experts attach new facts to what they know while novices struggle to place them. The essay calls rote learning one of the least effective methods and says good memorisation comes from wanting to understand. Its conclusion: thinking and knowledge cannot be separated, so offloading facts to ChatGPT or Google weakens your ability to think.
+
+*** Take
+The main claim, that you cannot think with facts you do not have, holds up and matches the learning research. The essay then dismisses rote learning without evidence, which numpad0 calls out: spaced repetition is rote learning on a schedule and is one of the best-supported study methods there is. cbau's routine of Anki plus ChatGPT supports the essay's thesis better than the essay does.
+
+*** Comments
+
+**** glimshe
+:PROPERTIES:
+:COMMENT_ID: 50975832
+:END:
+While exercising memory is indeed important, I don't like the ChatGPT framing. This is a modern repetition of a really old idea about the dangers of technology: Socrates warned against writing your ideas down for the exactly same reason!
+
+**** numpad0
+:PROPERTIES:
+:COMMENT_ID: 50976881
+:END:
+Everyone hate rote memorization and instinctively "know" it's the wrong useless way, but I don't recall seeing much data to back it up other than hand-wavy anecdotes and hypotheticals.
+
+**** cbau
+:PROPERTIES:
+:COMMENT_ID: 50976163
+:END:
+Anki (digital flash cards) combined with ChatGPT is insanely powerful, and synergistic. You expand your vocabularly, allowing deeper and more precise questions, further expanding vocabulary... I've added approximately 20k words this way.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+我们仍然需要记忆
+***** TLDR
+dcaulfield.com 上的一篇短文，认为 ChatGPT 并没有消除记忆的必要。工作记忆会先调用长期记忆，失败了才转向外部资源，所以记住的知识能让思考更快。知识构成一张网，专家能把新事实挂到已有知识上，新手则难以安放。文章称死记硬背是效果最差的学习方法之一，好的记忆来自想要理解的愿望。结论：思考与知识无法分开，把事实外包给 ChatGPT 或 Google 会削弱思考能力。
+***** Take
+核心论点“没有掌握的事实就无法用来思考”站得住，也与学习研究一致。但文章随后毫无证据地否定了死记硬背，numpad0 指出了这一点：间隔重复就是按计划进行的死记硬背，而且是证据最充分的学习方法之一。cbau 用 Anki 加 ChatGPT 的做法，比这篇文章本身更能支持文章的论点。
+***** Comments
+- 锻炼记忆确实重要，但我不喜欢拿 ChatGPT 说事。这是对技术危险性这一古老观点的现代重复：苏格拉底就曾以完全相同的理由反对把想法写下来！
+- 人人都讨厌死记硬背，本能地“知道”那是错误无用的方法，但除了含糊的轶事和假设，我不记得见过多少数据支持这一点。
+- Anki（电子抽认卡）配合 ChatGPT 威力惊人，而且相辅相成。词汇量扩大后，你能提出更深入、更精确的问题，词汇量又进一步扩大……我用这种方法大约学了 2 万个词。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+それでも記憶は必要だ
+***** TLDR
+dcaulfield.com の短いエッセイで、ChatGPT があっても記憶の必要はなくならないと主張する。作業記憶はまず長期記憶を探し、見つからないときだけ外部の情報源に頼るので、蓄えた知識は思考を速くする。知識は網の目をなしており、専門家は新しい事実を既存の知識に結びつけられるが、初心者は置き場所に困る。エッセイは丸暗記を最も効果の低い学習法の一つとし、良い記憶は理解したいという欲求から生まれると言う。結論は、思考と知識は切り離せないので、事実を ChatGPT や Google に任せると考える力が弱まるというもの。
+***** Take
+持っていない事実では考えられない、という主張は妥当で、学習研究とも一致する。ところがエッセイは根拠なしに丸暗記を退けており、numpad0 がそこを突いている。間隔反復はスケジュール付きの丸暗記で、最も裏付けのある学習法の一つだ。cbau の Anki＋ChatGPT の習慣のほうが、エッセイ本体よりもその主張を支えている。
+***** Comments
+- 記憶を鍛えるのは確かに大事だが、ChatGPT を持ち出す論じ方は好きではない。技術の危険性についての非常に古い考えの現代版だ。ソクラテスもまったく同じ理由で考えを書き留めることに警告していた！
+- 誰もが丸暗記を嫌い、本能的にそれが間違った無駄なやり方だと「知って」いるが、曖昧な逸話や仮定以外にそれを裏付けるデータをあまり見た覚えがない。
+- Anki（デジタル単語カード）と ChatGPT の組み合わせはものすごく強力で、相乗効果がある。語彙が増えるとより深く正確な質問ができ、さらに語彙が増える……この方法で約2万語を覚えた。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+우리는 여전히 암기해야 한다
+***** TLDR
+dcaulfield.com의 짧은 에세이로, ChatGPT가 암기의 필요성을 없애지 않는다고 주장한다. 작업 기억은 먼저 장기 기억을 찾고, 실패할 때만 외부 자원으로 가므로 저장된 지식은 사고를 빠르게 한다. 지식은 그물망을 이루어, 전문가는 새 사실을 아는 것에 연결하지만 초보자는 둘 곳을 찾지 못한다. 에세이는 기계적 암기를 가장 효과 없는 학습법 중 하나로 보고, 좋은 암기는 이해하려는 욕구에서 나온다고 말한다. 결론은 사고와 지식은 분리할 수 없으므로 사실을 ChatGPT나 Google에 맡기면 사고력이 약해진다는 것이다.
+***** Take
+가지지 않은 사실로는 생각할 수 없다는 핵심 주장은 타당하고 학습 연구와도 맞는다. 그런데 에세이는 근거 없이 기계적 암기를 깎아내리고, numpad0이 이를 지적한다. 간격 반복은 일정에 맞춘 기계적 암기이며 가장 잘 입증된 학습법 중 하나다. cbau의 Anki와 ChatGPT 병행 방식이 에세이 자체보다 그 주장을 더 잘 뒷받침한다.
+***** Comments
+- 기억력 훈련이 중요하긴 하지만 ChatGPT 프레임은 마음에 안 든다. 기술의 위험에 대한 아주 오래된 생각의 현대판이다. 소크라테스도 정확히 같은 이유로 생각을 글로 적는 것을 경고했다!
+- 다들 기계적 암기를 싫어하고 그게 틀리고 쓸모없는 방법이라고 본능적으로 '알지만', 모호한 일화와 가정 말고는 그걸 뒷받침하는 데이터를 본 기억이 별로 없다.
+- Anki(디지털 플래시카드)와 ChatGPT의 조합은 엄청나게 강력하고 상승효과가 있다. 어휘가 늘면 더 깊고 정확한 질문을 할 수 있고, 그러면 어휘가 더 는다... 이렇게 약 2만 단어를 익혔다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Todavía necesitamos memorizar
+***** TLDR
+Un ensayo breve en dcaulfield.com que sostiene que ChatGPT no elimina la necesidad de memorizar. La memoria de trabajo busca primero en la memoria a largo plazo y solo recurre a fuentes externas cuando falla, así que el conocimiento guardado acelera el pensamiento. El conocimiento forma una red: los expertos enganchan los datos nuevos a lo que ya saben y los novatos no saben dónde ponerlos. El ensayo llama al aprendizaje de memoria uno de los métodos menos eficaces y dice que la buena memorización nace del deseo de entender. Su conclusión: pensar y saber no se pueden separar, así que delegar los datos en ChatGPT o Google debilita la capacidad de pensar.
+***** Take
+La tesis central, que no se puede pensar con datos que no se tienen, se sostiene y coincide con la investigación sobre aprendizaje. Pero luego el ensayo descarta la memorización mecánica sin pruebas, y numpad0 lo señala: la repetición espaciada es memorización mecánica con calendario y uno de los métodos de estudio con más respaldo. La rutina de cbau con Anki y ChatGPT defiende la tesis del ensayo mejor que el propio ensayo.
+***** Comments
+- Ejercitar la memoria es importante, pero no me gusta el enfoque de ChatGPT. Es una repetición moderna de una idea muy antigua sobre los peligros de la tecnología: ¡Sócrates advirtió contra poner las ideas por escrito exactamente por la misma razón!
+- Todo el mundo odia la memorización mecánica y "sabe" instintivamente que es la forma equivocada e inútil, pero no recuerdo haber visto muchos datos que lo respalden aparte de anécdotas vagas e hipótesis.
+- Anki (tarjetas digitales) combinado con ChatGPT es tremendamente potente y sinérgico. Amplías tu vocabulario, lo que permite preguntas más profundas y precisas, que a su vez amplían el vocabulario... He añadido unas 20.000 palabras así.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Wir müssen immer noch auswendig lernen
+***** TLDR
+Ein kurzer Essay auf dcaulfield.com, der argumentiert, dass ChatGPT das Auswendiglernen nicht überflüssig macht. Das Arbeitsgedächtnis greift zuerst auf das Langzeitgedächtnis zu und weicht erst auf äußere Quellen aus, wenn das scheitert; gespeichertes Wissen beschleunigt also das Denken. Wissen bildet ein Netz: Experten hängen neue Fakten an Bekanntes, Anfänger wissen nicht, wohin damit. Der Essay nennt stures Pauken eine der am wenigsten wirksamen Lernmethoden und sagt, gutes Behalten entstehe aus dem Wunsch zu verstehen. Fazit: Denken und Wissen lassen sich nicht trennen, wer Fakten an ChatGPT oder Google auslagert, schwächt sein Denkvermögen.
+***** Take
+Die Kernaussage, dass man mit Fakten, die man nicht hat, nicht denken kann, trägt und deckt sich mit der Lernforschung. Dann tut der Essay stures Pauken ohne Belege ab, was numpad0 anspricht: Spaced Repetition ist Pauken nach Zeitplan und eine der am besten belegten Lernmethoden überhaupt. cbaus Routine aus Anki und ChatGPT stützt die These des Essays besser als der Essay selbst.
+***** Comments
+- Gedächtnistraining ist wichtig, aber die ChatGPT-Rahmung gefällt mir nicht. Das ist eine moderne Wiederholung einer sehr alten Idee über die Gefahren von Technik: Sokrates warnte aus genau demselben Grund davor, Gedanken aufzuschreiben!
+- Alle hassen stures Auswendiglernen und "wissen" instinktiv, dass es der falsche, nutzlose Weg ist, aber ich erinnere mich an kaum Daten, die das stützen, außer vagen Anekdoten und Gedankenspielen.
+- Anki (digitale Karteikarten) zusammen mit ChatGPT ist enorm wirkungsvoll und ergänzt sich. Man erweitert seinen Wortschatz, kann dadurch tiefere und genauere Fragen stellen, was den Wortschatz weiter erweitert... Ich habe so etwa 20.000 Wörter dazugelernt.
