@@ -12,15 +12,22 @@ publishes. The two triggers then spent the day's four editions between 01:00 and
 five consecutive days, while every run stayed green.
 
 So identity moves from "when did this run happen" to "which slot is it filling".
-A run serves the latest slot at or before now; whoever arrives first fills it and
-everyone else for that slot is a no-op. The late cron stops being a second
-scheduler competing for budget and becomes what redundancy should be: it
-publishes only when the Worker missed that slot.
+Whoever arrives first fills a slot and everyone else for that slot is a no-op.
 
-MAX_LATE_HOURS bounds the back-fill. Floor assignment already caps lateness at
-the gap to the next slot (5h between the daytime slots), so this only governs the
-overnight gap: without it, a 00:30 run would fill yesterday's 16:00 slot with
-today's front page, filed under yesterday.
+A scheduled run serves the slot its own cron line names (GitHub passes the line
+as `github.event.schedule`), and falls back to the latest slot at or before now
+only if its own is filled or forfeit. Flooring alone is not enough once the cron
+is the only trigger: the Worker went silent after 2026-12-15 11:00Z, and from
+then on a 06:00 cron that started at 11:41 claimed 11:00, the 11:00 cron then
+found its slot taken, and 06:00 was never published -- three editions a day on
+three of the next four days, every run green. A manual dispatch, or the Worker,
+names no slot and serves the latest one.
+
+MAX_LATE_HOURS bounds the back-fill at the gap from the last slot to midnight,
+so no edition is ever filed under the previous day: without it, a 00:30 run
+would fill yesterday's 16:00 slot with today's front page. GitHub's cron here
+often runs 6-7 hours late (2026-12-17..19), so a tighter bound forfeits slots
+the cron did reach.
 """
 
 import os
@@ -34,7 +41,7 @@ from pathlib import Path
 # ("4x daily", 09:00/14:00/19:00/00:00 +8), and a trigger that fires for an hour
 # no slot claims is a run that does nothing.
 SLOTS = [int(h) for h in os.environ.get("EDITION_SLOTS", "1,6,11,16").split(",")]
-MAX_LATE = timedelta(hours=float(os.environ.get("MAX_LATE_HOURS", "6")))
+MAX_LATE = timedelta(hours=float(os.environ.get("MAX_LATE_HOURS", "8")))
 DIGESTS = Path("digests")
 
 
@@ -44,6 +51,15 @@ def slot_for(now: datetime) -> datetime:
     candidates = [today.replace(hour=h) for h in SLOTS]
     candidates += [c - timedelta(days=1) for c in candidates]
     return max(c for c in candidates if c <= now)
+
+
+def cron_slot(now: datetime, cron: str) -> datetime | None:
+    """The slot named by the cron line that fired this run ("0 6 * * *"), if any."""
+    fields = cron.split()
+    if len(fields) != 5 or not fields[1].isdigit() or int(fields[1]) not in SLOTS:
+        return None
+    slot = now.replace(hour=int(fields[1]), minute=0, second=0, microsecond=0)
+    return slot if slot <= now else slot - timedelta(days=1)
 
 
 def published_slots(day: datetime) -> set[datetime]:
@@ -64,37 +80,41 @@ def published_slots(day: datetime) -> set[datetime]:
     return filled
 
 
+def choose(now: datetime, cron: str) -> datetime | None:
+    """The first open, in-bounds slot: the cron's own, then the latest one."""
+    candidates = [cron_slot(now, cron), slot_for(now)]
+    for slot in dict.fromkeys(c for c in candidates if c):
+        late = now - slot
+        hours = late.total_seconds() / 3600
+        if late > MAX_LATE:
+            print(f"slot {slot:%Y-%m-%dT%H:%MZ} is forfeit: "
+                  f"{hours:.1f}h late exceeds {MAX_LATE}")
+        elif slot in published_slots(slot) | published_slots(slot + timedelta(days=1)):
+            print(f"slot {slot:%Y-%m-%dT%H:%MZ} already published")
+        else:
+            print(f"slot {slot:%Y-%m-%dT%H:%MZ} is open ({hours:.1f}h late), publishing")
+            return slot
+    return None
+
+
 def main() -> int:
     now = datetime.now(timezone.utc)
-    slot = slot_for(now)
-    late = now - slot
-    out = []
+    cron = os.environ.get("SCHEDULE", "")
+    print(f"now {now:%Y-%m-%dT%H:%MZ}; cron {cron or '(none)'}; slots {SLOTS}")
+    slot = choose(now, cron)
 
-    def emit(**kw):
-        out.extend(f"{k}={v}" for k, v in kw.items())
-
-    print(f"now {now:%Y-%m-%dT%H:%MZ}; serving slot {slot:%Y-%m-%dT%H:%MZ} "
-          f"({late.total_seconds() / 3600:.1f}h late); slots {SLOTS}")
-
-    if late > MAX_LATE:
-        print(f"slot {slot:%Y-%m-%dT%H:%MZ} is forfeit: "
-              f"{late.total_seconds() / 3600:.1f}h late exceeds {MAX_LATE}")
-        emit(skip="true")
+    if slot is None:
+        print("nothing to do")
+        out = ["skip=true"]
     else:
-        filled = published_slots(slot) | published_slots(slot + timedelta(days=1))
-        if slot in filled:
-            print(f"slot {slot:%Y-%m-%dT%H:%MZ} already published; nothing to do")
-            emit(skip="true")
-        else:
-            print(f"slot {slot:%Y-%m-%dT%H:%MZ} is open, publishing")
-            emit(
-                skip="false",
-                digest_date=f"{slot:%Y-%m-%dT%H:%M:00Z}",
-                digest_path=f"digests/{slot:%Y/%m/%d-%H%M}.org",
-                page_path=f"e/{slot:%Y/%m/%d-%H%M}.html",
-                anchor=f"{slot:%m%d%H%M}",
-                display=f"{slot:%Y-%m-%d %H:%M}",
-            )
+        out = [
+            "skip=false",
+            f"digest_date={slot:%Y-%m-%dT%H:%M:00Z}",
+            f"digest_path=digests/{slot:%Y/%m/%d-%H%M}.org",
+            f"page_path=e/{slot:%Y/%m/%d-%H%M}.html",
+            f"anchor={slot:%m%d%H%M}",
+            f"display={slot:%Y-%m-%d %H:%M}",
+        ]
 
     target = os.environ.get("GITHUB_OUTPUT")
     if target:

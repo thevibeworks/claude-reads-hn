@@ -275,14 +275,19 @@ The site is served from this repo via GitHub Pages. Enable it in repo settings:
 
 ### Scheduling
 
-The GitHub Actions `schedule:` block in `.github/workflows/hn-digest.yml` is the
-only trigger. Runs can also be started by hand with `workflow_dispatch`.
+Two triggers start `.github/workflows/hn-digest.yml`:
 
-A Cloudflare Worker used to fire the same workflow on its own cron. Its schedule
-(20:00, 01:00, 06:00, 11:00 UTC) was documented as "the same as GitHub Actions"
-but was not — Actions runs at 16:00, not 20:00. Three of the four times
-overlapped, so every overlapping slot dispatched twice and the repo published 8
-digests a day instead of 4. The Worker has been retired.
+- GitHub's `schedule:` block, one cron line per slot (01, 06, 11, 16 UTC).
+  GitHub starts these runs late, often by several hours.
+- The `claude-reads-hn-trigger` Cloudflare Worker, which calls
+  `workflow_dispatch` on time at 01, 06, 11 and 20 UTC. It dispatched until
+  2026-12-15 11:00 UTC and has been silent since.
+
+Neither trigger decides what gets published. `.github/scripts/edition-slot.py`
+maps each run to one slot (a scheduled run fills the slot its own cron line
+names), the first run to reach a slot fills it, and every later run for that
+slot does nothing. So the triggers cannot double-publish, and with the Worker
+silent the cron alone still fills every slot it reaches within 8 hours.
 
 ## Related Projects
 
