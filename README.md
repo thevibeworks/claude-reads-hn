@@ -287,7 +287,7 @@ Neither trigger decides what gets published. `.github/scripts/edition-slot.py`
 maps each run to one slot (a scheduled run fills the slot its own cron line
 names), the first run to reach a slot fills it, and every later run for that
 slot does nothing. So the triggers cannot double-publish, and with the Worker
-silent the cron alone still fills every slot it reaches within 8 hours.
+silent the cron alone still fills every slot it reaches before midnight UTC.
 
 ## Related Projects
 

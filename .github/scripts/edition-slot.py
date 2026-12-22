@@ -23,11 +23,12 @@ found its slot taken, and 06:00 was never published -- three editions a day on
 three of the next four days, every run green. A manual dispatch, or the Worker,
 names no slot and serves the latest one.
 
-MAX_LATE_HOURS bounds the back-fill at the gap from the last slot to midnight,
-so no edition is ever filed under the previous day: without it, a 00:30 run
-would fill yesterday's 16:00 slot with today's front page. GitHub's cron here
-often runs 6-7 hours late (2026-12-17..19), so a tighter bound forfeits slots
-the cron did reach.
+A slot stays open until the end of its own UTC day, so no edition is ever filed
+under the previous day: a 00:30 run must not fill yesterday's 16:00 slot with
+today's front page. The bound was a flat 8 hours until 2026-12-21, when the 06:00
+cron started 8.7h late and the 11:00 cron 9.1h late: each forfeited its own slot
+and took the next one, and the 16:00 cron found nothing left to fill. Four green
+runs, three editions.
 """
 
 import os
@@ -41,7 +42,6 @@ from pathlib import Path
 # ("4x daily", 09:00/14:00/19:00/00:00 +8), and a trigger that fires for an hour
 # no slot claims is a run that does nothing.
 SLOTS = [int(h) for h in os.environ.get("EDITION_SLOTS", "1,6,11,16").split(",")]
-MAX_LATE = timedelta(hours=float(os.environ.get("MAX_LATE_HOURS", "8")))
 DIGESTS = Path("digests")
 
 
@@ -81,14 +81,13 @@ def published_slots(day: datetime) -> set[datetime]:
 
 
 def choose(now: datetime, cron: str) -> datetime | None:
-    """The first open, in-bounds slot: the cron's own, then the latest one."""
+    """The first slot still open today: the cron's own, then the latest one."""
     candidates = [cron_slot(now, cron), slot_for(now)]
     for slot in dict.fromkeys(c for c in candidates if c):
-        late = now - slot
-        hours = late.total_seconds() / 3600
-        if late > MAX_LATE:
-            print(f"slot {slot:%Y-%m-%dT%H:%MZ} is forfeit: "
-                  f"{hours:.1f}h late exceeds {MAX_LATE}")
+        hours = (now - slot).total_seconds() / 3600
+        if now.date() != slot.date():
+            print(f"::warning::slot {slot:%Y-%m-%dT%H:%MZ} is forfeit: "
+                  f"{hours:.1f}h late, its day is over")
         elif slot in published_slots(slot) | published_slots(slot + timedelta(days=1)):
             print(f"slot {slot:%Y-%m-%dT%H:%MZ} already published")
         else:
