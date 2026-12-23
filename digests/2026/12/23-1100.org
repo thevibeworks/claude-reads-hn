@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-23 11:00 UTC
+#+DATE: 2026-12-23T11:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+Claude 5.6 can miss your JSON schema and still bill you, Finland shoots down a suspected drone, and a font runs a Unix shell
+
+* Highlights
+- Claude 5.6: a response that misses your schema comes back as HTTP 200 and is billed
+- Hacker News: the karma thresholds, hidden pages and time limits the site doesn't document
+- Finland: Hornets shot down a suspected drone or missile 37 minutes after it crossed the eastern border
+- Cochlear implants: Med-El sells a fully implanted one in Europe, and two rivals are in trials
+- Shellvetica: a shell with grep and ed, built from font substitution rules
+
+* Stories
+
+** Claude 5.6 kills guaranteed JSON outputs and bills you when it fails :ai:claude:anthropic:api:json:
+:PROPERTIES:
+:ID:       51022703
+:URL:      https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html
+:HN_URL:   https://news.ycombinator.com/item?id=51022703
+:POINTS:   397
+:COMMENTS: 118
+:BY:       cromka
+:END:
+
+*** TLDR
+Notebookcheck reports that Anthropic changed its structured outputs documentation for models later than Claude 5.5. The docs now say a response might not match your schema "in rare cases", without giving a rate or a reason. When that happens, the API returns HTTP 200 with the stop reason schema_enforcement_failed, the JSON can be cut short or missing, and you are billed. Anthropic's SDKs don't retry. Batch jobs still label the result "succeeded", the OpenAI-compatible endpoint reports a length limit, and Amazon Bedrock returns a 400 error.
+
+*** Take
+Careful code already had to handle refusals and cut-off responses, so rare misses alone are manageable. The reporting is the bigger problem: a batch job says "succeeded" and the OpenAI-compatible endpoint says "length", which invites a retry with a higher token limit that fixes nothing. Check the stop reason before parsing, and count these failures so you learn the rate Anthropic doesn't publish.
+
+*** Comments
+
+**** iandanforth
+:PROPERTIES:
+:COMMENT_ID: 51024400
+:END:
+Unlike the other policy complaints with 5.6 this is a violation of a core API. It's truly bad engineering practice and should not have been allowed.
+
+**** hedgehog
+:PROPERTIES:
+:COMMENT_ID: 51025561
+:END:
+I've been pretty critical of some of Anthropic's other decisions but this one makes a lot of sense. ... In all cases you still need to validate schema yourself and do recovery, that's unchanged
+
+**** sobellian
+:PROPERTIES:
+:COMMENT_ID: 51023266
+:END:
+It's perfectly possible to produce valid JSON 100% of the time from an LLM, you just sample from tokens permitted by the grammar at the current position rather than all tokens.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Claude 5.6 取消 JSON 输出保证，失败也照样计费
+***** TLDR
+Notebookcheck 报道，Anthropic 修改了 Claude 5.5 之后模型的结构化输出文档。文档现在写明，响应“在极少数情况下”可能不符合你的 schema，但没有给出比例或原因。出现这种情况时，API 返回 HTTP 200，停止原因为 schema_enforcement_failed，JSON 可能被截断或缺失，而且照样计费。Anthropic 的 SDK 不会自动重试。批处理任务仍把结果标为“succeeded”，OpenAI 兼容端点报告的是长度限制，Amazon Bedrock 则返回 400 错误。
+***** Take
+严谨的代码本来就要处理拒答和被截断的响应，所以偶尔不匹配本身可以应付。更大的问题是状态报告：批处理任务显示“succeeded”，OpenAI 兼容端点显示“length”，会让人调高 token 上限再重试，而这解决不了问题。解析之前先检查停止原因，并统计这类失败的次数，这样才能知道 Anthropic 没有公布的失败率。
+***** Comments
+- 与针对 5.6 的其他政策抱怨不同，这是对核心 API 的违背。这是非常糟糕的工程做法，本不该被允许。
+- 我对 Anthropic 的其他一些决定一直相当不满，但这个决定很有道理。……无论如何你都得自己验证 schema 并做恢复处理，这一点没有变
+- 让 LLM 百分之百输出有效 JSON 完全可行，只要在当前位置从语法允许的 token 中采样，而不是从所有 token 中采样。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Claude 5.6、JSON出力の保証を廃止　失敗時も課金
+***** TLDR
+Notebookcheckによると、AnthropicはClaude 5.5より後のモデルについて構造化出力のドキュメントを変更した。現在は、応答が「まれに」スキーマと一致しない場合があると書かれているが、発生率や理由は示されていない。その場合、APIは停止理由schema_enforcement_failedとともにHTTP 200を返し、JSONは途中で切れるか欠落することがあり、料金も発生する。AnthropicのSDKは再試行しない。バッチ処理の結果は「succeeded」のままで、OpenAI互換エンドポイントは長さ制限と報告し、Amazon Bedrockは400エラーを返す。
+***** Take
+慎重に書かれたコードなら、拒否や途中で切れた応答への対処はもともと必要だったので、まれな不一致だけなら対応できる。より大きな問題は報告のされ方だ。バッチは「succeeded」、OpenAI互換エンドポイントは「length」と返すため、トークン上限を上げて再試行したくなるが、それでは何も直らない。解析の前に停止理由を確認し、失敗を数えておけば、Anthropicが公表していない発生率がわかる。
+***** Comments
+- 5.6に対する他のポリシー面の不満と違って、これは中核APIの約束違反だ。本当に悪いエンジニアリング慣行で、許されるべきではなかった。
+- Anthropicの他の決定にはかなり批判的だったが、これは理にかなっている。……どんな場合でもスキーマの検証と復旧処理は自分でやる必要があり、それは変わっていない
+- LLMから100%有効なJSONを出すことは十分可能だ。全トークンからではなく、現在位置で文法が許すトークンからサンプリングすればいい。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Claude 5.6, JSON 출력 보장 폐지하고 실패해도 과금
+***** TLDR
+Notebookcheck에 따르면 Anthropic이 Claude 5.5 이후 모델의 구조화된 출력 문서를 변경했다. 이제 문서는 응답이 "드물게" 스키마와 일치하지 않을 수 있다고 설명하지만, 발생률이나 이유는 밝히지 않는다. 이 경우 API는 중지 사유 schema_enforcement_failed와 함께 HTTP 200을 반환하고, JSON은 잘리거나 아예 없을 수 있으며, 요금은 청구된다. Anthropic SDK는 재시도하지 않는다. 배치 작업은 결과를 여전히 "succeeded"로 표시하고, OpenAI 호환 엔드포인트는 길이 제한으로 보고하며, Amazon Bedrock은 400 오류를 반환한다.
+***** Take
+신중하게 짠 코드라면 거부 응답과 잘린 응답을 이미 처리해야 했으므로, 드문 불일치 자체는 감당할 만하다. 더 큰 문제는 보고 방식이다. 배치 작업은 "succeeded", OpenAI 호환 엔드포인트는 "length"라고 알려 주니 토큰 한도를 올려 재시도하게 되는데, 그래도 해결되지 않는다. 파싱 전에 중지 사유를 확인하고 실패 횟수를 집계하면 Anthropic이 공개하지 않는 발생률을 알 수 있다.
+***** Comments
+- 5.6에 대한 다른 정책 불만과 달리 이건 핵심 API의 약속을 어긴 것이다. 정말 나쁜 엔지니어링 관행이고 허용되지 말았어야 했다.
+- Anthropic의 다른 결정들에는 꽤 비판적이었지만 이번 결정은 매우 합리적이다. ... 어떤 경우든 스키마 검증과 복구는 직접 해야 하고, 그건 변함없다
+- LLM에서 100% 유효한 JSON을 만드는 건 충분히 가능하다. 전체 토큰이 아니라 현재 위치에서 문법이 허용하는 토큰 중에서 샘플링하면 된다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Claude 5.6 elimina la garantía de salida JSON y cobra aunque falle
+***** TLDR
+Notebookcheck informa de que Anthropic cambió su documentación de salidas estructuradas para los modelos posteriores a Claude 5.5. Ahora dice que una respuesta podría no ajustarse al esquema "en casos poco frecuentes", sin dar una tasa ni un motivo. Cuando ocurre, la API devuelve HTTP 200 con el motivo de parada schema_enforcement_failed, el JSON puede llegar cortado o no llegar, y se cobra igualmente. Los SDK de Anthropic no reintentan. Los trabajos por lotes siguen marcando el resultado como "succeeded", el endpoint compatible con OpenAI informa de un límite de longitud y Amazon Bedrock devuelve un error 400.
+***** Take
+El código cuidadoso ya tenía que gestionar rechazos y respuestas cortadas, así que unos fallos poco frecuentes son manejables. El problema mayor es cómo se notifican: el lote dice "succeeded" y el endpoint compatible con OpenAI dice "length", lo que invita a reintentar con un límite de tokens más alto que no arregla nada. Comprueba el motivo de parada antes de analizar el JSON y cuenta estos fallos para conocer la tasa que Anthropic no publica.
+***** Comments
+- A diferencia de las otras quejas sobre políticas de la 5.6, esto es una violación de una API básica. Es una práctica de ingeniería realmente mala y no debería haberse permitido.
+- He sido bastante crítico con otras decisiones de Anthropic, pero esta tiene mucho sentido. ... En todos los casos sigues teniendo que validar el esquema tú mismo y gestionar la recuperación, eso no ha cambiado
+- Es perfectamente posible producir JSON válido el 100 % de las veces con un LLM: basta con muestrear entre los tokens que la gramática permite en la posición actual, en lugar de entre todos los tokens.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Claude 5.6 streicht die JSON-Garantie und berechnet auch Fehlschläge
+***** TLDR
+Laut Notebookcheck hat Anthropic die Dokumentation zu strukturierten Ausgaben für Modelle nach Claude 5.5 geändert. Dort steht nun, dass eine Antwort "in seltenen Fällen" nicht zum Schema passt, ohne Angabe einer Quote oder eines Grundes. Dann liefert die API HTTP 200 mit dem Stoppgrund schema_enforcement_failed, das JSON kann abgeschnitten sein oder fehlen, und die Antwort wird berechnet. Die SDKs von Anthropic wiederholen die Anfrage nicht. Batch-Jobs melden weiterhin "succeeded", der OpenAI-kompatible Endpunkt meldet ein Längenlimit, und Amazon Bedrock gibt einen 400-Fehler zurück.
+***** Take
+Sorgfältiger Code musste schon bisher mit Ablehnungen und abgeschnittenen Antworten umgehen, seltene Fehlschläge allein sind also beherrschbar. Das größere Problem ist die Meldung: Der Batch-Job sagt "succeeded", der OpenAI-kompatible Endpunkt sagt "length", und das verleitet zu einem neuen Versuch mit höherem Token-Limit, der nichts behebt. Prüfe vor dem Parsen den Stoppgrund und zähle diese Fehler, dann kennst du die Quote, die Anthropic nicht veröffentlicht.
+***** Comments
+- Anders als bei den übrigen Beschwerden über die Richtlinien von 5.6 wird hier eine zentrale API verletzt. Das ist wirklich schlechte Ingenieurspraxis und hätte nicht erlaubt werden dürfen.
+- Ich habe andere Entscheidungen von Anthropic ziemlich kritisiert, aber diese ist sehr sinnvoll. ... In jedem Fall muss man das Schema weiterhin selbst validieren und Fehler auffangen, daran hat sich nichts geändert
+- Es ist durchaus möglich, mit einem LLM in 100 % der Fälle gültiges JSON zu erzeugen: Man wählt nur aus den Tokens, die die Grammatik an der aktuellen Position erlaubt, statt aus allen Tokens.
+** Undocumented Hacker News Features :hackernews:moderation:community:web:
+:PROPERTIES:
+:ID:       51022690
+:URL:      https://github.com/minimaxir/hacker-news-undocumented
+:HN_URL:   https://news.ycombinator.com/item?id=51022690
+:POINTS:   376
+:COMMENTS: 110
+:BY:       matheusmoreira
+:END:
+
+*** TLDR
+An unofficial list by Max Woolf of Hacker News rules and pages that the site mostly leaves unexplained. You can flag and vouch at 31 karma, change the top bar color at 251, and downvote comments at 501. Posts can be edited for 2 hours, and deleted in that window only if nobody has replied. As a rule of thumb, a submission with more comments than points gets pushed down as a flame war. Posts given a second chance by moderators appear at /pool, and /active lists the busiest discussions. On December 25 UTC the front page turns red and green.
+
+*** Take
+Start with /active and /pool, because they show threads the front page has pushed down or missed. Treat the rest as approximate, since outsiders maintain the list and the thread adds behavior it doesn't cover, such as rate limits on some accounts. The top complaint is a misreading: /classic was described as showing posts from pre-2008 accounts, but the list says it only counts votes from them.
+
+*** Comments
+
+**** jperras
+:PROPERTIES:
+:COMMENT_ID: 51024276
+:END:
+Some of these no longer work. For example, HN Classic (only posts from accounts created before February 2008) used to be my go-to, but the current top post on https://news.ycombinator.com/classic is one from an account created 20 days ago.
+
+**** busymom0
+:PROPERTIES:
+:COMMENT_ID: 51024576
+:END:
+Classic uses the same ranking algorithm as the home page but it only uses votes from very early users. So posts from new users are allowed in it.
+
+**** hootz
+:PROPERTIES:
+:COMMENT_ID: 51022871
+:END:
+Keeping some features undocumented seems to be pretty effective at reducing their abuse. While it can be confusing at times, I like this solution by HN.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Hacker News 未公开说明的功能
+***** TLDR
+Max Woolf 整理的一份非官方清单，收录了 Hacker News 大多没有说明的规则和页面。karma 达到 31 可以举报和担保帖子，251 可以更改顶栏颜色，501 可以给评论点踩。帖子发布后 2 小时内可以编辑，在此期间只有无人回复时才能删除。经验规则是，评论数超过分数的投稿会被当作骂战而降低排名。获得版主第二次机会的帖子会出现在 /pool，/active 列出讨论最活跃的帖子。UTC 时间 12 月 25 日，首页会变成红绿配色。
+***** Take
+先从 /active 和 /pool 看起，因为它们会显示被首页压低或遗漏的讨论。其余内容只能当作大致参考，因为清单由站外人士维护，讨论中还补充了清单没有收录的行为，例如对部分账号的发言频率限制。最靠前的抱怨其实是误读：有人说 /classic 只显示 2008 年之前账号的帖子，但清单写的是它只计算这些账号的投票。
+***** Comments
+- 其中一些已经失效了。比如 HN Classic（只显示 2008 年 2 月之前创建的账号发的帖子）曾是我的首选，但现在 https://news.ycombinator.com/classic 上排第一的帖子来自一个 20 天前创建的账号。
+- Classic 使用与首页相同的排名算法，但只计算非常早期用户的投票。所以新用户的帖子也可以出现在里面。
+- 让一些功能保持不公开，似乎能有效减少滥用。虽然有时会让人困惑，但我喜欢 HN 的这种做法。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Hacker Newsの文書化されていない機能
+***** TLDR
+Hacker Newsがほとんど説明していない規則やページを、Max Woolfがまとめた非公式リスト。karmaが31で通報とvouch、251で上部バーの色変更、501でコメントへのダウンボートができる。投稿は2時間以内なら編集でき、その間の削除は返信がない場合に限られる。目安として、コメント数がスコアを上回る投稿は炎上とみなされて順位が下がる。モデレーターが再浮上の機会を与えた投稿は/poolに、活発な議論は/activeに並ぶ。UTCの12月25日にはトップページが赤と緑になる。
+***** Take
+まず/activeと/poolを見るとよい。トップページで順位を下げられた議論や見落とされた議論が載っているからだ。残りはおおよその情報として扱うべきだ。リストは外部の人が管理しており、スレッドには一部アカウントの投稿制限のように、リストにない挙動も挙がっている。最上位の不満は誤読である。/classicは2008年より前のアカウントの投稿だけを表示するとされていたが、リストには、そうしたアカウントの票だけを数えると書かれている。
+***** Comments
+- いくつかはもう機能していない。たとえばHN Classic（2008年2月より前に作られたアカウントの投稿のみ）は以前よく使っていたが、今https://news.ycombinator.com/classicの一番上にあるのは20日前に作られたアカウントの投稿だ。
+- Classicはトップページと同じランキングアルゴリズムだが、ごく初期のユーザーの票だけを使う。だから新しいユーザーの投稿も載る。
+- 一部の機能を文書化しないままにしておくのは、悪用を減らすのにかなり効果があるようだ。時々わかりにくいが、HNのこのやり方は好きだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+문서화되지 않은 Hacker News 기능
+***** TLDR
+Hacker News가 대체로 설명하지 않는 규칙과 페이지를 Max Woolf가 정리한 비공식 목록이다. karma 31이면 신고와 vouch, 251이면 상단 바 색상 변경, 501이면 댓글 비추천이 가능하다. 글은 2시간 동안 수정할 수 있고, 그 시간 안에서도 답글이 없을 때만 삭제할 수 있다. 대략적인 기준으로 댓글 수가 점수보다 많은 글은 말싸움으로 간주되어 순위가 내려간다. 운영자가 두 번째 기회를 준 글은 /pool에, 가장 활발한 토론은 /active에 나온다. UTC 기준 12월 25일에는 첫 페이지가 빨강과 초록으로 바뀐다.
+***** Take
+/active와 /pool부터 보는 것이 좋다. 첫 페이지에서 밀려났거나 놓친 토론을 보여 주기 때문이다. 나머지는 대략적인 정보로 봐야 한다. 외부인이 관리하는 목록이고, 스레드에는 일부 계정의 댓글 횟수 제한처럼 목록에 없는 동작도 언급된다. 맨 위에 오른 불만은 오독이다. /classic이 2008년 이전 계정의 글만 보여 준다고 했지만, 목록에는 그런 계정의 투표만 집계한다고 적혀 있다.
+***** Comments
+- 일부는 더 이상 작동하지 않는다. 예를 들어 HN Classic(2008년 2월 이전에 만든 계정의 글만 표시)은 내가 즐겨 찾던 곳인데, 지금 https://news.ycombinator.com/classic 맨 위 글은 20일 전에 만든 계정의 글이다.
+- Classic은 홈페이지와 같은 순위 알고리즘을 쓰지만 아주 초기 사용자의 투표만 반영한다. 그래서 새 사용자의 글도 올라올 수 있다.
+- 일부 기능을 문서화하지 않는 것이 악용을 줄이는 데 꽤 효과적인 것 같다. 가끔 헷갈리긴 해도 HN의 이 방식이 마음에 든다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Funciones no documentadas de Hacker News
+***** TLDR
+Una lista no oficial de Max Woolf con reglas y páginas de Hacker News que el sitio apenas explica. Con 31 de karma se puede denunciar y avalar, con 251 cambiar el color de la barra superior y con 501 votar en contra de comentarios. Las publicaciones se pueden editar durante 2 horas, y borrar en ese plazo solo si nadie ha respondido. Como regla aproximada, un envío con más comentarios que puntos baja de posición por considerarse una pelea. Las publicaciones a las que los moderadores dan una segunda oportunidad aparecen en /pool, y /active reúne las discusiones más activas. El 25 de diciembre (UTC) la portada se vuelve roja y verde.
+***** Take
+Empieza por /active y /pool, porque muestran hilos que la portada ha relegado o pasado por alto. Toma el resto como aproximado: la lista la mantienen personas ajenas al sitio y el hilo añade comportamientos que la lista no recoge, como los límites de frecuencia para algunas cuentas. La queja más visible es una mala lectura: se dijo que /classic muestra publicaciones de cuentas anteriores a 2008, pero la lista dice que solo cuenta los votos de esas cuentas.
+***** Comments
+- Algunas de estas ya no funcionan. Por ejemplo, HN Classic (solo publicaciones de cuentas creadas antes de febrero de 2008) era mi página habitual, pero ahora la primera publicación en https://news.ycombinator.com/classic es de una cuenta creada hace 20 días.
+- Classic usa el mismo algoritmo de clasificación que la portada, pero solo cuenta los votos de usuarios muy antiguos. Por eso admite publicaciones de usuarios nuevos.
+- Mantener algunas funciones sin documentar parece bastante eficaz para reducir el abuso. Aunque a veces resulte confuso, me gusta esta solución de HN.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Undokumentierte Funktionen von Hacker News
+***** TLDR
+Eine inoffizielle Liste von Max Woolf mit Regeln und Seiten von Hacker News, die die Website kaum erklärt. Ab 31 Karma kann man melden und bürgen, ab 251 die Farbe der oberen Leiste ändern, ab 501 Kommentare abwerten. Beiträge lassen sich 2 Stunden lang bearbeiten und in dieser Zeit nur löschen, wenn niemand geantwortet hat. Als Faustregel gilt: Ein Beitrag mit mehr Kommentaren als Punkten wird als Streit eingestuft und rutscht ab. Beiträge, denen Moderatoren eine zweite Chance geben, stehen unter /pool, die aktivsten Diskussionen unter /active. Am 25. Dezember (UTC) wird die Startseite rot und grün.
+***** Take
+Am besten mit /active und /pool anfangen, denn dort stehen Diskussionen, die die Startseite herabgestuft oder übersehen hat. Der Rest ist nur ungefähr zu verstehen: Außenstehende pflegen die Liste, und im Thread kommen Verhaltensweisen hinzu, die dort fehlen, etwa Kommentarlimits für einzelne Konten. Die oberste Beschwerde beruht auf einem Missverständnis: /classic zeige Beiträge von Konten aus der Zeit vor 2008, heißt es dort, laut Liste zählt die Seite aber nur deren Stimmen.
+***** Comments
+- Einiges davon funktioniert nicht mehr. HN Classic (nur Beiträge von Konten, die vor Februar 2008 erstellt wurden) war früher meine erste Wahl, aber der aktuell oberste Beitrag auf https://news.ycombinator.com/classic stammt von einem Konto, das vor 20 Tagen erstellt wurde.
+- Classic nutzt denselben Ranking-Algorithmus wie die Startseite, zählt aber nur die Stimmen sehr früher Nutzer. Beiträge neuer Nutzer sind dort also zulässig.
+- Manche Funktionen undokumentiert zu lassen, scheint Missbrauch recht wirksam zu verringern. Das ist zwar manchmal verwirrend, aber mir gefällt diese Lösung von HN.
+** Air Force shoots down probable drone suspected of violating Finnish airspace :finland:defense:drones:airspace:
+:PROPERTIES:
+:ID:       51023153
+:URL:      https://yle.fi/a/74-20263893
+:HN_URL:   https://news.ycombinator.com/item?id=51023153
+:POINTS:   122
+:COMMENTS: 93
+:BY:       robotswantdata
+:END:
+
+*** TLDR
+Finnish F/A-18 Hornets shot down an object, probably a drone or a missile, about 20 km northeast of Pihtipudas in Central Finland on Wednesday. Radar showed it crossing the eastern border at 11:18. Air Force Commander Timo Herranen gave the order to fire at 11:43, and it was brought down at 11:55. The military says it did not fly over populated areas and that there is no military threat to Finland. The interior ministry considered a public warning and decided against it. Its origin is still under investigation, and the Border Guard has contacted its Russian counterpart. A security expert told Yle the last reported shootdown in Finnish airspace was during the Second World War.
+
+*** Take
+Yle reports only that the object came from the east. Commenters naming Russia, or a stray Ukrainian drone, are ahead of the evidence until the wreckage is identified. The timeline also answers the call to fire automatically after a minute: the jets had 37 minutes to follow the object and bring it down away from people. The decision not to warn the public deserves more questions, since officials still could not say afterwards whether it was a drone or a missile.
+
+*** Comments
+
+**** greatgib
+:PROPERTIES:
+:COMMENT_ID: 51025195
+:END:
+I don't understand why we have so much administrative fuss and that we don't shoot automatically everything illegally crossing like after 1 min without identification. The signal to Russia would be more clear to not mess with Europe.
+
+**** JLO64
+:PROPERTIES:
+:COMMENT_ID: 51025228
+:END:
+Because you then get tragedies like this. https://en.wikipedia.org/wiki/Korean_Air_Lines_Flight_007
+
+**** 0xbadcafebee
+:PROPERTIES:
+:COMMENT_ID: 51025177
+:END:
+I guess they're not saying outright it's Russia because they don't want to escalate, but I don't know that playing along is helpful either
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+芬兰空军击落疑似侵犯领空的无人机
+***** TLDR
+周三，芬兰 F/A-18“大黄蜂”战机在芬兰中部皮赫蒂普达斯东北约 20 公里处击落一个物体，可能是无人机或导弹。雷达显示它于 11:18 越过东部边境。空军司令 Timo Herranen 于 11:43 下令开火，11:55 将其击落。军方称该物体没有飞越居民区，芬兰没有面临军事威胁。内政部考虑过发布公众警报，最终决定不发。物体来源仍在调查，边防部门已联系俄方对应机构。一位安全专家告诉 Yle，据报道，上一次在芬兰领空击落物体还是在第二次世界大战期间。
+***** Take
+Yle 只报道该物体来自东面。在残骸得到确认之前，评论者说是俄罗斯的，或是偏航的乌克兰无人机，都没有足够证据。时间线也回应了“一分钟后自动开火”的主张：战机有 37 分钟跟踪物体，并在远离人群的地方将其击落。不向公众发出警报的决定更值得追问，因为官员事后仍说不清那是无人机还是导弹。
+***** Comments
+- 我不明白为什么要走这么多行政程序，为什么不在比如 1 分钟内无法识别后就自动击落所有非法越境的东西。这样能更清楚地告诉俄罗斯别惹欧洲。
+- 因为那样就会发生这样的悲剧。https://en.wikipedia.org/wiki/Korean_Air_Lines_Flight_007
+- 我猜他们没有直说是俄罗斯，是因为不想让事态升级，但我也不确定配合着不说有什么帮助
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+フィンランド空軍、領空侵犯の疑いがあるドローンらしき物体を撃墜
+***** TLDR
+フィンランドのF/A-18ホーネットが水曜日、中部フィンランドのピヒティプダスの北東約20kmで、ドローンかミサイルとみられる物体を撃墜した。レーダーは11時18分に東部国境を越える物体を捉えていた。空軍司令官Timo Herranenが11時43分に射撃を命じ、11時55分に撃墜された。軍は、物体が人口密集地の上空を飛んでおらず、フィンランドへの軍事的脅威はないとしている。内務省は住民への警報を検討したが、見送った。どこから来たかは調査中で、国境警備隊はロシア側の担当機関に連絡した。安全保障の専門家はYleに、フィンランド領空での撃墜は第二次世界大戦中が最後と伝えられていると語った。
+***** Take
+Yleが伝えているのは、物体が東から来たということだけだ。残骸が特定されるまでは、ロシアのものだ、あるいは迷い込んだウクライナのドローンだというコメントには証拠が足りない。時系列は、1分で自動的に撃てという主張への答えにもなっている。戦闘機には37分あり、物体を追跡して人のいない場所で撃墜できた。住民に警報を出さなかった判断は、さらに問われるべきだ。当局は撃墜後も、ドローンかミサイルかを言えなかったからだ。
+***** Comments
+- なぜこんなに行政手続きに手間をかけ、たとえば1分間識別できなければ不法に越境するものをすべて自動的に撃墜しないのか理解できない。そのほうが、ヨーロッパに手を出すなというロシアへの合図がはっきりする。
+- そうするとこういう悲劇が起きるからだ。https://en.wikipedia.org/wiki/Korean_Air_Lines_Flight_007
+- エスカレートさせたくないからロシアだと明言しないのだろうが、それに合わせることが役に立つのかもわからない
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+핀란드 공군, 영공 침범 의심 드론 추정 물체 격추
+***** TLDR
+핀란드 F/A-18 호넷이 수요일 중부 핀란드 피흐티푸다스에서 북동쪽으로 약 20km 떨어진 곳에서 드론 또는 미사일로 추정되는 물체를 격추했다. 레이더에는 11시 18분 동부 국경을 넘는 모습이 잡혔다. 공군 사령관 Timo Herranen이 11시 43분 발사를 명령했고, 물체는 11시 55분 격추됐다. 군은 물체가 인구 밀집 지역 위를 날지 않았으며 핀란드에 대한 군사적 위협은 없다고 밝혔다. 내무부는 대국민 경보를 검토했으나 내리지 않기로 했다. 출처는 아직 조사 중이며, 국경수비대는 러시아 측 기관에 연락했다. 한 안보 전문가는 핀란드 영공에서 마지막으로 보고된 격추가 제2차 세계대전 때였다고 Yle에 말했다.
+***** Take
+Yle가 보도한 것은 물체가 동쪽에서 왔다는 사실뿐이다. 잔해가 확인되기 전까지 러시아 것이라거나 길을 잃은 우크라이나 드론이라는 댓글은 증거보다 앞서 있다. 시간 순서는 1분 뒤 자동으로 쏘자는 주장에 대한 답이기도 하다. 전투기는 37분 동안 물체를 따라가 사람이 없는 곳에서 격추할 수 있었다. 대국민 경보를 내지 않은 결정은 더 따져 볼 필요가 있다. 당국이 격추 후에도 드론인지 미사일인지 말하지 못했기 때문이다.
+***** Comments
+- 왜 이렇게 행정 절차가 번거로운지, 왜 예를 들어 1분 동안 식별되지 않으면 불법으로 넘어오는 모든 것을 자동으로 격추하지 않는지 모르겠다. 유럽을 건드리지 말라는 신호가 러시아에 더 분명하게 전달될 것이다.
+- 그러면 이런 비극이 생기기 때문이다. https://en.wikipedia.org/wiki/Korean_Air_Lines_Flight_007
+- 긴장을 높이고 싶지 않아서 러시아라고 대놓고 말하지 않는 것 같은데, 거기에 맞춰 주는 게 도움이 되는지도 모르겠다
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+La Fuerza Aérea finlandesa derriba un probable dron sospechoso de violar su espacio aéreo
+***** TLDR
+Cazas F/A-18 Hornet finlandeses derribaron el miércoles un objeto, probablemente un dron o un misil, a unos 20 km al noreste de Pihtipudas, en Finlandia Central. El radar lo mostró cruzando la frontera oriental a las 11:18. El comandante de la Fuerza Aérea, Timo Herranen, dio la orden de disparar a las 11:43, y fue derribado a las 11:55. El ejército dice que no sobrevoló zonas pobladas y que no hay amenaza militar para Finlandia. El Ministerio del Interior consideró avisar a la población y decidió no hacerlo. Su origen sigue bajo investigación y la Guardia Fronteriza ha contactado con su homóloga rusa. Un experto en seguridad dijo a Yle que el último derribo del que se tiene noticia en el espacio aéreo finlandés fue durante la Segunda Guerra Mundial.
+***** Take
+Yle solo informa de que el objeto vino del este. Los comentaristas que señalan a Rusia, o a un dron ucraniano desviado, van por delante de las pruebas hasta que se identifiquen los restos. La cronología también responde a quien pide disparar automáticamente al cabo de un minuto: los cazas tuvieron 37 minutos para seguir el objeto y derribarlo lejos de la gente. La decisión de no avisar a la población merece más preguntas, porque las autoridades seguían sin poder decir después si era un dron o un misil.
+***** Comments
+- No entiendo por qué hay tanto trámite administrativo y no derribamos automáticamente todo lo que cruza ilegalmente, digamos, tras 1 minuto sin identificar. La señal a Rusia de que no se meta con Europa sería más clara.
+- Porque entonces ocurren tragedias como esta. https://en.wikipedia.org/wiki/Korean_Air_Lines_Flight_007
+- Supongo que no dicen abiertamente que es Rusia porque no quieren una escalada, pero tampoco sé si seguirles el juego sirve de algo
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Finnische Luftwaffe schießt mutmaßliche Drohne wegen Verdachts auf Luftraumverletzung ab
+***** TLDR
+Finnische F/A-18 Hornets haben am Mittwoch etwa 20 km nordöstlich von Pihtipudas in Mittelfinnland ein Objekt abgeschossen, wahrscheinlich eine Drohne oder eine Rakete. Das Radar zeigte es um 11:18 Uhr beim Überqueren der Ostgrenze. Luftwaffenchef Timo Herranen gab um 11:43 Uhr den Feuerbefehl, um 11:55 Uhr wurde es abgeschossen. Laut Militär flog es nicht über bewohntes Gebiet, und es bestehe keine militärische Bedrohung für Finnland. Das Innenministerium erwog eine Warnung der Bevölkerung und entschied sich dagegen. Die Herkunft wird noch untersucht, und der Grenzschutz hat die russische Seite kontaktiert. Ein Sicherheitsexperte sagte Yle, der letzte bekannte Abschuss im finnischen Luftraum sei im Zweiten Weltkrieg gewesen.
+***** Take
+Yle berichtet nur, dass das Objekt aus dem Osten kam. Wer in den Kommentaren Russland oder eine verirrte ukrainische Drohne nennt, ist den Belegen voraus, solange die Trümmer nicht identifiziert sind. Der Ablauf beantwortet auch die Forderung, nach einer Minute automatisch zu schießen: Die Jets hatten 37 Minuten, um dem Objekt zu folgen und es fernab von Menschen abzuschießen. Die Entscheidung gegen eine Warnung verdient mehr Nachfragen, denn die Behörden konnten auch danach nicht sagen, ob es eine Drohne oder eine Rakete war.
+***** Comments
+- Ich verstehe nicht, warum es so viel Verwaltungsaufwand gibt und wir nicht automatisch alles abschießen, was illegal die Grenze überquert, etwa nach 1 Minute ohne Identifizierung. Das Signal an Russland, sich nicht mit Europa anzulegen, wäre klarer.
+- Weil es dann zu Tragödien wie dieser kommt. https://en.wikipedia.org/wiki/Korean_Air_Lines_Flight_007
+- Ich nehme an, sie sagen nicht offen, dass es Russland war, weil sie keine Eskalation wollen, aber ich weiß nicht, ob Mitspielen hilfreich ist
+** Companies Race to Make Their Cochlear Implants Invisible :health:medicaldevices:hearing:accessibility:
+:PROPERTIES:
+:ID:       51022222
+:URL:      https://spectrum.ieee.org/fully-implantable-cochlear-implant-device
+:HN_URL:   https://news.ycombinator.com/item?id=51022222
+:POINTS:   70
+:COMMENTS: 41
+:BY:       sohkamyung
+:END:
+
+*** TLDR
+Three companies are moving the whole cochlear implant under the skin, including the microphone, processor and battery. Med-El launched its TICI Unico in Europe in September. An hour of charging gives a day of use, and the battery can't be replaced. Envoy Medical uses a sensor on a middle-ear bone instead of a microphone. In the first 10 of its 56 trial participants, average word recognition rose from 15% to 53% after 12 months. Cochlear is testing its third design in 92 patients, after the second trailed external processors on word recognition. In a six-patient Med-El study, recipients particularly valued being able to hear around the clock.
+
+*** Take
+For most buyers the main question is whether hearing quality matches an external processor, and there is no large published comparison yet. Upgrades come next: conventional users get new external hardware about every five years, while Envoy's CEO says recipients are tied to some of the internal hardware for the life of the device. Med-El's and Cochlear's implants can also work with an external processor, which gives their users a way to upgrade.
+
+*** Comments
+
+**** ricardobeat
+:PROPERTIES:
+:COMMENT_ID: 51023175
+:END:
+Has anyone tried going the opposite direction and designing fashionable devices, or cyberpunk inspired hardware that people might want to wear?
+
+**** croissants
+:PROPERTIES:
+:COMMENT_ID: 51024194
+:END:
+I asked my audiologist why and his guess was that hearing aids are mostly bought by old people who see hearing aids as a sign of age that should be minimized, and occasional attempts at eye-catching colors have sold poorly. ... All I want is green hearing aids!
+
+**** Panbis
+:PROPERTIES:
+:COMMENT_ID: 51023070
+:END:
+What happens when the battery needs replacing or the technology becomes outdated?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+多家公司竞相让人工耳蜗隐形
+***** TLDR
+三家公司正在把整套人工耳蜗移到皮下，包括麦克风、处理器和电池。Med-El 于 9 月在欧洲推出 TICI Unico，充电一小时可用一天，电池无法更换。Envoy Medical 用装在中耳听小骨上的传感器代替麦克风。在其 56 名试验参与者的前 10 人中，平均词语识别率在 12 个月后从 15% 升至 53%。Cochlear 的第二代设计在词语识别上落后于外置处理器，目前正在 92 名患者身上测试第三代。在一项六人参与的 Med-El 研究中，使用者特别看重能够全天候听到声音。
+***** Take
+对多数购买者来说，主要问题是听音质量能否达到外置处理器的水平，而目前还没有已发表的大规模比较。其次是升级：传统用户大约每五年更换一次外部硬件，而 Envoy 的 CEO 表示，使用者在设备的整个寿命期内都要受部分内部硬件的限制。Med-El 和 Cochlear 的植入体也可以搭配外置处理器使用，这给用户留下了升级途径。
+***** Comments
+- 有没有人试过走相反的方向，设计时尚的设备，或者人们可能会想戴的赛博朋克风格硬件？
+- 我问过我的听力师原因，他猜测助听器大多是老年人购买，他们把助听器视为衰老的标志，希望尽量不显眼，而偶尔推出的醒目颜色卖得不好。……我只想要绿色的助听器！
+- 如果电池需要更换，或者技术过时了，会怎么样？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+人工内耳を見えなくする各社の開発競争
+***** TLDR
+3社が、マイク、プロセッサー、バッテリーを含む人工内耳全体を皮下に収めようとしている。Med-Elは9月に欧州でTICI Unicoを発売した。1時間の充電で1日使えるが、バッテリーは交換できない。Envoy Medicalはマイクの代わりに中耳の骨に付けるセンサーを使う。治験参加者56人のうち最初の10人では、平均単語認識率が12か月後に15%から53%に上がった。Cochlearは、第2世代の単語認識が外部プロセッサーに及ばなかったため設計し直し、第3世代を92人の患者で試験している。Med-Elの6人の研究では、利用者は24時間聞こえることを特に評価した。
+***** Take
+多くの購入者にとって主な問題は、聞こえの質が外部プロセッサーに並ぶかどうかだが、大規模な比較結果はまだ公表されていない。次の問題は更新だ。従来の利用者は約5年ごとに新しい外部機器を受け取るが、EnvoyのCEOは、利用者は機器の寿命が尽きるまで内部ハードウェアの一部に縛られると述べている。Med-ElとCochlearのインプラントは外部プロセッサーとも併用でき、利用者には更新の手段が残る。
+***** Comments
+- 逆の方向で、おしゃれな機器や、人が身に着けたくなるようなサイバーパンク風のハードウェアを設計した人はいないのだろうか？
+- 理由を聴覚の専門家に聞いたら、補聴器を買うのは主に高齢者で、老いのしるしとして目立たなくしたいと考えており、時々出る目を引く色は売れなかったのだろうという推測だった。……私が欲しいのは緑色の補聴器だけなのに！
+- バッテリーの交換が必要になったり、技術が古くなったりしたらどうなるのか？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+인공와우를 보이지 않게 만들려는 기업들의 경쟁
+***** TLDR
+세 회사가 마이크, 프로세서, 배터리를 포함한 인공와우 전체를 피부 아래로 옮기고 있다. Med-El은 9월 유럽에서 TICI Unico를 출시했다. 한 시간 충전으로 하루를 쓰며 배터리는 교체할 수 없다. Envoy Medical은 마이크 대신 중이의 뼈에 붙이는 센서를 쓴다. 임상 참가자 56명 중 첫 10명의 평균 단어 인식률은 12개월 후 15%에서 53%로 올랐다. Cochlear는 2세대 설계의 단어 인식이 외부 프로세서에 뒤처진 뒤 3세대를 환자 92명에게 시험하고 있다. 6명이 참여한 Med-El 연구에서 사용자들은 24시간 들을 수 있다는 점을 특히 높게 평가했다.
+***** Take
+대부분의 구매자에게 중요한 질문은 청취 품질이 외부 프로세서와 같은 수준인지인데, 아직 발표된 대규모 비교는 없다. 그다음은 업그레이드다. 기존 사용자는 약 5년마다 새 외부 기기를 받지만, Envoy의 CEO는 사용자가 기기 수명 동안 내부 하드웨어 일부에 묶인다고 말한다. Med-El과 Cochlear의 임플란트는 외부 프로세서와도 함께 쓸 수 있어 사용자에게 업그레이드 방법이 남는다.
+***** Comments
+- 반대 방향으로 가서 멋진 기기나 사람들이 착용하고 싶어 할 만한 사이버펑크풍 하드웨어를 디자인해 본 곳이 있을까?
+- 청능사에게 이유를 물었더니, 보청기는 주로 노인들이 사는데 이들은 보청기를 나이 든 표시로 여겨 눈에 덜 띄기를 바라고, 가끔 나온 눈에 띄는 색상은 잘 팔리지 않았을 거라고 추측했다. ... 내가 원하는 건 초록색 보청기뿐인데!
+- 배터리를 교체해야 하거나 기술이 구식이 되면 어떻게 되나?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Las empresas compiten por hacer invisibles sus implantes cocleares
+***** TLDR
+Tres empresas están llevando el implante coclear completo bajo la piel, incluidos el micrófono, el procesador y la batería. Med-El lanzó en septiembre su TICI Unico en Europa: una hora de carga da para un día de uso y la batería no se puede cambiar. Envoy Medical usa un sensor en un hueso del oído medio en lugar de un micrófono. En los 10 primeros de los 56 participantes de su ensayo, el reconocimiento medio de palabras pasó del 15 % al 53 % a los 12 meses. Cochlear prueba su tercer diseño en 92 pacientes, después de que el segundo quedara por detrás de los procesadores externos en reconocimiento de palabras. En un estudio de Med-El con seis pacientes, los usuarios valoraron sobre todo poder oír a todas horas.
+***** Take
+Para la mayoría de los compradores, la pregunta principal es si la calidad auditiva iguala la de un procesador externo, y aún no hay una comparación amplia publicada. Después vienen las actualizaciones: los usuarios convencionales reciben hardware externo nuevo cada cinco años aproximadamente, mientras que el director ejecutivo de Envoy dice que los usuarios quedan atados a parte del hardware interno durante toda la vida del dispositivo. Los implantes de Med-El y Cochlear también funcionan con un procesador externo, lo que deja a sus usuarios una vía para actualizarse.
+***** Comments
+- ¿Alguien ha probado a ir en la dirección contraria y diseñar dispositivos a la moda, o hardware de inspiración ciberpunk que la gente quiera llevar?
+- Le pregunté el motivo a mi audiólogo y supuso que los audífonos los compran sobre todo personas mayores que los ven como una señal de edad que conviene disimular, y que los intentos ocasionales con colores llamativos se han vendido mal. ... ¡Yo solo quiero unos audífonos verdes!
+- ¿Qué pasa cuando hay que cambiar la batería o la tecnología se queda anticuada?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Firmen wetteifern um unsichtbare Cochlea-Implantate
+***** TLDR
+Drei Firmen verlegen das gesamte Cochlea-Implantat unter die Haut, einschließlich Mikrofon, Prozessor und Akku. Med-El brachte sein TICI Unico im September in Europa auf den Markt. Eine Stunde Laden reicht für einen Tag, der Akku lässt sich nicht austauschen. Envoy Medical nutzt statt eines Mikrofons einen Sensor an einem Mittelohrknochen. Bei den ersten 10 von 56 Studienteilnehmern stieg die durchschnittliche Worterkennung nach 12 Monaten von 15 % auf 53 %. Cochlear testet seinen dritten Entwurf an 92 Patienten, nachdem der zweite bei der Worterkennung hinter externen Prozessoren lag. In einer Med-El-Studie mit sechs Patienten schätzten die Träger besonders, rund um die Uhr hören zu können.
+***** Take
+Für die meisten Käufer ist die Hauptfrage, ob die Hörqualität an einen externen Prozessor heranreicht, und dazu gibt es noch keinen großen veröffentlichten Vergleich. Danach kommen Aktualisierungen: Träger herkömmlicher Implantate bekommen etwa alle fünf Jahre neue externe Hardware, während Träger laut dem Envoy-Chef für die Lebensdauer des Geräts an einen Teil der internen Hardware gebunden sind. Die Implantate von Med-El und Cochlear funktionieren auch mit einem externen Prozessor, was ihren Trägern einen Weg zur Aktualisierung lässt.
+***** Comments
+- Hat jemand den umgekehrten Weg versucht und modische Geräte entworfen oder Cyberpunk-inspirierte Hardware, die Leute vielleicht tragen wollen?
+- Ich fragte meinen Audiologen nach dem Grund, und er vermutete, dass Hörgeräte vor allem von älteren Menschen gekauft werden, die sie als Zeichen des Alters sehen, das möglichst wenig auffallen soll, und dass gelegentliche Versuche mit auffälligen Farben sich schlecht verkauft haben. ... Ich will doch nur grüne Hörgeräte!
+- Was passiert, wenn der Akku ausgetauscht werden muss oder die Technik veraltet ist?
+** Shellvetica :fonts:unix:opentype:fun:
+:PROPERTIES:
+:ID:       51025885
+:URL:      https://eieio.games/shellvetica/
+:HN_URL:   https://news.ycombinator.com/item?id=51025885
+:POINTS:   131
+:COMMENTS: 22
+:BY:       samwho
+:END:
+
+*** TLDR
+Shellvetica is a font that behaves like a small Unix shell. Install it, select it in a text editor, type $ and a command, then a space and a backslash in place of Enter. It has cut, grep, the ed editor and file permissions, and the page uses no JavaScript. Long sessions of more than about 20 lines can run out of memory. The page doesn't explain the mechanism beyond "TrueType shaping". The 4.4 MB font file itself contains about 44,000 glyphs and 11,217 substitution lookups, the rules a font uses to replace one sequence of glyphs with another.
+
+*** Take
+Those lookups answer the commenter asking how a font can run anything: text layout software applies the font's replacement rules, and enough of them can compute command output. The rules change only which glyphs are drawn, so the document still holds just the characters you typed. That is harmless here, but it also means a font you didn't choose can display something different from the text underneath.
+
+*** Comments
+
+**** datagreed
+:PROPERTIES:
+:COMMENT_ID: 51026053
+:END:
+So, how does this work exactly? I didn't know true type fonts allow any kind of scripting
+
+**** cozzyd
+:PROPERTIES:
+:COMMENT_ID: 51026209
+:END:
+And I thought this was going to be an RCE from web fonts or something
+
+**** wolttam
+:PROPERTIES:
+:COMMENT_ID: 51026141
+:END:
+$ python2.7 / python2.7: deprecated - try python3 / $ python3 / python3 is not released yet - try python2.7 / Can't even use this to train my LLMs :(
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Shellvetica：运行在字体里的 Unix shell
+***** TLDR
+Shellvetica 是一款表现得像小型 Unix shell 的字体。安装后在文本编辑器中选用它，输入 $ 和命令，再用空格加反斜杠代替回车。它支持 cut、grep、ed 编辑器和文件权限，网页没有使用 JavaScript。超过约 20 行的长会话可能耗尽内存。页面除了提到“TrueType shaping”，没有解释原理。这个 4.4 MB 的字体文件包含约 44,000 个字形和 11,217 条替换查找规则，也就是字体用来把一串字形换成另一串字形的规则。
+***** Take
+有评论者问字体怎么能运行程序，答案就是这些查找规则：文本排版软件会执行字体里的替换规则，规则足够多就能算出命令的输出。规则只改变绘制哪些字形，所以文档里仍然只有你输入的字符。在这里这没有危害，但也说明，一款不是你自己选的字体可以显示出与底层文本不同的内容。
+***** Comments
+- 那么这到底是怎么实现的？我不知道 TrueType 字体还允许任何形式的脚本
+- 我还以为这会是通过网页字体实现的远程代码执行之类的东西
+- $ python2.7 / python2.7：已弃用，请试 python3 / $ python3 / python3 尚未发布，请试 python2.7 / 连拿它训练我的 LLM 都不行 :(
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Shellvetica：フォントの中で動くUnixシェル
+***** TLDR
+Shellveticaは小さなUnixシェルのように動くフォントだ。インストールしてテキストエディターで選び、$とコマンドを入力し、Enterの代わりにスペースとバックスラッシュを打つ。cut、grep、edエディター、ファイル権限に対応し、ページではJavaScriptを使っていない。約20行を超える長いセッションではメモリ不足になることがある。ページには「TrueType shaping」とあるだけで、仕組みの説明はない。4.4MBのフォントファイルには約44,000個のグリフと11,217個の置換ルックアップ、つまりグリフの並びを別の並びに置き換える規則が入っている。
+***** Take
+フォントがどうやって何かを実行できるのかというコメントへの答えは、このルックアップにある。テキスト組版ソフトはフォントの置換規則を適用するので、規則が十分にあればコマンドの出力を計算できる。規則が変えるのは描画されるグリフだけで、文書には入力した文字しか残らない。ここでは無害だが、自分で選んでいないフォントが、実際のテキストと違う内容を表示できるということでもある。
+***** Comments
+- これは具体的にどう動いているのか？TrueTypeフォントで何らかのスクリプトが使えるとは知らなかった
+- てっきりWebフォントを使ったリモートコード実行か何かの話だと思った
+- $ python2.7 / python2.7: 非推奨 - python3を試してください / $ python3 / python3は未リリース - python2.7を試してください / これではLLMの学習にも使えない :(
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Shellvetica: 글꼴 안에서 돌아가는 Unix 셸
+***** TLDR
+Shellvetica는 작은 Unix 셸처럼 동작하는 글꼴이다. 설치한 뒤 텍스트 편집기에서 선택하고, $와 명령을 입력한 다음 Enter 대신 공백과 백슬래시를 친다. cut, grep, ed 편집기, 파일 권한을 지원하며 페이지는 JavaScript를 쓰지 않는다. 약 20줄이 넘는 긴 세션은 메모리가 부족해질 수 있다. 페이지는 "TrueType shaping"이라고만 할 뿐 원리를 설명하지 않는다. 4.4MB 글꼴 파일에는 약 44,000개의 글리프와 11,217개의 치환 룩업, 즉 글리프 묶음을 다른 묶음으로 바꾸는 규칙이 들어 있다.
+***** Take
+글꼴이 어떻게 무언가를 실행하느냐는 댓글의 답은 이 룩업에 있다. 텍스트 조판 소프트웨어가 글꼴의 치환 규칙을 적용하고, 규칙이 충분히 많으면 명령의 출력을 계산할 수 있다. 규칙은 그려지는 글리프만 바꾸므로 문서에는 입력한 문자만 남는다. 여기서는 해가 없지만, 직접 고르지 않은 글꼴이 실제 텍스트와 다른 내용을 표시할 수 있다는 뜻이기도 하다.
+***** Comments
+- 그래서 이게 정확히 어떻게 작동하는 건가? TrueType 글꼴이 어떤 식으로든 스크립팅을 허용하는 줄 몰랐다
+- 웹 글꼴을 통한 원격 코드 실행 같은 건 줄 알았다
+- $ python2.7 / python2.7: 지원 중단됨 - python3을 써 보세요 / $ python3 / python3은 아직 출시되지 않음 - python2.7을 써 보세요 / 이걸로는 LLM 학습도 못 시키겠네 :(
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Shellvetica: un shell de Unix dentro de una fuente
+***** TLDR
+Shellvetica es una fuente que se comporta como un pequeño shell de Unix. Se instala, se elige en un editor de texto, se escribe $ y un comando, y después un espacio y una barra invertida en lugar de Enter. Incluye cut, grep, el editor ed y permisos de archivos, y la página no usa JavaScript. Las sesiones de más de unas 20 líneas pueden quedarse sin memoria. La página no explica el mecanismo más allá de "TrueType shaping". El archivo de 4,4 MB contiene unos 44.000 glifos y 11.217 tablas de sustitución, las reglas con las que una fuente cambia una secuencia de glifos por otra.
+***** Take
+Esas tablas responden a quien pregunta cómo puede una fuente ejecutar algo: el software de composición de texto aplica las reglas de sustitución de la fuente y, con suficientes reglas, se puede calcular la salida de un comando. Las reglas solo cambian qué glifos se dibujan, así que el documento sigue conteniendo únicamente los caracteres que escribiste. Aquí es inofensivo, pero también significa que una fuente que no has elegido puede mostrar algo distinto del texto real.
+***** Comments
+- ¿Y cómo funciona esto exactamente? No sabía que las fuentes TrueType permitieran algún tipo de script
+- Y yo que pensaba que esto iba a ser una ejecución remota de código mediante fuentes web o algo así
+- $ python2.7 / python2.7: obsoleto, prueba python3 / $ python3 / python3 aún no se ha publicado, prueba python2.7 / Ni siquiera puedo usar esto para entrenar mis LLM :(
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Shellvetica: eine Unix-Shell in einer Schriftart
+***** TLDR
+Shellvetica ist eine Schriftart, die sich wie eine kleine Unix-Shell verhält. Man installiert sie, wählt sie in einem Texteditor aus, tippt $ und einen Befehl und danach ein Leerzeichen und einen Backslash statt Enter. Sie bietet cut, grep, den Editor ed und Dateirechte, und die Seite verwendet kein JavaScript. Sitzungen mit mehr als etwa 20 Zeilen können den Speicher ausschöpfen. Die Seite erklärt die Funktionsweise nur mit "TrueType shaping". Die 4,4 MB große Schriftdatei enthält rund 44.000 Glyphen und 11.217 Ersetzungs-Lookups, also Regeln, mit denen eine Schrift eine Glyphenfolge durch eine andere ersetzt.
+***** Take
+Diese Lookups beantworten die Frage in den Kommentaren, wie eine Schriftart etwas ausführen kann: Textsatz-Software wendet die Ersetzungsregeln der Schrift an, und mit genügend Regeln lässt sich die Ausgabe eines Befehls berechnen. Die Regeln ändern nur, welche Glyphen gezeichnet werden, das Dokument enthält also weiterhin nur die eingetippten Zeichen. Hier ist das harmlos, es bedeutet aber auch, dass eine Schrift, die man nicht selbst gewählt hat, etwas anderes anzeigen kann als den zugrunde liegenden Text.
+***** Comments
+- Wie funktioniert das genau? Ich wusste nicht, dass TrueType-Schriften irgendeine Art von Scripting erlauben
+- Und ich dachte, das wäre eine Remote-Code-Ausführung über Webfonts oder so etwas
+- $ python2.7 / python2.7: veraltet, versuche python3 / $ python3 / python3 ist noch nicht erschienen, versuche python2.7 / Damit kann ich nicht einmal meine LLMs trainieren :(
