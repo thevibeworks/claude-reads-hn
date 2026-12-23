@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-23 01:00 UTC
+#+DATE: 2026-12-23T01:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+Blood publishes its own noisy benchmarks, Hochul vetoes the crawler bill, and OpenRouter starts auditing zero data retention
+
+* Highlights
+- Blood: a new systems language claims 2.37x over ripgrep, and ripgrep's author objects
+- Stealth crawlers: New York's disclosure bill passed 60-1 and 129-1, then got vetoed
+- Verified ZDR: quarterly audits for some providers, a Stripe assessment for the biggest
+- Clint Eastwood: actor and director dies at 96
+- Gemini: Google says it rebuilt its coding and agent training from the ground up
+
+* Stories
+
+** The Blood programming language :programming:languages:compilers:benchmarks:
+:PROPERTIES:
+:ID:       51013015
+:URL:      https://github.com/anomalyco/blood
+:HN_URL:   https://news.ycombinator.com/item?id=51013015
+:POINTS:   436
+:COMMENTS: 222
+:BY:       closetheloopdev
+:END:
+
+*** TLDR
+Blood is a systems language from Anomaly, the team behind OpenCode. It compiles to native code and WebAssembly, checks ownership at compile time without lifetime parameters or a garbage collector, and makes functions declare the services they use so tests can swap them out. The compiler is written in Blood, and the repo includes libraries for UI, SQL, HTTP and TLS. The README calls it early pre-alpha. The security policy says the ownership checker still accepts some unsafe programs and that the cryptography is unaudited. The homepage claims a regex search 2.37x faster than ripgrep 14.
+
+*** Take
+The benchmark repo is more careful than the homepage. It labels its results exploratory because they ran on a shared cloud VM, flags 564 of 887 rows as noisy, and says only one of six measured headline suites qualifies. It also reports that a one-line edit takes 12.8x longer to build than with Cargo in one synthetic test. Publishing that is to Anomaly's credit, but "stupidly fast" should wait for a quiet machine. The memory-safety claim should wait too, until the checker stops accepting unsafe programs.
+
+*** Comments
+
+**** burntsushi
+:PROPERTIES:
+:COMMENT_ID: 51015044
+:END:
+The benchmark timings I've seen are also all extremely short. Anyone can make a faster ripgrep on benchmarks like that by just fixing the thread count to 1.
+
+**** ashkankiani
+:PROPERTIES:
+:COMMENT_ID: 51014240
+:END:
+I'm fatigued by vibecoded languages, but you actually added a lot of the features I consider essential for new languages
+
+**** rsrsrs86
+:PROPERTIES:
+:COMMENT_ID: 51013234
+:END:
+How much is human written? I'm looking at tens of PRs being running in CI at the same time.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Blood 编程语言
+***** TLDR
+Blood 是 OpenCode 背后的团队 Anomaly 推出的系统编程语言。它可编译为原生代码和 WebAssembly，在编译期检查所有权，不需要生命周期参数，也没有垃圾回收；函数必须声明自己使用的服务，测试时可以替换。编译器本身用 Blood 编写，仓库内含 UI、SQL、HTTP 和 TLS 库。README 称其处于早期 pre-alpha 阶段。安全策略写明，所有权检查器仍会放过一些不安全的程序，加密代码也未经审计。官网称其正则搜索比 ripgrep 14 快 2.37 倍。
+***** Take
+基准测试仓库比官网谨慎。它把结果标为“探索性”，因为测试跑在共享云虚拟机上；887 行数据中有 564 行被标为有噪声，六个已测的主要套件中只有一个达标。它还报告，在一项合成测试中，改动一行后的构建耗时是 Cargo 的 12.8 倍。公开这些数据值得肯定，但“快得离谱”的说法应该等在安静的机器上测过再讲。内存安全的说法也一样，要等检查器不再放过不安全的程序。
+***** Comments
+- 我看到的基准测试耗时也都非常短。在这种测试里，只要把线程数固定为 1，谁都能做出更快的 ripgrep。
+- 我已经厌倦了靠 vibe coding 写出来的语言，但你们确实加入了很多我认为新语言必备的特性
+- 有多少是人写的？我看到几十个 PR 同时在 CI 里跑。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+プログラミング言語 Blood
+***** TLDR
+Blood は OpenCode の開発元 Anomaly によるシステムプログラミング言語。ネイティブコードと WebAssembly にコンパイルされ、ライフタイム引数もガベージコレクタもなしに所有権をコンパイル時に検査する。関数は使用するサービスを宣言するため、テストで差し替えられる。コンパイラは Blood 自身で書かれ、リポジトリには UI、SQL、HTTP、TLS のライブラリも含まれる。README は初期のプレアルファ版だとしている。セキュリティポリシーによれば、所有権チェッカーはまだ一部の安全でないプログラムを通してしまい、暗号コードは未監査だ。公式サイトは正規表現検索が ripgrep 14 より 2.37 倍速いと主張する。
+***** Take
+ベンチマークのリポジトリは公式サイトより慎重だ。共有クラウド VM で実行したため結果を「探索的」と位置づけ、887 行中 564 行をノイズありとし、計測済みの主要 6 スイートのうち基準を満たすのは 1 つだけだと書いている。ある合成テストでは、1 行変更後のビルドに Cargo の 12.8 倍の時間がかかるとも報告している。これを公開した点は評価できるが、「とんでもなく速い」と言うのは静かなマシンで測ってからにすべきだ。メモリ安全性の主張も、チェッカーが安全でないプログラムを通さなくなるまで待つべきだ。
+***** Comments
+- 私が見たベンチマークの計測時間はどれも極端に短い。そういうベンチマークなら、スレッド数を 1 に固定するだけで誰でも ripgrep より速いものを作れる。
+- バイブコーディングで作られた言語には疲れているが、新しい言語に不可欠だと思う機能を実際にたくさん入れている
+- 人間が書いたのはどのくらい？何十もの PR が同時に CI で走っているのが見える。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Blood 프로그래밍 언어
+***** TLDR
+Blood는 OpenCode를 만든 Anomaly 팀의 시스템 프로그래밍 언어다. 네이티브 코드와 WebAssembly로 컴파일되며, 수명 매개변수나 가비지 컬렉터 없이 컴파일 시점에 소유권을 검사한다. 함수는 사용하는 서비스를 선언해야 하므로 테스트에서 이를 교체할 수 있다. 컴파일러는 Blood로 작성됐고 저장소에는 UI, SQL, HTTP, TLS 라이브러리가 들어 있다. README는 초기 프리알파라고 밝힌다. 보안 정책에 따르면 소유권 검사기는 아직 일부 안전하지 않은 프로그램을 통과시키며 암호화 코드는 감사를 받지 않았다. 홈페이지는 정규식 검색이 ripgrep 14보다 2.37배 빠르다고 주장한다.
+***** Take
+벤치마크 저장소가 홈페이지보다 신중하다. 공유 클라우드 VM에서 돌렸기 때문에 결과를 '탐색적'이라고 표시하고, 887개 행 중 564개에 노이즈가 있다고 밝히며, 측정한 주요 스위트 6개 중 기준을 충족한 것은 1개뿐이라고 적었다. 한 합성 테스트에서는 한 줄 수정 후 빌드가 Cargo보다 12.8배 오래 걸린다고도 보고한다. 이를 공개한 점은 인정할 만하지만, '어이없을 만큼 빠르다'는 말은 조용한 기기에서 측정한 뒤에 해야 한다. 메모리 안전성 주장도 검사기가 안전하지 않은 프로그램을 통과시키지 않을 때까지 미뤄야 한다.
+***** Comments
+- 내가 본 벤치마크 시간은 모두 극도로 짧다. 그런 벤치마크라면 스레드 수를 1로 고정하기만 해도 누구나 더 빠른 ripgrep을 만들 수 있다.
+- 바이브 코딩으로 만든 언어에는 지쳤지만, 새 언어에 필수라고 생각하는 기능을 실제로 많이 넣었다
+- 사람이 쓴 건 얼마나 되나? 수십 개의 PR이 동시에 CI에서 돌고 있는 게 보인다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+El lenguaje de programación Blood
+***** TLDR
+Blood es un lenguaje de sistemas de Anomaly, el equipo de OpenCode. Compila a código nativo y WebAssembly, comprueba la propiedad de la memoria en compilación sin parámetros de tiempo de vida ni recolector de basura, y obliga a las funciones a declarar los servicios que usan para poder sustituirlos en las pruebas. El compilador está escrito en Blood y el repositorio incluye bibliotecas de interfaz, SQL, HTTP y TLS. El README lo califica de prealfa temprana. La política de seguridad dice que el verificador de propiedad aún acepta algunos programas inseguros y que la criptografía no está auditada. La web afirma que una búsqueda con regex es 2,37 veces más rápida que con ripgrep 14.
+***** Take
+El repositorio de benchmarks es más prudente que la web. Califica sus resultados de exploratorios porque se midieron en una máquina virtual compartida en la nube, marca como ruidosas 564 de 887 filas y dice que solo una de las seis suites principales medidas cumple los criterios. También indica que, en una prueba sintética, compilar tras editar una línea tarda 12,8 veces más que con Cargo. Publicarlo habla bien de Anomaly, pero lo de «absurdamente rápido» debería esperar a una máquina sin ruido. La promesa de seguridad de memoria también, hasta que el verificador deje de aceptar programas inseguros.
+***** Comments
+- Los tiempos de los benchmarks que he visto también son todos extremadamente cortos. Cualquiera puede hacer un ripgrep más rápido en pruebas así con solo fijar el número de hilos en 1.
+- Estoy cansado de los lenguajes hechos con vibe coding, pero habéis añadido de verdad muchas de las funciones que considero esenciales en un lenguaje nuevo
+- ¿Cuánto está escrito por humanos? Veo decenas de PR ejecutándose en CI a la vez.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Die Programmiersprache Blood
+***** TLDR
+Blood ist eine Systemsprache von Anomaly, dem Team hinter OpenCode. Sie kompiliert zu nativem Code und WebAssembly, prüft Ownership zur Kompilierzeit ohne Lifetime-Parameter und ohne Garbage Collector, und Funktionen müssen die genutzten Dienste deklarieren, damit Tests sie austauschen können. Der Compiler ist in Blood geschrieben, das Repository enthält Bibliotheken für UI, SQL, HTTP und TLS. Das README spricht von einer frühen Pre-Alpha. Laut Sicherheitsrichtlinie akzeptiert der Ownership-Checker noch manche unsicheren Programme, und die Kryptografie ist nicht auditiert. Die Website behauptet, eine Regex-Suche sei 2,37-mal so schnell wie mit ripgrep 14.
+***** Take
+Das Benchmark-Repository ist vorsichtiger als die Website. Es nennt die Ergebnisse explorativ, weil sie auf einer geteilten Cloud-VM liefen, markiert 564 von 887 Zeilen als verrauscht und stuft nur eine von sechs gemessenen Hauptsuiten als belastbar ein. Es berichtet auch, dass der Build nach einer einzeiligen Änderung in einem synthetischen Test 12,8-mal so lange dauert wie mit Cargo. Dass Anomaly das veröffentlicht, spricht für das Team, aber „wahnsinnig schnell“ sollte auf Messungen an einer ruhigen Maschine warten. Das Versprechen der Speichersicherheit ebenso, bis der Checker keine unsicheren Programme mehr akzeptiert.
+***** Comments
+- Die Benchmark-Zeiten, die ich gesehen habe, sind auch alle extrem kurz. Bei solchen Benchmarks kann jeder ein schnelleres ripgrep bauen, indem er die Thread-Zahl einfach auf 1 festlegt.
+- Ich bin vibe-gecodete Sprachen leid, aber ihr habt tatsächlich viele der Features eingebaut, die ich für neue Sprachen für wesentlich halte
+- Wie viel davon ist von Menschen geschrieben? Ich sehe Dutzende PRs gleichzeitig in der CI laufen.
+** New York governor vetoes threat to the open web :policy:web:scraping:privacy:
+:PROPERTIES:
+:ID:       50998293
+:URL:      https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web
+:HN_URL:   https://news.ycombinator.com/item?id=50998293
+:POINTS:   410
+:COMMENTS: 100
+:BY:       hn_acker
+:END:
+
+*** TLDR
+Governor Kathy Hochul vetoed New York's Stealth Crawler Prohibition Act on December 19. The bill would have required any crawler visiting a covered news site to disclose who runs it and every use its content could be put to, with penalties of up to $15,000 per day per violation. Publishers wanted it as protection against AI scraping. The EFF and 17 other groups said it would also hit researchers, journalists and security professionals who need anonymity. Hochul called it overbroad, with unworkable disclosures and ambiguous liability, and said she will work with the news industry on the issue next year.
+
+*** Take
+The veto was right on the text. An archive cannot list every future use of a page it saves, and a scraper already faking its user agent has little reason to start telling the truth. The publishers' complaint about lost revenue and bandwidth bills is still real, and Hochul's message concedes it. The bill passed 60-1 and 129-1, so expect a narrower version. A better one would target the load and the harm, not anonymity.
+
+*** Comments
+
+**** onemoresoop
+:PROPERTIES:
+:COMMENT_ID: 51014008
+:END:
+This bill was too broad but I wonder if that was on purpose. Right now AI companies benefit from this a lot but so does the open web.
+
+**** pmdr
+:PROPERTIES:
+:COMMENT_ID: 51013110
+:END:
+Is there anything stopping 'stealth' crawlers from using other crawlers' identities?
+
+**** pfdietz
+:PROPERTIES:
+:COMMENT_ID: 51013490
+:END:
+It's as if the legislature knows the bills will be vetoed and uses the initial passage as a signal to certain constituencies, not as a means to get them all the way through.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+纽约州州长否决威胁开放网络的法案
+***** TLDR
+纽约州州长 Kathy Hochul 于 12 月 19 日否决了《隐形爬虫禁止法》。该法案要求任何访问受保护新闻网站的爬虫披露运营者身份以及内容的所有可能用途，每项违规每天最高罚款 15,000 美元。出版商希望借此抵御 AI 抓取。EFF 和另外 17 个团体表示，它还会波及需要匿名的研究人员、记者和安全从业者。Hochul 认为法案范围过宽，披露要求不可行，责任标准含糊，并表示明年会与新闻业合作处理这一问题。
+***** Take
+就条文而言，否决是对的。档案馆无法列出所保存网页未来的每一种用途，而本来就在伪造 user agent 的爬虫也没什么理由开始说实话。出版商抱怨的收入流失和带宽成本仍是真实问题，Hochul 的否决说明也承认这一点。法案以 60 比 1 和 129 比 1 通过，预计会有范围更窄的版本。更好的法案应针对访问负载和实际损害，而不是匿名本身。
+***** Comments
+- 这项法案范围太宽，但我怀疑这是不是故意的。目前 AI 公司从中获益很多，但开放网络也一样。
+- 有什么能阻止“隐形”爬虫冒用其他爬虫的身份吗？
+- 就好像立法机构知道法案会被否决，只是用首次通过向某些选民群体示意，而不是真想让它最终成为法律。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+ニューヨーク州知事、オープンウェブを脅かす法案に拒否権
+***** TLDR
+ニューヨーク州の Kathy Hochul 知事は 12 月 19 日、ステルスクローラー禁止法に拒否権を行使した。法案は、対象のニュースサイトを訪れるクローラーに運営者の身元とコンテンツのあらゆる用途の開示を求め、違反 1 件につき 1 日最大 15,000 ドルの制裁金を科すものだった。出版社は AI によるスクレイピングへの対策として求めていた。EFF と他の 17 団体は、匿名性を必要とする研究者、記者、セキュリティ専門家にも影響すると主張した。Hochul は対象が広すぎ、開示要件は実行不可能で責任基準も曖昧だとし、来年この問題で報道業界と協力すると述べた。
+***** Take
+条文を見る限り、拒否権は正しい。アーカイブは保存するページの将来の用途をすべて列挙できないし、すでにユーザーエージェントを偽装しているスクレイパーが正直に申告し始める理由も乏しい。それでも収入減と帯域費用に関する出版社の訴えは現実の問題で、Hochul の声明もそれを認めている。法案は 60 対 1 と 129 対 1 で可決されたので、より絞った版が出てくるだろう。よりよい法案は、匿名性ではなく負荷と損害を対象にするはずだ。
+***** Comments
+- この法案は範囲が広すぎたが、それは意図的だったのではないか。今は AI 企業が大きな恩恵を受けているが、オープンウェブも同じだ。
+- 「ステルス」クローラーが他のクローラーの身元を名乗るのを防ぐものはあるのか？
+- まるで議会は法案が拒否されると知っていて、最後まで成立させるためではなく、特定の支持層へのシグナルとして最初の可決を使っているかのようだ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+뉴욕 주지사, 개방형 웹을 위협하는 법안에 거부권 행사
+***** TLDR
+Kathy Hochul 뉴욕 주지사가 12월 19일 '스텔스 크롤러 금지법'에 거부권을 행사했다. 이 법안은 대상 뉴스 사이트를 방문하는 모든 크롤러가 운영 주체와 콘텐츠의 모든 가능한 용도를 공개하도록 하고, 위반 건당 하루 최대 15,000달러의 벌금을 부과하는 내용이었다. 언론사들은 AI 스크래핑을 막는 수단으로 원했다. EFF와 17개 단체는 익명성이 필요한 연구자, 기자, 보안 전문가까지 영향을 받는다고 주장했다. Hochul은 범위가 지나치게 넓고 공개 요건은 실행 불가능하며 책임 기준이 모호하다고 밝혔고, 내년에 언론 업계와 이 문제를 논의하겠다고 했다.
+***** Take
+조문만 놓고 보면 거부권 행사가 옳았다. 아카이브는 저장하는 페이지의 미래 용도를 모두 나열할 수 없고, 이미 사용자 에이전트를 위조하는 스크래퍼가 사실대로 밝히기 시작할 이유도 별로 없다. 그래도 수익 감소와 대역폭 비용에 대한 언론사의 불만은 실제 문제이며 Hochul의 거부 메시지도 이를 인정한다. 법안이 60 대 1, 129 대 1로 통과된 만큼 더 좁은 버전이 나올 것으로 보인다. 더 나은 법안이라면 익명성이 아니라 부하와 피해를 겨냥해야 한다.
+***** Comments
+- 이 법안은 너무 광범위했는데, 일부러 그런 건지 궁금하다. 지금은 AI 기업이 큰 이득을 보지만 개방형 웹도 마찬가지다.
+- '스텔스' 크롤러가 다른 크롤러의 신원을 도용하지 못하게 막는 장치가 있나?
+- 마치 의회가 법안이 거부될 것을 알고, 끝까지 통과시키려는 게 아니라 특정 유권자층에 보내는 신호로 첫 통과를 이용하는 것 같다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+La gobernadora de Nueva York veta una amenaza a la web abierta
+***** TLDR
+La gobernadora Kathy Hochul vetó el 19 de diciembre la ley de prohibición de rastreadores furtivos de Nueva York. El proyecto obligaba a todo rastreador que visitara un sitio de noticias protegido a revelar quién lo opera y todos los usos posibles del contenido, con sanciones de hasta 15.000 dólares por día e infracción. Los editores lo querían como protección frente a la extracción de datos para IA. La EFF y otras 17 organizaciones dijeron que también afectaría a investigadores, periodistas y profesionales de seguridad que necesitan anonimato. Hochul lo consideró demasiado amplio, con requisitos inviables y responsabilidad ambigua, y dijo que trabajará con el sector el próximo año.
+***** Take
+El veto fue acertado a la vista del texto. Un archivo no puede enumerar todos los usos futuros de una página que guarda, y un scraper que ya falsifica su user agent tiene pocos motivos para empezar a decir la verdad. La queja de los editores por los ingresos perdidos y el gasto en ancho de banda sigue siendo real, y el mensaje de Hochul lo reconoce. El proyecto se aprobó por 60 a 1 y 129 a 1, así que cabe esperar una versión más acotada. Una mejor apuntaría a la carga y al daño, no al anonimato.
+***** Comments
+- El proyecto era demasiado amplio, pero me pregunto si fue a propósito. Ahora mismo las empresas de IA se benefician mucho de esto, pero la web abierta también.
+- ¿Hay algo que impida a los rastreadores «furtivos» usar la identidad de otros rastreadores?
+- Es como si el legislativo supiera que los proyectos serán vetados y usara la aprobación inicial como señal para ciertos grupos de votantes, no como medio para sacarlos adelante.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+New Yorks Gouverneurin legt Veto gegen Bedrohung des offenen Webs ein
+***** TLDR
+Gouverneurin Kathy Hochul hat am 19. Dezember ihr Veto gegen New Yorks Verbot getarnter Crawler eingelegt. Das Gesetz hätte jeden Crawler, der eine erfasste Nachrichtenseite besucht, verpflichtet, den Betreiber und alle möglichen Verwendungen der Inhalte offenzulegen, bei Strafen von bis zu 15.000 Dollar pro Tag und Verstoß. Verlage wollten es als Schutz vor KI-Scraping. Die EFF und 17 weitere Organisationen warnten, es treffe auch Forschende, Journalisten und Sicherheitsfachleute, die Anonymität brauchen. Hochul nannte es zu weit gefasst, die Offenlegungspflichten nicht umsetzbar und die Haftung unklar. Sie will im kommenden Jahr mit der Nachrichtenbranche daran arbeiten.
+***** Take
+Gemessen am Gesetzestext war das Veto richtig. Ein Archiv kann nicht jede künftige Nutzung einer gespeicherten Seite auflisten, und ein Scraper, der seinen User-Agent bereits fälscht, hat wenig Anlass, plötzlich ehrlich zu sein. Die Klage der Verlage über entgangene Einnahmen und Bandbreitenkosten bleibt berechtigt, und Hochuls Begründung räumt das ein. Das Gesetz wurde mit 60 zu 1 und 129 zu 1 verabschiedet, eine engere Fassung ist also zu erwarten. Eine bessere würde bei Last und Schaden ansetzen, nicht bei der Anonymität.
+***** Comments
+- Das Gesetz war zu weit gefasst, aber ich frage mich, ob das Absicht war. Im Moment profitieren KI-Firmen stark davon, das offene Web aber auch.
+- Hindert irgendetwas „getarnte“ Crawler daran, die Identität anderer Crawler zu verwenden?
+- Es ist, als wüsste das Parlament, dass die Gesetze per Veto scheitern, und nutzte die Verabschiedung als Signal an bestimmte Wählergruppen, nicht als Weg, sie wirklich durchzubringen.
+** OpenRouter Introduces "Verified ZDR" :ai:privacy:security:llm:
+:PROPERTIES:
+:ID:       51012951
+:URL:      https://openrouter.ai/blog/announcements/verified-zdr/
+:HN_URL:   https://news.ycombinator.com/item?id=51012951
+:POINTS:   439
+:COMMENTS: 198
+:BY:       Seattle3503
+:END:
+
+*** TLDR
+OpenRouter added a stricter tier of zero data retention (ZDR), meaning providers do not keep your prompts. To qualify, a provider pays an approved security firm to trace its request path, source code and infrastructure every quarter, and the full report goes to OpenRouter at the same time as the provider. Modal is the first to pass an audit. Large clouds and labs such as Google Vertex, Amazon Bedrock and OpenAI can qualify through Stripe's vendor security assessment instead. The setting covers 127 models at launch. Exceptions such as legally required abuse retention must be listed with their duration.
+
+*** Take
+An audit beats a promise. In November OpenRouter pulled 125 endpoints from ZDR eligibility, so the promises had already failed. Two weak points remain. A quarterly audit describes one moment, and the largest providers qualify through a vendor security assessment, which is a different check from tracing whether prompts get stored. If a leaked prompt would seriously hurt you, use confidential computing or your own hardware.
+
+*** Comments
+
+**** sparkling
+:PROPERTIES:
+:COMMENT_ID: 51013301
+:END:
+So remember to set the LOG_ALL_PROMPTS=0 before the auditors show up ;) Look, i get it, it's better than just "trust me bro" but calling it "verified" is a stretch.
+
+**** Fergusonb
+:PROPERTIES:
+:COMMENT_ID: 51013164
+:END:
+I was maintaining a list of ZDR providers that I perceived as "more trustworthy," this effectively solves that for me.
+
+**** traceroute66
+:PROPERTIES:
+:COMMENT_ID: 51013556
+:END:
+ZDR is "trust me bro", no matter how you word it on your blog post. Confidential Computing (Tinfoil, Privatemode) is what you want.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+OpenRouter 推出“Verified ZDR”
+***** TLDR
+OpenRouter 新增了更严格的零数据保留（ZDR）等级，ZDR 指供应商不保存你的提示词。要获得资格，供应商须每季度付费请认可的安全公司检查请求路径、源代码和基础设施，完整报告会同时发给 OpenRouter 和供应商。Modal 是首家通过审计的供应商。Google Vertex、Amazon Bedrock 和 OpenAI 等大型云平台和实验室则可以改用 Stripe 的供应商安全评估取得资格。该设置上线时覆盖 127 个模型。法律要求的滥用数据保留等例外必须连同保留时长一起列明。
+***** Take
+审计胜过承诺。11 月 OpenRouter 取消了 125 个端点的 ZDR 资格，说明承诺已经失效过。仍有两个弱点：季度审计只反映某一时刻的情况；最大的供应商靠的是供应商安全评估，这与追查提示词是否被存储是两种不同的检查。如果提示词泄露会给你造成严重后果，请使用机密计算或自己的硬件。
+***** Comments
+- 所以记得在审计员来之前把 LOG_ALL_PROMPTS 设为 0 ;) 我明白，这比单纯的“相信我，兄弟”要好，但叫它“已验证”就有点夸张了。
+- 我一直在维护一份我觉得“更可信”的 ZDR 供应商名单，这基本上替我解决了问题。
+- 不管你在博客里怎么措辞，ZDR 就是“相信我，兄弟”。你要的是机密计算（Tinfoil、Privatemode）。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+OpenRouter が「Verified ZDR」を導入
+***** TLDR
+OpenRouter は、プロバイダーがプロンプトを保存しないことを指すゼロデータ保持（ZDR）に、より厳しい区分を追加した。資格を得るには、プロバイダーが費用を負担し、承認されたセキュリティ企業にリクエスト経路、ソースコード、インフラを四半期ごとに調べてもらう。報告書の全文はプロバイダーと同時に OpenRouter にも届く。最初に監査を通過したのは Modal。Google Vertex、Amazon Bedrock、OpenAI などの大手クラウドや研究所は、代わりに Stripe のベンダーセキュリティ評価で資格を得られる。開始時点で 127 モデルが対象。法律で義務づけられた不正利用データの保持などの例外は、期間とともに明記しなければならない。
+***** Take
+監査は約束に勝る。11 月に OpenRouter は 125 のエンドポイントを ZDR の対象から外しており、約束はすでに破綻していた。弱点は二つ残る。四半期ごとの監査が示すのは一時点の状態だけだ。そして最大手のプロバイダーはベンダーセキュリティ評価で資格を得るが、これはプロンプトが保存されるかを追跡する検査とは別物だ。プロンプトの漏えいが深刻な損害になるなら、コンフィデンシャルコンピューティングか自前のハードウェアを使うべきだ。
+***** Comments
+- だから監査人が来る前に LOG_ALL_PROMPTS=0 にするのを忘れずに ;) まあ、ただの「俺を信じろ」よりましなのは分かるが、「検証済み」と呼ぶのは無理がある。
+- 「より信頼できる」と感じる ZDR プロバイダーのリストを自分で管理していたが、これで実質的に解決した。
+- ブログでどう書こうと ZDR は「俺を信じろ」でしかない。必要なのはコンフィデンシャルコンピューティング（Tinfoil、Privatemode）だ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+OpenRouter, 'Verified ZDR' 도입
+***** TLDR
+OpenRouter가 제공업체가 프롬프트를 보관하지 않는다는 뜻의 데이터 무보존(ZDR)에 더 엄격한 등급을 추가했다. 자격을 얻으려면 제공업체가 비용을 내고 승인된 보안 업체에 분기마다 요청 경로, 소스 코드, 인프라를 점검받아야 하며, 전체 보고서는 제공업체와 동시에 OpenRouter에도 전달된다. 감사를 처음 통과한 곳은 Modal이다. Google Vertex, Amazon Bedrock, OpenAI 같은 대형 클라우드와 연구소는 대신 Stripe의 공급업체 보안 평가로 자격을 얻을 수 있다. 출시 시점에 127개 모델이 대상이다. 법으로 요구되는 악용 데이터 보관 같은 예외는 기간과 함께 명시해야 한다.
+***** Take
+감사는 약속보다 낫다. OpenRouter는 11월에 엔드포인트 125개를 ZDR 대상에서 제외했으니 약속은 이미 깨진 적이 있다. 약점은 두 가지 남아 있다. 분기 감사는 한 시점만 보여 주고, 가장 큰 제공업체들은 공급업체 보안 평가로 자격을 얻는데 이는 프롬프트 저장 여부를 추적하는 것과는 다른 검사다. 프롬프트 유출이 심각한 피해로 이어진다면 기밀 컴퓨팅이나 자체 하드웨어를 써야 한다.
+***** Comments
+- 그러니 감사관이 오기 전에 LOG_ALL_PROMPTS=0으로 설정하는 걸 잊지 말자 ;) 그냥 '날 믿어'보다 낫다는 건 알지만 '검증됨'이라고 부르는 건 무리다.
+- '더 믿을 만하다'고 생각하는 ZDR 제공업체 목록을 직접 관리하고 있었는데, 이걸로 사실상 해결됐다.
+- 블로그에 어떻게 쓰든 ZDR은 '날 믿어'일 뿐이다. 필요한 건 기밀 컴퓨팅(Tinfoil, Privatemode)이다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+OpenRouter presenta «Verified ZDR»
+***** TLDR
+OpenRouter añadió un nivel más estricto de retención cero de datos (ZDR), es decir, que los proveedores no guardan tus prompts. Para obtenerlo, el proveedor paga a una empresa de seguridad aprobada para que revise cada trimestre la ruta de las peticiones, el código fuente y la infraestructura, y el informe completo llega a OpenRouter al mismo tiempo que al proveedor. Modal es el primero en pasar la auditoría. Grandes nubes y laboratorios como Google Vertex, Amazon Bedrock y OpenAI pueden acreditarse con la evaluación de seguridad de proveedores de Stripe. La opción cubre 127 modelos en su lanzamiento. Las excepciones, como la retención por abuso exigida por ley, deben figurar con su duración.
+***** Take
+Una auditoría vale más que una promesa. En noviembre OpenRouter retiró la condición de ZDR a 125 endpoints, así que las promesas ya habían fallado. Quedan dos puntos débiles. Una auditoría trimestral describe un solo momento, y los proveedores más grandes se acreditan con una evaluación de seguridad de proveedores, que no es lo mismo que rastrear si se guardan los prompts. Si la filtración de un prompt te causaría un daño grave, usa computación confidencial o tu propio hardware.
+***** Comments
+- Así que acuérdate de poner LOG_ALL_PROMPTS=0 antes de que lleguen los auditores ;) A ver, lo entiendo, es mejor que un simple «confía en mí, tío», pero llamarlo «verificado» es exagerar.
+- Yo mantenía una lista de proveedores ZDR que me parecían «más fiables»; esto me lo resuelve en la práctica.
+- ZDR es «confía en mí, tío», lo redactes como lo redactes en tu blog. Lo que quieres es computación confidencial (Tinfoil, Privatemode).
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+OpenRouter führt „Verified ZDR“ ein
+***** TLDR
+OpenRouter hat eine strengere Stufe für Zero Data Retention (ZDR) eingeführt, also dafür, dass Anbieter Prompts nicht speichern. Dafür bezahlt der Anbieter eine zugelassene Sicherheitsfirma, die jedes Quartal Anfragepfad, Quellcode und Infrastruktur prüft. Der vollständige Bericht geht gleichzeitig an OpenRouter und den Anbieter. Modal hat das Audit als Erstes bestanden. Große Clouds und Labore wie Google Vertex, Amazon Bedrock und OpenAI können sich stattdessen über Stripes Sicherheitsprüfung für Lieferanten qualifizieren. Zum Start sind 127 Modelle abgedeckt. Ausnahmen wie gesetzlich vorgeschriebene Speicherung bei Missbrauch müssen mit Dauer aufgeführt werden.
+***** Take
+Ein Audit ist besser als ein Versprechen. Im November entzog OpenRouter 125 Endpunkten den ZDR-Status, die Versprechen hatten also bereits versagt. Zwei Schwachstellen bleiben. Ein Quartalsaudit beschreibt nur einen Zeitpunkt, und die größten Anbieter qualifizieren sich über eine Lieferantenprüfung, was etwas anderes ist, als nachzuverfolgen, ob Prompts gespeichert werden. Wenn ein geleakter Prompt dir ernsthaft schaden würde, nutze Confidential Computing oder eigene Hardware.
+***** Comments
+- Also denkt daran, LOG_ALL_PROMPTS=0 zu setzen, bevor die Prüfer kommen ;) Klar, es ist besser als nur „vertrau mir, Bro“, aber es „verifiziert“ zu nennen, ist weit hergeholt.
+- Ich habe eine Liste von ZDR-Anbietern gepflegt, die ich für „vertrauenswürdiger“ hielt. Das löst das Problem für mich praktisch.
+- ZDR ist „vertrau mir, Bro“, egal wie man es im Blogpost formuliert. Was man will, ist Confidential Computing (Tinfoil, Privatemode).
+** Clint Eastwood has died :film:obituary:culture:
+:PROPERTIES:
+:ID:       51017091
+:URL:      https://www.nytimes.com/2026/12/22/movies/clint-eastwood-dead.html
+:HN_URL:   https://news.ycombinator.com/item?id=51017091
+:POINTS:   526
+:COMMENTS: 133
+:BY:       iamronaldo
+:END:
+
+*** TLDR
+Clint Eastwood died at his ranch in Carmel, California, at age 96. His family said the cause was natural causes, and the death was announced on December 22. He became known through the television western Rawhide, Sergio Leone's Dollars films and Dirty Harry. He began directing with Play Misty for Me in 1971 and went on to direct more than 40 films. He won four Academy Awards, for directing and producing Unforgiven and Million Dollar Baby. He was elected mayor of Carmel in 1986. His last film as director was Juror #2 in 2024. The linked New York Times obituary was not accessible, so this summary uses CBS News and the family's statement.
+
+*** Take
+Much of the HN discussion is about his work as a director. Unforgiven and Gran Torino are named most often, and commenters read both as later answers to the violent characters he played early in his career. Others mention Letters from Iwo Jima, The Outlaw Josey Wales and Juror #2. Several also bring up his 2012 Republican National Convention speech, which they regard as a misstep.
+
+*** Comments
+
+**** mahemm
+:PROPERTIES:
+:COMMENT_ID: 51017518
+:END:
+In his early work, and in contemporaneous Westerns, death and murder were exclamation points or punchlines; in Unforgiven and in his later work, every death costs something.
+
+**** glimshe
+:PROPERTIES:
+:COMMENT_ID: 51017556
+:END:
+He initially became famous as an actor, but I think he was a much better director than he ever was as an actor.
+
+**** flowerlad
+:PROPERTIES:
+:COMMENT_ID: 51018131
+:END:
+Loved his movies. Should have stayed out of politics.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+克林特·伊斯特伍德去世
+***** TLDR
+克林特·伊斯特伍德在加利福尼亚州卡梅尔的牧场去世，终年 96 岁。家人表示他系自然原因去世，消息于 12 月 22 日公布。他因电视西部剧《皮鞭》、塞尔吉奥·莱昂内的“镖客”系列和《肮脏的哈里》成名。1971 年他以《迷雾追魂》开始导演生涯，此后执导了 40 多部电影。他凭《不可饶恕》和《百万美元宝贝》的导演与制片工作获得四项奥斯卡奖。1986 年他当选卡梅尔市长。他执导的最后一部电影是 2024 年的《陪审员 2 号》。所链接的《纽约时报》讣告无法访问，本摘要依据 CBS News 和家属声明。
+***** Take
+HN 上的讨论多围绕他的导演作品。被提到最多的是《不可饶恕》和《老爷车》，评论者认为这两部影片是对他早年所演暴力角色的回应。也有人提到《硫磺岛家书》《西部执法者》和《陪审员 2 号》。还有几人提到他 2012 年在共和党全国代表大会上的演讲，认为那是一次失误。
+***** Comments
+- 在他的早期作品和同时代的西部片里，死亡和杀戮只是感叹号或笑点；而在《不可饶恕》和他的后期作品中，每一次死亡都有代价。
+- 他最初以演员身份成名，但我认为他当导演远比当演员出色。
+- 很喜欢他的电影。他本该远离政治。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+クリント・イーストウッド死去
+***** TLDR
+クリント・イーストウッドがカリフォルニア州カーメルの牧場で死去した。96 歳だった。家族によると死因は自然死で、12 月 22 日に発表された。テレビ西部劇『ローハイド』、セルジオ・レオーネの「ドル」シリーズ、『ダーティハリー』で知られるようになった。1971 年の『恐怖のメロディ』で監督業を始め、40 本を超える映画を監督した。『許されざる者』と『ミリオンダラー・ベイビー』の監督・製作でアカデミー賞を 4 度受賞。1986 年にカーメル市長に選出された。最後の監督作は 2024 年の『陪審員2番』。リンク先のニューヨーク・タイムズの訃報は閲覧できなかったため、この要約は CBS News と家族の声明に基づく。
+***** Take
+HN の議論の多くは監督としての仕事についてのものだ。最も多く挙がるのは『許されざる者』と『グラン・トリノ』で、コメントではどちらも初期に演じた暴力的な人物への後年の応答として読まれている。『硫黄島からの手紙』『アウトロー』『陪審員2番』を挙げる人もいる。2012 年の共和党全国大会での演説に触れ、失策だったと見る人も複数いる。
+***** Comments
+- 初期の作品や同時代の西部劇では、死や殺人は感嘆符か落ちだった。『許されざる者』と後期の作品では、すべての死に代償がある。
+- 最初は俳優として有名になったが、俳優としてよりも監督としての方がはるかに優れていたと思う。
+- 彼の映画は大好きだった。政治には関わらないでいるべきだった。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+클린트 이스트우드 별세
+***** TLDR
+클린트 이스트우드가 캘리포니아주 카멜의 목장에서 96세로 별세했다. 가족은 사인이 자연사라고 밝혔으며, 소식은 12월 22일 발표됐다. 그는 TV 서부극 '로하이드', 세르조 레오네의 '달러' 시리즈, '더티 해리'로 이름을 알렸다. 1971년 '어둠 속에 벨이 울릴 때'로 연출을 시작해 40편이 넘는 영화를 감독했다. '용서받지 못한 자'와 '밀리언 달러 베이비'의 감독 및 제작으로 아카데미상을 네 차례 받았다. 1986년 카멜 시장으로 선출됐다. 마지막 연출작은 2024년 '배심원 #2'다. 링크된 뉴욕타임스 부고는 열람할 수 없어 CBS News와 유족 성명을 바탕으로 요약했다.
+***** Take
+HN 토론의 상당 부분은 감독으로서의 작업을 다룬다. '용서받지 못한 자'와 '그랜 토리노'가 가장 자주 언급되며, 댓글에서는 두 작품을 초기에 연기한 폭력적인 인물들에 대한 후기의 응답으로 읽는다. '이오지마에서 온 편지', '무법자 조시 웨일즈', '배심원 #2'를 꼽는 이들도 있다. 2012년 공화당 전당대회 연설을 언급하며 실책으로 보는 댓글도 여럿 있다.
+***** Comments
+- 초기작과 동시대 서부극에서 죽음과 살인은 느낌표이거나 웃음 포인트였다. '용서받지 못한 자'와 후기작에서는 모든 죽음에 대가가 따른다.
+- 처음에는 배우로 유명해졌지만, 배우보다 감독으로서 훨씬 뛰어났다고 생각한다.
+- 그의 영화를 좋아했다. 정치에는 나서지 말았어야 했다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Ha muerto Clint Eastwood
+***** TLDR
+Clint Eastwood murió en su rancho de Carmel, California, a los 96 años. Su familia dijo que fue por causas naturales, y la muerte se anunció el 22 de diciembre. Se dio a conocer con la serie del Oeste Rawhide, las películas del dólar de Sergio Leone y Harry el Sucio. Empezó a dirigir en 1971 con Play Misty for Me y dirigió más de 40 películas. Ganó cuatro premios Óscar por la dirección y producción de Sin perdón y Million Dollar Baby. Fue elegido alcalde de Carmel en 1986. Su última película como director fue Juror #2, de 2024. No se pudo acceder al obituario enlazado de The New York Times, así que este resumen se basa en CBS News y en el comunicado de la familia.
+***** Take
+Gran parte de la conversación en HN trata de su trabajo como director. Sin perdón y Gran Torino son las más citadas, y los comentaristas ven ambas como respuestas tardías a los personajes violentos que interpretó al principio de su carrera. Otros mencionan Cartas desde Iwo Jima, El fuera de la ley y Juror #2. Varios recuerdan también su discurso en la Convención Nacional Republicana de 2012, que consideran un error.
+***** Comments
+- En sus primeros trabajos, y en los wésterns de la época, la muerte y el asesinato eran signos de exclamación o remates; en Sin perdón y en su obra posterior, cada muerte tiene un coste.
+- Al principio se hizo famoso como actor, pero creo que fue mucho mejor director que actor.
+- Me encantaban sus películas. Debería haberse mantenido al margen de la política.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Clint Eastwood ist gestorben
+***** TLDR
+Clint Eastwood ist im Alter von 96 Jahren auf seiner Ranch in Carmel, Kalifornien, gestorben. Die Familie nannte eine natürliche Todesursache, der Tod wurde am 22. Dezember bekannt gegeben. Bekannt wurde er durch die Westernserie Rawhide, Sergio Leones Dollar-Filme und Dirty Harry. 1971 begann er mit Sadistico (Play Misty for Me) Regie zu führen und drehte mehr als 40 Filme. Er gewann vier Oscars für Regie und Produktion von Erbarmungslos und Million Dollar Baby. 1986 wurde er zum Bürgermeister von Carmel gewählt. Sein letzter Film als Regisseur war Juror #2 von 2024. Der verlinkte Nachruf der New York Times war nicht zugänglich, diese Zusammenfassung stützt sich auf CBS News und die Erklärung der Familie.
+***** Take
+Ein großer Teil der HN-Diskussion handelt von seiner Arbeit als Regisseur. Am häufigsten werden Erbarmungslos und Gran Torino genannt, die Kommentierenden lesen beide als späte Antworten auf die gewalttätigen Figuren seiner frühen Karriere. Andere nennen Letters from Iwo Jima, Der Texaner und Juror #2. Mehrere erwähnen auch seine Rede auf dem Parteitag der Republikaner 2012, die sie für einen Fehler halten.
+***** Comments
+- In seinen frühen Arbeiten und in den Western jener Zeit waren Tod und Mord Ausrufezeichen oder Pointen; in Erbarmungslos und in seinem Spätwerk kostet jeder Tod etwas.
+- Berühmt wurde er zunächst als Schauspieler, aber ich finde, er war ein viel besserer Regisseur, als er je Schauspieler war.
+- Ich habe seine Filme geliebt. Aus der Politik hätte er sich heraushalten sollen.
+** Google got Gemini back to the frontier :ai:google:gemini:llm:
+:PROPERTIES:
+:ID:       51012173
+:URL:      https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/
+:HN_URL:   https://news.ycombinator.com/item?id=51012173
+:POINTS:   364
+:COMMENTS: 167
+:BY:       xnx
+:END:
+
+*** TLDR
+Google published a Q&A with Melvin Johnson, the DeepMind VP who leads Gemini post-training. Johnson says Gemini 3 had real gaps in agentic coding, so the team rebuilt its coding and agent data, training recipe and evaluations from the ground up. They tested changes on small Flash models while a larger pre-training run went on in parallel. More than 100,000 Google engineers now work agent-first, and failures in daily blind tests become training tasks. Google says Neon quits too early 43% less often than Carbon and oversteps its instructions 13% less often. All figures come from Google.
+
+*** Take
+The useful detail is the feedback loop. Google can turn the daily work of 100,000 engineers into training tasks, and few competitors have that much in-house data. The rest is marketing. Johnson admits the gaps but does not explain how a company with Google's resources missed agentic coding in the first place. Commenters who use Neon disagree on whether it is at the frontier, and a Google interview about a Google model does not settle that.
+
+*** Comments
+
+**** Eridrus
+:PROPERTIES:
+:COMMENT_ID: 51013977
+:END:
+it's shocking to see companies publicly admit any dysfunction, but the article doesn't actually say anything about why they fell behind or what they changed.
+
+**** Alexander9
+:PROPERTIES:
+:COMMENT_ID: 51014055
+:END:
+I think the actionable part is that they had 100,000 engineers real task data to eval and RL on
+
+**** impulser_
+:PROPERTIES:
+:COMMENT_ID: 51015974
+:END:
+Neon is definitely frontier. It's probably not as "agentic" as Opus or Astra but it definitely smart if not smarter than Astra and Opus
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+Google 如何让 Gemini 重回前沿
+***** TLDR
+Google 发布了对 Melvin Johnson 的问答，Johnson 是 DeepMind 负责 Gemini 后训练的副总裁。Johnson 说 Gemini 3 在智能体编程上确有差距，团队因此从头重建了编程和智能体数据、训练方案和评估体系。他们先在小型 Flash 模型上测试改动，同时并行进行更大规模的预训练。目前有超过 10 万名 Google 工程师以智能体优先的方式工作，每日盲测中的失败案例会变成训练任务。Google 称，与 Carbon 相比，Neon 过早放弃的情况减少 43%，超出指令行事的情况减少 13%。所有数据均来自 Google。
+***** Take
+有价值的细节是反馈循环。Google 能把 10 万名工程师的日常工作变成训练任务，很少有竞争对手拥有这么多内部数据。其余部分是营销。Johnson 承认了差距，却没有解释拥有 Google 这种资源的公司当初为何错过智能体编程。用过 Neon 的评论者对它是否处于前沿看法不一，而一篇 Google 采访自家模型负责人的文章无法给出定论。
+***** Comments
+- 看到公司公开承认自身问题令人震惊，但文章其实没说他们为什么落后，也没说改了什么。
+- 我认为可借鉴的地方是，他们有 10 万名工程师的真实任务数据可用于评估和强化学习
+- Neon 绝对是前沿模型。它的“智能体”能力可能不如 Opus 或 Astra，但绝对聪明，甚至可能比 Astra 和 Opus 更聪明
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+Google は Gemini をどう最前線に戻したか
+***** TLDR
+Google は、DeepMind で Gemini の事後学習を率いる副社長 Melvin Johnson の Q&A を公開した。Johnson によると、Gemini 3 はエージェント型コーディングに明確な弱点があり、チームはコーディングとエージェントのデータ、学習手法、評価をゼロから作り直した。より大規模な事前学習を並行して進めながら、小型の Flash モデルで変更を試した。現在 10 万人を超える Google のエンジニアがエージェント中心で働き、毎日のブラインドテストでの失敗が学習タスクになる。Google によれば、Neon は Carbon と比べて早すぎる中断が 43%、指示を超えた行動が 13% 減った。数値はすべて Google によるもの。
+***** Take
+有用なのはフィードバックループの部分だ。Google は 10 万人のエンジニアの日々の仕事を学習タスクに変えられる。それだけの社内データを持つ競合は少ない。残りは宣伝だ。Johnson は弱点を認めるが、Google ほどの資源を持つ会社がなぜエージェント型コーディングを見落としたのかは説明しない。Neon を使っているコメント投稿者の間でも最前線にあるかどうかの意見は割れており、Google のモデルに関する Google のインタビューで決着はつかない。
+***** Comments
+- 企業が機能不全を公に認めるのは衝撃的だが、記事はなぜ遅れたのか、何を変えたのかを実際には何も語っていない。
+- 参考になるのは、10 万人のエンジニアの実際のタスクデータを評価と強化学習に使えた点だと思う
+- Neon は間違いなく最前線だ。Opus や Astra ほど「エージェント的」ではないだろうが、Astra や Opus より賢いとまでは言わなくても確実に賢い
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+Google은 어떻게 Gemini를 다시 최전선에 올렸나
+***** TLDR
+Google이 DeepMind에서 Gemini 사후 학습을 이끄는 부사장 Melvin Johnson과의 문답을 공개했다. Johnson은 Gemini 3가 에이전트형 코딩에서 실제로 부족했으며, 팀이 코딩과 에이전트 데이터, 학습 방식, 평가 체계를 처음부터 다시 만들었다고 말한다. 더 큰 사전 학습을 병행하면서 작은 Flash 모델로 변경 사항을 시험했다. 현재 10만 명이 넘는 Google 엔지니어가 에이전트 우선 방식으로 일하고, 매일 하는 블라인드 테스트의 실패 사례가 학습 과제가 된다. Google은 Neon이 Carbon보다 너무 일찍 멈추는 경우가 43%, 지시를 넘어서는 경우가 13% 줄었다고 한다. 모든 수치는 Google이 발표한 것이다.
+***** Take
+쓸모 있는 내용은 피드백 루프다. Google은 엔지니어 10만 명의 일상 업무를 학습 과제로 바꿀 수 있고, 그만한 내부 데이터를 가진 경쟁사는 드물다. 나머지는 마케팅이다. Johnson은 부족함을 인정하지만 Google 정도의 자원을 가진 회사가 애초에 왜 에이전트형 코딩을 놓쳤는지는 설명하지 않는다. Neon을 써 본 댓글 작성자들도 최전선 여부를 두고 의견이 갈리며, Google 모델에 대한 Google의 인터뷰로는 결론이 나지 않는다.
+***** Comments
+- 기업이 문제를 공개적으로 인정하는 건 놀랍지만, 글은 왜 뒤처졌는지, 무엇을 바꿨는지 실제로 아무것도 말하지 않는다.
+- 참고할 만한 점은 엔지니어 10만 명의 실제 업무 데이터로 평가하고 강화 학습을 할 수 있었다는 것이라고 본다
+- Neon은 확실히 최전선이다. Opus나 Astra만큼 '에이전트적'이진 않겠지만, 더 똑똑하지는 않더라도 Astra와 Opus만큼은 확실히 똑똑하다
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Cómo Google devolvió a Gemini a la vanguardia
+***** TLDR
+Google publicó una entrevista con Melvin Johnson, vicepresidente de DeepMind que dirige el posentrenamiento de Gemini. Johnson dice que Gemini 3 tenía carencias reales en programación con agentes, así que el equipo rehízo desde cero los datos de código y agentes, la receta de entrenamiento y las evaluaciones. Probaron los cambios en modelos Flash pequeños mientras avanzaba en paralelo un preentrenamiento mayor. Más de 100.000 ingenieros de Google trabajan ya con agentes como primera opción, y los fallos de las pruebas ciegas diarias se convierten en tareas de entrenamiento. Google dice que Neon abandona antes de tiempo un 43 % menos que Carbon y se excede en sus instrucciones un 13 % menos. Todas las cifras son de Google.
+***** Take
+El detalle útil es el ciclo de retroalimentación. Google puede convertir el trabajo diario de 100.000 ingenieros en tareas de entrenamiento, y pocos competidores tienen tantos datos propios. El resto es marketing. Johnson admite las carencias, pero no explica cómo una empresa con los recursos de Google pasó por alto la programación con agentes. Los comentaristas que usan Neon no se ponen de acuerdo en si está en la vanguardia, y una entrevista de Google sobre un modelo de Google no lo resuelve.
+***** Comments
+- es impactante ver a una empresa admitir públicamente cualquier disfunción, pero el artículo en realidad no dice nada sobre por qué se quedaron atrás ni qué cambiaron.
+- Creo que lo aprovechable es que tenían datos de tareas reales de 100.000 ingenieros para evaluar y hacer aprendizaje por refuerzo
+- Neon es sin duda de vanguardia. Probablemente no es tan «agéntico» como Opus o Astra, pero sin duda es inteligente, si no más que Astra y Opus
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Wie Google Gemini zurück an die Spitze brachte
+***** TLDR
+Google hat ein Interview mit Melvin Johnson veröffentlicht, Vizepräsident bei DeepMind und zuständig für das Post-Training von Gemini. Laut Johnson hatte Gemini 3 echte Lücken beim agentischen Programmieren, deshalb baute das Team Code- und Agentendaten, Trainingsrezept und Evaluierungen von Grund auf neu. Änderungen wurden an kleinen Flash-Modellen getestet, während parallel ein größeres Pre-Training lief. Mehr als 100.000 Google-Ingenieure arbeiten inzwischen vorrangig mit Agenten, und Fehler aus täglichen Blindtests werden zu Trainingsaufgaben. Laut Google bricht Neon 43 % seltener zu früh ab als Carbon und überschreitet seine Anweisungen 13 % seltener. Alle Zahlen stammen von Google.
+***** Take
+Nützlich ist das Detail zur Feedbackschleife. Google kann die tägliche Arbeit von 100.000 Ingenieuren in Trainingsaufgaben verwandeln, und kaum ein Konkurrent hat so viele eigene Daten. Der Rest ist Marketing. Johnson räumt die Lücken ein, erklärt aber nicht, wie ein Unternehmen mit Googles Mitteln das agentische Programmieren überhaupt verpassen konnte. Kommentierende, die Neon nutzen, sind uneins, ob es zur Spitze gehört, und ein Google-Interview über ein Google-Modell klärt das nicht.
+***** Comments
+- Es ist erstaunlich, wenn Firmen öffentlich irgendwelche Missstände zugeben, aber der Artikel sagt eigentlich nichts darüber, warum sie zurückfielen oder was sie geändert haben.
+- Verwertbar ist meiner Meinung nach, dass sie echte Aufgabendaten von 100.000 Ingenieuren für Evaluierung und RL hatten
+- Neon gehört definitiv zur Spitze. Es ist wohl nicht so „agentisch“ wie Opus oder Astra, aber definitiv klug, wenn nicht klüger als Astra und Opus
