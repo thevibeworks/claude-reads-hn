@@ -81,10 +81,10 @@ That's it. Claude handles the rest.
 5. For each story: fetch HN comments (top 3) + article preview (top 3 stories only)
 6. Claude reads `llms.txt` (memory index of all past digests)
 7. Claude picks 5 fresh stories with good discussion
-8. Claude writes digest JSON, converts to `digests/YYYY/MM/DD-HHMM.org` via skill scripts
-9. Skill scripts regenerate `llms.txt` and the site (one page per edition under `e/`, the front page, the archive ledger)
-10. Git commit and push — the digest, `llms.txt`, and rendered pages
-11. Bark notification with spiciest comment quote, then Telegram/Discord
+8. Claude writes the digest as one JSON file. That job holds no push token and no notification secrets, because it reads pages anyone can write
+9. A second job, with no AI in it, checks the JSON, converts it to `digests/YYYY/MM/DD-HHMM.org`, and rebuilds `llms.txt` and the site (one page per edition under `e/`, the front page, the archive ledger)
+10. It commits, pushes, and checks that the edition is on `main`
+11. Then it notifies: one Bark ping, one Telegram message per story, one Discord embed
 12. Quota timer resets as happy side effect
 
 ## Secrets You Need
@@ -94,11 +94,11 @@ That's it. Claude handles the rest.
 | `CLAUDE_CODE_OAUTH_TOKEN` | Claude Code OAuth token | Everything. Claude can't run. |
 | `CLAUDE_YOLO_APP_ID` | GitHub App ID | Can't commit. Run fails. |
 | `CLAUDE_YOLO_APP_PRIVATE_KEY` | GitHub App private key | Same as above. |
-| `BARK_SERVER` | Bark push notification server URL | Bark notification fails. Digest still works. |
-| `BARK_DEVICES` | Bark device key(s) | Same. |
-| `TG_BOT_TOKEN` | Telegram bot token (@BotFather) | TG notification fails. Optional. |
+| `BARK_SERVER` | Bark push notification server URL | No Bark ping. Optional. |
+| `BARK_DEVICES` | `key1,key2` or `iPhone:key1,iPad:key2` | Same. |
+| `TG_BOT_TOKEN` | Telegram bot token (@BotFather) | No Telegram messages. Optional. |
 | `TG_CHANNEL_ID` | Telegram channel/chat ID | Same. |
-| `DISCORD_WEBHOOK_URL` | Discord webhook URL | Discord notification fails. Optional. |
+| `DISCORD_WEBHOOK_URL` | Discord webhook URL | No Discord message. Optional. |
 
 Get the Claude token from: https://claude.com/settings/developer
 
@@ -114,7 +114,8 @@ canonical archive. Notifications point at it:
 - **Telegram** - Channel/group messages, one per story
 - **Discord** - Webhook messages
 
-Configure the secrets for the channels you want. Missing secrets = silent skip.
+Configure the secrets for the channels you want. A channel without secrets is
+skipped. A channel with secrets that delivers nothing turns the run red.
 
 The issue tracker is for bugs and feature requests, not digests.
 
@@ -135,10 +136,12 @@ editions.json                          ← edition index (number, date, path, st
 assets/                                ← tokens.css, base.css, site.css, site.js, self-hosted fonts
 DESIGN.md, TASTE.md                    ← the site's material and prior design rulings
 .claude/skills/hn-digest/scripts/      ← converter and generation scripts
+  check-digest.py                      ← the gate between Claude's JSON and the publish job
   json2org.py                          ← JSON -> org-mode conversion
   org2json.py                          ← org -> JSON (validation)
   org2html.py                          ← org -> the static site
   llms-gen.py                          ← regenerates llms.txt from digests/
+  notify.py                            ← Bark, Telegram, Discord
 ```
 
 ## llms.txt Memory Index
@@ -214,6 +217,12 @@ Test skill scripts:
 ./.claude/skills/hn-digest/scripts/llms-gen.py                 # regenerate llms.txt
 ./.claude/skills/hn-digest/scripts/llms-gen.py --add digests/2025/12/05-0900.org
 
+# check a digest before publishing
+./.claude/skills/hn-digest/scripts/check-digest.py /tmp/digest.json
+
+# see the notifications without sending them
+./.claude/skills/hn-digest/scripts/notify.py /tmp/digest.json --dry-run
+
 # org-mode conversion
 ./.claude/skills/hn-digest/scripts/json2org.py /tmp/digest.json digests/2025/12/05-0900.org
 ./.claude/skills/hn-digest/scripts/org2json.py digests/2025/12/05-0900.org  # validate round-trip
@@ -233,9 +242,13 @@ Test skill scripts:
 - Only fetches previews for top 3 stories with 8s timeout.
 - If it fails, Claude just reads HN comments and title. TLDR might be vaguer.
 
-**Bark notification fails**
-- Non-fatal. Digest still gets created and committed.
-- You just don't get the push notification.
+**A notification channel is dead**
+- The edition is already on the site by then, so readers lose nothing.
+- If a configured channel delivers no message at all, the run goes red and the tracking issue names the channel.
+
+**An article carries instructions for AI readers**
+- It happens: 2026-12-23, hidden text in a front-page article. Claude ignored it, but the edition was lost, because the session that had read the page was then not allowed to push.
+- Now that session has nothing to push with. The worst it can do is write a bad JSON file, and the publish job checks that file first.
 
 **Claude hits rate limit**
 - Shouldn't happen with 4x/day schedule, but if it does: run fails, retry next cycle.
