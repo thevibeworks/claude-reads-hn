@@ -83,19 +83,23 @@ def parse_properties(lines: list, start: int) -> tuple[dict, int]:
     return props, i
 
 
+# The trailing " :ai:open-source:c++:" of a heading. Org itself allows only word
+# characters in a tag; the digests also use - + . and #.
+HEADING_TAGS = re.compile(r"\s+:([\w.+#:-]+):\s*$")
+
+
 def parse_tags(heading: str) -> list:
     """Extract tags from heading line."""
-    match = re.search(r":[\w:]+:$", heading)
+    match = HEADING_TAGS.search(heading)
     if match:
-        tags_str = match.group()
-        return [t for t in tags_str.split(":") if t and t != "i18n"]
+        return [t for t in match.group(1).split(":") if t and t != "i18n"]
     return []
 
 
 def clean_heading(heading: str) -> str:
     """Remove stars and tags from heading."""
     heading = re.sub(r"^\*+\s*", "", heading)
-    heading = re.sub(r"\s*:[\w:]+:\s*$", "", heading)
+    heading = HEADING_TAGS.sub("", heading)
     return heading.strip()
 
 
