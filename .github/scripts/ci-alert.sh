@@ -3,8 +3,8 @@
 # kind of failure it was.
 #
 # Usage:
-#   .github/scripts/ci-alert.sh open <run-id> [quota|defect]   # on failure
-#   .github/scripts/ci-alert.sh close                          # on success
+#   .github/scripts/ci-alert.sh open <run-id> [quota|defect] [note]   # on failure
+#   .github/scripts/ci-alert.sh close                                 # on success
 #
 # This workflow runs several times a day and a red run has no reader: the
 # curator's notifications only fire after a successful push, so a run that
@@ -58,9 +58,10 @@ existing() {
 
 case "$action" in
   open)
-    run_id="${2:?usage: $0 open <run-id> [quota|defect]}"
+    run_id="${2:?usage: $0 open <run-id> [quota|defect] [note]}"
     reason="${3:-defect}"
     run_url="https://github.com/$REPO/actions/runs/$run_id"
+    [[ -n "${4:-}" ]] && run_url="$run_url -- $4"
 
     if [[ "$reason" == "quota" ]]; then
       title="$QUOTA_TITLE"; label="$QUOTA_LABEL"; colour="fbca04"
@@ -79,15 +80,17 @@ Closes automatically on the next green run."
     else
       title="$DEFECT_TITLE"; label="$DEFECT_LABEL"; colour="b60205"
       label_desc="A scheduled digest run is red"
-      body="A scheduled \`hn digest\` run failed before an edition reached main,
-for a reason that was not the Claude account's quota.
+      body="A scheduled \`hn digest\` run failed for a reason that was not the
+Claude account's quota.
 
 Failing run: $run_url
 
 This issue closes automatically on the next green run. If it stays open,
-readers are not getting editions. The usual causes: an expired Claude
-OAuth token (setup tokens last one year; the run page says 401), a GitHub
-Actions outage, the curate step timing out, or a broken script."
+readers are not getting editions, or not hearing about them. If the
+\`publish\` job failed, the digest is already written: re-run the failed
+jobs. The usual causes: an expired Claude OAuth token (setup tokens last
+one year; the run page says 401), a GitHub Actions outage, the curate
+step timing out, or a broken script."
     fi
 
     num="$(existing "$title" "$label")"
@@ -145,7 +148,7 @@ Actions outage, the curate step timing out, or a broken script."
     fi
     ;;
   *)
-    echo "usage: $0 open <run-id> [quota|defect] | close" >&2
+    echo "usage: $0 open <run-id> [quota|defect] [note] | close" >&2
     exit 2
     ;;
 esac
