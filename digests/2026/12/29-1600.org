@@ -1,0 +1,557 @@
+#+TITLE: HN Digest 2026-12-29 16:00 UTC
+#+DATE: 2026-12-29T16:00:00Z
+#+CURATOR: claude
+#+SOURCE: https://hacker-news.firebaseio.com/v0/
+
+* Vibe
+A 1999 glibc oversight hands out root, MD5 and SHA-1 fail together, a blogger walks into a closed San Francisco mall, and a mathematician wants to stop requiring proofs
+
+* Highlights
+- glibc: Local users can get root through su, fixed on December 8
+- Rave tapes: 1,732 UK recordings from 1988 to 1995, free to download
+- San Francisco Centre: Closed since January, lights on, doors unlocked
+- MD5 + SHA-1: Two PDFs now match on both hashes, so use SHA-256
+- Zeilberger: Says mathematicians should accept evidence without full proof
+
+* Stories
+
+** A 26-year-old glibc bug that gives you root without a password :security:linux:glibc:
+:PROPERTIES:
+:ID:       51109070
+:URL:      https://wakefield.co/research/glibc-local-privilege-escalation
+:HN_URL:   https://news.ycombinator.com/item?id=51109070
+:POINTS:   305
+:COMMENTS: 82
+:BY:       MrFinch
+:END:
+
+*** TLDR
+Wakefield found that glibc let any local user choose the character set for error messages printed by root programs such as su, through the OUTPUT_CHARSET variable. Choosing UTF-7 stops the translated message from ending where it should, so the program reads on into text the attacker supplied and treats it as a format string, which can write to memory. Wakefield got root on Debian, Ubuntu desktop, RHEL 8 and 9 family systems, Fedora, Arch, Amazon Linux 2023 and openSUSE with a language pack. The odds per try run from 1 in 2 to about 1 in 1,500, and a failed try only crashes the program. The fix came out on December 8. Alpine is not affected, and neither are most container images or Ubuntu server without a language pack.
+
+*** Take
+Update glibc now if other people have accounts on your machine. The post does not include the exploit, but it explains the mechanism in detail, and Wakefield says its AI agents wrote theirs for a couple of cents. Check your Postgres containers too: the official image installs translations, so a database user who can run COPY ... TO PROGRAM can become root inside the container.
+
+*** Comments
+
+**** BoppreH
+:PROPERTIES:
+:COMMENT_ID: 51109974
+:END:
+I'll say this every time: String Operations are Evil
+
+**** modeless
+:PROPERTIES:
+:COMMENT_ID: 51110528
+:END:
+If your security depends on preventing local privilege escalation, you are doomed. Root should not be considered a security boundary IMO.
+
+**** layer8
+:PROPERTIES:
+:COMMENT_ID: 51109631
+:END:
+That AI writeup is almost unintelligible. Did anyone at Wakefield read it and thought it was a good presentation?
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+存在 26 年的 glibc 漏洞：无需密码即可获得 root 权限
+***** TLDR
+Wakefield 发现，glibc 允许任何本地用户通过 OUTPUT_CHARSET 变量，为 su 等以 root 身份运行的程序指定错误信息的字符集。选择 UTF-7 后，翻译后的信息不会在该结束的地方结束，程序会继续读到攻击者提供的文本，并把它当作格式化字符串处理，从而可以写入内存。Wakefield 在 Debian、Ubuntu 桌面版、RHEL 8 和 9 系列、Fedora、Arch、Amazon Linux 2023 以及装有语言包的 openSUSE 上拿到了 root。每次尝试的成功率从 1/2 到约 1/1500 不等，失败只会让程序崩溃。修复已于 12 月 8 日发布。Alpine 不受影响，大多数容器镜像和未装语言包的 Ubuntu 服务器版也不受影响。
+***** Take
+如果你的机器上有其他人的账号，请立即更新 glibc。文章没有附上利用代码，但详细解释了原理，而且 Wakefield 说其 AI 代理只花了几美分就写出了利用程序。也要检查 Postgres 容器：官方镜像安装了翻译文件，因此能执行 COPY ... TO PROGRAM 的数据库用户可以在容器内成为 root。
+***** Comments
+- 这话我每次都要说：字符串操作是邪恶的。
+- 如果你的安全依赖于防止本地提权，那你就完了。我认为 root 不应被视为安全边界。
+- 这篇 AI 写的文章几乎看不懂。Wakefield 有人读过它，还觉得写得不错吗？
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+26年前からあるglibcのバグで、パスワードなしにrootを取得可能
+***** TLDR
+Wakefieldは、glibcのOUTPUT_CHARSET変数を使うと、suのようにroot権限で動くプログラムのエラーメッセージの文字コードを、どのローカルユーザーでも指定できることを発見した。UTF-7を選ぶと翻訳メッセージが本来の位置で終わらず、プログラムは攻撃者が用意した文字列まで読み進め、それをメモリに書き込みできる書式文字列として扱う。WakefieldはDebian、Ubuntuデスクトップ版、RHEL 8・9系、Fedora、Arch、Amazon Linux 2023、言語パック入りのopenSUSEでrootを取得した。1回あたりの成功率は2分の1から約1,500分の1で、失敗してもプログラムが落ちるだけだ。修正は12月8日に公開された。Alpineは影響を受けず、大半のコンテナイメージと言語パックなしのUbuntuサーバー版も対象外だ。
+***** Take
+他人のアカウントがあるマシンなら、今すぐglibcを更新すべきだ。記事に攻撃コードは載っていないが、仕組みが詳しく説明されており、WakefieldはAIエージェントが数セントで攻撃コードを書いたと述べている。Postgresのコンテナも確認してほしい。公式イメージには翻訳ファイルが入っているため、COPY ... TO PROGRAMを実行できるデータベースユーザーはコンテナ内でrootになれる。
+***** Comments
+- 毎回言っているが、文字列操作は悪だ。
+- ローカル権限昇格の防止に頼るセキュリティなら、もう終わりだ。rootをセキュリティ境界と見なすべきではないと思う。
+- このAIが書いた記事はほとんど理解不能だ。Wakefieldの誰かが読んで、良い説明だと思ったのだろうか？
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+비밀번호 없이 root 권한을 주는 26년 된 glibc 버그
+***** TLDR
+Wakefield는 glibc의 OUTPUT_CHARSET 변수를 통해 어떤 로컬 사용자든 su처럼 root로 실행되는 프로그램의 오류 메시지 문자 집합을 고를 수 있다는 사실을 발견했다. UTF-7을 고르면 번역된 메시지가 끝나야 할 곳에서 끝나지 않아, 프로그램이 공격자가 넣은 텍스트까지 읽고 이를 메모리에 쓸 수 있는 포맷 문자열로 처리한다. Wakefield는 Debian, Ubuntu 데스크톱, RHEL 8·9 계열, Fedora, Arch, Amazon Linux 2023, 언어 팩을 설치한 openSUSE에서 root를 얻었다. 시도당 성공률은 2분의 1에서 약 1,500분의 1이며, 실패해도 프로그램이 종료될 뿐이다. 수정판은 12월 8일에 나왔다. Alpine은 영향을 받지 않으며, 대부분의 컨테이너 이미지와 언어 팩이 없는 Ubuntu 서버도 마찬가지다.
+***** Take
+다른 사람의 계정이 있는 컴퓨터라면 지금 glibc를 업데이트해야 한다. 글에 공격 코드는 없지만 작동 원리가 자세히 설명되어 있고, Wakefield는 자사 AI 에이전트가 몇 센트로 공격 코드를 작성했다고 말한다. Postgres 컨테이너도 확인하자. 공식 이미지에는 번역 파일이 설치되어 있어서 COPY ... TO PROGRAM을 실행할 수 있는 데이터베이스 사용자가 컨테이너 안에서 root가 될 수 있다.
+***** Comments
+- 매번 하는 말이지만, 문자열 연산은 악이다.
+- 보안이 로컬 권한 상승 방지에 달려 있다면 이미 망한 것이다. 내 생각에 root를 보안 경계로 봐서는 안 된다.
+- 이 AI가 쓴 글은 거의 이해할 수 없다. Wakefield에서 누가 읽어 보고 좋은 설명이라고 생각한 건가?
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Un fallo de glibc de hace 26 años que da acceso root sin contraseña
+***** TLDR
+Wakefield descubrió que glibc permitía a cualquier usuario local elegir, mediante la variable OUTPUT_CHARSET, el juego de caracteres de los mensajes de error de programas que se ejecutan como root, como su. Al elegir UTF-7, el mensaje traducido no termina donde debería, y el programa sigue leyendo texto puesto por el atacante y lo trata como una cadena de formato, que puede escribir en memoria. Wakefield obtuvo root en Debian, Ubuntu de escritorio, la familia RHEL 8 y 9, Fedora, Arch, Amazon Linux 2023 y openSUSE con un paquete de idioma. La probabilidad por intento va de 1 entre 2 a cerca de 1 entre 1.500, y un intento fallido solo cierra el programa. La corrección salió el 8 de diciembre. Alpine no está afectado, y tampoco la mayoría de las imágenes de contenedor ni Ubuntu Server sin paquete de idioma.
+***** Take
+Actualiza glibc ya si otras personas tienen cuenta en tu máquina. El artículo no incluye el exploit, pero explica el mecanismo en detalle, y Wakefield dice que sus agentes de IA escribieron el suyo por un par de centavos. Revisa también tus contenedores de Postgres: la imagen oficial instala traducciones, así que un usuario de la base de datos que pueda ejecutar COPY ... TO PROGRAM puede convertirse en root dentro del contenedor.
+***** Comments
+- Lo diré todas las veces: las operaciones con cadenas son malignas.
+- Si tu seguridad depende de impedir la escalada local de privilegios, estás perdido. En mi opinión, root no debería considerarse una frontera de seguridad.
+- Ese texto escrito por IA es casi ininteligible. ¿Alguien en Wakefield lo leyó y pensó que era una buena presentación?
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Ein 26 Jahre alter glibc-Fehler verschafft Root-Rechte ohne Passwort
+***** TLDR
+Wakefield hat entdeckt, dass glibc jeden lokalen Nutzer über die Variable OUTPUT_CHARSET den Zeichensatz für Fehlermeldungen von Programmen wählen ließ, die als Root laufen, etwa su. Mit UTF-7 endet die übersetzte Meldung nicht an der richtigen Stelle. Das Programm liest dann Text des Angreifers weiter und behandelt ihn als Formatstring, der in den Speicher schreiben kann. Wakefield erlangte Root auf Debian, Ubuntu Desktop, der RHEL-8- und RHEL-9-Familie, Fedora, Arch, Amazon Linux 2023 und openSUSE mit Sprachpaket. Die Chance pro Versuch liegt zwischen 1 zu 2 und etwa 1 zu 1.500, und ein Fehlversuch bringt nur das Programm zum Absturz. Die Korrektur erschien am 8. Dezember. Alpine ist nicht betroffen, ebenso wenig die meisten Container-Images und Ubuntu Server ohne Sprachpaket.
+***** Take
+Aktualisiere glibc sofort, wenn andere Personen Konten auf deinem Rechner haben. Der Beitrag enthält den Exploit nicht, erklärt aber den Mechanismus im Detail, und laut Wakefield haben die eigenen KI-Agenten ihren für ein paar Cent geschrieben. Prüfe auch deine Postgres-Container: Das offizielle Image installiert Übersetzungen, daher kann ein Datenbanknutzer, der COPY ... TO PROGRAM ausführen darf, im Container Root werden.
+***** Comments
+- Ich sage es jedes Mal: String-Operationen sind böse.
+- Wenn deine Sicherheit davon abhängt, lokale Rechteausweitung zu verhindern, bist du verloren. Root sollte meiner Meinung nach nicht als Sicherheitsgrenze gelten.
+- Dieser KI-Text ist fast unverständlich. Hat ihn bei Wakefield jemand gelesen und für eine gute Darstellung gehalten?
+** 1700 rave tapes uploaded to the Internet Archive :music:archive:history:
+:PROPERTIES:
+:ID:       51104263
+:URL:      https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html
+:HN_URL:   https://news.ycombinator.com/item?id=51104263
+:POINTS:   244
+:COMMENTS: 81
+:BY:       cainxinth
+:END:
+
+*** TLDR
+［from the Internet Archive listings + comments, article unreachable］ One uploader has put 1,732 UK rave tapes from 1988 to 1995 on the Internet Archive as MP3s, in five collections totalling about 107 GB. The largest covers 1994, with 585 tapes. Files are in date order and named by date, event and venue, with the original flyer embedded as cover art where one could be found. The uploader credits the people who first ripped the tapes, scanned the flyers and worked out the tracklists. They recommend downloading over streaming, because the Archive's player does not show event names, dates or flyers.
+
+*** Take
+The labelling is the most useful part of this upload. The rips came from many other people, and a tape with no date, event or venue is hard to search for or identify. The complaint about MP3 has some merit for one-off recordings, but it belongs with whoever still owns the cassettes, since converting these files to a lossless format would not bring anything back.
+
+*** Comments
+
+**** br0ceph
+:PROPERTIES:
+:COMMENT_ID: 51105516
+:END:
+Mp3 sucks, why not lossless
+
+**** layer8
+:PROPERTIES:
+:COMMENT_ID: 51106025
+:END:
+MP3 is perfectly fine with a good encoder, and certainly so for ripped cassette tapes.
+
+**** raffraffraff
+:PROPERTIES:
+:COMMENT_ID: 51109476
+:END:
+I wondered what a rave would be like in the 1700s.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+1700 盘锐舞磁带上传至互联网档案馆
+***** TLDR
+［根据互联网档案馆页面和评论撰写，原文无法访问］ 一位上传者把 1988 至 1995 年的 1,732 盘英国锐舞磁带以 MP3 格式放到了互联网档案馆，分为五个合集，共约 107 GB。最大的合集是 1994 年，有 585 盘。文件按日期排序，以日期、活动和场地命名，能找到原版传单的还嵌入为封面。上传者感谢了最初转录磁带、扫描传单和整理曲目单的人，并建议下载而不是在线播放，因为档案馆的播放器不显示活动名称、日期和传单。
+***** Take
+这次上传最有用的部分是标注。音频由许多其他人转录，而没有日期、活动或场地的磁带很难搜索和辨认。对孤本录音来说，抱怨 MP3 有一定道理，但这话应该对仍持有原磁带的人说，因为把这些文件转成无损格式并不能找回任何东西。
+***** Comments
+- MP3 很烂，为什么不用无损格式
+- 用好的编码器，MP3 完全没问题，转录的卡带更是如此。
+- 我还在想 1700 年代的锐舞派对会是什么样。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+レイブのテープ1700本がInternet Archiveに公開
+***** TLDR
+［Internet Archiveの掲載ページとコメントに基づく。記事は閲覧不可］ ある投稿者が、1988年から1995年までの英国のレイブテープ1,732本をMP3でInternet Archiveに公開した。5つのコレクションに分かれ、合計約107 GB。最大は1994年の585本だ。ファイルは日付順で、日付、イベント、会場が名前に入り、見つかったものは当時のフライヤーがカバー画像として埋め込まれている。投稿者は、最初にテープを取り込んだ人、フライヤーをスキャンした人、曲目を調べた人に謝意を示している。Archiveのプレーヤーではイベント名、日付、フライヤーが表示されないため、ストリーミングよりダウンロードを勧めている。
+***** Take
+この公開で最も役立つのは情報の整理だ。音源を取り込んだのは他の多くの人々で、日付もイベントも会場も分からないテープは検索も特定も難しい。一点物の録音ならMP3への不満にも一理あるが、それは今もカセットを持っている人に言うべきことだ。これらのファイルを可逆形式に変換しても、失われた音は戻らない。
+***** Comments
+- MP3はひどい。なぜロスレスじゃないのか
+- 良いエンコーダーならMP3でまったく問題ない。カセットから取り込んだものならなおさらだ。
+- 1700年代のレイブはどんなものだったのかと考えてしまった。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+레이브 테이프 1700개, 인터넷 아카이브에 업로드
+***** TLDR
+［인터넷 아카이브 페이지와 댓글을 바탕으로 작성, 기사 접근 불가］ 한 업로더가 1988년부터 1995년까지의 영국 레이브 테이프 1,732개를 MP3로 인터넷 아카이브에 올렸다. 다섯 개 컬렉션으로 나뉘며 총 약 107GB다. 가장 큰 것은 585개가 담긴 1994년 컬렉션이다. 파일은 날짜순이고 이름에 날짜, 행사, 장소가 들어 있으며, 찾을 수 있는 경우 당시 전단이 표지 이미지로 들어 있다. 업로더는 처음 테이프를 변환하고, 전단을 스캔하고, 곡 목록을 정리한 사람들에게 감사를 표했다. 아카이브 플레이어에는 행사 이름, 날짜, 전단이 표시되지 않으므로 스트리밍보다 다운로드를 권한다.
+***** Take
+이번 업로드에서 가장 쓸모 있는 부분은 정보 정리다. 음원은 다른 많은 사람들이 변환한 것이고, 날짜나 행사, 장소가 없는 테이프는 검색하거나 확인하기 어렵다. 하나뿐인 녹음이라면 MP3에 대한 불만도 일리가 있지만, 그 말은 아직 카세트를 가진 사람에게 해야 한다. 이 파일들을 무손실 형식으로 바꿔도 되살아나는 것은 없기 때문이다.
+***** Comments
+- MP3는 별로다. 왜 무손실이 아닌가
+- 좋은 인코더를 쓰면 MP3는 전혀 문제없다. 카세트테이프를 변환한 것이라면 더욱 그렇다.
+- 1700년대의 레이브는 어땠을지 궁금했다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Suben 1700 cintas de raves a Internet Archive
+***** TLDR
+［a partir de las fichas de Internet Archive y los comentarios; artículo inaccesible］ Un usuario ha subido a Internet Archive 1.732 cintas de raves británicas de 1988 a 1995 en MP3, en cinco colecciones que suman unos 107 GB. La mayor es la de 1994, con 585 cintas. Los archivos están en orden cronológico y llevan en el nombre la fecha, el evento y el local, con el folleto original incrustado como portada cuando se pudo encontrar. El usuario da crédito a quienes digitalizaron las cintas, escanearon los folletos y reconstruyeron las listas de temas. Recomienda descargar en lugar de escuchar en línea, porque el reproductor de Archive no muestra eventos, fechas ni folletos.
+***** Take
+Lo más útil de esta subida es el etiquetado. Las digitalizaciones son de muchas otras personas, y una cinta sin fecha, evento ni local es difícil de buscar o identificar. La queja sobre el MP3 tiene algo de razón en grabaciones únicas, pero hay que dirigirla a quien aún conserve los casetes, porque convertir estos archivos a un formato sin pérdida no recuperaría nada.
+***** Comments
+- El MP3 es malísimo, ¿por qué no sin pérdida?
+- El MP3 va perfectamente con un buen codificador, y desde luego para cintas de casete digitalizadas.
+- Me preguntaba cómo sería una rave en el siglo XVIII.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+1700 Rave-Tapes ins Internet Archive hochgeladen
+***** TLDR
+［nach den Einträgen im Internet Archive und den Kommentaren, Artikel nicht erreichbar］ Jemand hat 1.732 britische Rave-Tapes aus den Jahren 1988 bis 1995 als MP3 ins Internet Archive gestellt, in fünf Sammlungen mit zusammen rund 107 GB. Die größte umfasst 585 Tapes aus dem Jahr 1994. Die Dateien sind chronologisch sortiert und nach Datum, Event und Ort benannt. Wo der Originalflyer auffindbar war, ist er als Cover eingebettet. Gedankt wird den Leuten, die die Tapes zuerst digitalisiert, die Flyer gescannt und die Tracklisten ermittelt haben. Empfohlen wird der Download statt Streaming, weil der Player des Archivs Eventnamen, Daten und Flyer nicht anzeigt.
+***** Take
+Am nützlichsten an diesem Upload ist die Beschriftung. Digitalisiert haben die Tapes viele andere, und ein Tape ohne Datum, Event oder Ort lässt sich kaum suchen oder zuordnen. Die Kritik an MP3 ist bei Einzelstücken teilweise berechtigt, richtet sich aber an diejenigen, die die Kassetten noch besitzen. Eine Umwandlung dieser Dateien in ein verlustfreies Format würde nichts zurückbringen.
+***** Comments
+- MP3 ist mies, warum nicht verlustfrei?
+- MP3 ist mit einem guten Encoder völlig in Ordnung, erst recht für digitalisierte Kassetten.
+- Ich habe mich gefragt, wie ein Rave im 18. Jahrhundert wohl gewesen wäre.
+** A rare look inside the shuttered San Francisco Centre mall :sanfrancisco:retail:realestate:urbex:
+:PROPERTIES:
+:ID:       51098444
+:URL:      https://www.mrericsir.com/blog/local/its-christmas-lets-visit-the-westfield-san-francisco-centre-mall/
+:HN_URL:   https://news.ycombinator.com/item?id=51098444
+:POINTS:   79
+:COMMENTS: 66
+:BY:       MrEricSir
+:END:
+
+*** TLDR
+Blogger MrEricSir got into the closed San Francisco Centre mall on Market Street and photographed it. It shut in January 2026 and has been empty since. The lights are still on, the loading bay smells of uncollected garbage, and the curved escalators, the old dome skylight and the Nordstrom space are still there. A lone security guard found the blogger, who waved a clipboard, acted as if they belonged and asked for the exit. The door the guard led them to turned out to be another unlocked way in. Wikipedia says the mall was valued at $1.2 billion in 2016, and that its lenders bought it in foreclosure for $134 million in November 2025. A sale to Seven Equity Group is expected to close in early 2027.
+
+*** Take
+Many commenters blame Amazon or Covid, but Stonestown, another mall in the same city, is reported to be busy. Commenters say it has free parking, groceries, a cinema, arcades and a Target. The downtown mall depended on Nordstrom and Bloomingdale's, and both left. That points to location and the choice of tenants more than to online shopping. The owners should also lock the doors.
+
+*** Comments
+
+**** lp92
+:PROPERTIES:
+:COMMENT_ID: 51099085
+:END:
+Online shopping definitely played a role in this. Who wants to drive to a mall, deal with the parking and all that.
+
+**** arjie
+:PROPERTIES:
+:COMMENT_ID: 51110411
+:END:
+Every explanation you're getting has to account for the fact that Stonestown mall in SF is absolutely bustling while the Westfield died.
+
+**** timr
+:PROPERTIES:
+:COMMENT_ID: 51098764
+:END:
+When I lived in the city - not even 10 years ago - this mall was constantly crowded.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+罕见一瞥：已关闭的旧金山中心购物中心内部
+***** TLDR
+博主 MrEricSir 进入了位于 Market Street、已经关闭的旧金山中心购物中心并拍了照片。该商场于 2026 年 1 月关门，此后一直空置。里面的灯还亮着，装卸区散发着垃圾无人清运的气味，弧形自动扶梯、老穹顶天窗和 Nordstrom 的店面都还在。一名独自值班的保安发现了博主，博主挥着写字板，装作理应在场的样子，请对方指路出去。保安带去的那扇门，原来是另一个没上锁的入口。据维基百科，该商场 2016 年估值 12 亿美元，2025 年 11 月贷款方以 1.34 亿美元在止赎中买下，预计 2027 年初完成向 Seven Equity Group 的出售。
+***** Take
+不少评论者归咎于亚马逊或新冠疫情，但据说同城的另一家商场 Stonestown 生意很好。评论者说那里有免费停车、超市、影院、游戏厅和 Target。市中心这家商场依赖 Nordstrom 和 Bloomingdale's，而两家都走了。这说明原因更多在于地段和租户选择，而不是网购。业主也该把门锁好。
+***** Comments
+- 网购肯定是原因之一。谁愿意开车去商场，还要应付停车之类的事。
+- 你听到的每一种解释，都必须能说明为什么旧金山的 Stonestown 商场人气极旺，而 Westfield 却死了。
+- 我住在这座城市的时候，也就不到 10 年前，这家商场总是很拥挤。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+閉鎖されたサンフランシスコ・センターの内部を見る貴重な記録
+***** TLDR
+ブロガーのMrEricSirが、Market Streetにある閉鎖済みの商業施設サンフランシスコ・センターに入り、写真を撮った。施設は2026年1月に閉まり、それ以来空のままだ。照明はまだついており、搬入口には回収されていないゴミの臭いが漂い、曲線エスカレーター、古いドーム天窓、Nordstromの店舗跡も残っている。1人でいた警備員に見つかると、ブロガーはクリップボードを振って関係者のふりをし、出口を尋ねた。案内されたドアは、鍵のかかっていない別の入口だった。Wikipediaによると、評価額は2016年に12億ドルだったが、2025年11月に貸し手が差し押さえで1億3,400万ドルで取得した。Seven Equity Groupへの売却は2027年初めに完了する見込みだ。
+***** Take
+Amazonやコロナのせいだとするコメントが多いが、同じ市内のStonestownはにぎわっているという。コメントによれば、そこには無料駐車場、食料品店、映画館、ゲームセンター、Targetがある。都心のこの施設はNordstromとBloomingdale'sに頼り、両方とも撤退した。原因はネット通販よりも、立地とテナントの選び方にありそうだ。所有者はドアに鍵もかけるべきだ。
+***** Comments
+- ネット通販が影響したのは間違いない。車でモールまで行って、駐車やら何やらに対処したい人がいるだろうか。
+- どんな説明も、Westfieldがだめになった一方でSFのStonestownモールが大にぎわいだという事実を説明できなければならない。
+- 私がこの街に住んでいた頃、まだ10年も前ではないが、このモールはいつも混んでいた。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+문 닫은 샌프란시스코 센터 쇼핑몰 내부를 볼 드문 기회
+***** TLDR
+블로거 MrEricSir가 Market Street에 있는 폐쇄된 샌프란시스코 센터 쇼핑몰에 들어가 사진을 찍었다. 이곳은 2026년 1월에 문을 닫은 뒤 계속 비어 있다. 조명은 아직 켜져 있고, 하역장에서는 치우지 않은 쓰레기 냄새가 나며, 곡선형 에스컬레이터와 오래된 돔 천창, Nordstrom 매장 공간도 그대로다. 혼자 있던 경비원에게 발견되자 블로거는 클립보드를 흔들며 있어야 할 사람인 척하고 출구를 물었다. 경비원이 안내한 문은 잠기지 않은 또 다른 입구였다. 위키백과에 따르면 이 쇼핑몰은 2016년 12억 달러로 평가됐고, 2025년 11월 대출 기관들이 압류 절차에서 1억 3,400만 달러에 사들였다. Seven Equity Group에 매각하는 거래는 2027년 초에 끝날 예정이다.
+***** Take
+많은 댓글이 아마존이나 코로나를 탓하지만, 같은 도시의 다른 쇼핑몰인 Stonestown은 붐빈다고 한다. 댓글에 따르면 그곳에는 무료 주차장, 식료품점, 영화관, 오락실, Target이 있다. 도심의 이 쇼핑몰은 Nordstrom과 Bloomingdale's에 의존했고 둘 다 떠났다. 온라인 쇼핑보다는 위치와 입점 업체 선택이 원인이라는 뜻이다. 소유주는 문도 잠가야 한다.
+***** Comments
+- 온라인 쇼핑이 분명히 한몫했다. 누가 차를 몰고 쇼핑몰에 가서 주차 같은 일을 처리하고 싶겠나.
+- 당신이 듣는 모든 설명은 Westfield가 망하는 동안 SF의 Stonestown 쇼핑몰은 엄청나게 붐빈다는 사실을 설명할 수 있어야 한다.
+- 내가 이 도시에 살 때, 10년도 채 안 된 일인데, 이 쇼핑몰은 늘 붐볐다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Una mirada poco común al interior del centro comercial San Francisco Centre, ya cerrado
+***** TLDR
+MrEricSir, que escribe un blog, entró en el centro comercial cerrado San Francisco Centre, en Market Street, y lo fotografió. Cerró en enero de 2026 y sigue vacío. Las luces continúan encendidas, el muelle de carga huele a basura sin recoger, y siguen allí las escaleras mecánicas curvas, la antigua cúpula acristalada y el local de Nordstrom. Al cruzarse con una persona de seguridad que estaba sola, MrEricSir agitó un portapapeles, fingió tener permiso y preguntó por la salida. La puerta que le indicaron resultó ser otra entrada sin cerrar. Según Wikipedia, el centro se valoró en 1.200 millones de dólares en 2016 y sus prestamistas lo compraron en una ejecución hipotecaria por 134 millones en noviembre de 2025. La venta a Seven Equity Group debería cerrarse a principios de 2027.
+***** Take
+Muchos comentarios culpan a Amazon o a la covid, pero se dice que Stonestown, otro centro comercial de la misma ciudad, está lleno. Según los comentarios, tiene aparcamiento gratis, supermercado, cine, salones recreativos y un Target. El del centro dependía de Nordstrom y Bloomingdale's, y ambos se fueron. Eso apunta a la ubicación y a la elección de inquilinos más que a las compras en línea. Los dueños también deberían cerrar las puertas con llave.
+***** Comments
+- Las compras en línea sin duda influyeron. Quién quiere conducir hasta un centro comercial y lidiar con el aparcamiento y todo eso.
+- Toda explicación que te den tiene que dar cuenta de que el centro comercial Stonestown de SF está abarrotado mientras el Westfield murió.
+- Cuando vivía en la ciudad, hace menos de 10 años, este centro comercial estaba siempre lleno.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Ein seltener Blick in das geschlossene Einkaufszentrum San Francisco Centre
+***** TLDR
+MrEricSir, Betreiber eines Blogs, ist in das geschlossene Einkaufszentrum San Francisco Centre an der Market Street gelangt und hat dort fotografiert. Es schloss im Januar 2026 und steht seitdem leer. Das Licht brennt noch, die Laderampe riecht nach nicht abgeholtem Müll, und die geschwungenen Rolltreppen, die alte Glaskuppel und die Nordstrom-Fläche sind noch da. Als eine einzelne Wachperson auftauchte, wedelte MrEricSir mit einem Klemmbrett, tat so, als sei alles in Ordnung, und fragte nach dem Ausgang. Die gezeigte Tür war ein weiterer unverschlossener Zugang. Laut Wikipedia wurde das Zentrum 2016 mit 1,2 Milliarden Dollar bewertet, und die Kreditgeber kauften es im November 2025 in der Zwangsvollstreckung für 134 Millionen. Der Verkauf an die Seven Equity Group soll Anfang 2027 abgeschlossen werden.
+***** Take
+Viele Kommentare geben Amazon oder Covid die Schuld, doch Stonestown, ein anderes Einkaufszentrum in derselben Stadt, soll gut besucht sein. Den Kommentaren zufolge gibt es dort kostenlose Parkplätze, Lebensmittel, ein Kino, Spielhallen und einen Target. Das Zentrum in der Innenstadt war auf Nordstrom und Bloomingdale's angewiesen, und beide sind gegangen. Das spricht eher für Lage und Mieterauswahl als Ursache als für den Onlinehandel. Die Eigentümer sollten außerdem die Türen abschließen.
+***** Comments
+- Onlineshopping hat dabei auf jeden Fall eine Rolle gespielt. Wer will schon zu einem Einkaufszentrum fahren und sich mit dem Parken und all dem herumschlagen.
+- Jede Erklärung, die du bekommst, muss berücksichtigen, dass das Stonestown-Einkaufszentrum in SF bestens besucht ist, während das Westfield eingegangen ist.
+- Als ich in der Stadt lebte, vor nicht einmal 10 Jahren, war dieses Einkaufszentrum ständig voll.
+** The First Collisions for MD5 + SHA-1 and MD5 + SHA-0 :cryptography:security:hashing:
+:PROPERTIES:
+:ID:       51107070
+:URL:      https://github.com/kpdyer/dualcoll
+:HN_URL:   https://news.ycombinator.com/item?id=51107070
+:POINTS:   112
+:COMMENTS: 13
+:BY:       kpdyer
+:END:
+
+*** TLDR
+kpdyer has published pairs of different files that share both their MD5 and SHA-1 hashes, which the project believes is a first. The method takes an existing SHA-1 collision, such as the SHAttered PDFs from 2017, and adds the same roughly 50 blocks of data to both files. The SHA-1 hashes stay equal because the added data is identical, and the blocks are chosen so the MD5 difference cancels out. Extending the SHAttered PDFs takes under 20 seconds on 16 CPU cores. Earlier proposals needed about 60 new SHA-1 collisions and were never carried out. The project also makes MD5 + SHA-0 collisions from scratch in under two minutes. Starting from a new SHA-1 prefix still requires a new SHA-1 collision.
+
+*** Take
+If you store MD5 and SHA-1 together because you assumed nobody could fake both, switch to SHA-256. The limits matter, though. The attacker has to create both files, so this does not let anyone match a file you already have. A cheap attack also has to begin with one of the published SHA-1 collisions, which makes those files recognisable.
+
+*** Comments
+
+**** JoshTriplett
+:PROPERTIES:
+:COMMENT_ID: 51107749
+:END:
+why would you combine any of those three, rather than ejecting all of them and using something still considered secure?
+
+**** perching_aix
+:PROPERTIES:
+:COMMENT_ID: 51109198
+:END:
+the expectation that multiple different hashes colliding at the same time would be way less probable than just one.
+
+**** orlp
+:PROPERTIES:
+:COMMENT_ID: 51107663
+:END:
+Still clever, but far easier than colliding both at once directly
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+首个 MD5 + SHA-1 与 MD5 + SHA-0 同时碰撞
+***** TLDR
+kpdyer 发布了多组内容不同、但 MD5 和 SHA-1 哈希都相同的文件，项目认为这是首例。方法是取一个现成的 SHA-1 碰撞，例如 2017 年的 SHAttered PDF，再给两个文件追加同样的约 50 个数据块。追加的数据相同，所以 SHA-1 哈希保持一致，而这些块经过挑选，能让 MD5 的差异相互抵消。扩展 SHAttered PDF 在 16 个 CPU 核心上不到 20 秒。此前的方案需要约 60 个新的 SHA-1 碰撞，从未真正实施。该项目还能在两分钟内从零生成 MD5 + SHA-0 碰撞。若要从新的 SHA-1 前缀开始，仍需要一个新的 SHA-1 碰撞。
+***** Take
+如果你同时保存 MD5 和 SHA-1，是因为以为没人能同时伪造两者，请改用 SHA-256。不过限制也很重要。攻击者必须自己制作两个文件，所以这并不能让人伪造出与你已有文件哈希相同的文件。低成本的攻击还必须从已公开的 SHA-1 碰撞开始，因此这类文件可以被识别出来。
+***** Comments
+- 为什么要把这三种组合起来，而不是全部弃用，改用仍被认为安全的算法？
+- 人们预期多种不同的哈希同时碰撞的概率，会远低于只有一种碰撞。
+- 仍然很巧妙，但比直接让两者同时碰撞容易得多。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+MD5 + SHA-1とMD5 + SHA-0の同時衝突、初の実例
+***** TLDR
+kpdyerが、内容は違うのにMD5とSHA-1の両方のハッシュが一致するファイルの組を公開した。プロジェクトはこれを初の例と見ている。手法は、2017年のSHAtteredのPDFのような既存のSHA-1衝突を使い、両方のファイルに同じ約50ブロックのデータを追加するというものだ。追加データが同一なのでSHA-1は一致したままで、ブロックはMD5の差が打ち消されるように選ばれる。SHAtteredのPDFの拡張は16 CPUコアで20秒未満。以前の案は新しいSHA-1衝突が約60個必要で、実行されたことはなかった。MD5 + SHA-0の衝突も2分未満でゼロから作れる。新しいSHA-1の先頭部分から始めるには、やはり新しいSHA-1衝突が必要だ。
+***** Take
+両方を偽造できる人はいないと考えてMD5とSHA-1を併せて保存しているなら、SHA-256に切り替えるべきだ。ただし制約も重要だ。攻撃者は両方のファイルを自分で作る必要があり、あなたの手元にあるファイルに一致するものを作れるわけではない。安価に攻撃するには公開済みのSHA-1衝突から始める必要もあるため、そうしたファイルは見分けられる。
+***** Comments
+- なぜその3つを組み合わせるのか。全部捨てて、今も安全とされるものを使えばいいのでは？
+- 複数の異なるハッシュが同時に衝突する確率は、1つだけの場合よりずっと低いだろうという期待。
+- それでも巧妙だが、両方を直接同時に衝突させるよりはるかに簡単だ。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+MD5 + SHA-1 및 MD5 + SHA-0 동시 충돌 첫 사례
+***** TLDR
+kpdyer가 내용은 다르지만 MD5와 SHA-1 해시가 모두 같은 파일 쌍을 공개했으며, 프로젝트는 이를 첫 사례로 보고 있다. 2017년 SHAttered PDF 같은 기존 SHA-1 충돌을 가져와 두 파일에 똑같은 약 50개 블록의 데이터를 덧붙이는 방식이다. 추가한 데이터가 같으므로 SHA-1 해시는 계속 일치하고, 블록은 MD5의 차이가 상쇄되도록 고른다. SHAttered PDF 확장은 CPU 코어 16개로 20초가 걸리지 않는다. 이전 제안들은 새로운 SHA-1 충돌이 약 60개 필요했고 실행된 적이 없다. MD5 + SHA-0 충돌도 2분 안에 처음부터 만들어 낸다. 새로운 SHA-1 접두부에서 시작하려면 여전히 새 SHA-1 충돌이 필요하다.
+***** Take
+둘 다 위조할 수는 없다고 생각해 MD5와 SHA-1을 함께 저장하고 있다면 SHA-256으로 바꿔야 한다. 다만 한계도 중요하다. 공격자가 두 파일을 모두 만들어야 하므로, 당신이 이미 가진 파일과 일치하는 파일을 만들 수 있는 것은 아니다. 저렴하게 공격하려면 공개된 SHA-1 충돌에서 시작해야 하므로 그런 파일은 알아볼 수 있다.
+***** Comments
+- 왜 그 셋을 조합하나? 모두 버리고 아직 안전하다고 여겨지는 것을 쓰면 되지 않나?
+- 서로 다른 여러 해시가 동시에 충돌할 확률은 하나만 충돌할 확률보다 훨씬 낮을 것이라는 기대.
+- 그래도 영리하지만, 둘을 직접 동시에 충돌시키는 것보다는 훨씬 쉽다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+Las primeras colisiones de MD5 + SHA-1 y MD5 + SHA-0
+***** TLDR
+kpdyer ha publicado pares de archivos distintos que comparten a la vez sus hashes MD5 y SHA-1, algo que el proyecto cree que es una primicia. El método parte de una colisión SHA-1 existente, como los PDF de SHAttered de 2017, y añade a ambos archivos los mismos bloques de datos, unos 50. Los hashes SHA-1 siguen siendo iguales porque los datos añadidos son idénticos, y los bloques se eligen para que la diferencia en MD5 se anule. Extender los PDF de SHAttered lleva menos de 20 segundos con 16 núcleos de CPU. Las propuestas anteriores requerían unas 60 colisiones SHA-1 nuevas y nunca se llevaron a cabo. El proyecto también genera desde cero colisiones MD5 + SHA-0 en menos de dos minutos. Partir de un prefijo SHA-1 nuevo sigue exigiendo una nueva colisión SHA-1.
+***** Take
+Si guardas MD5 y SHA-1 juntos porque suponías que nadie podía falsificar ambos, cambia a SHA-256. Pero los límites importan. El atacante tiene que crear los dos archivos, así que esto no permite imitar un archivo que ya tienes. Un ataque barato también debe partir de una de las colisiones SHA-1 publicadas, lo que hace reconocibles esos archivos.
+***** Comments
+- ¿por qué combinarías cualquiera de esos tres, en vez de descartarlos todos y usar algo que aún se considere seguro?
+- la expectativa de que varios hashes distintos colisionen a la vez sería mucho menos probable que uno solo.
+- Sigue siendo ingenioso, pero mucho más fácil que hacer colisionar ambos a la vez directamente
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Die ersten Kollisionen für MD5 + SHA-1 und MD5 + SHA-0
+***** TLDR
+kpdyer hat Paare unterschiedlicher Dateien veröffentlicht, bei denen MD5- und SHA-1-Hash zugleich übereinstimmen, nach Einschätzung des Projekts zum ersten Mal. Die Methode nimmt eine vorhandene SHA-1-Kollision, etwa die SHAttered-PDFs von 2017, und hängt an beide Dateien dieselben rund 50 Datenblöcke an. Die SHA-1-Hashes bleiben gleich, weil die angehängten Daten identisch sind, und die Blöcke sind so gewählt, dass sich der MD5-Unterschied aufhebt. Die SHAttered-PDFs zu erweitern dauert auf 16 CPU-Kernen unter 20 Sekunden. Frühere Vorschläge brauchten etwa 60 neue SHA-1-Kollisionen und wurden nie umgesetzt. Das Projekt erzeugt außerdem MD5-+-SHA-0-Kollisionen von Grund auf in unter zwei Minuten. Für ein neues SHA-1-Präfix ist weiterhin eine neue SHA-1-Kollision nötig.
+***** Take
+Wer MD5 und SHA-1 zusammen speichert, weil angeblich niemand beide fälschen kann, sollte auf SHA-256 umsteigen. Die Grenzen sind aber wichtig. Der Angreifer muss beide Dateien selbst erzeugen, kann also keine Datei nachbilden, die du bereits hast. Ein billiger Angriff muss zudem mit einer der veröffentlichten SHA-1-Kollisionen beginnen, wodurch solche Dateien erkennbar sind.
+***** Comments
+- Warum sollte man irgendwelche dieser drei kombinieren, statt sie alle rauszuwerfen und etwas zu nehmen, das noch als sicher gilt?
+- die Erwartung, dass mehrere verschiedene Hashes gleichzeitig kollidieren, sei weit unwahrscheinlicher als bei nur einem.
+- Trotzdem clever, aber viel einfacher, als beide direkt gleichzeitig kollidieren zu lassen
+** The only way that math will survive is by becoming an experimental science :math:ai:opinion:
+:PROPERTIES:
+:ID:       51102087
+:URL:      https://sites.math.rutgers.edu/~zeilberg/Opinion199.html
+:HN_URL:   https://news.ycombinator.com/item?id=51102087
+:POINTS:   20
+:COMMENTS: 16
+:BY:       jayhoon
+:END:
+
+*** TLDR
+Rutgers mathematician Doron Zeilberger argues that AI now proves things faster and better than people, often in proofs people cannot follow, so mathematicians should stop treating proof as their main job. He wants them to look for new truths with AI's help and accept evidence that falls short of a full proof. He says the new proof of the Riemann Hypothesis added little, because numerical evidence had already settled the question, and calls formal proof "a bureaucratic rubber stamp". He applies the same reasoning to P ≠ NP, the irrationality of ζ(5) and twin primes. The post answers a New York Times opinion piece by Lauren Williams.
+
+*** Take
+He is right that a proof nobody can read teaches people very little. Dropping proof is a bad answer to that, because numerical evidence in number theory has been wrong before. The estimate li(x) exceeds the true count of primes at every value anyone has computed, yet Littlewood proved in 1914 that the order flips infinitely often. The better job for people is making the machine proofs readable.
+
+*** Comments
+
+**** Someone
+:PROPERTIES:
+:COMMENT_ID: 51107054
+:END:
+For modern mathematicians, thinking something must be true is completely different from knowing it to be true.
+
+**** seydor
+:PROPERTIES:
+:COMMENT_ID: 51110714
+:END:
+Math is a closed system and LLMs will have infinite large working memory to prove/disprove whatever (or prove that it's unprovable).
+
+**** iqwes
+:PROPERTIES:
+:COMMENT_ID: 51110751
+:END:
+The ultrafinitist suddenly believes in infinity.
+
+*** i18n                                                  :i18n:
+
+**** zh
+:PROPERTIES:
+:LANG: zh
+:END:
+***** Title
+数学要生存下去，唯一的出路是成为实验科学
+***** TLDR
+罗格斯大学数学家 Doron Zeilberger 认为，AI 证明定理已经比人更快更好，而且证明常常让人看不懂，所以数学家不应再把证明当作主要工作。他希望数学家借助 AI 寻找新的真理，并接受达不到完整证明的证据。他说黎曼猜想的新证明意义不大，因为数值证据早已给出答案，并称形式证明是“官僚式的橡皮图章”。他用同样的思路讨论了 P ≠ NP、ζ(5) 的无理性和孪生素数。这篇文章是对 Lauren Williams 在《纽约时报》上一篇评论文章的回应。
+***** Take
+他说得对，没人能读懂的证明教不了人们多少东西。但放弃证明不是好办法，因为数论中的数值证据以前就出过错。在人们算过的每一个数值上，估计值 li(x) 都大于素数的实际个数，可是 Littlewood 在 1914 年证明了两者的大小关系会反转无穷多次。人更该做的是把机器证明变得可读。
+***** Comments
+- 对现代数学家来说，认为某件事一定为真，和知道它为真，完全是两回事。
+- 数学是一个封闭系统，LLM 会拥有无限大的工作记忆，可以证明或证伪任何东西（或者证明它不可证明）。
+- 这位极端有穷主义者突然相信无穷了。
+**** ja
+:PROPERTIES:
+:LANG: ja
+:END:
+***** Title
+数学が生き残る唯一の道は、実験科学になることだ
+***** TLDR
+ラトガース大学の数学者Doron Zeilbergerは、今やAIのほうが人間より速く上手に証明でき、その証明を人間が理解できないことも多いのだから、数学者は証明を主な仕事と考えるのをやめるべきだと主張する。AIの助けを借りて新しい真理を探し、完全な証明に届かない根拠も受け入れるべきだという。リーマン予想の新しい証明についても、数値的な証拠ですでに決着していたため得たものは少ないとし、形式的証明を「官僚的な承認印」と呼ぶ。同じ考え方をP ≠ NP、ζ(5)の無理数性、双子素数にも当てはめている。この文章はLauren WilliamsによるNew York Timesの論説への応答だ。
+***** Take
+誰も読めない証明から人間が学べることは少ない、という点は正しい。だが証明をやめるのは良い答えではない。数論では数値的な証拠が間違っていた前例があるからだ。これまで計算されたすべての値で、推定値li(x)は実際の素数の個数を上回るが、Littlewoodは1914年に、この大小関係が無限回入れ替わることを証明した。人間がすべきなのは、機械の証明を読めるものにすることだ。
+***** Comments
+- 現代の数学者にとって、何かが真に違いないと思うことと、真だと知っていることはまったく別だ。
+- 数学は閉じた体系で、LLMは無限に大きな作業記憶を持ち、何でも証明や反証ができるようになる（あるいは証明不可能だと証明できる）。
+- 超有限主義者が突然、無限を信じ始めた。
+**** ko
+:PROPERTIES:
+:LANG: ko
+:END:
+***** Title
+수학이 살아남을 유일한 길은 실험 과학이 되는 것
+***** TLDR
+럿거스 대학교 수학자 Doron Zeilberger는 이제 AI가 사람보다 더 빠르고 훌륭하게 증명하고, 사람이 그 증명을 이해하지 못하는 경우도 많으니 수학자가 증명을 주된 일로 여기지 말아야 한다고 주장한다. AI의 도움으로 새로운 진리를 찾고, 완전한 증명에 못 미치는 근거도 받아들이자는 것이다. 그는 수치 증거로 이미 결론이 난 문제였기 때문에 리만 가설의 새 증명이 더해 준 것은 별로 없다고 말하며, 형식 증명을 "관료적인 고무도장"이라고 부른다. 같은 논리를 P ≠ NP, ζ(5)의 무리수성, 쌍둥이 소수에도 적용한다. 이 글은 Lauren Williams가 뉴욕 타임스에 쓴 칼럼에 대한 답이다.
+***** Take
+아무도 읽을 수 없는 증명이 사람에게 가르쳐 주는 것이 거의 없다는 말은 맞다. 그러나 증명을 버리는 것은 좋은 답이 아니다. 정수론에서 수치 증거가 틀린 적이 있기 때문이다. 지금까지 계산한 모든 값에서 추정치 li(x)는 실제 소수 개수보다 크지만, Littlewood는 1914년에 이 순서가 무한히 많이 뒤집힌다는 것을 증명했다. 사람이 할 더 나은 일은 기계의 증명을 읽을 수 있게 만드는 것이다.
+***** Comments
+- 현대 수학자에게 어떤 것이 참일 수밖에 없다고 생각하는 것과 참임을 아는 것은 완전히 다르다.
+- 수학은 닫힌 체계이고, LLM은 무한히 큰 작업 기억으로 무엇이든 증명하거나 반증할 것이다(또는 증명 불가능함을 증명할 것이다).
+- 초유한주의자가 갑자기 무한을 믿는다.
+**** es
+:PROPERTIES:
+:LANG: es
+:END:
+***** Title
+La única forma de que las matemáticas sobrevivan es convertirse en una ciencia experimental
+***** TLDR
+El matemático de Rutgers Doron Zeilberger sostiene que la IA ya demuestra más rápido y mejor que las personas, a menudo con demostraciones que nadie puede seguir, así que los matemáticos deberían dejar de tratar la demostración como su trabajo principal. Quiere que busquen verdades nuevas con ayuda de la IA y acepten evidencias que no llegan a una demostración completa. Dice que la nueva demostración de la hipótesis de Riemann aportó poco, porque la evidencia numérica ya había resuelto la cuestión, y llama a la demostración formal «un sello burocrático». Aplica el mismo razonamiento a P ≠ NP, la irracionalidad de ζ(5) y los primos gemelos. El texto responde a una columna de Lauren Williams en el New York Times.
+***** Take
+Tiene razón en que una demostración que nadie puede leer enseña muy poco. Abandonar la demostración es una mala respuesta, porque en teoría de números la evidencia numérica ya se ha equivocado antes. La estimación li(x) supera la cantidad real de primos en todos los valores calculados hasta ahora, y aun así Littlewood demostró en 1914 que el orden se invierte infinitas veces. El mejor trabajo para las personas es hacer legibles las demostraciones de las máquinas.
+***** Comments
+- Para los matemáticos modernos, pensar que algo debe ser cierto es completamente distinto de saber que lo es.
+- Las matemáticas son un sistema cerrado y los LLM tendrán una memoria de trabajo infinitamente grande para demostrar o refutar lo que sea (o demostrar que es indemostrable).
+- El ultrafinitista de repente cree en el infinito.
+**** de
+:PROPERTIES:
+:LANG: de
+:END:
+***** Title
+Mathematik kann nur überleben, wenn sie zur experimentellen Wissenschaft wird
+***** TLDR
+Der Mathematiker Doron Zeilberger von der Rutgers University argumentiert, dass KI inzwischen schneller und besser beweist als Menschen, oft mit Beweisen, denen Menschen nicht folgen können. Mathematiker sollten das Beweisen deshalb nicht mehr als ihre Hauptaufgabe ansehen. Sie sollen mit Hilfe von KI nach neuen Wahrheiten suchen und auch Belege akzeptieren, die keinen vollständigen Beweis ergeben. Der neue Beweis der Riemannschen Vermutung habe wenig gebracht, weil numerische Belege die Frage längst geklärt hätten. Den formalen Beweis nennt er einen „bürokratischen Stempel“. Dieselbe Überlegung wendet er auf P ≠ NP, die Irrationalität von ζ(5) und Primzahlzwillinge an. Der Text antwortet auf einen Meinungsbeitrag von Lauren Williams in der New York Times.
+***** Take
+Er hat recht, dass ein Beweis, den niemand lesen kann, Menschen sehr wenig beibringt. Auf Beweise zu verzichten ist aber eine schlechte Antwort, denn numerische Belege lagen in der Zahlentheorie schon einmal falsch. Die Schätzung li(x) liegt bei jedem bisher berechneten Wert über der tatsächlichen Anzahl der Primzahlen, doch Littlewood bewies 1914, dass sich die Reihenfolge unendlich oft umkehrt. Die bessere Aufgabe für Menschen ist es, die Maschinenbeweise lesbar zu machen.
+***** Comments
+- Für moderne Mathematiker ist es etwas völlig anderes, zu glauben, dass etwas wahr sein muss, als zu wissen, dass es wahr ist.
+- Mathematik ist ein geschlossenes System, und LLMs werden ein unendlich großes Arbeitsgedächtnis haben, um alles zu beweisen oder zu widerlegen (oder zu beweisen, dass es unbeweisbar ist).
+- Der Ultrafinitist glaubt plötzlich an die Unendlichkeit.
